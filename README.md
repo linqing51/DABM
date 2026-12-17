@@ -1,5 +1,7 @@
 # DABM
 
+> ⚠️ 非官方逆向工程说明（unofficial）。`docs/SPEC.md` 及本 README 基于对源码的静态分析撰写，与原厂无关。
+
 ![version](https://img.shields.io/badge/version-2.4.0.1-blue)
 ![stack](https://img.shields.io/badge/stack-C%2B%2B%2F%20MFC-orange)
 
@@ -16,11 +18,11 @@ DABM 是一款基于 **MFC（SDI 文档/视图架构）** 的工业设备上位�
 | 模块 | 说明 |
 | --- | --- |
 | **方案 / 任务编辑** | 任务点、阵列、任务点间跳转（实时位置 + 爬升高度）、动作编排（锡球焊、相对运动等）、工艺包封装重复加工动作 |
-| **图形绘制框架** | DrawObj / DrawTool / DrawMapView / DrawMarker / TrackerEx / LightDrawObj 等可拖拽、可属性编辑的绘图对象体系 |
+| **图形绘制框架** | 现役：ImageView / ImageDisPlayer / LightDrawObj / RotatedRect / TrackerEx（ROI 与覆盖层）；DrawObj/DrawTool/DrawMapView/DrawMarker 为**未编译的旧画布**（见 SPEC 第 7 章） |
 | **运动控制** | 固高 GTS 运动控制卡（`GgMotion`，`gts.lib`/`gts.dll`）、平台手动、回零（HomeProcess / HomeSetting）、双工位左右独立偏移 |
 | **激光控制** | 激光控制器通讯（使能 / 出光 / 急停 / 复位 / 红光）、追光激光模式、激光参数分段传送、气压调试曲线 |
-| **机器视觉** | Halcon（`halconcpp`）+ 海康机器人 MVS 相机 SDK（`MvCameraControl`）+ GenICam 传输层；模板匹配、视觉数据实时状态、CCD 设置、基准图管理 |
-| **通信 / IO** | CAN（AdvCan）、串口（SerialPort / SerialDevCtrol）、Modbus、HPSocket 网络（NetBGClient / NetBGServer）、IO 状态监控、激光器/灯塔/阀门等 IO 映射 |
+| **机器视觉** | 海康机器人 MVS 相机 SDK（`MvCameraControl`，GigE/USB3，含 Basler 兼容）取像+显示；算法在外部"视觉后台"（海康 VM，TCP 9527 通道）；Halcon/NI-IMAQ/PIFunc 栈为**已退役遗留**（SPEC 第 5/9/12 章） |
+| **通信 / IO** | CAN（AdvCan）、串口（SerialPort / SerialDevCtrol）、HPSocket 网络（NetBGClient / NetBGServer）、IO 状态监控、激光器/灯塔/阀门等 IO 映射（Modbus/PLCModbus 为未编译遗留） |
 | **数据与参数** | `配置文件.xml`（pugixml）、`DABM.dat`、`GTS_DABM.cfg`、变量管理、工程文件管理（PrjFileMng）、7z 打包（bit7z）、DXF 导入（AdvDXFReader）、sqlite3 |
 | **基础设施** | 撤销/重做（MyUndo / Undoable）、日志输出（MsgOutPutDlg / Logger）、崩溃转储（mdump）、多线程队列（concurrentqueue 系列）、登录权限、数据交换、事件管理 |
 
@@ -63,3 +65,9 @@ DABM/
 
 - GitHub：<https://github.com/linqing51/DABM>
 - 分支：`main`
+
+## 文档
+
+- 完整逆向规格：[`docs/SPEC.md`](docs/SPEC.md)（13 章 ≈ 930 行，断言带 文件:行号）
+- 章节台账与一致性核查：[`docs/INDEX.md`](docs/INDEX.md)
+- 分章源文件：[`docs/parts/`](docs/parts)
