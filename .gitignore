@@ -1,0 +1,26 @@
+# ---- Visual Studio ----
+.vs/
+.vshistory/
+
+# ---- 构建输出（Debug / Release 等输出目录）----
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleasePublic/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+
+# ---- 生成的中间文件 ----
+*.obj
+*.pdb
+*.ilk
+*.exp
+*.lib.debug
+*.aps
+ipch/
+
+# ---- 其他 ----
+Thumbs.db
+desktop.ini

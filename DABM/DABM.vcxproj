@@ -1,0 +1,533 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="14.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{65747ADA-3A65-4D08-93BF-5D1399D524A0}</ProjectGuid>
+    <RootNamespace>DABM</RootNamespace>
+    <Keyword>MFCProj</Keyword>
+    <ProjectName>DABM</ProjectName>
+    <WindowsTargetPlatformVersion>10.0.19041.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v140</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+    <UseOfMfc>Dynamic</UseOfMfc>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+    <UseOfMfc>Dynamic</UseOfMfc>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v140</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+    <UseOfMfc>Dynamic</UseOfMfc>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+    <UseOfMfc>Dynamic</UseOfMfc>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="环境变量.props" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="环境变量.props" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="环境变量.props" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="环境变量.props" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <LinkIncremental>true</LinkIncremental>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <LinkIncremental>true</LinkIncremental>
+    <LibraryPath>$(ProjectDir)Lib\Camera\win64;$(ProjectDir)Include\bit7z\lib;$(LibraryPath)</LibraryPath>
+    <EmbedManifest>true</EmbedManifest>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <LinkIncremental>false</LinkIncremental>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <LinkIncremental>false</LinkIncremental>
+    <LibraryPath>$(ProjectDir)Lib\Camera\win64;$(ProjectDir)Include\bit7z\lib;$(LibraryPath)</LibraryPath>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>Disabled</Optimization>
+      <PreprocessorDefinitions>WIN32;_WINDOWS;_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>ChartCtrl;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalDependencies>gts.lib;modbus_d.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+    <Midl>
+      <MkTypLibCompatible>false</MkTypLibCompatible>
+      <ValidateAllParameters>true</ValidateAllParameters>
+      <PreprocessorDefinitions>_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </Midl>
+    <ResourceCompile>
+      <Culture>0x0804</Culture>
+      <PreprocessorDefinitions>_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>Disabled</Optimization>
+      <PreprocessorDefinitions>WIN32;_WINDOWS;_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>ChartCtrl;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <DebugInformationFormat>EditAndContinue</DebugInformationFormat>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <MultiProcessorCompilation>false</MultiProcessorCompilation>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalDependencies>gts.lib;modbus_d.lib;HPSocket_UD.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+    <Midl>
+      <MkTypLibCompatible>false</MkTypLibCompatible>
+      <PreprocessorDefinitions>_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </Midl>
+    <ResourceCompile>
+      <Culture>0x0804</Culture>
+      <PreprocessorDefinitions>_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <Manifest>
+      <EnableDpiAwareness>true</EnableDpiAwareness>
+    </Manifest>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <PreprocessorDefinitions>WIN32;_WINDOWS;NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>ChartCtrl;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <AdditionalDependencies>gts.lib;modbus.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+    <Midl>
+      <MkTypLibCompatible>false</MkTypLibCompatible>
+      <ValidateAllParameters>true</ValidateAllParameters>
+      <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </Midl>
+    <ResourceCompile>
+      <Culture>0x0804</Culture>
+      <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <PreprocessorDefinitions>WIN32;_WINDOWS;NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>ChartCtrl;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <MultiProcessorCompilation>false</MultiProcessorCompilation>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <AdditionalDependencies>gts.lib;modbus.lib;HPSocket_U.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <UACExecutionLevel>HighestAvailable</UACExecutionLevel>
+    </Link>
+    <Midl>
+      <MkTypLibCompatible>false</MkTypLibCompatible>
+      <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </Midl>
+    <ResourceCompile>
+      <Culture>0x0804</Culture>
+      <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <Text Include="ReadMe.txt" />
+    <Text Include="更新日志.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="ActionDlg.h" />
+    <ClInclude Include="AdjustableDialogEx.h" />
+    <ClInclude Include="ArcInfo.h" />
+    <ClInclude Include="ArrayDlg.h" />
+    <ClInclude Include="CalculateOffsetDlg.h" />
+    <ClInclude Include="CameraView.h" />
+    <ClInclude Include="ChartCtrl\ChartAxis.h" />
+    <ClInclude Include="ChartCtrl\ChartAxisLabel.h" />
+    <ClInclude Include="ChartCtrl\ChartBalloonLabel.h" />
+    <ClInclude Include="ChartCtrl\ChartBarSerie.h" />
+    <ClInclude Include="ChartCtrl\ChartCandlestickSerie.h" />
+    <ClInclude Include="ChartCtrl\ChartCrossHairCursor.h" />
+    <ClInclude Include="ChartCtrl\ChartCtrl.h" />
+    <ClInclude Include="ChartCtrl\ChartCursor.h" />
+    <ClInclude Include="ChartCtrl\ChartDateTimeAxis.h" />
+    <ClInclude Include="ChartCtrl\ChartDragLineCursor.h" />
+    <ClInclude Include="ChartCtrl\ChartFont.h" />
+    <ClInclude Include="ChartCtrl\ChartGanttSerie.h" />
+    <ClInclude Include="ChartCtrl\ChartGradient.h" />
+    <ClInclude Include="ChartCtrl\ChartGrid.h" />
+    <ClInclude Include="ChartCtrl\ChartLabel.h" />
+    <ClInclude Include="ChartCtrl\ChartLegend.h" />
+    <ClInclude Include="ChartCtrl\ChartLineSerie.h" />
+    <ClInclude Include="ChartCtrl\ChartLogarithmicAxis.h" />
+    <ClInclude Include="ChartCtrl\ChartMouseListener.h" />
+    <ClInclude Include="ChartCtrl\ChartPointsArray.h" />
+    <ClInclude Include="ChartCtrl\ChartPointsSerie.h" />
+    <ClInclude Include="ChartCtrl\ChartScrollBar.h" />
+    <ClInclude Include="ChartCtrl\ChartSerie.h" />
+    <ClInclude Include="ChartCtrl\ChartSerieBase.h" />
+    <ClInclude Include="ChartCtrl\ChartSeriesMouseListener.h" />
+    <ClInclude Include="ChartCtrl\ChartStandardAxis.h" />
+    <ClInclude Include="ChartCtrl\ChartString.h" />
+    <ClInclude Include="ChartCtrl\ChartSurfaceSerie.h" />
+    <ClInclude Include="ChartCtrl\ChartTitle.h" />
+    <ClInclude Include="ChartCtrl\ChartXYSerie.h" />
+    <ClInclude Include="ChartCtrl\PointsOrdering.h" />
+    <ClInclude Include="CHeaderCtrlEx.h" />
+    <ClInclude Include="ColorListCtrl.h" />
+    <ClInclude Include="Common.h" />
+    <ClInclude Include="ConvertPixel.h" />
+    <ClInclude Include="CustomCursorListener.h" />
+    <ClInclude Include="DataExChangeDlg.h" />
+    <ClInclude Include="DebugDlg.h" />
+    <ClInclude Include="EventsManage.h" />
+    <ClInclude Include="HikViewContainer.h" />
+    <ClInclude Include="Include\AdvCan.h" />
+    <ClInclude Include="Include\AdvCANIO.h" />
+    <ClInclude Include="Include\DrawCommon.h" />
+    <ClInclude Include="Include\DR_Undo.h" />
+    <ClInclude Include="Include\HPSocket\HPSocket.h" />
+    <ClInclude Include="Include\HPSocket\SocketInterface.h" />
+    <ClInclude Include="Include\MvIOInterfaceBox.h" />
+    <ClInclude Include="Include\MvIOInterfaceBoxDefine.h" />
+    <ClInclude Include="Include\Undoable.h" />
+    <ClInclude Include="Include\UndoCycle.h" />
+    <ClInclude Include="LightDrawObj.h" />
+    <ClInclude Include="ErrorInfoDlg.h" />
+    <ClInclude Include="GgMotion.h" />
+    <ClInclude Include="gts.h" />
+    <ClInclude Include="HeadDlg.h" />
+    <ClInclude Include="HomeProcessDlg.h" />
+    <ClInclude Include="HomeSettingDlg.h" />
+    <ClInclude Include="ILightHandler.h" />
+    <ClInclude Include="ImageDisPlayer.h" />
+    <ClInclude Include="ImageView.h" />
+    <ClInclude Include="IMontionHandler.h" />
+    <ClInclude Include="Include\CommonCamera.h" />
+    <ClInclude Include="Include\Flags.h" />
+    <ClInclude Include="Include\GridCtrl_src\CellRange.h" />
+    <ClInclude Include="Include\GridCtrl_src\GridCell.h" />
+    <ClInclude Include="Include\GridCtrl_src\GridCellBase.h" />
+    <ClInclude Include="Include\GridCtrl_src\GridCtrl.h" />
+    <ClInclude Include="Include\GridCtrl_src\GridDropTarget.h" />
+    <ClInclude Include="Include\GridCtrl_src\InPlaceEdit.h" />
+    <ClInclude Include="Include\GridCtrl_src\MemDC.h" />
+    <ClInclude Include="Include\GridCtrl_src\TitleTip.h" />
+    <ClInclude Include="Include\ListCtrlEx.h" />
+    <ClInclude Include="Include\NewCellTypes\GridCellButton.h" />
+    <ClInclude Include="Include\NewCellTypes\GridCellCheck.h" />
+    <ClInclude Include="Include\NewCellTypes\GridCellCombo.h" />
+    <ClInclude Include="Include\NewCellTypes\GridCellDateTime.h" />
+    <ClInclude Include="Include\NewCellTypes\GridCellNumeric.h" />
+    <ClInclude Include="Include\NewCellTypes\GridURLCell.h" />
+    <ClInclude Include="LaserCtrl.h" />
+    <ClInclude Include="MainCtrlDlg.h" />
+    <ClInclude Include="mdump.h" />
+    <ClInclude Include="MyButton.h" />
+    <ClInclude Include="MyCamera.h" />
+    <ClInclude Include="MyCan.h" />
+    <ClInclude Include="MyContainer.h" />
+    <ClInclude Include="MyMessageBox.h" />
+    <ClInclude Include="MyUndo.h" />
+    <ClInclude Include="NetBGClient.h" />
+    <ClInclude Include="NetBGServer.h" />
+    <ClInclude Include="PPTaskDlg.h" />
+    <ClInclude Include="ProcessPackageDlg.h" />
+    <ClInclude Include="ReBallingDlg.h" />
+    <ClInclude Include="RotatedRect.h" />
+    <ClInclude Include="IOStatusDlg.h" />
+    <ClInclude Include="IsValidFileName.h" />
+    <ClInclude Include="JLLightCtroller.h" />
+    <ClInclude Include="LeftTabbedView.h" />
+    <ClInclude Include="LoginDlg.h" />
+    <ClInclude Include="MachineParam.h" />
+    <ClInclude Include="MainFrm.h" />
+    <ClInclude Include="MidTabbedView.h" />
+    <ClInclude Include="MotionDlg.h" />
+    <ClInclude Include="MsgOutPutDlg.h" />
+    <ClInclude Include="MyLabelProvider.h" />
+    <ClInclude Include="MyListBox.h" />
+    <ClInclude Include="MyPropertyWithButton.h" />
+    <ClInclude Include="NameEditDlg.h" />
+    <ClInclude Include="PictureEx.h" />
+    <ClInclude Include="PrjFileMng.h" />
+    <ClInclude Include="ProcessingDlg.h" />
+    <ClInclude Include="pugiconfig.hpp" />
+    <ClInclude Include="pugixml.hpp" />
+    <ClInclude Include="Resource.h" />
+    <ClInclude Include="RightTabbedView.h" />
+    <ClInclude Include="SerialDevCtrol.h" />
+    <ClInclude Include="SettingCCD.h" />
+    <ClInclude Include="StartUpDlg.h" />
+    <ClInclude Include="stdafx.h" />
+    <ClInclude Include="TabViewEx.h" />
+    <ClInclude Include="targetver.h" />
+    <ClInclude Include="DABM.h" />
+    <ClInclude Include="DABMDoc.h" />
+    <ClInclude Include="DABMView.h" />
+    <ClInclude Include="TaskDlg.h" />
+    <ClInclude Include="TrackerEx.h" />
+    <ClInclude Include="TreeCtrlEX.h" />
+    <ClInclude Include="TunDlg.h" />
+    <ClInclude Include="UndoData.h" />
+    <ClInclude Include="VTypeDef.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="ActionDlg.cpp" />
+    <ClCompile Include="AdjustableDialogEx.cpp" />
+    <ClCompile Include="ArcInfo.cpp" />
+    <ClCompile Include="ArrayDlg.cpp" />
+    <ClCompile Include="CalculateOffsetDlg.cpp" />
+    <ClCompile Include="CameraView.cpp" />
+    <ClCompile Include="ChartCtrl\ChartAxis.cpp" />
+    <ClCompile Include="ChartCtrl\ChartAxisLabel.cpp" />
+    <ClCompile Include="ChartCtrl\ChartBarSerie.cpp" />
+    <ClCompile Include="ChartCtrl\ChartCandlestickSerie.cpp" />
+    <ClCompile Include="ChartCtrl\ChartCrossHairCursor.cpp" />
+    <ClCompile Include="ChartCtrl\ChartCtrl.cpp" />
+    <ClCompile Include="ChartCtrl\ChartCursor.cpp" />
+    <ClCompile Include="ChartCtrl\ChartDateTimeAxis.cpp" />
+    <ClCompile Include="ChartCtrl\ChartDragLineCursor.cpp" />
+    <ClCompile Include="ChartCtrl\ChartFont.cpp" />
+    <ClCompile Include="ChartCtrl\ChartGanttSerie.cpp" />
+    <ClCompile Include="ChartCtrl\ChartGradient.cpp" />
+    <ClCompile Include="ChartCtrl\ChartGrid.cpp" />
+    <ClCompile Include="ChartCtrl\ChartLegend.cpp" />
+    <ClCompile Include="ChartCtrl\ChartLineSerie.cpp" />
+    <ClCompile Include="ChartCtrl\ChartLogarithmicAxis.cpp" />
+    <ClCompile Include="ChartCtrl\ChartPointsSerie.cpp" />
+    <ClCompile Include="ChartCtrl\ChartScrollBar.cpp" />
+    <ClCompile Include="ChartCtrl\ChartSerie.cpp" />
+    <ClCompile Include="ChartCtrl\ChartStandardAxis.cpp" />
+    <ClCompile Include="ChartCtrl\ChartSurfaceSerie.cpp" />
+    <ClCompile Include="ChartCtrl\ChartTitle.cpp" />
+    <ClCompile Include="ChartCtrl\ChartXYSerie.cpp" />
+    <ClCompile Include="CHeaderCtrlEx.cpp" />
+    <ClCompile Include="ColorListCtrl.cpp" />
+    <ClCompile Include="Common.cpp" />
+    <ClCompile Include="ConvertPixel.cpp" />
+    <ClCompile Include="CustomCursorListener.cpp" />
+    <ClCompile Include="DebugDlg.cpp" />
+    <ClCompile Include="EventsManage.cpp" />
+    <ClCompile Include="HikViewContainer.cpp" />
+    <ClCompile Include="Include\DrawCommon.cpp" />
+    <ClCompile Include="Include\DR_Undo.cpp" />
+    <ClCompile Include="Include\Undoable.cpp" />
+    <ClCompile Include="Include\UndoCycle.cpp" />
+    <ClCompile Include="LightDrawObj.cpp" />
+    <ClCompile Include="ErrorInfoDlg.cpp" />
+    <ClCompile Include="GgMotion.cpp" />
+    <ClCompile Include="HeadDlg.cpp" />
+    <ClCompile Include="HomeProcessDlg.cpp" />
+    <ClCompile Include="HomeSettingDlg.cpp" />
+    <ClCompile Include="ILightHandler.cpp" />
+    <ClCompile Include="ImageDisPlayer.cpp" />
+    <ClCompile Include="ImageView.cpp" />
+    <ClCompile Include="IMontionHandler.cpp" />
+    <ClCompile Include="Include\CommonCamera.cpp" />
+    <ClCompile Include="Include\Flags.cpp" />
+    <ClCompile Include="Include\GridCtrl_src\GridCell.cpp" />
+    <ClCompile Include="Include\GridCtrl_src\GridCellBase.cpp" />
+    <ClCompile Include="Include\GridCtrl_src\GridCtrl.cpp" />
+    <ClCompile Include="Include\GridCtrl_src\GridDropTarget.cpp" />
+    <ClCompile Include="Include\GridCtrl_src\InPlaceEdit.cpp" />
+    <ClCompile Include="Include\GridCtrl_src\TitleTip.cpp" />
+    <ClCompile Include="Include\Label.cpp" />
+    <ClCompile Include="Include\ListCtrlEx.cpp" />
+    <ClCompile Include="Include\MiddleSplitter.cpp" />
+    <ClCompile Include="Include\NewCellTypes\GridCellButton.cpp" />
+    <ClCompile Include="Include\NewCellTypes\GridCellCheck.cpp" />
+    <ClCompile Include="Include\NewCellTypes\GridCellCombo.cpp" />
+    <ClCompile Include="Include\NewCellTypes\GridCellDateTime.cpp" />
+    <ClCompile Include="Include\NewCellTypes\GridCellNumeric.cpp" />
+    <ClCompile Include="Include\NewCellTypes\GridURLCell.cpp" />
+    <ClCompile Include="Include\SerialPort.cpp" />
+    <ClCompile Include="Include\StopWatch.cpp" />
+    <ClCompile Include="LaserCtrl.cpp" />
+    <ClCompile Include="MainCtrlDlg.cpp" />
+    <ClCompile Include="mdump.cpp" />
+    <ClCompile Include="MyButton.cpp" />
+    <ClCompile Include="MyCamera.cpp" />
+    <ClCompile Include="MyCan.cpp" />
+    <ClCompile Include="MyContainer.cpp" />
+    <ClCompile Include="MyMessageBox.cpp" />
+    <ClCompile Include="MyUndo.cpp" />
+    <ClCompile Include="NetBGClient.cpp" />
+    <ClCompile Include="Include\TraceMsg.cpp" />
+    <ClCompile Include="IOStatusDlg.cpp" />
+    <ClCompile Include="IsValidFileName.cpp" />
+    <ClCompile Include="JLLightCtroller.cpp" />
+    <ClCompile Include="LeftTabbedView.cpp" />
+    <ClCompile Include="LoginDlg.cpp" />
+    <ClCompile Include="MachineParam.cpp" />
+    <ClCompile Include="MainFrm.cpp" />
+    <ClCompile Include="MidTabbedView.cpp" />
+    <ClCompile Include="MotionDlg.cpp" />
+    <ClCompile Include="MsgOutPutDlg.cpp" />
+    <ClCompile Include="MyLabelProvider.cpp" />
+    <ClCompile Include="MyListBox.cpp" />
+    <ClCompile Include="MyPropertyWithButton.cpp" />
+    <ClCompile Include="NameEditDlg.cpp" />
+    <ClCompile Include="NetBGServer.cpp" />
+    <ClCompile Include="PictureEx.cpp" />
+    <ClCompile Include="PPTaskDlg.cpp" />
+    <ClCompile Include="PrjFileMng.cpp" />
+    <ClCompile Include="ProcessingDlg.cpp" />
+    <ClCompile Include="ProcessPackageDlg.cpp" />
+    <ClCompile Include="pugixml.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="ReBallingDlg.cpp" />
+    <ClCompile Include="RightTabbedView.cpp" />
+    <ClCompile Include="RotatedRect.cpp" />
+    <ClCompile Include="SerialDevCtrol.cpp" />
+    <ClCompile Include="SettingCCD.cpp" />
+    <ClCompile Include="StartUpDlg.cpp" />
+    <ClCompile Include="stdafx.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Create</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Create</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Create</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Create</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="TabViewEx.cpp" />
+    <ClCompile Include="DABM.cpp" />
+    <ClCompile Include="DABMDoc.cpp" />
+    <ClCompile Include="DABMView.cpp" />
+    <ClCompile Include="TaskDlg.cpp" />
+    <ClCompile Include="TrackerEx.cpp" />
+    <ClCompile Include="TreeCtrlEX.cpp" />
+    <ClCompile Include="TunDlg.cpp" />
+    <ClCompile Include="UndoData.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="DABM.rc" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\x64\Debug\Lang\zh-cn.json" />
+    <None Include="ChartCtrl\ChartBalloonLabel.inl" />
+    <None Include="ChartCtrl\ChartLabel.inl" />
+    <None Include="ChartCtrl\ChartPointsArray.inl" />
+    <None Include="ChartCtrl\ChartSerieBase.inl" />
+    <None Include="en-us.json" />
+    <None Include="Lib\x64\7za.dll" />
+    <None Include="resource.hm" />
+    <None Include="res\DABM.rc2" />
+    <None Include="res\Res.7z" />
+    <None Include="res\txt1.bin" />
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="res\bmp00002.bmp" />
+    <Image Include="res\check32.bmp" />
+    <Image Include="res\checkno32.bmp" />
+    <Image Include="res\ico00020.ico" />
+    <Image Include="res\ico00021.ico" />
+    <Image Include="res\ico00022.ico" />
+    <Image Include="res\ico00023.ico" />
+    <Image Include="res\ledHigh-32.bmp" />
+    <Image Include="res\ledHigh.bmp" />
+    <Image Include="res\ledLow-32.bmp" />
+    <Image Include="res\ledLow.bmp" />
+    <Image Include="res\ledoff-32.bmp" />
+    <Image Include="res\ledoff.bmp" />
+    <Image Include="res\Logo_bk.bmp" />
+    <Image Include="res\logo_flash.bmp" />
+    <Image Include="res\offset.bmp" />
+    <Image Include="res\radio_of32.png" />
+    <Image Include="res\radio_on32.png" />
+    <Image Include="res\DABM.ico" />
+    <Image Include="res\DABMDoc.ico" />
+    <Image Include="res\Toolbar.bmp" />
+    <Image Include="res\wait2.gif" />
+    <Image Include="res\右.bmp" />
+    <Image Include="res\夹持EOFF.bmp" />
+    <Image Include="res\夹持EON.bmp" />
+    <Image Include="res\夹持OFF.bmp" />
+    <Image Include="res\夹持ON.bmp" />
+    <Image Include="res\左.bmp" />
+    <Image Include="res\翻转OFF.bmp" />
+    <Image Include="res\翻转ON.bmp" />
+    <Image Include="res\翻转未知.bmp" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+  <ProjectExtensions>
+    <VisualStudio>
+      <UserProperties RESOURCE_FILE="DABM.rc" _x007B_09DDDB8C-E1C9-4647-A424-0C73111EE32A_x007D_="CDbcommmanager1" />
+    </VisualStudio>
+  </ProjectExtensions>
+</Project>
