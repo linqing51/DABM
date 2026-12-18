@@ -1,0 +1,40 @@
+# DABM · 最高规则（AGENTS.md）
+
+本文件是本仓库所有自动化代理与贡献者必须遵守的最高规则。冲突时：本文件 > 其它文档；事实问题以下列权威文档为准。
+
+## 1. 权威文档（改动前必读）
+- `docs/SPEC.md` — 行为规格（13 章，逆向还原）。代码与 SPEC 冲突时，先怀疑代码理解有误，再怀疑 SPEC。
+- `docs/INDEX.md` — 溯源台账 + §4 未决冲突清单（旧版 .mdata 兼容、TaskDlg 遗产符号引用方式等 6 条）。动手前先查是否撞上未决冲突。
+- `docs/CLEANUP.md` — 死代码清理全部已认证结论与门控方法学。任何"这个文件没人用"的判断先对照它的证伪记录。
+
+## 2. 构建（逐字使用，禁止自创方式）
+```
+& 'C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\MSBuild\Current\Bin\amd64\MSBuild.exe' `
+  'DABM/DABM.vcxproj' /t:Rebuild /p:Configuration=Release /p:Platform=x64 `
+  /p:WindowsTargetPlatformVersion=10.0.26100.0 `
+  '/p:AdditionalIncludeDirectories="D:\GitHub\DABM\DABM;D:\GitHub\DABM\DABM\Include;D:\GitHub\DABM\DABM\Include\nimachinevision;D:\GitHub\DABM\DABM\ChartCtrl"' /m
+```
+- 工程标称 v143(x64)/v140(Win32)、SDK 10.0.19041.0；本机用命令行覆盖到已装 SDK，**不得为此改 vcxproj**。
+- 含 `;` 的属性必须整体内嵌引号，否则 MSB1006。exe/obj 实际落 `DABM\DABM\x64`，运行时目录（gts.dll、Res.Bin、配置文件.xml 等数据文件）在仓库根 `x64\Release`，清中间产物只清 `DABM\x64` 与 `DABM\DABM\x64` 两棵树，**绝不清运行时目录**。
+
+## 3. 字节门控（"行为不变"的唯一可接受证据）
+任何删除/重构类改动必须证明：改动前后（各自清两棵中间树、逐字相同命令全新 Rebuild）exe **长度一致**，且 diff 只落在白名单：`0x128`(TimeDateStamp) + `0xe80b4/0xe80d0/0xe80ec/0xe8108`(节戳) + `0xef940..0xef950`(PDB GUID 16B)。`.text(0x400..0xC7600)` 差异必须为 0。工具：`.deadcode_probe/runcount1.ps1`（逐 run；勿用 gate4.ps1 的 REGIONS——它合并/丢弃短 run，会严重低估）。
+
+## 4. 血泪教训（违反 = 直接回退）
+- **文本零引用 ≠ 编译零参与**：删 `#include "DABM.h"` 实测产生 689 runs/.text 406——宏/inline/资源 ID 隐形参与。include 移除子项已永久关闭（CLEANUP.md）。
+- 头文件可能是活 include 边而其 .cpp 已死：`CommuniBase.h`、`DrawObj.h` 永久保留。
+- 未使用 `#include` 的行也可能改变内联代码生成（include 顺序敏感）——S1 期间已验证并回退过一次。
+- 门控只在**同一工具链环境**内有效（gateI 因 VS Community→BuildTools 切换已不可复现）；新一轮门控必须先重建当环境基线 exe（先存 exe 再 diff）。
+- 构建可复现性未认证：本机未启用 `/deterministic`；不要在未认证时引用 exe 哈希做跨环境对比。
+- 子代理/工具的数字结论必须用独立方法复核后才能作为提交依据（本次 S2 曾出现"6 runs"实为 13,301）。
+
+## 5. 文件与编码
+- 源码为 GBK/无 BOM、CRLF，**编辑必须字节级保持**（勿用会把整文件重编码为 UTF-8 的工具写源文件）；`git add` 时出现 LF/CRLF warning 属正常，勿全局 `core.autocrlf`。
+- `.rtf` 是 GBK 遗留文档；更新日志为 `更新日志.txt`（GBK）。
+- 仓库根的 `x64\Release\`、`.deadcode_probe\`、构建中间产物不入库（见 .gitignore）；探针工件可随时重建，exe 样本已列 CLEANUP.md 哈希。
+
+## 6. 提交流程
+- 一个提交一个意图；message 中文、说明验证方法（参照 75d83ed / 6551481 格式）。
+- 每个提交推送 `origin`（GitHub）与 `gitee` 双远端 main。
+- 破坏性文件操作（删除/移动）前先 `git status` 核对暂存区，提交前重跑相关门控。
+- 代码与文档不一致时（INDEX §4 之外的新发现），同一提交内修正文档并登记 INDEX 台账。

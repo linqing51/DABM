@@ -24,3 +24,5 @@ ipch/
 # ---- 其他 ----
 Thumbs.db
 desktop.ini
+# ---- 探针/审计工作目录（可随时重建，勿入库）----
+.deadcode_probe/
