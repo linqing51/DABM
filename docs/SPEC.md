@@ -38,6 +38,7 @@
   - vendored 未用：`BCMenu、BtnST、ShadeButtonST、CeXDib、BufferPtr、jsoncpp、TrafficListCtrl`（jsoncpp 无任何 Json:: 引用）
   - 半死：`ConvertPixel.cpp`（编译但无人 include 其头）；`ChartCtrl 全家桶`编译且被 TunDlg 使用（产量图表）。
   - 结论：运行时**无进程内视觉算法栈**（Halcon/imaq 均"链接在场、调用缺席"），现役视觉=取像+显示+外部"视觉后台/海康VM"进程（RunHik DABM.cpp:7284、HikViewContainer、TCP 9527）。
+- **死代码清理记录（2025-12-18）**：S1=`75d83ed` 删除上列 34 个不参与编译的 .c/.cpp；S2=`6551481` 删除其遗留的 12 个零引用死类头（AdjustableViewEx/BottomTabbedView/DrawLabelDlg/DrawTool/DrawToolDlg/FlowJumpDlg/HalconExt/LightCtrolDlg/VarManageDlg/VisionFncParam/VisionTaskDlg/VisionTaskHandle.h）。**保留**：`CommuniBase.h`（MyCan.h:2、SerialDevCtrol.h:2 仍存活 include）、`DrawObj.h`（DABMDoc.h:7 存活 include）、全部 `Include\*.h`（AdditionalIncludeDirectories 语义风险）。字节门控方法学与全部工件见 `docs/CLEANUP.md`；门控基线为该环境下的 HEAD 全清重建 exe（跨 VS 安装/工具链不具字节可重复性）。
 
 ## 模块地图（12 章）
 
