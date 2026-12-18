@@ -5,7 +5,7 @@
 
 ## 0. 适用范围与文件形态基线（2026-12-18 实测）
 - **适用**：`git ls-files` 中 `DABM/*.cpp`（118 个编译单元）、`DABM/*.h`（根目录头）与项目自有的 `DABM/Include` 手写头（MyCan.h、SerialDevCtrol.h、LookAheadEx.h 等）。
-- **豁免（一律不动）**：`DABM/ChartCtrl/`、`DABM/Include/` 全部（含手写头——它们被 SDK 头 included，include-graph 风险与收益不成比例）、`DABM/concurrentqueue.h`、`DABM/blockingconcurrentqueue.h`、`DABM/lightweightsemaphore.h`（moodycamel 第三方）、12 个不在 vcxproj 的 `MyShow*/Get*Param.cpp`。第三方代码保持原样是唯一原则。
+- **豁免（一律不动）**：`DABM/ChartCtrl/`、`DABM/Include/` 全部（含手写头——它们被 SDK 头 included，include-graph 风险与收益不成比例）、`DABM/concurrentqueue.h`、`DABM/blockingconcurrentqueue.h`、`DABM/lightweightsemaphore.h`（moodycamel 第三方）、12 个不在 vcxproj 的 `MyShow*/Get*Param.cpp`（保留裁定见 CLEANUP.md「保留裁定清单」）。第三方代码保持原样是唯一原则。
 - **编码（2026-12-18 对齐后状态）**：在编译范围 154 文件已统一为 **GBK 无 BOM**——原 38 个 UTF-8+BOM 文件经无损 round-trip 断言转换（提交 `cded112`，字节门控认证 exe 不变）。豁免区仍有 BOM 文件保持原样。**新代码一律 GBK 无 BOM**；对已规范化文件增删 BOM 或再转编码仍是禁区。
 - 行尾：在编译范围已统一 **CRLF**（此前 4 个在编译文件含 lone-LF，如 AdjustableDialogEx.*；实测仓库级 42 个文件有 lone-LF，均在豁免区或已归一）。文件末尾恰好一个换行（末尾换行的增删不改变 `__LINE__` 有效行号）。
 - 注：早先"实测无 lone-LF"为扫描 bug，已证伪并修正。

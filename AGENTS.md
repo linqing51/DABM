@@ -10,6 +10,7 @@
 | `AGENTS.md`（本文件） | 最高规则：流程、红线、门控标准 | 最高，覆盖一切 |
 | `docs/SPEC.md` | 行为规格（13 章，逆向还原）。代码与 SPEC 冲突时，先怀疑代码理解有误，再怀疑 SPEC | 事实权威 |
 | `docs/INDEX.md` | 溯源台账 + §4 未决冲突清单（旧版 .mdata 兼容、TaskDlg 遗产符号引用方式等 6 条）。动手前先查是否撞上未决冲突 | 事实权威 |
+| `docs/THREADS.md` | 线程台账（13 线程创建/线程体/停止机制/事件闸门，唯一持有）。任何涉及线程的改动先对照台账，勿在章节文档重复维护清单 | 事实权威 |
 | `docs/CLEANUP.md` | 死代码清理全部已认证结论（含"永久保留""永久关闭"裁定）与门控方法学。任何"这个文件没人用"的判断先对照它的证伪记录 | 规则级（结论不可逆，除非新一轮门控推翻） |
 | `docs/STYLE.md` | 编程风格 + 对齐操作的字节安全白/黑名单与两级门控（风格类改动按它执行；豁免第三方目录） | 规则级（从属于本文件 §2/§3） |
 | `docs/parts/d00–d12.md` | SPEC 的分模块源材料（d01-app … d12-legacy-vision 等 13 份）。按需查阅；如与 SPEC 正文表述不一，以 SPEC 为准并可提请修订 | 素材级 |
@@ -22,8 +23,9 @@
 & 'C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\MSBuild\Current\Bin\amd64\MSBuild.exe' `
   'DABM/DABM.vcxproj' /t:Rebuild /p:Configuration=Release /p:Platform=x64 `
   /p:WindowsTargetPlatformVersion=10.0.26100.0 `
-  '/p:AdditionalIncludeDirectories="D:\GitHub\DABM\DABM;D:\GitHub\DABM\DABM\Include;D:\GitHub\DABM\DABM\Include\nimachinevision;D:\GitHub\DABM\DABM\ChartCtrl"' /m
+  '/p:AdditionalIncludeDirectories="D:\GitHub\DABM\DABM;D:\GitHub\DABM\DABM\Include;D:\GitHub\DABM\DABM\ChartCtrl"' /m
 ```
+- 注（2026-12-18）：旧命令含 `DABM\Include\nimachinevision` 路径——该目录不存在（孤儿头在 `DABM\Include\` 根下），已移除；移除前后构建产物经字节门控一致（见 CLEANUP「命令修订门控」）。
 - 工程标称 v143(x64)/v140(Win32)、SDK 10.0.19041.0；本机用命令行覆盖到已装 SDK，**不得为此改 vcxproj**。
 - 含 `;` 的属性必须整体内嵌引号，否则 MSB1006。exe/obj 实际落 `DABM\DABM\x64`，运行时目录（gts.dll、Res.Bin、配置文件.xml 等数据文件）在仓库根 `x64\Release`，清中间产物只清 `DABM\x64` 与 `DABM\DABM\x64` 两棵树，**绝不清运行时目录**。
 

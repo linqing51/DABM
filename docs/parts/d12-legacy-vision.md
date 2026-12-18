@@ -1,4 +1,6 @@
 # 视觉任务执行与算法栈（未编译遗产）
+> **勘误指针(2026-12-18)**:PIFunc/VFunc 推断链补第四路证据(导入表/延迟表/导出名/exe 串全零)——整栈退役判定维持且加强;本章载体文件(VisionTaskHandle/VisionFncParam 等)已被 75d83ed 删除,所有行号读作"(75d83ed 前)"历史坐标(INDEX §4 引用失效警示)。
+
 
 > ⚠️ 编译面判定（vcxproj ClCompile 118 项清单 + `DABM\x64\Release\*.obj` 118 个，双重核验）：
 > **本章涉及的 `VisionTaskHandle.cpp`、`VisionFncParam.cpp`、`Include\NIMachineVision.c`（及 `ReferImgMng.cpp` 若存在）均不在这 118 个编译单元内——它们不参与当前构建。**

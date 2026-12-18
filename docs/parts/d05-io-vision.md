@@ -1,4 +1,6 @@
 # IO 控制盒与视觉算法接口
+> **勘误指针(2026-12-18)**:本章 PIFunc/VFunc"运行时延迟加载(开放问题)"**作废**=无任何加载点(INDEX §4-U1);"17 个导出函数"应为"__stdcall 原型 17+普通原型 20+自有 struct 9"(U2);imaq/Halcon"链接在场"改"链接亦不在场"——Halcon 预处理期即被 #ifdef HLIB_MAJOR_NUM 剔除、宏无定义、Halcon.props 未 Import(U4)。
+
 
 ## 职责
 

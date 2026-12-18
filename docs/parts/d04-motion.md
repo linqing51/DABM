@@ -1,4 +1,6 @@
 # 运动控制
+> **勘误指针(2026-12-18)**:CMyCan/独立 CAN 通道属**未编译域**(USE_CAN 全仓未定义、DABM.h:105 成员注释),见 INDEX §4-U5;MotionThread 台账入 docs/THREADS.md。
+
 
 ## 职责
 

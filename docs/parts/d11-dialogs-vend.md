@@ -1,4 +1,6 @@
 # 辅助对话框与第三方库盘点
+> **勘误指针(2026-12-18)**:§4 链接清单已收口(INDEX §4-U3)——sqlite3/AdvDXFReader/fmt_U/GenICam 全部未链接,Lib、Lib\x64 不在库搜索路径(隐式搜索属环境巧合);modbus(_d).lib 登记为**死链项**;ObjPropertyDlg 行号读"(75d83ed 前)"。
+
 
 说明：A 节按“类名 / 入口消息与控件 / 关键行为与定时 / 权限与安全 / 存疑”盘点六个辅助对话框；B 节按 `库/组件 | 用途 | 版本 | 是否编译进 exe` 逐行盘点 vendored 代码与静态库。证据一律为 `文件:行号`（DABM 相对 `DABM\`，Include 相对 `DABM\Include\`）。
 

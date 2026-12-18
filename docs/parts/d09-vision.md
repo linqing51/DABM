@@ -1,4 +1,6 @@
 # 视觉功能参数与标定
+> **勘误指针(2026-12-18)**:§2.2"未定位类型"收口——13 个遗留结构体属**仓库外缺失 SDK 头**(nivision.h 从未入库;75d83ed^ 快照仅有使用点,宿主 .cpp 已删且从不编译);自有权威定义单套在 VTypeDef.h(sAnnulus :1007-1015 等),nimachinevision.h=零 includer 孤儿头(INDEX §4-U2);Halcon 链判"预处理期剔除"(U4);本章引用的 VisionFncParam/HalconExt/Tracker 行号读作"(75d83ed 前)"。
+
 
 证据根目录：`DABM\` = `D:\GitHub\DABM\DABM\`。共享结构体真身在 `DABM\stdafx.h`（不是 VTypeDef.h）。
 > ⚠️ **编译面警告（后补，经 118 obj + vcxproj 双核）**：本章 §1 的 `VisionFncParam.cpp` 与执行侧 `VisionTaskHandle.cpp`（属第 6 章/d12）**均不参与当前构建**——它们是旧 NI-IMAQ 算法栈的遗产代码，现役视觉执行在外部"视觉后台/海康VM"进程。现役视觉面 = TrackerEx + VTypeDef + stdafx.h 模型字段 + 标定文件.xml + d08 相机层。遗产栈规格已另立 `d12-legacy-vision.md`，本章读到时请先带着"这是历史 schema"的预期。

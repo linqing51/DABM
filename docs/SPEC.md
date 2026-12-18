@@ -29,7 +29,7 @@
 
 - 工具集：Win32 用 v140(VS2015)，x64 用 v143(VS2022)；vcxproj 固定 `WindowsTargetPlatformVersion=10.0.19041.0`（本机无此 SDK 时可用 msbuild /p:WindowsTargetPlatformVersion=10.0.26100.0 覆盖成功）。
 - Halcon 经 `Halcon.props` + `HALCONROOT` 环境变量；字符集 Unicode；`.mdata` 为方案文档类型（`默认方案/` 存默认）。
-- 运行时目录（x64\Release）：`gts.dll GTS_DABM.cfg`、`HPSocket_U.dll`、`Logger.dll`、`7za.dll`、`PIFunc.dll VFunc.dll`（视觉算法库）、`Res.Bin`（资源包）、`配置文件.xml 标定文件.xml DABM.dat *.bk DABM.7z`、`更新日志.txt`。
+- 运行时目录（x64\Release）：`gts.dll GTS_DABM.cfg`、`HPSocket_U.dll`、`Logger.dll`、`7za.dll`、`PIFunc.dll VFunc.dll`（视觉算法库——**遗留未加载**，见 §12 依赖表/INDEX §4-U1）、`Res.Bin`（资源包）、`配置文件.xml 标定文件.xml DABM.dat *.bk DABM.7z`、`更新日志.txt`。
 - **编译单元双重核验**（DABM.vcxproj ClCompile=118 + `DABM\x64\Release\*.obj`=118，2025-12-17 本机全新构建）：源码树 151 个 .c/.cpp 中 **34 个不参与编译**（死代码/遗留）：
   - 视觉栈：`VisionFncParam.cpp`、`VisionTaskHandle.cpp`、`ReferImgMng.cpp`、`Include\NIMachineVision.c`、`Include\Tracker.cpp`、`HalconExt.cpp`（→ 第 12 章）
   - 旧绘图：`DrawMapView/DrawObj/DrawTool/DrawToolDlg/DrawMarker/DrawSetDlg/DrawLabelDlg/ObjPropertyDlg`
@@ -85,6 +85,8 @@
 | DropOut | DABM.cpp:5167-5214+ | 退料路径：解绑→中途回上料位→治具归位（视觉失败"退料"模式的实现入口） |
 | DispatchProcess | DABM.cpp:3015 | (nWp,nStep) 分发到 WorkProcess 重载/工艺步骤 |
 | theCrashDumper.Enable | DABM.cpp:184 | 崩溃转储启用；mdump.cpp:84 `SetUnhandledExceptionFilter`、:130 加载 DBGHELP.DLL（MiniDump 落盘） |
+
+> 线程完整台账（13 线程、创建/停止机制、事件闸门）唯一持有于 `docs/THREADS.md`（INDEX §5）；本表为速查摘录。
 
 ## 启动序列（InitInstance 实测）
 
@@ -393,17 +395,17 @@
 |---|---|---|
 | MvIOInterfaceBox.dll* | IO 盒 | 静态 import lib（pragma） |
 | （内核驱动） | AdvCan | MyCan 打开设备句柄（非 lib） |
-| PIFunc.dll / VFunc.dll | 视觉算法实现（imaq* 或其包装） | vcxproj AdditionalDependencies 无此项——推断为**运行时延迟加载/被算法层间接调用**（开放问题） |
+| PIFunc.dll / VFunc.dll | 旧视觉算法库（退役） | **孤儿遗留部署物**：导入表无二者、Delay Import Directory=0、导出名（PI_CalPathDataInfo 等）全仓零引用（INDEX §4-U1，已收口） |
 | gts.dll | 运动卡 | gts.lib（vcxproj:105,133,163,193） |
 
 ## 对外依赖与接口
 
 - 上层入口：DABM.cpp（IO 编排）、VisionTaskHandle（算法调用）、DebugDlg（点检）、ReferImgMng（模板）、MyCan（激光 CAN）。
-- 依赖：串口（MV_IO_Open）、Windows ioctl（CAN）。**Halcon 编译进 exe 但无现役调用**（118 编译单元中仅 ConvertPixel.cpp 使用 HObject/GenImage1，而 ConvertPixel.h 无任何 includer；HalconExt.cpp/Tracker.cpp 不编译）——运行时**没有进程内算法栈**：视觉处理整体外包给"视觉后台/海康VM"（RunHik DABM.cpp:7284、HikViewContainer.cpp、TCP 9527）；imaq/PIFunc/VFunc/Halcon 皆为链接在场、调用缺席的遗留。
+- 依赖：串口（MV_IO_Open）、Windows ioctl（CAN）。**Halcon 连预处理期都不进 exe**（ConvertPixel.cpp:16 `#ifdef HLIB_MAJOR_NUM`…:123 包住全部 Halcon 码；宏全仓无定义；Halcon.props 未被 Import；仓内无 halconcpp.lib——比旧结论"编译进 exe 无现役调用"更强）——运行时**没有进程内算法栈**：视觉处理整体外包给"视觉后台/海康VM"进程（RunHik DABM.cpp:7284、TCP 9527；HikViewContainer 为空 stub 零实例化）；imaq/PIFunc/VFunc/Halcon **链接与调用皆不在场**，纯遗留（INDEX §4-U1/U2/U4）。
 
 ## 开放问题/风险
 
-- PIFunc.dll/VFunc.dll 的加载点未在源码 grep 到（无 LoadLibrary/pragma）——可能经 `Include\Camera` 或算法 .lib 间接引入；需运行时验证。**编译面复核**：DABM.vcxproj 无 `VisionFncParam.cpp` 的 ClCompile 条目且 118 个 .obj 中无 VisionFncParam.obj——若原实现确实经该文件调 PIFunc/VFunc，则该路径当前**未编译**；已编译的 imaq* 调用方仅 ReferImgMng.cpp 与 VisionTaskHandle.cpp。
+- ~~PIFunc/VFunc 加载点未知~~ **已收口（INDEX §4-U1）**：无任何进程内加载证据（导入表/延迟表/LoadLibrary/导出名引用四路皆零），孤儿部署物。原"已编译的 imaq* 调用方 ReferImgMng.cpp/VisionTaskHandle.cpp"表述失效——两文件已于 75d83ed 删除（本就不在 ClCompile）。真正的遗留观察项只剩：`.sol` 方案内部构成、9527 文本协议消息全集、`LoadDone` 缺失时 m_bIsHikLoading 有无超时清除路径（静态判可疑：ShowHikWnd 11s 超时仅在 FindWindow 失败路径生效，:7377）。
 - `nimachinevision.h` 无版本号；与 halconcpp 的功能分界（哪些任务用哪栈）需读 VisionTaskHandle 细节（第 6 章交叉）。
 - MvIOInterfaceBox 的边沿回调线程安全性未知（RegisterEdgeDetectionCallBack 回调进入 UI?）。
 - sqlite3.lib/7za.dll/Logger.dll 的链接方式（推测 delay-load 或其他 props）——第 11 章盘点。
@@ -454,7 +456,7 @@
 - 注册表：`MachineParam.h:285` `PpMap UserPP;`（`MachineParam.cpp:1527` 从 XML 载入）；当前包号 `CMainApp::m_nCurProcessPackage`（`DABM/DABM.h:161`）。
 - 取用：`CProcessAction pa = theApp.m_cParam.UserPP[theApp.m_nCurProcessPackage].cAction;`（`DABM.cpp:1160`），随后按 `nTask.nIndex & 0xff` 把包内动作裁到指定步数（`DABM.cpp:1161-1165`）。
 - 动作内嵌两条路径：`uActionType = 5`（加工工艺包）走 `ProcessAction()`（`DABM.cpp:5649`），`= 8`（视觉工艺包）走 `VProcessAction()`（`DABM.cpp:5651`）。
-- 线程分派：`enum { ... SLAVE_TASK_ACT, SLAVE_PP_ACT, ... }`（`DABM/DABM.h:93`）为工艺包动作单列从机状态；`DABM.cpp:982` 的 `case 5:` 属该分派链（具体分支体未逐行通读）。
+- 线程分派：`enum { ... SLAVE_TASK_ACT, SLAVE_PP_ACT, ... }`（`DABM/DABM.h:93`）为从机任务根类型，外层 `switch(nTask.nRoot)` 在 SlaveThread（DABM.cpp:821-1213）：CLEANUP :823、MOVE_XY :831、MOVE_Z :871（空）、ACT_GATE :873、TASK_TEST :876、IMG_MOVE :891、CAM_CALI :908、TASK_SEMI :915、TASK_ACT :1098、**PP_ACT :1143-1196（UserPP 取用真身：:1160 `UserPP[m_nCurProcessPackage].cAction`、:1171 `ProcessAction`）**、RESUME :1197、DEBUG :1200。`DABM.cpp:982` 的 `case 5:` 属 TASK_SEMI 分支内**内层** `switch(nTask.nIndex)`（:944，:942 `&=0xff`；0贯穿→1、1备位 :949、2备位+执行 :952、3去视觉位 :975、4触发+基座 :979、**5=不重做备位单步执行 :982-1001**、6/7 批量 :1002/:1003、8视觉修正 :1018、9 从游标批量 :1064）。旧文"`case 5` 是 UserPP 内联展开（GetUserProcessPackage(m_nPPID)+递归 DispatchProcess）"为**幻觉**——两符号全仓不存在；DispatchProcess（:3015-3183）switch(nStep) 四路且不自调用（与 WorkProcess :5121 互调）。详见 INDEX §4-U6。
 - 编辑入口：`ProcessPackageDlg`（`ProcessPackageDlg.h:21` 菜单枚举、`:30` `IDD_DIALOG_PPACKAGE`）与 `PPTaskDlg`（`PPTaskDlg.h:15` `IDD_DIALOG_PPTASK`）。
 
 ## 4. 任务点跳转与爬升高度

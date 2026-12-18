@@ -1,4 +1,6 @@
 # 相机子系统
+> **勘误指针(2026-12-18)**:ImageThread/GrabThreadFuncInternal 台账入 docs/THREADS.md(U5);CCommonCamera::ImageThread 无创建点(僵尸基类版);相机层=海康 MVS 现役,与"算法层=VM 进程外"分开表述(INDEX §4-U4)。
+
 
 证据均为 文件:行号（GBK 源码，用 `Select-String -Encoding Default` 读取）。lead 给的行号与本机实测基本一致，仅总行数不同：`DABM\MyCamera.cpp` 实际 **1569 行**（非 1225），`MyCamera.h` 232 行。
 

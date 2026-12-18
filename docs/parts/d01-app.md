@@ -1,4 +1,6 @@
 # 应用入口与主框架
+> **勘误指针(2026-12-18)**:本章"case 5 = UserPP 内联展开(GetUserProcessPackage(m_nPPID)+递归 DispatchProcess)"为**幻觉**,两符号全仓不存在;正确语义见 INDEX §4-U6 与 SPEC §6 修订;线程清单以 docs/THREADS.md 为准(U5)。
+
 
 ## 职责
 
