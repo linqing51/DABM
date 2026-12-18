@@ -1,6 +1,6 @@
 # 死代码清理 · 最终状态（2025-12-18）
 
-## 已完成并提交（本地；推送随 E 轮结果执行）
+## 已完成并提交（已推送 origin+gitee，至 `51ce560`）
 - **S1 = `75d83ed`**：删除 34 个不参与编译的 .c/.cpp（清单见 commit 与 SPEC「编译单元双重核验」节）。门控：当时 VS Community 工具链下基线 gateI.bin，PASS（白名单 11 字节）。
 - **S2 = `6551481`**：删除 12 个零引用死类头。门控：4 轮协议（A=HEAD 基线 exeA.bin；B/C/D=删除子集），**B/C/D vs exeA 全部恰白名单 6 runs（@0x128 + 4×节戳 + PDB GUID 16B@0xef940），.text 差异 0**（lead 独立字节复核 + 子代理 runcount1.ps1 双重一致，SHA256 对齐：exeA=23A90482…、exeD=EDE6A3DB…）。
 
@@ -17,7 +17,7 @@
 - gateI.bin 不可跨环境复现：S1 之后本机 MSBuild 由 `Program Files\...\Community` 变为 `Program Files (x86)\...\BuildTools`（17.14.60，MSVC 14.44.35207）——原因未查明（可能自动更新）。**字节门控只在同一环境、同命令、清两棵中间树（DABM\x64、DABM\DABM\x64）的全清重建内有效。**
 
 ## 进行中
-- **E 轮**（s2-deleter）：删 DABMView.cpp:9 与 MyPropertyWithButton.cpp:5 两行未用 `#include "DABM.h"`，vs exeA.bin 门控；PASS→提交并 push origin+gitee；FAIL→回退。
+- ~~E 轮 include 移除试验~~ **已证伪（E 轮 FAIL，已回退）**：移除 DABMView.cpp:9 / MyPropertyWithButton.cpp:5 的 `#include "DABM.h"` → vs exeA 689 runs（.text 406），真实代码变化——DABM.h 携带宏/inline/资源 ID 参与这两 TU 编译，文本零引用≠编译零参与。**include 移除子项永久关闭。**（顺带闭环 R2 之谜：其超额差异与该 689/406 指纹完全一致。）
 - 二级候选（头活/cpp 死对，如 LookAheadEx）：**不再做文件级删除**——字节门控环境成本高、收益小；建议保持现状，仅留本文档。
 
 ## 工件索引
