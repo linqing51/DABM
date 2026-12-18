@@ -1,11 +1,11 @@
-ï»¿#pragma once
+#pragma once
 #include "Label.h"
 #include "afxwin.h"
 #include "TreeCtrlEX.h"
 
 
 
-// CProcessPackageDlg çª—ä½“è§†å›¾
+// CProcessPackageDlg ´°ÌåÊÓÍ¼
 
 class CProcessPackageDlg : public CFormView
 {
@@ -14,7 +14,7 @@ class CProcessPackageDlg : public CFormView
 
 protected:
 	int            m_nCurrentpp=-1;
-	CProcessPackageDlg();           // åŠ¨æ€åˆ›å»ºæ‰€ä½¿ç”¨çš„å—ä¿æŠ¤çš„æ„é€ å‡½æ•°
+	CProcessPackageDlg();           // ¶¯Ì¬´´½¨ËùÊ¹ÓÃµÄÊÜ±£»¤µÄ¹¹Ôìº¯Êı
 
 public:
 	virtual ~CProcessPackageDlg();
@@ -37,7 +37,7 @@ public:
 #endif
 
 protected:
-	virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV æ”¯æŒ
+	virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV Ö§³Ö
 	afx_msg LRESULT OnUpdateDlg(WPARAM wParam = 0, LPARAM lParam = 0);
 	afx_msg void OnNMClickTreeEz(NMHDR *pNMHDR, LRESULT *pResult);
 	afx_msg void OnContextMenu(CWnd* /*pWnd*/, CPoint /*point*/);

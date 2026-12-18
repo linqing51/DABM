@@ -1,4 +1,4 @@
-ï»¿// IOStatusDlg.cpp : å®ç°æ–‡ä»¶
+// IOStatusDlg.cpp : ÊµÏÖÎÄ¼ş
 //
 
 #include "stdafx.h"
@@ -6,7 +6,7 @@
 #include "IOStatusDlg.h"
 #include "MainFrm.h"
 
-// CIOStatusDlg å¯¹è¯æ¡†
+// CIOStatusDlg ¶Ô»°¿ò
 
 IMPLEMENT_DYNAMIC(CIOStatusDlg, CDialogEx)
 
@@ -48,14 +48,14 @@ BEGIN_MESSAGE_MAP(CIOStatusDlg, CDialogEx)
 END_MESSAGE_MAP()
 
 
-// CIOStatusDlg æ¶ˆæ¯å¤„ç†ç¨‹åº
+// CIOStatusDlg ÏûÏ¢´¦Àí³ÌĞò
 
 
 BOOL CIOStatusDlg::OnInitDialog()
 {
 	CDialogEx::OnInitDialog();
 
-	// TODO:  åœ¨æ­¤æ·»åŠ é¢å¤–çš„åˆå§‹åŒ–
+	// TODO:  ÔÚ´ËÌí¼Ó¶îÍâµÄ³õÊ¼»¯
 	CMainFrame* pFrame=(CMainFrame*)AfxGetMainWnd();
 
 	int i;
@@ -80,12 +80,12 @@ BOOL CIOStatusDlg::OnInitDialog()
 	for (i = 0; i < 6; i++)
 		SetDlgItemText(IDC_STATIC1+i, theApp.m_GgMotion.GetAxName(i));
 	return TRUE;  // return TRUE unless you set the focus to a control
-	// å¼‚å¸¸: OCX å±æ€§é¡µåº”è¿”å› FALSE
+	// Òì³£: OCX ÊôĞÔÒ³Ó¦·µ»Ø FALSE
 }
 
 void CIOStatusDlg::OnTimer(UINT_PTR nIDEvent)
 {
-	// TODO: åœ¨æ­¤æ·»åŠ æ¶ˆæ¯å¤„ç†ç¨‹åºä»£ç å’Œ/æˆ–è°ƒç”¨é»˜è®¤å€¼
+	// TODO: ÔÚ´ËÌí¼ÓÏûÏ¢´¦Àí³ÌĞò´úÂëºÍ/»òµ÷ÓÃÄ¬ÈÏÖµ
 	BOOL bBitState = FALSE;
 	LONG uOutValue(0);
 	static LONG uoldValue(0x0ff);
@@ -138,7 +138,7 @@ void CIOStatusDlg::OnTimer(UINT_PTR nIDEvent)
 
 void CIOStatusDlg::OnClose()
 {
-	// TODO: åœ¨æ­¤æ·»åŠ æ¶ˆæ¯å¤„ç†ç¨‹åºä»£ç å’Œ/æˆ–è°ƒç”¨é»˜è®¤å€¼
+	// TODO: ÔÚ´ËÌí¼ÓÏûÏ¢´¦Àí³ÌĞò´úÂëºÍ/»òµ÷ÓÃÄ¬ÈÏÖµ
 	KillTimer(3);
 	CDialogEx::OnClose();
 }
@@ -181,7 +181,7 @@ void CIOStatusDlg::OnOutPut(UINT idCtl)
 
 void CIOStatusDlg::OnOK()
 {
-	// TODO:  åœ¨æ­¤æ·»åŠ ä¸“ç”¨ä»£ç å’Œ/æˆ–è°ƒç”¨åŸºç±»
+	// TODO:  ÔÚ´ËÌí¼Ó×¨ÓÃ´úÂëºÍ/»òµ÷ÓÃ»ùÀà
 
 // 	CDialogEx::OnOK();
 }

@@ -1,13 +1,13 @@
-ï»¿
-// DABM.h : DABM åº”ç”¨ç¨‹åºçš„ä¸»å¤´æ–‡ä»¶
+
+// DABM.h : DABM Ó¦ÓÃ³ÌĞòµÄÖ÷Í·ÎÄ¼ş
 //
 #pragma once
 
 #ifndef __AFXWIN_H__
-	#error "åœ¨åŒ…å«æ­¤æ–‡ä»¶ä¹‹å‰åŒ…å«â€œstdafx.hâ€ä»¥ç”Ÿæˆ PCH æ–‡ä»¶"
+	#error "ÔÚ°üº¬´ËÎÄ¼şÖ®Ç°°üº¬¡°stdafx.h¡±ÒÔÉú³É PCH ÎÄ¼ş"
 #endif
 
-#include "resource.h"       // ä¸»ç¬¦å·
+#include "resource.h"       // Ö÷·ûºÅ
 #include "MyCamera.h"
 #include "LoginDlg.h"
 #include "ErrorInfoDlg.h"
@@ -26,38 +26,38 @@
 #include "MvIOInterfaceBox.h"
 
 // CMainApp:
-// æœ‰å…³æ­¤ç±»çš„å®ç°ï¼Œè¯·å‚é˜… DABM.cpp
+// ÓĞ¹Ø´ËÀàµÄÊµÏÖ£¬Çë²ÎÔÄ DABM.cpp
 //
 #define  MY_VERSION				25091500
-#define  MAX_VAR_COUNT			1024		//å˜é‡æ•°ç›®
-#define  FIXED_EVENT_COUNT		6		//ç³»ç»Ÿå›ºå®šäº‹ä»¶æ•°ç›®
-#define  FIXED_VAR_COUNT		32		//ç³»ç»Ÿå›ºå®šå˜é‡æ•°ç›®
-#define  FIXED_VAR_RESERVE_0	0		//ç³»ç»Ÿå›ºå®šä¿ç•™
-#define  CURRENT_SNAP			1		//å½“å‰å¤„ç†æ‹ç…§ä½ç½®åºå·
-#define  CURRENT_LASER			2		//å½“å‰åŠ å·¥å¯¹è±¡åºå·
-#define  CUR_VISION_STS			3		//å½“å‰è§†è§‰ç»“æœçŠ¶æ€
-#define	 CUR_VISION_RES_X		4		//å½“å‰è§†è§‰ç»“æœXåæ ‡
-#define	 CUR_VISION_RES_Y		5		//å½“å‰è§†è§‰ç»“æœYåæ ‡
-#define	 CUR_VISION_RES_R		6		//å½“å‰è§†è§‰ç»“æœRè§’åº¦
-#define	 CUR_VISION_POS_X		7		//å½“å‰å›¾åƒä¸­å¿ƒXåæ ‡
-#define	 CUR_VISION_POS_Y		8		//å½“å‰å›¾åƒä¸­å¿ƒYåæ ‡
-#define	CURRENT_TRIGGER			9		//å½“å‰è§¦å‘è®¡æ•°
-#define	CURRENT_OKCOUNT			10		//å½“å‰åŠ å·¥è®¡æ•°
+#define  MAX_VAR_COUNT			1024		//±äÁ¿ÊıÄ¿
+#define  FIXED_EVENT_COUNT		6		//ÏµÍ³¹Ì¶¨ÊÂ¼şÊıÄ¿
+#define  FIXED_VAR_COUNT		32		//ÏµÍ³¹Ì¶¨±äÁ¿ÊıÄ¿
+#define  FIXED_VAR_RESERVE_0	0		//ÏµÍ³¹Ì¶¨±£Áô
+#define  CURRENT_SNAP			1		//µ±Ç°´¦ÀíÅÄÕÕÎ»ÖÃĞòºÅ
+#define  CURRENT_LASER			2		//µ±Ç°¼Ó¹¤¶ÔÏóĞòºÅ
+#define  CUR_VISION_STS			3		//µ±Ç°ÊÓ¾õ½á¹û×´Ì¬
+#define	 CUR_VISION_RES_X		4		//µ±Ç°ÊÓ¾õ½á¹ûX×ø±ê
+#define	 CUR_VISION_RES_Y		5		//µ±Ç°ÊÓ¾õ½á¹ûY×ø±ê
+#define	 CUR_VISION_RES_R		6		//µ±Ç°ÊÓ¾õ½á¹ûR½Ç¶È
+#define	 CUR_VISION_POS_X		7		//µ±Ç°Í¼ÏñÖĞĞÄX×ø±ê
+#define	 CUR_VISION_POS_Y		8		//µ±Ç°Í¼ÏñÖĞĞÄY×ø±ê
+#define	CURRENT_TRIGGER			9		//µ±Ç°´¥·¢¼ÆÊı
+#define	CURRENT_OKCOUNT			10		//µ±Ç°¼Ó¹¤¼ÆÊı
 
-// #define	GG_CRD_CHN			0		//å½“å‰é»˜è®¤åæ ‡ç³»å·
-#define	GG_LASER_CHN			0		//å½“å‰å›ºé«˜æ¿€å…‰æ§åˆ¶å£:0-ç¬¬ä¸€è·¯ï¼›1-ç¬¬äºŒè·¯
-#define  X1_AXIS_NO		0		//X1è½´å·
-#define  X2_AXIS_NO		1		//X2è½´å·
-#define  Y1_AXIS_NO		2		//Y1è½´å·
-#define  Y2_AXIS_NO		3		//Y2è½´å·
-#define  Z1_AXIS_NO		4		//Z1è½´å·
-#define  Z2_AXIS_NO		5		//Z2è½´å·
-#define  DISC_AXIS_NO		7		//ç¢Ÿç‰‡è½´å·
-#define  DISC_AXIS		(DISC_AXIS_NO-1)		//ç¢Ÿç‰‡è½´å·
-#define  DISC_AXIS_INDIC		(1<<DISC_AXIS)		//ç¢Ÿç‰‡è½´æ ‡è¯†
-#define  MAX_AXIS_NO		(DISC_AXIS_NO>5 ? DISC_AXIS_NO:5)	//æœ€å¤§è½´å·
-#define  FLIP_LAXIS_INDIC		(0x100)		//å·¦è™šæ‹Ÿç¿»è½¬è½´æ ‡è¯†
-#define  FLIP_RAXIS_INDIC		(0x200)		//å³è™šæ‹Ÿç¿»è½¬è½´æ ‡è¯†
+// #define	GG_CRD_CHN			0		//µ±Ç°Ä¬ÈÏ×ø±êÏµºÅ
+#define	GG_LASER_CHN			0		//µ±Ç°¹Ì¸ß¼¤¹â¿ØÖÆ¿Ú:0-µÚÒ»Â·£»1-µÚ¶şÂ·
+#define  X1_AXIS_NO		0		//X1ÖáºÅ
+#define  X2_AXIS_NO		1		//X2ÖáºÅ
+#define  Y1_AXIS_NO		2		//Y1ÖáºÅ
+#define  Y2_AXIS_NO		3		//Y2ÖáºÅ
+#define  Z1_AXIS_NO		4		//Z1ÖáºÅ
+#define  Z2_AXIS_NO		5		//Z2ÖáºÅ
+#define  DISC_AXIS_NO		7		//µúÆ¬ÖáºÅ
+#define  DISC_AXIS		(DISC_AXIS_NO-1)		//µúÆ¬ÖáºÅ
+#define  DISC_AXIS_INDIC		(1<<DISC_AXIS)		//µúÆ¬Öá±êÊ¶
+#define  MAX_AXIS_NO		(DISC_AXIS_NO>5 ? DISC_AXIS_NO:5)	//×î´óÖáºÅ
+#define  FLIP_LAXIS_INDIC		(0x100)		//×óĞéÄâ·­×ªÖá±êÊ¶
+#define  FLIP_RAXIS_INDIC		(0x200)		//ÓÒĞéÄâ·­×ªÖá±êÊ¶
 #define MAX_DATABUFFER   550
 
 class CMainApp : public CWinAppEx
@@ -105,9 +105,9 @@ public:
 //	CLaserCtrl          m_LaserCtrl;
 	SprayBallDataPackage    m_Curlaserdata;
 	Use_Camera			m_UsedCamera;
-	CString				m_szUserName = _T("æ“ä½œå‘˜");
+	CString				m_szUserName = _T("²Ù×÷Ô±");
 	CString				m_strCurPrj;
-	CString             m_szWorkerName = _T("å·¦å³");
+	CString             m_szWorkerName = _T("×óÓÒ");
 	CStopWatch			m_TunWatch;
 	VisionDataMap		m_VisionData;
 	VisionDataMap		m_VisionData2;
@@ -126,7 +126,7 @@ public:
 	std::mutex m_mutex[2];
 
 	UINT				m_nUserType;
-	UINT					m_nCurrentWP[2];//å½“å‰æ“ä½œå·¥ä½
+	UINT					m_nCurrentWP[2];//µ±Ç°²Ù×÷¹¤Î»
 	BYTE                        m_bMyDebug = 0;
 	BYTE                        m_bDebugObs = 0;
 	BYTE                        m_bChangeSet = 0;
@@ -143,28 +143,28 @@ public:
 	BYTE					     m_bSaftyDevice = 0;
 	BYTE						m_nCurrentCameraID;
 	BYTE						m_bWaitforTrigger[2];
-	BYTE						m_bRowClimb[2];//æ¢è¡Œæ ‡è¯†
-	BYTE						m_bOneCycle[2];//æœ‰æ•ˆæ ‡è¯†
+	BYTE						m_bRowClimb[2];//»»ĞĞ±êÊ¶
+	BYTE						m_bOneCycle[2];//ÓĞĞ§±êÊ¶
 	BYTE						m_bLoose[2];//
 	atomic_short				m_nForceLaserOff;
-	atomic_ushort						m_nCurrentRunMode;//0:å¾…æœºï¼›1:XYå›é›¶æ¨¡å¼ï¼›2:Rå›é›¶æ¨¡å¼;4:å·¦æ—‹è½¬å›é›¶æ¨¡å¼ä¸­ï¼›8:å³æ—‹è½¬å›é›¶æ¨¡å¼ä¸­0x10:è‡ªåŠ¨æ¨¡å¼ä¸­ï¼›0x20:æµ‹è¯•æ¨¡å¼ä¸­
-	atomic_short						m_sN2Value = 0 ;//æ°®æ°”å‹å·®
+	atomic_ushort						m_nCurrentRunMode;//0:´ı»ú£»1:XY»ØÁãÄ£Ê½£»2:R»ØÁãÄ£Ê½;4:×óĞı×ª»ØÁãÄ£Ê½ÖĞ£»8:ÓÒĞı×ª»ØÁãÄ£Ê½ÖĞ0x10:×Ô¶¯Ä£Ê½ÖĞ£»0x20:²âÊÔÄ£Ê½ÖĞ
+	atomic_short						m_sN2Value = 0 ;//µªÆøÑ¹²î
 	atomic_int						m_nIsHomeEnd;
 	atomic_int						m_bHomeThreadAlive;
 	atomic_int						m_bAutoThreadAlive;
-	UINT						m_nBallAlarm = 0;//0-æ­£å¸¸;//1-æ— çƒ;2-ç¢Ÿç‰‡;4-å µçƒ;8-æ°®æ°”;0x10-æ¿€å…‰;0x20-è¿è¡Œ;0x40-ä¸æ´å‡€;
-	UINT						m_nCurVisGrp;		//è§†è§‰å®šä½ç»„
+	UINT						m_nBallAlarm = 0;//0-Õı³£;//1-ÎŞÇò;2-µúÆ¬;4-¶ÂÇò;8-µªÆø;0x10-¼¤¹â;0x20-ÔËĞĞ;0x40-²»½à¾»;
+	UINT						m_nCurVisGrp;		//ÊÓ¾õ¶¨Î»×é
 	UINT						m_nCurrentSnap;
-	UINT						m_nCurTaskObj[2];//å½“å‰ä»»åŠ¡ç‚¹
-	UINT						m_nCurProcessObj[2];//å½“å‰åŠ å·¥ç‚¹
+	UINT						m_nCurTaskObj[2];//µ±Ç°ÈÎÎñµã
+	UINT						m_nCurProcessObj[2];//µ±Ç°¼Ó¹¤µã
 	UINT						m_nCurProcAction[2];
 	UINT						m_nCurProcessPackage=0;
-	UINT						m_nHwReady;//ç¡¬ä»¶çŠ¶æ€
-	UINT						m_nKq = 0;//ç©ºç¼ºä½
-	UINT						m_nAutoCleanTimes = 0;//æ¸…æ´—è€ä¹…
-	UINT						m_nAutoCleanExTimes = 0;//æ“¦æ‹­è€ä¹…
+	UINT						m_nHwReady;//Ó²¼ş×´Ì¬
+	UINT						m_nKq = 0;//¿ÕÈ±Î»
+	UINT						m_nAutoCleanTimes = 0;//ÇåÏ´ÄÍ¾Ã
+	UINT						m_nAutoCleanExTimes = 0;//²ÁÊÃÄÍ¾Ã
 	UINT						nlQuantity[3];
-	UINT						m_nPlatformAutoRzero = 0;//åŠ å·¥ç‰©æ–™æ•°å¹³å°è‡ªåŠ¨å›é›¶
+	UINT						m_nPlatformAutoRzero = 0;//¼Ó¹¤ÎïÁÏÊıÆ½Ì¨×Ô¶¯»ØÁã
 	BOOL						m_nIsLaserReady;
 	BOOL						m_nIsCaliReady;
 	BOOL						m_bIsEmergencyStop;
@@ -194,7 +194,7 @@ public:
 //	HANDLE					m_hSubProcEvent[2][5];//
 	HANDLE					m_hSubProcDoneEvent[2][5];//
 	HANDLE						m_hSlaveEvent;//
-	HANDLE						m_hVisonEvent[2];//0-å¯åŠ¨;1-ç»“æŸ
+	HANDLE						m_hVisonEvent[2];//0-Æô¶¯;1-½áÊø
 	HANDLE						m_hOneCycleStart[2];
 	HANDLE								m_hStopRun;
 	HANDLE								m_hCloseRun;//
@@ -204,7 +204,7 @@ public:
 	HANDLE						m_hFlipHomeEvent[2];//
 	HANDLE					m_hCamFree;
 	HANDLE					m_hNozzleFree;
-	HANDLE								m_hManualDrawDoneEvent;//å›¾åƒæ‰‹åŠ¨ç»˜åˆ¶æ“ä½œå®Œæˆ
+	HANDLE								m_hManualDrawDoneEvent;//Í¼ÏñÊÖ¶¯»æÖÆ²Ù×÷Íê³É
 
 	static CLIPFORMAT m_cfTaskObjectFile;
 	static CLIPFORMAT m_cfActObjectFile;
@@ -214,7 +214,7 @@ public:
 	static CBitmap  m_LeftBitmap;
 	static CBitmap  m_RightBitmap;
 
-	// é‡å†™
+	// ÖØĞ´
 public:
 	virtual BOOL InitInstance();
 	virtual int ExitInstance();
@@ -312,8 +312,8 @@ public:
 	BOOL SetChnReady(BYTE nMode, BYTE nChn = 0);
 	BOOL LaserOnByFollow(BYTE nChn = 0, BOOL bForceCreatCord = FALSE);
 	void ForceLaserOff(USHORT utime);
-	BOOL SetDockReady(USHORT nWp, BOOL bState, BOOL bComfirm = TRUE);//0:ä¸ç¿»ï¼›1ï¼šç¿»é¢ï¼›
-	BOOL GetDockSts(USHORT nWp);//0:ä¸ç¿»ï¼›1ï¼šç¿»é¢ï¼›-1æœªçŸ¥
+	BOOL SetDockReady(USHORT nWp, BOOL bState, BOOL bComfirm = TRUE);//0:²»·­£»1£º·­Ãæ£»
+	BOOL GetDockSts(USHORT nWp);//0:²»·­£»1£º·­Ãæ£»-1Î´Öª
 	BOOL CheckGateSts();//
 	BOOL ScanCode();
 
@@ -365,7 +365,7 @@ protected:
 	static UINT _cdecl	SlaveThread(LPVOID lpParam);
 	static UINT _cdecl	SubThread(LPVOID lpParam);
 
-// å®ç°
+// ÊµÏÖ
 	afx_msg void OnAppAbout();
 	DECLARE_MESSAGE_MAP()
 public:

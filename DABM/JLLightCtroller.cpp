@@ -1,4 +1,4 @@
-Ôªø#include "stdafx.h"
+#include "stdafx.h"
 #include "JLLightCtroller.h"
 
 
@@ -60,9 +60,9 @@ BOOL CJLLightCtroller::Command(BYTE nAction, BYTE nChn, BYTE &nValue, BYTE bWait
 				DWORD dEvent = ::WaitForMultipleObjects(2, m_hEvent, FALSE, 1000);
 				switch (dEvent)
 				{
-				case WAIT_OBJECT_0://Â§±Ë¥•
+				case WAIT_OBJECT_0:// ß∞‹
 					break;
-				case WAIT_OBJECT_0 + 1://ÊàêÂäü
+				case WAIT_OBJECT_0 + 1://≥…π¶
 					if (nAction == 3)
 						nValue = m_nValue;
 					return 1;

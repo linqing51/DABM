@@ -1,4 +1,4 @@
-ï»¿// HomeSettingDlg.cpp : å®ç°æ–‡ä»¶
+// HomeSettingDlg.cpp : ÊµÏÖÎÄ¼ş
 //
 
 #include "stdafx.h"
@@ -8,7 +8,7 @@
 #include "MyMessageBox.h"
 
 
-// CHomeSettingDlg å¯¹è¯æ¡†
+// CHomeSettingDlg ¶Ô»°¿ò
 
 IMPLEMENT_DYNAMIC(CHomeSettingDlg, CDialog)
 
@@ -168,7 +168,7 @@ void CHomeSettingDlg::OnKillFocusEditVel2(UINT idCtl)
 	theApp.m_bChangeSet = 1;
 	UpdateData(FALSE);
 }
-// CHomeSettingDlg æ¶ˆæ¯å¤„ç†ç¨‹åº
+// CHomeSettingDlg ÏûÏ¢´¦Àí³ÌĞò
 
 void CHomeSettingDlg::OnKillFocusEditPos(UINT idCtl)
 {
@@ -199,7 +199,7 @@ void CHomeSettingDlg::OnKillFocusEditPos(UINT idCtl)
 
 void CHomeSettingDlg::OnBnClickedButtonApply()
 {
-	// TODO:  åœ¨æ­¤æ·»åŠ æ§ä»¶é€šçŸ¥å¤„ç†ç¨‹åºä»£ç 
+	// TODO:  ÔÚ´ËÌí¼Ó¿Ø¼şÍ¨Öª´¦Àí³ÌĞò´úÂë
 	CMainFrame* pFrame = (CMainFrame*)AfxGetMainWnd();
 	theApp.m_GgMotion.SoftLimitConfig(Z1_AXIS_NO+1, TRUE, m_dZSafePos[1], theApp.m_cParam.dSoftLimit[Z1_AXIS_NO][0]);
 	theApp.m_GgMotion.SoftLimitConfig(Z2_AXIS_NO+1, TRUE, m_dZSafePos[3], theApp.m_cParam.dSoftLimit[Z2_AXIS_NO][0]);
@@ -210,7 +210,7 @@ BOOL CHomeSettingDlg::OnInitDialog()
 {
 	CDialog::OnInitDialog();
 
-	// TODO:  åœ¨æ­¤æ·»åŠ é¢å¤–çš„åˆå§‹åŒ–
+	// TODO:  ÔÚ´ËÌí¼Ó¶îÍâµÄ³õÊ¼»¯
 	CString szNo;
 	CMainFrame* pFrame = (CMainFrame*)AfxGetMainWnd();
 	for (int i = 0; i < 2; i++)
@@ -273,7 +273,7 @@ BOOL CHomeSettingDlg::OnInitDialog()
 
 	GetDlgItem(IDC_STATIC1)->ShowWindow(theApp.m_cParam.nEnableCylinder ? SW_SHOW : SW_HIDE);
 	return TRUE;  // return TRUE unless you set the focus to a control
-	// å¼‚å¸¸:  OCX å±æ€§é¡µåº”è¿”å› FALSE
+	// Òì³£:  OCX ÊôĞÔÒ³Ó¦·µ»Ø FALSE
 }
 
 void CHomeSettingDlg::OnCbnKillfocusComboFliphome5()
@@ -285,13 +285,13 @@ void CHomeSettingDlg::OnCbnKillfocusComboFliphome5()
 	theApp.m_cParam.nAutoCleanExTimes = t;
 	theApp.m_nAutoCleanExTimes = t;
 	theApp.m_bChangeSet = 1;
-	theApp.WriteProfileInt(_T("settings"), _T("è‡ªæ“¦æ‹­"), t);//å†™å…¥
-	theApp.AddedProcessMsg(LOG_INFO, _T("è‡ªæ“¦æ‹­è¿›åº¦å·²é‡ç½®"));
+	theApp.WriteProfileInt(_T("settings"), _T("×Ô²ÁÊÃ"), t);//Ğ´Èë
+	theApp.AddedProcessMsg(LOG_INFO, _T("×Ô²ÁÊÃ½ø¶ÈÒÑÖØÖÃ"));
 }
 
 void CHomeSettingDlg::OnBnClickedCheckFlip()
 {
-	// TODO: åœ¨æ­¤æ·»åŠ æ§ä»¶é€šçŸ¥å¤„ç†ç¨‹åºä»£ç 
+	// TODO: ÔÚ´ËÌí¼Ó¿Ø¼şÍ¨Öª´¦Àí³ÌĞò´úÂë
 	UpdateData();
 	theApp.m_cParam.nEnableCylinder = ((CButton*)GetDlgItem(IDC_CHECK_FLIP))->GetCheck();
 	theApp.m_bChangeSet = 1;
@@ -302,7 +302,7 @@ void CHomeSettingDlg::OnBnClickedCheckFlip()
 
 void CHomeSettingDlg::OnCbnKillfocusComboFliphome()
 {
-	// TODO: åœ¨æ­¤æ·»åŠ æ§ä»¶é€šçŸ¥å¤„ç†ç¨‹åºä»£ç 
+	// TODO: ÔÚ´ËÌí¼Ó¿Ø¼şÍ¨Öª´¦Àí³ÌĞò´úÂë
 	CComboBox* pCombox = (CComboBox*)GetDlgItem(IDC_COMBO_FLIPHOME);
 	CString szNo;
 	pCombox->GetWindowTextW(szNo);
@@ -312,14 +312,14 @@ void CHomeSettingDlg::OnCbnKillfocusComboFliphome()
 
 void CHomeSettingDlg::OnCbnKillfocusComboFliphome2()
 {
-	// TODO: åœ¨æ­¤æ·»åŠ æ§ä»¶é€šçŸ¥å¤„ç†ç¨‹åºä»£ç 
+	// TODO: ÔÚ´ËÌí¼Ó¿Ø¼şÍ¨Öª´¦Àí³ÌĞò´úÂë
 	CComboBox* pCombox = (CComboBox*)GetDlgItem(IDC_COMBO_FLIPHOME2);
 	CString szNo;
 	pCombox->GetWindowTextW(szNo);
 	int t = STR_INT(szNo);
 	if (t < 101)
 	{
-		CMyMessageBox dlg(_T("è­¦å‘Šï¼šè‡ªåŠ¨æ¸…æ´—é—´éš”å¤ªçŸ­ï¼Œé¢‘ç‡è¿‡é«˜ä¼šå¤§å¹…é™ä½å–·å˜´å¯¿å‘½\nç¡®å®šä¿®æ”¹å—ï¼Ÿ"), _T("é‡è¦æç¤º"), MB_YESNO, 10);
+		CMyMessageBox dlg(_T("¾¯¸æ£º×Ô¶¯ÇåÏ´¼ä¸ôÌ«¶Ì£¬ÆµÂÊ¹ı¸ß»á´ó·ù½µµÍÅç×ìÊÙÃü\nÈ·¶¨ĞŞ¸ÄÂğ£¿"), _T("ÖØÒªÌáÊ¾"), MB_YESNO, 10);
 		if (dlg.DoModal() == IDNO)
 		{
 			szNo.Format(_T("%d"), theApp.m_cParam.nAutoCleanTimes);
@@ -334,7 +334,7 @@ void CHomeSettingDlg::OnCbnKillfocusComboFliphome2()
 
 void CHomeSettingDlg::OnBnClickedCheckEnablesafegate()
 {
-	// TODO: åœ¨æ­¤æ·»åŠ æ§ä»¶é€šçŸ¥å¤„ç†ç¨‹åºä»£ç 
+	// TODO: ÔÚ´ËÌí¼Ó¿Ø¼şÍ¨Öª´¦Àí³ÌĞò´úÂë
 	UpdateData();
 	int nsts = ((CButton*)GetDlgItem(IDC_CHECK_ENABLESAFEGATE))->GetCheck();
 	if (nsts)
@@ -351,7 +351,7 @@ void CHomeSettingDlg::OnBnClickedCheckEnablesafegate()
 
 void CHomeSettingDlg::OnBnClickedCheckEnablesafegate2()
 {
-	// TODO: åœ¨æ­¤æ·»åŠ æ§ä»¶é€šçŸ¥å¤„ç†ç¨‹åºä»£ç 
+	// TODO: ÔÚ´ËÌí¼Ó¿Ø¼şÍ¨Öª´¦Àí³ÌĞò´úÂë
 	UpdateData();
 	int nsts = ((CButton*)GetDlgItem(IDC_CHECK_ENABLESAFEGATE2))->GetCheck();
 	if (nsts)

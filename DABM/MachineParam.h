@@ -1,4 +1,4 @@
-ï»¿// CMachineParam.h: interface for the CProjectParam class.
+// CMachineParam.h: interface for the CProjectParam class.
 //
 //////////////////////////////////////////////////////////////////////
 
@@ -18,56 +18,56 @@
 #endif
 
 typedef struct _FIXEDPOS {
-	double			dZPosition[2];//å¾…æœºå®‰å…¨é«˜åº¦ï¼›
-	double			dTryLaser[2][3];//è¯•å…‰ï¼›
-	double			dLaserCheck[2][3];//è¯•å…‰æ£€æŸ¥ï¼›
-//	double			dZSafePos[2];//é«˜åº¦
-	double			dScanCheck[2][3];//æ‰«ç æ£€æŸ¥ï¼›
-	double			dNozzlePolish[2][3];//æ“¦æ‹­ä½ï¼›
-//	double			fReserve[6];//å ä½ä¿ç•™
+	double			dZPosition[2];//´ı»ú°²È«¸ß¶È£»
+	double			dTryLaser[2][3];//ÊÔ¹â£»
+	double			dLaserCheck[2][3];//ÊÔ¹â¼ì²é£»
+//	double			dZSafePos[2];//¸ß¶È
+	double			dScanCheck[2][3];//É¨Âë¼ì²é£»
+	double			dNozzlePolish[2][3];//²ÁÊÃÎ»£»
+//	double			fReserve[6];//Õ¼Î»±£Áô
 };
 
 typedef struct _AppCfg{
-	int				nModeSupport;//è§†è§‰\æ‰“æ ‡\å›ºé«˜å¹³å°æ¨¡å—
-	UINT			nDurability;//è€ä¹…åº¦
-	BYTE			bReserve[60];//å ä½ä¿ç•™
+	int				nModeSupport;//ÊÓ¾õ\´ò±ê\¹Ì¸ßÆ½Ì¨Ä£¿é
+	UINT			nDurability;//ÄÍ¾Ã¶È
+	BYTE			bReserve[60];//Õ¼Î»±£Áô
 	//X_Y_Z_Axis	
-	double			dLCCDOffset[2][3];//æ¿€å…‰ç›¸æœºåç§»ï¼›
+	double			dLCCDOffset[2][3];//¼¤¹âÏà»úÆ«ÒÆ£»
 	float			dNozzleClean[2][3];//
 	_FIXEDPOS         Pos_Data;
 
 	float			dNozzleCheck[3];//
-	float			dLCCDOffsetFixed[2][3];//æ¿€å…‰ç›¸æœºåç§»é¢å¤–è¡¥å¿ï¼›
-	float			fReserve[27];//å ä½ä¿ç•™
-	UINT			nReserve[18];//å ä½ä¿ç•™
+	float			dLCCDOffsetFixed[2][3];//¼¤¹âÏà»úÆ«ÒÆ¶îÍâ²¹³¥£»
+	float			fReserve[27];//Õ¼Î»±£Áô
+	UINT			nReserve[18];//Õ¼Î»±£Áô
 }AppCfg, *lpAppCfg;
 
 typedef struct _ProjectCfg{
 	UINT			Magic[2];
-	USHORT			uGridCol;//è¡¨-åˆ—æ•°
-	SIZE          szGridCell;//è¡¨æ ¼-å¤§å°
-//	UINT			MaxGlobalVar[2];//0:äº‹ä»¶ï¼›1:å˜é‡
-	TC_Parameters   TcParameters;//æ¿€å…‰èƒ½é‡å‚æ•°è¡¨
-//	LASER_Parameters   LaserParameters;//å†…æ§æ¿€å…‰å‚æ•°è¡¨
+	USHORT			uGridCol;//±í-ÁĞÊı
+	SIZE          szGridCell;//±í¸ñ-´óĞ¡
+//	UINT			MaxGlobalVar[2];//0:ÊÂ¼ş£»1:±äÁ¿
+	TC_Parameters   TcParameters;//¼¤¹âÄÜÁ¿²ÎÊı±í
+//	LASER_Parameters   LaserParameters;//ÄÚ¿Ø¼¤¹â²ÎÊı±í
 	TCHAR			EzFileUsepath[256];
-	BYTE			bAutoClean;//è‡ªåŠ¨æ¸…æ´
-	BYTE			bFixedPosMode;//ç³»ç»Ÿä½ç½®æ¨¡å¼ï¼šå…¨å±€ã€é¡¹ç›®
-	BYTE			bFixedN2Mode;//ä¾›æ°”é˜€æ¨¡å¼ï¼šå…¨å±€ã€é¡¹ç›®
-	USHORT			nSupplyN2;//ç‹¬ç«‹ä¾›æ°”å‹ 
-	BYTE			nLocErrorMode = 0;//å¼‚å¸¸æ¨¡å¼:0:è·³è¿‡ï¼›1ï¼šäººå·¥æ¥å…¥;2:é€€æ–™
-	BYTE			bAutoCleanEx;//è‡ªåŠ¨æ“¦æ‹­
-	BYTE			bReserve[22];//å ä½ä¿ç•™
+	BYTE			bAutoClean;//×Ô¶¯Çå½à
+	BYTE			bFixedPosMode;//ÏµÍ³Î»ÖÃÄ£Ê½£ºÈ«¾Ö¡¢ÏîÄ¿
+	BYTE			bFixedN2Mode;//¹©Æø·§Ä£Ê½£ºÈ«¾Ö¡¢ÏîÄ¿
+	USHORT			nSupplyN2;//¶ÀÁ¢¹©ÆøÑ¹ 
+	BYTE			nLocErrorMode = 0;//Òì³£Ä£Ê½:0:Ìø¹ı£»1£ºÈË¹¤½ÓÈë;2:ÍËÁÏ
+	BYTE			bAutoCleanEx;//×Ô¶¯²ÁÊÃ
+	BYTE			bReserve[22];//Õ¼Î»±£Áô
 						   //X_Y_Z_Axis	
-	double			dYPosition[2];//0-å·¦ä¸Šæ–™;1-å³ä¸Šæ–™;
+	double			dYPosition[2];//0-×óÉÏÁÏ;1-ÓÒÉÏÁÏ;
 	_FIXEDPOS         Pos_Data;
-	float			fClimbHeight[3];//0ï¼šç›¸æœºï¼›1ï¼šå–·å˜´ï¼›2 æ¢è¡Œ
-	float			dFixedOffset;//æ²»å…·é«˜åº¦å·®è¡¥å¿ï¼›
-	float			dMidX[2];//å‰åå·¦å³è¾¹ç•Œï¼›
-	float			fReserve[15];//å ä½ä¿ç•™
+	float			fClimbHeight[3];//0£ºÏà»ú£»1£ºÅç×ì£»2 »»ĞĞ
+	float			dFixedOffset;//ÖÎ¾ß¸ß¶È²î²¹³¥£»
+	float			dMidX[2];//Ç°ºó×óÓÒ±ß½ç£»
+	float			fReserve[15];//Õ¼Î»±£Áô
 
 	//product
-	UINT			nReserve[19];//å ä½ä¿ç•™
-	UINT			nVersion;//ç‰ˆæœ¬						 
+	UINT			nReserve[19];//Õ¼Î»±£Áô
+	UINT			nVersion;//°æ±¾						 
 }ProjectCfg,*lpProjectCfg;
 
 class CMachineParam  
@@ -78,8 +78,8 @@ public:
 	CMachineParam();
 	virtual ~CMachineParam();
 	enum FILES_OP_TYPE {
-		FOT_COPYFOLDER = 0,//æ‰§è¡Œæ–‡ä»¶å¤¹å¤åˆ¶æ“ä½œ;
-		FOT_COPYFILE = 4,//æ‰§è¡Œæ–‡ä»¶å¤åˆ¶æ“ä½œ;
+		FOT_COPYFOLDER = 0,//Ö´ĞĞÎÄ¼ş¼Ğ¸´ÖÆ²Ù×÷;
+		FOT_COPYFILE = 4,//Ö´ĞĞÎÄ¼ş¸´ÖÆ²Ù×÷;
 		FOT_RENAME = 1,
 		FOT_DELETE = 2,
 		FOT_MOVE = 3,
@@ -127,165 +127,165 @@ public:
 	//IO Port
 	//Common Input
 
-	BYTE			In_SafetyInterLock = 16;// 0å®‰å…¨è¿é”
-	BYTE			In_SafetyAlarm = 16;// 0å®‰å…¨å…‰å¹•1
-	BYTE			In_SafetyBackGate[4] ;// åé—¨
-	BYTE			In_N2=0;//2  æ°®æ°”
+	BYTE			In_SafetyInterLock = 16;// 0°²È«Á¬Ëø
+	BYTE			In_SafetyAlarm = 16;// 0°²È«¹âÄ»1
+	BYTE			In_SafetyBackGate[4] ;// ºóÃÅ
+	BYTE			In_N2=0;//2  µªÆø
 	BYTE			In_GateLimitP = 16;//
 	BYTE			In_GateLimitN = 16;//
 	BYTE			In_LaserReady = 6;//  
 	BYTE			In_LaserAlarm = 5;//  
 	BYTE			In_ExtStop = 1;//
-	BYTE			In_ExtStart[2];//7 å¤–æ§å¯åŠ¨
-	BYTE			In_Sensor[2][2];//æ„Ÿåº”
+	BYTE			In_ExtStart[2];//7 Íâ¿ØÆô¶¯
+	BYTE			In_Sensor[2][2];//¸ĞÓ¦
 	BYTE			In_Cylinder[2][2];//
-	BYTE			In_ClampCylinder[2][2];//æ”¾æ¾/å¤¹æŒ
-	BYTE			In_Home[2];//è½½å°å›é›¶å¤ä½
+	BYTE			In_ClampCylinder[2][2];//·ÅËÉ/¼Ğ³Ö
+	BYTE			In_Home[2];//ÔØÌ¨»ØÁã¸´Î»
 
-//	BYTE			In_ExtClose = 16;//å¤–éƒ¨å…³é—­
-	BYTE			In_AD_N2 = 2;//å¤–éƒ¨æ¨¡æ‹Ÿé‡è¾“å…¥å£
-	BYTE			In_AD_N2Diff = 1;//å¤–éƒ¨æ¨¡æ‹Ÿé‡è¾“å…¥å£
+//	BYTE			In_ExtClose = 16;//Íâ²¿¹Ø±Õ
+	BYTE			In_AD_N2 = 2;//Íâ²¿Ä£ÄâÁ¿ÊäÈë¿Ú
+	BYTE			In_AD_N2Diff = 1;//Íâ²¿Ä£ÄâÁ¿ÊäÈë¿Ú
 	BYTE			In_AD_LaserReady = 8;//7
  	BYTE			In_AD_LaserAlarm = 7;//8
 
 
 	//0--Output
 	//Common Output
-	BYTE			Ou_ZBreaker[2];// -Zè½´åˆ¹è½¦
-	BYTE			Ou_GateBreaker = 16;//1é—¨åˆ¹è½¦
- 	BYTE			Ou_OpenGate=16;//1 å‰é—¨å‡
-	BYTE			Ou_CloseGate = 16;// å‰é—¨é™
-	BYTE			Ou_TowerRed = 16;// ç¯å¡”çº¢ç¯è¿è¡Œ
-	BYTE			Ou_TowerYellow = 16;// ç¯å¡”é»„ç¯è¿è¡Œ
-	BYTE			Ou_TowerGreen = 16;// ç¯å¡”ç»¿ç¯è¿è¡Œ
-	BYTE			Ou_TowerAlarm = 16;// ç¯å¡”æŠ¥è­¦
-	BYTE			Ou_Emv_N2 = 2;//7 æ°®æ°”ç”µç£é˜€
-	BYTE			Ou_Emv_Air = 16;//8 ç©ºæ°”
-	BYTE			Ou_LaserRed = 3;// æ¿€å…‰å™¨çº¢å…‰
-	BYTE			Ou_LaserEmg = 16;// æ¿€å…‰å™¨æ€¥åœ
-	BYTE			Ou_LaserEnable = 16;// æ¿€å…‰å™¨ä½¿èƒ½
-	BYTE			Ou_LaserOn = 4;// æ¿€å…‰å™¨å‡ºå…‰
-	BYTE			Ou_LaserReset = 16;// æ¿€å…‰å™¨å¤ä½
+	BYTE			Ou_ZBreaker[2];// -ZÖáÉ²³µ
+	BYTE			Ou_GateBreaker = 16;//1ÃÅÉ²³µ
+ 	BYTE			Ou_OpenGate=16;//1 Ç°ÃÅÉı
+	BYTE			Ou_CloseGate = 16;// Ç°ÃÅ½µ
+	BYTE			Ou_TowerRed = 16;// µÆËşºìµÆÔËĞĞ
+	BYTE			Ou_TowerYellow = 16;// µÆËş»ÆµÆÔËĞĞ
+	BYTE			Ou_TowerGreen = 16;// µÆËşÂÌµÆÔËĞĞ
+	BYTE			Ou_TowerAlarm = 16;// µÆËş±¨¾¯
+	BYTE			Ou_Emv_N2 = 2;//7 µªÆøµç´Å·§
+	BYTE			Ou_Emv_Air = 16;//8 ¿ÕÆø
+	BYTE			Ou_LaserRed = 3;// ¼¤¹âÆ÷ºì¹â
+	BYTE			Ou_LaserEmg = 16;// ¼¤¹âÆ÷¼±Í£
+	BYTE			Ou_LaserEnable = 16;// ¼¤¹âÆ÷Ê¹ÄÜ
+	BYTE			Ou_LaserOn = 4;// ¼¤¹âÆ÷³ö¹â
+	BYTE			Ou_LaserReset = 16;// ¼¤¹âÆ÷¸´Î»
 	BYTE			Ou_Cylinder[2][2];//5678
-	BYTE			Ou_ClampCylinder[2][2];//æ¾ç´§9101112
-	BYTE			Ou_Home[2];//è½½å°å›é›¶å¤ä½
+	BYTE			Ou_ClampCylinder[2][2];//ËÉ½ô9101112
+	BYTE			Ou_Home[2];//ÔØÌ¨»ØÁã¸´Î»
 
-	BYTE			Ou_DA_Laser = 0;//æ¨¡æ‹Ÿé‡è¾“å‡ºå£
-	BYTE			Ou_DA_N2 = 1;//æ¨¡æ‹Ÿé‡è¾“å‡ºå£
+	BYTE			Ou_DA_Laser = 0;//Ä£ÄâÁ¿Êä³ö¿Ú
+	BYTE			Ou_DA_N2 = 1;//Ä£ÄâÁ¿Êä³ö¿Ú
 
-// 	BYTE			Ou_PanelGreen;//6 é¢æ¿ç»¿ç¯ å¯åŠ¨
-// 	BYTE			Ou_PanelRed;//7 é¢æ¿çº¢ç¯ åœæ­¢
-// 	BYTE			Ou_GateBreaker;//14é—¨åˆ¹è½¦
+// 	BYTE			Ou_PanelGreen;//6 Ãæ°åÂÌµÆ Æô¶¯
+// 	BYTE			Ou_PanelRed;//7 Ãæ°åºìµÆ Í£Ö¹
+// 	BYTE			Ou_GateBreaker;//14ÃÅÉ²³µ
 
-//	BYTE			Ou_LaserOn;//7 è§¦å‘æ¿€å…‰åŠ å·¥
-//	BYTE			Ou_ClearError;//13 æ¸…é™¤æŠ¥è­¦
+//	BYTE			Ou_LaserOn;//7 ´¥·¢¼¤¹â¼Ó¹¤
+//	BYTE			Ou_ClearError;//13 Çå³ı±¨¾¯
 	//
 	BYTE			nCameraViewStyle = 1;
-	BYTE			nBuzzerTime = 0;//èœ‚é¸£æ—¶é•¿æ¨¡å¼
-	BYTE			nFollowLaser = 0;//è¿½å…‰æ¨¡å¼
-// 	BYTE			nDiscAxis = 0;//ç¢Ÿç‰‡è½´
+	BYTE			nBuzzerTime = 0;//·äÃùÊ±³¤Ä£Ê½
+	BYTE			nFollowLaser = 0;//×·¹âÄ£Ê½
+// 	BYTE			nDiscAxis = 0;//µúÆ¬Öá
 	BYTE			nSkipBond=0;
-	BYTE			bSaveEnable = 1;//æ˜¯å¦ä¿å­˜
-	BYTE			nAutoCloseBox = 0;//æ˜¯å¦è‡ªåŠ¨å…³é—­
-	BYTE			bRedlight = 0;//çº¢å…‰å¯ç”¨
+	BYTE			bSaveEnable = 1;//ÊÇ·ñ±£´æ
+	BYTE			nAutoCloseBox = 0;//ÊÇ·ñ×Ô¶¯¹Ø±Õ
+	BYTE			bRedlight = 0;//ºì¹â¿ÉÓÃ
 	BYTE			nDefaultFontSize;
-	BYTE			nDisksolderMode = 0;//é€çƒæ¨¡å¼ï¼š0-è§¦å‘æ—¶é€çƒï¼›1-å®Œæˆåç«‹å³é€çƒï¼›
+	BYTE			nDisksolderMode = 0;//ËÍÇòÄ£Ê½£º0-´¥·¢Ê±ËÍÇò£»1-Íê³ÉºóÁ¢¼´ËÍÇò£»
 	BYTE			nDiskHomeMode = 0;
 	BYTE			nDemoMode;
-	BYTE			nLaserType=2;//æ¿€å…‰å™¨ç±»å‹0ï¼š-å¸¸è§„ï¼›1-QCWï¼›2-QCWé˜‰å‰²ï¼›
+	BYTE			nLaserType=2;//¼¤¹âÆ÷ÀàĞÍ0£º-³£¹æ£»1-QCW£»2-QCWÑË¸î£»
 	BYTE			nImgMoveMode;
-	BYTE			bSaveLog = 1;//ä¿å­˜æ—¥å¿—
-	BYTE			bSafetyHeight;//å¯ç”¨ç§»åŠ¨å®‰å…¨é«˜åº¦
-	BYTE			nEnableSafetyDev;//å¯ç”¨å®‰å…¨æ£€æµ‹
-	BYTE			nShowGlobalData = 0;//æ˜¾ç¤ºå…¨å±€æ•°æ®
-	BYTE			nStopMode = 0;//å¼‚å¸¸åœæ­¢è¿›åº¦æ¨¡å¼:0:å½“å‰ï¼›1ä¸‹ä¸€ç‚¹
-	BYTE			nDbOffset = 0;//å·¦å³ç‹¬ç«‹åç§»
-	BYTE			nCheckSensor = 0;//æ£€æŸ¥å¯¹å°„ä¼ æ„Ÿå™¨
-	BYTE			nEnableCylinder = 0;//å¯ç”¨ç¿»è½¬æ°”ç¼¸
-	BYTE			nAxDirType = 1;//è½´æ–¹å‘ç±»å‹0ï¼š-å·¦ä¸‹ï¼›1-å³ä¸Šï¼›
-	BYTE			nEnableHikLight = 1;//å¯ç”¨æµ·åº·å…‰æº
-	BYTE			nKqMode = 0;//ç©ºç¼ºæ¨¡å¼:0:ä¸å¯ç”¨ï¼›1~15ä¸ªNGç®—è·³è¿‡ï¼›bit 4 :ä¸è·³æ—¶å¼ºåˆ¶ç„Šæ¥
-	BYTE			nKqSkip = 0;//ç©ºç¼ºä¿ç•™é‡
-	BYTE			nActVision = 0;//åŠ¨ä½œæ”¯æŒè§¦å‘è§†è§‰
-	BYTE			nEnableMulitVision = 0;//æ”¯æŒå¤šé‡è§†è§‰
-	BYTE			nFlipHomeOverTime = 30;//ç¿»è½¬å›é›¶è¶…æ—¶
+	BYTE			bSaveLog = 1;//±£´æÈÕÖ¾
+	BYTE			bSafetyHeight;//ÆôÓÃÒÆ¶¯°²È«¸ß¶È
+	BYTE			nEnableSafetyDev;//ÆôÓÃ°²È«¼ì²â
+	BYTE			nShowGlobalData = 0;//ÏÔÊ¾È«¾ÖÊı¾İ
+	BYTE			nStopMode = 0;//Òì³£Í£Ö¹½ø¶ÈÄ£Ê½:0:µ±Ç°£»1ÏÂÒ»µã
+	BYTE			nDbOffset = 0;//×óÓÒ¶ÀÁ¢Æ«ÒÆ
+	BYTE			nCheckSensor = 0;//¼ì²é¶ÔÉä´«¸ĞÆ÷
+	BYTE			nEnableCylinder = 0;//ÆôÓÃ·­×ªÆø¸×
+	BYTE			nAxDirType = 1;//Öá·½ÏòÀàĞÍ0£º-×óÏÂ£»1-ÓÒÉÏ£»
+	BYTE			nEnableHikLight = 1;//ÆôÓÃº£¿µ¹âÔ´
+	BYTE			nKqMode = 0;//¿ÕÈ±Ä£Ê½:0:²»ÆôÓÃ£»1~15¸öNGËãÌø¹ı£»bit 4 :²»ÌøÊ±Ç¿ÖÆº¸½Ó
+	BYTE			nKqSkip = 0;//¿ÕÈ±±£ÁôÁ¿
+	BYTE			nActVision = 0;//¶¯×÷Ö§³Ö´¥·¢ÊÓ¾õ
+	BYTE			nEnableMulitVision = 0;//Ö§³Ö¶àÖØÊÓ¾õ
+	BYTE			nFlipHomeOverTime = 30;//·­×ª»ØÁã³¬Ê±
 	BYTE			nStagesHomeMode = 0;//0:ORG&&Z;1:LMT&&Z;2:LMT;3:ORG
-	BYTE			nHomeDir = 0;//å›é›¶æ–¹å‘	  
-	BYTE			nCrdWaitDone = 5;//ç­‰å¾…è¿åŠ¨å®Œæˆ
-	BYTE			nVisionFailedDropOutMode = 0;//è¯†åˆ«å¤±è´¥é€€æ–™é‡æ–°ä¸Šæ–™ä»»åŠ¡ç»§ç»­oré‡æ–°å¼€å§‹
+	BYTE			nHomeDir = 0;//»ØÁã·½Ïò	  
+	BYTE			nCrdWaitDone = 5;//µÈ´ıÔË¶¯Íê³É
+	BYTE			nVisionFailedDropOutMode = 0;//Ê¶±ğÊ§°ÜÍËÁÏÖØĞÂÉÏÁÏÈÎÎñ¼ÌĞøorÖØĞÂ¿ªÊ¼
 
-	USHORT			uCylinderTime=1000;//æ°”ç¼¸åŠ¨ä½œæ—¶é—´
-	USHORT			uGateDelayTime;//é—¨åŠ¨ä½œæ—¶é—´
-	USHORT			nEmptyBall;//æ— çƒé˜ˆå€¼
-	USHORT			nSupplyN2Low;//ä¾›æ°”ä½å‹ 
-	USHORT			nValLow;//ä½å‹
-	USHORT			nSupplyN2;//ä¾›æ°”å‹ 
-	USHORT			nFallOverTime;//è½çƒè¶…æ—¶
-	USHORT			nFallMinTime;//è½çƒæœ€ä½å»¶æ—¶
-	USHORT			nLaserOnDelay;//å‡ºå…‰å»¶æ—¶
-	USHORT			nLaserOnDelay2;//å‡ºå…‰å»¶æ—¶
-	USHORT			nSnapDelay = 150;//æ‹ç…§å»¶æ—¶
-	USHORT			nSnapAfterDelay = 120;//æ‹ç…§åå»¶æ—¶
-	USHORT			nDoneDelay = 0;//å®Œæˆå»¶æ—¶
-	USHORT			nOutMinTime = 0;//å–·çƒæœ€ä½å»¶æ—¶
-	USHORT			nTestDelay=50;//æµ‹è¯•æ‰“çƒé—´éš”
-	USHORT			nDrvDelayTime=500;//é©±åŠ¨å»¶æ—¶ 
-	USHORT			nCleanTime;//æ¸…æ´—æ¿€å…‰æ—¶é—´ms 
-	USHORT			nCleanPower;//æ¸…æ´—æ¿€å…‰èƒ½é‡
-	USHORT			nModifyRecord;//è®°å½•é…ç½®ä¿®æ”¹ç‰ˆæœ¬æ·±åº¦
-	USHORT			nTunRecord = 648;//è°ƒè¯•æ•°æ®è®°å½•æ·±åº¦
-	USHORT			nDisplayRecord = 648;//è°ƒè¯•æ•°æ®æ˜¾ç¤ºæ·±åº¦
-	USHORT			nAutoHome = 360;//æ—‹è½¬æœºæ„å®šæ—¶å›é›¶æ—¶é—´/åˆ†é’Ÿ
+	USHORT			uCylinderTime=1000;//Æø¸×¶¯×÷Ê±¼ä
+	USHORT			uGateDelayTime;//ÃÅ¶¯×÷Ê±¼ä
+	USHORT			nEmptyBall;//ÎŞÇòãĞÖµ
+	USHORT			nSupplyN2Low;//¹©ÆøµÍÑ¹ 
+	USHORT			nValLow;//µÍÑ¹
+	USHORT			nSupplyN2;//¹©ÆøÑ¹ 
+	USHORT			nFallOverTime;//ÂäÇò³¬Ê±
+	USHORT			nFallMinTime;//ÂäÇò×îµÍÑÓÊ±
+	USHORT			nLaserOnDelay;//³ö¹âÑÓÊ±
+	USHORT			nLaserOnDelay2;//³ö¹âÑÓÊ±
+	USHORT			nSnapDelay = 150;//ÅÄÕÕÑÓÊ±
+	USHORT			nSnapAfterDelay = 120;//ÅÄÕÕºóÑÓÊ±
+	USHORT			nDoneDelay = 0;//Íê³ÉÑÓÊ±
+	USHORT			nOutMinTime = 0;//ÅçÇò×îµÍÑÓÊ±
+	USHORT			nTestDelay=50;//²âÊÔ´òÇò¼ä¸ô
+	USHORT			nDrvDelayTime=500;//Çı¶¯ÑÓÊ± 
+	USHORT			nCleanTime;//ÇåÏ´¼¤¹âÊ±¼äms 
+	USHORT			nCleanPower;//ÇåÏ´¼¤¹âÄÜÁ¿
+	USHORT			nModifyRecord;//¼ÇÂ¼ÅäÖÃĞŞ¸Ä°æ±¾Éî¶È
+	USHORT			nTunRecord = 648;//µ÷ÊÔÊı¾İ¼ÇÂ¼Éî¶È
+	USHORT			nDisplayRecord = 648;//µ÷ÊÔÊı¾İÏÔÊ¾Éî¶È
+	USHORT			nAutoHome = 360;//Ğı×ª»ú¹¹¶¨Ê±»ØÁãÊ±¼ä/·ÖÖÓ
 	UINT			nDebugMode = 0;//
-	UINT			nAutoCleanTimes = 5000;//ç„Šæ¥å¤´å®šæœŸæ¸…æ´—
-	UINT			nAutoCleanExTimes = 500;//ç„Šæ¥å¤´å®šæœŸæ¸…æ´—
-	UINT			nTaskOverTime=30000;//ä»»åŠ¡ç‚¹é»˜è®¤è¶…æ—¶æ—¶é—´
-	UINT			nTestBall;//æµ‹è¯•çƒé‡
-	UINT			nTimelimit=5000;//å‡ºå…‰æ—¶é•¿è®¾å®šé™åˆ¶
-	UINT			nPlatformAutoRzero = 0;//åŠ å·¥ç‰©æ–™æ•°å¹³å°è‡ªåŠ¨å›é›¶
+	UINT			nAutoCleanTimes = 5000;//º¸½ÓÍ·¶¨ÆÚÇåÏ´
+	UINT			nAutoCleanExTimes = 500;//º¸½ÓÍ·¶¨ÆÚÇåÏ´
+	UINT			nTaskOverTime=30000;//ÈÎÎñµãÄ¬ÈÏ³¬Ê±Ê±¼ä
+	UINT			nTestBall;//²âÊÔÇòÁ¿
+	UINT			nTimelimit=5000;//³ö¹âÊ±³¤Éè¶¨ÏŞÖÆ
+	UINT			nPlatformAutoRzero = 0;//¼Ó¹¤ÎïÁÏÊıÆ½Ì¨×Ô¶¯»ØÁã
 	atomic_uint			nlQuantity[2];
-	UINT			nMaxDurability=500000;//è€ä¹…åº¦
-	float			fLaserMaxPower;//æ¿€å…‰é¢å®šåŠŸç‡
-	float			fLaserMaxVolt;//æ¿€å…‰æ§åˆ¶ç”µå‹
-	float			fLaserMaxCurrent;//æ¿€å…‰åé¦ˆç”µæµ
-	float			fAngle=0;//é»˜è®¤åº§æ ‡ç³»ç›¸ä½è§’
-	float			fupxu = 0.001;//é»˜è®¤xåƒç´ ç²¾åº¦
-	float			fupyu = 0.001;//é»˜è®¤yåƒç´ ç²¾åº¦
-	float			fPosError = 10;//è„‰å†²åˆ°ä½è¯¯å·®
-	float			fTolerance = 0.1;//å®‰å…¨ä½å®¹å·®	
-	float			fCleanRang[2];//æ“¦æ‹­èŒƒå›´
-	int				nPPU;//è„‰å†²åˆ†è¾¨ç‡
-	int				rPPU;//è„‰å†²åˆ†è¾¨ç‡
+	UINT			nMaxDurability=500000;//ÄÍ¾Ã¶È
+	float			fLaserMaxPower;//¼¤¹â¶î¶¨¹¦ÂÊ
+	float			fLaserMaxVolt;//¼¤¹â¿ØÖÆµçÑ¹
+	float			fLaserMaxCurrent;//¼¤¹â·´À¡µçÁ÷
+	float			fAngle=0;//Ä¬ÈÏ×ù±êÏµÏàÎ»½Ç
+	float			fupxu = 0.001;//Ä¬ÈÏxÏñËØ¾«¶È
+	float			fupyu = 0.001;//Ä¬ÈÏyÏñËØ¾«¶È
+	float			fPosError = 10;//Âö³åµ½Î»Îó²î
+	float			fTolerance = 0.1;//°²È«Î»Èİ²î	
+	float			fCleanRang[2];//²ÁÊÃ·¶Î§
+	int				nPPU;//Âö³å·Ö±æÂÊ
+	int				rPPU;//Âö³å·Ö±æÂÊ
 	UINT			nCrossSize;
-	UINT			nVersion;//ç‰ˆæœ¬
+	UINT			nVersion;//°æ±¾
 	UINT			nFilesKeepDays=7;
 	double			dSoftLimit[6][2];
 	double			HOME_VEL[4];
 	double			HOME_ACC[4];
-	double			Run_VEL[3];//0:ç©ºè·‘;1:åŠ å·¥;2:ç¢Ÿç‰‡æ—‹è½¬;3:;
+	double			Run_VEL[3];//0:¿ÕÅÜ;1:¼Ó¹¤;2:µúÆ¬Ğı×ª;3:;
 	double			Run_ACC[3];
 	double			SingleAx_VEL[3];//0:X;1:Y;2:Z;
 	double			SingleAx_ACC[3];//0:X;1:Y;2:Z;
-	double			dTolerance_zUp = 0.1;//Zè½´å‘ä¸Šå®‰å…¨ä½å®¹å·®
-	double			dTolerance_zAbs = 0.1;//Z1è½´ç§»åŠ¨ç›®æ ‡ä½å®‰å…¨ä½å®¹å·®
+	double			dTolerance_zUp = 0.1;//ZÖáÏòÉÏ°²È«Î»Èİ²î
+	double			dTolerance_zAbs = 0.1;//Z1ÖáÒÆ¶¯Ä¿±êÎ»°²È«Î»Èİ²î
 	double			dVisionOffsetX = 0;
 	double			dVisionOffsetY = 0;
 	double			dVisionAngle = 0;
 	std::vector<double>			m_CalibMatrix;
-	std::map<short, COLORREF> cfg_RunColor;//0-ç¦ç”¨ï¼›-1-å¾…åŠ å·¥ï¼›2-åŠ å·¥ä¸­ï¼›3-æˆåŠŸï¼›4-å¼‚å¸¸ï¼›5-è§†è§‰å¼‚å¸¸
+	std::map<short, COLORREF> cfg_RunColor;//0-½ûÓÃ£»-1-´ı¼Ó¹¤£»2-¼Ó¹¤ÖĞ£»3-³É¹¦£»4-Òì³££»5-ÊÓ¾õÒì³£
 	CStringArray  mapInputName;
 	CStringArray  mapOutputName;
 	CStringList		m_cListPrjName;
-	std::vector <SprayBallDataPackage>  vSprayChanel;//æä¾›64å¥—åŠ å·¥å‚æ•°
+	std::vector <SprayBallDataPackage>  vSprayChanel;//Ìá¹©64Ì×¼Ó¹¤²ÎÊı
 	std::vector<ImgViewZoom>			vImgViewZoom;
-	std::map<UINT, Obj_Cfg>						vMark;//ç•Œé¢å›¾å½¢æ ‡è®°
+	std::map<UINT, Obj_Cfg>						vMark;//½çÃæÍ¼ĞÎ±ê¼Ç
 	CTaskPoint               vTaskPoint[2];
 	CALIBRACTION_NODE               vClibration;
-	std::map<BYTE, USHORT>			vLightValue;//å…‰æºäº®åº¦
+	std::map<BYTE, USHORT>			vLightValue;//¹âÔ´ÁÁ¶È
 	PpMap               UserPP;
 //	PpMap               UserVPP;
 	PpMap               UserCPP;
-	std::map<UINT, CString>		vEnableUseIO;//å¯æ§IO
-	CCleanAction   		vCleanAction;//æ¸…æ´—åŠ¨ä½œ
+	std::map<UINT, CString>		vEnableUseIO;//¿É¿ØIO
+	CCleanAction   		vCleanAction;//ÇåÏ´¶¯×÷
 };
 

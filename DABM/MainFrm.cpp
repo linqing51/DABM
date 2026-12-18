@@ -1,5 +1,5 @@
-ï»¿
-// MainFrm.cpp : CMainFrame ç±»çš„å®ç°
+
+// MainFrm.cpp : CMainFrame ÀàµÄÊµÏÖ
 //
 
 #include "stdafx.h"
@@ -35,20 +35,20 @@ END_MESSAGE_MAP()
 
 static UINT indicators[] =
 {
-	ID_SEPARATOR,           // çŠ¶æ€è¡ŒæŒ‡ç¤ºå™¨
+	ID_SEPARATOR,           // ×´Ì¬ĞĞÖ¸Ê¾Æ÷
 	ID_INDICATOR_CAPS,
 	ID_INDICATOR_NUM,
 	ID_INDICATOR_SCRL,
 };
 
-// CMainFrame æ„é€ /ææ„
+// CMainFrame ¹¹Ôì/Îö¹¹
 
 CRightTabbedView* CMainFrame::m_pRightView=NULL;
 
 
 CMainFrame::CMainFrame()
 {
-	// TODO:  åœ¨æ­¤æ·»åŠ æˆå‘˜åˆå§‹åŒ–ä»£ç 
+	// TODO:  ÔÚ´ËÌí¼Ó³ÉÔ±³õÊ¼»¯´úÂë
   	m_pLeftView = NULL;
 	m_pMidView = NULL;
 	m_pRightView = NULL;
@@ -72,7 +72,7 @@ int CMainFrame::OnCreate(LPCREATESTRUCT lpCreateStruct)
 	SetMenu(NULL);
 
 
-	SetTitle(_T("è§†è§‰å®šä½ä¿®æ­£"));
+	SetTitle(_T("ÊÓ¾õ¶¨Î»ĞŞÕı"));
 	CenterWindow();
 
 	return 0;
@@ -112,8 +112,8 @@ BOOL CMainFrame::PreCreateWindow(CREATESTRUCT& cs)
 {
 	if( !CFrameWndEx::PreCreateWindow(cs) )
 		return FALSE;
-	// TODO:  åœ¨æ­¤å¤„é€šè¿‡ä¿®æ”¹
-	//  CREATESTRUCT cs æ¥ä¿®æ”¹çª—å£ç±»æˆ–æ ·å¼
+	// TODO:  ÔÚ´Ë´¦Í¨¹ıĞŞ¸Ä
+	//  CREATESTRUCT cs À´ĞŞ¸Ä´°¿ÚÀà»òÑùÊ½
 
 	cs.style = WS_OVERLAPPED | WS_CAPTION | FWS_ADDTOTITLE
 		| WS_MINIMIZEBOX|WS_MAXIMIZEBOX | WS_SYSMENU;
@@ -121,7 +121,7 @@ BOOL CMainFrame::PreCreateWindow(CREATESTRUCT& cs)
 	return TRUE;
 }
 
-// CMainFrame è¯Šæ–­
+// CMainFrame Õï¶Ï
 
 #ifdef _DEBUG
 void CMainFrame::AssertValid() const
@@ -136,11 +136,11 @@ void CMainFrame::Dump(CDumpContext& dc) const
 #endif //_DEBUG
 
 
-// CMainFrame æ¶ˆæ¯å¤„ç†ç¨‹åº
+// CMainFrame ÏûÏ¢´¦Àí³ÌĞò
 
 void CMainFrame::OnNcLButtonDblClk(UINT nHitTest, CPoint point)
 {
-	// TODO:  åœ¨æ­¤æ·»åŠ æ¶ˆæ¯å¤„ç†ç¨‹åºä»£ç å’Œ/æˆ–è°ƒç”¨é»˜è®¤å€¼
+	// TODO:  ÔÚ´ËÌí¼ÓÏûÏ¢´¦Àí³ÌĞò´úÂëºÍ/»òµ÷ÓÃÄ¬ÈÏÖµ
 //	if (nHitTest == HTCAPTION)
 //		return;
 	CFrameWndEx::OnNcLButtonDblClk(nHitTest, point);
@@ -149,7 +149,7 @@ void CMainFrame::OnNcLButtonDblClk(UINT nHitTest, CPoint point)
 
 void CMainFrame::OnNcLButtonDown(UINT nHitTest, CPoint point)
 {
-	// TODO:  åœ¨æ­¤æ·»åŠ æ¶ˆæ¯å¤„ç†ç¨‹åºä»£ç å’Œ/æˆ–è°ƒç”¨é»˜è®¤å€¼
+	// TODO:  ÔÚ´ËÌí¼ÓÏûÏ¢´¦Àí³ÌĞò´úÂëºÍ/»òµ÷ÓÃÄ¬ÈÏÖµ
 //	if (nHitTest == HTCAPTION)
 //		return;
 	CFrameWndEx::OnNcLButtonDown(nHitTest, point);
@@ -168,12 +168,12 @@ void CMainFrame::OnSize(UINT nType, int cx, int cy)
 		m_rightSplitterWnd.RecalcLayout();
 
 	}
-	// TODO:  åœ¨æ­¤å¤„æ·»åŠ æ¶ˆæ¯å¤„ç†ç¨‹åºä»£ç 
+	// TODO:  ÔÚ´Ë´¦Ìí¼ÓÏûÏ¢´¦Àí³ÌĞò´úÂë
 }
 
 void CMainFrame::OnTimer(UINT_PTR nIDEvent)
 {
-	// TODO:  åœ¨æ­¤æ·»åŠ æ¶ˆæ¯å¤„ç†ç¨‹åºä»£ç å’Œ/æˆ–è°ƒç”¨é»˜è®¤å€¼
+	// TODO:  ÔÚ´ËÌí¼ÓÏûÏ¢´¦Àí³ÌĞò´úÂëºÍ/»òµ÷ÓÃÄ¬ÈÏÖµ
 	static BYTE n = 0;
 	if (nIDEvent == m_nCloseTimerId)
 	{
@@ -183,19 +183,19 @@ void CMainFrame::OnTimer(UINT_PTR nIDEvent)
 			KillTimer(nIDEvent);
 		}
 		else
-			AddedProcessMsg(LOG_WARN,_T("è‡ªåŠ¨ä»»åŠ¡å°šæœªé€€å‡º..."));
+			AddedProcessMsg(LOG_WARN,_T("×Ô¶¯ÈÎÎñÉĞÎ´ÍË³ö..."));
 	}
 	else
 	{
 		if (nIDEvent==55)
 		{
 			if (theApp.m_GgMotion.StartMotionCardMonitor(this)==0)
-				AddedProcessMsg(LOG_ERROR,_T("è¿åŠ¨æ§åˆ¶å™¨åå°æœåŠ¡å¯åŠ¨å¤±è´¥..."));
+				AddedProcessMsg(LOG_ERROR,_T("ÔË¶¯¿ØÖÆÆ÷ºóÌ¨·şÎñÆô¶¯Ê§°Ü..."));
 			KillTimer(nIDEvent);
 		}
 		else if (nIDEvent == 66)
 		{
-			auto pWndPrev = ::FindWindowEx(nullptr, nullptr, NULL, _T("è¿è¡Œç•Œé¢"));//VisionMaster
+			auto pWndPrev = ::FindWindowEx(nullptr, nullptr, NULL, _T("ÔËĞĞ½çÃæ"));//VisionMaster
 			if (pWndPrev||(++n>10))
 			{
 				n = 0;
@@ -206,7 +206,7 @@ void CMainFrame::OnTimer(UINT_PTR nIDEvent)
 		}
 		else if (nIDEvent == 77)
 		{
-			auto pWndPrev = ::FindWindowEx(nullptr, nullptr, NULL, _T("è¿è¡Œç•Œé¢"));//VisionMaster
+			auto pWndPrev = ::FindWindowEx(nullptr, nullptr, NULL, _T("ÔËĞĞ½çÃæ"));//VisionMaster
 			if (pWndPrev&&::IsWindowVisible(pWndPrev))
 			{
 				n = 0;
@@ -263,13 +263,13 @@ LRESULT CMainFrame::OnUpdateMainFrm(WPARAM wParam /*= 0*/, LPARAM lParam /*= 0*/
 	switch (wParam)
 	{
 	case 1:
-		sz.Format(_T("åŒå·¥ä½é”¡çƒç„Š-%s[%s]<---------%s"), CCommon::GetAppVersion(NULL), theApp.m_cParam.DefaultProjectName, theApp.m_szUserName);
+		sz.Format(_T("Ë«¹¤Î»ÎıÇòº¸-%s[%s]<---------%s"), CCommon::GetAppVersion(NULL), theApp.m_cParam.DefaultProjectName, theApp.m_szUserName);
 		SetWindowText(sz);		
 		break;
 	case 2:
 		::PostMessage(m_pLeftView->GetSafeHwnd(), WM_USER_UPDATEUI, 0x12, 0);
 		break;
-	case 3://é¡¹ç›®æ›´æ–°å·¦è§†å›¾
+	case 3://ÏîÄ¿¸üĞÂ×óÊÓÍ¼
 		::PostMessage(m_pLeftView->GetSafeHwnd(), WM_USER_UPDATEUI, 0x37, 0);
 		::PostMessage(m_pLeftView->GetSafeHwnd(), WM_USER_UPDATEUI, 0x11, 0);
 		::PostMessage(m_pLeftView->GetSafeHwnd(), WM_USER_UPDATEUI, 0x21, 0);
@@ -317,7 +317,7 @@ LRESULT CMainFrame::OnUpdateMainFrm(WPARAM wParam /*= 0*/, LPARAM lParam /*= 0*/
 		}
 		m_pLeftView->EnableSwitch(FALSE);
 		break;
-	case 0x20://ç•Œé¢æƒé™æ›´æ–°
+	case 0x20://½çÃæÈ¨ÏŞ¸üĞÂ
 		::PostMessage(m_pLeftView->GetSafeHwnd(), WM_USER_UPDATEUI, 0x0A, lParam);
 		::PostMessage(m_pRightView->GetSafeHwnd(), WM_USER_UPDATEUI, 0x0A, lParam);
 		UpdateHeadDlg(0, 0);
@@ -342,7 +342,7 @@ LRESULT CMainFrame::OnUpdateMainFrm(WPARAM wParam /*= 0*/, LPARAM lParam /*= 0*/
 		m_nCloseTimerId = SetTimer(m_nCloseTimerId, 1000, NULL);
 		if (m_nCloseTimerId == 0)
 		{
-			g_Logger.error(TIME_LOC, _T("å…³é—­å®šæ—¶å™¨IDä¸º0"));
+			g_Logger.error(TIME_LOC, _T("¹Ø±Õ¶¨Ê±Æ÷IDÎª0"));
 		}
 		break;
 	case 0x0e0:
@@ -379,7 +379,7 @@ LRESULT CMainFrame::OnUpdateMainFrm(WPARAM wParam /*= 0*/, LPARAM lParam /*= 0*/
 
 void CMainFrame::ActivateFrame(int nCmdShow)
 {
-	// TODO:  åœ¨æ­¤æ·»åŠ ä¸“ç”¨ä»£ç å’Œ/æˆ–è°ƒç”¨åŸºç±»
+	// TODO:  ÔÚ´ËÌí¼Ó×¨ÓÃ´úÂëºÍ/»òµ÷ÓÃ»ùÀà
 	if (::WaitForSingleObject(theApp.m_hStartUpEvent, 0) == WAIT_TIMEOUT)
 		nCmdShow = SW_HIDE;
 
@@ -388,7 +388,7 @@ void CMainFrame::ActivateFrame(int nCmdShow)
 
 void CMainFrame::OnClose()
 {
-	// TODO:  åœ¨æ­¤æ·»åŠ æ¶ˆæ¯å¤„ç†ç¨‹åºä»£ç å’Œ/æˆ–è°ƒç”¨é»˜è®¤å€¼
+	// TODO:  ÔÚ´ËÌí¼ÓÏûÏ¢´¦Àí³ÌĞò´úÂëºÍ/»òµ÷ÓÃÄ¬ÈÏÖµ
 	CString str;
 	theApp.m_bForceStop = TRUE;
 	SetEvent(theApp.m_hPollingStop);
@@ -398,13 +398,13 @@ void CMainFrame::OnClose()
 	{
 		if (theApp.m_bAutoThreadAlive)
 		{
-			str.Format(_T("è§¦å‘è½¯ä»¶å…³é—­,è‡ªåŠ¨ä»»åŠ¡çŠ¶æ€ï¼š%d ç­‰å¾…ä»»åŠ¡é€€å‡ºä¸­..."), theApp.m_bAutoThreadAlive.load());
+			str.Format(_T("´¥·¢Èí¼ş¹Ø±Õ,×Ô¶¯ÈÎÎñ×´Ì¬£º%d µÈ´ıÈÎÎñÍË³öÖĞ..."), theApp.m_bAutoThreadAlive.load());
 		}
 		else if (theApp.m_bPollingAlive)
 		{
-			str = _T("ç­‰å¾…è½®è¯¢ä»»åŠ¡é€€å‡ºä¸­...");
+			str = _T("µÈ´ıÂÖÑ¯ÈÎÎñÍË³öÖĞ...");
 		}else
-			str = _T("è§¦å‘è½¯ä»¶å…³é—­,ç­‰å¾…æ¸…ç†ä»»åŠ¡çŠ¶æ€ç»“æŸ");
+			str = _T("´¥·¢Èí¼ş¹Ø±Õ,µÈ´ıÇåÀíÈÎÎñ×´Ì¬½áÊø");
 		AddedProcessMsg(LOG_INFO, str);
 		PostMessage(WM_USER_UPDATEUI, 0x0A2, 0);
 		return;
@@ -412,12 +412,12 @@ void CMainFrame::OnClose()
 	m_pMidView->EnableUpdate(2);
 	theApp.m_mapNetClient.clear();
 	theApp.m_mapNetServer.clear();
-	auto pWndPrev = ::FindWindowEx(nullptr, nullptr, NULL, _T("è¿è¡Œç•Œé¢"));//VisionMaster
+	auto pWndPrev = ::FindWindowEx(nullptr, nullptr, NULL, _T("ÔËĞĞ½çÃæ"));//VisionMaster
 	if (pWndPrev&&::IsWindowVisible(pWndPrev))
 	{
 		::SetWindowPos(pWndPrev, HWND_BOTTOM, 0, 0, 0, 0, SWP_ASYNCWINDOWPOS | SWP_NOMOVE | SWP_NOSIZE | SWP_SHOWWINDOW);
 	}
-	theApp.WriteProfileInt(_T("settings"), _T("å–·å˜´è€ä¹…åº¦"), theApp.m_cParam.m_BaseCfg.nDurability); //å†™å…¥
+	theApp.WriteProfileInt(_T("settings"), _T("Åç×ìÄÍ¾Ã¶È"), theApp.m_cParam.m_BaseCfg.nDurability); //Ğ´Èë
 	ShellExecute(NULL, _T("open"), _T("taskkill.exe"), _T("/f /im VisionMaster.exe"), NULL, SW_HIDE);
 	for (auto& pCam : theApp.m_mapCamera)
 	{
@@ -427,11 +427,11 @@ void CMainFrame::OnClose()
 	{
 		MV_IO_LIGHT_PARAM stParam;
 		memset(&stParam, 0, sizeof(MV_IO_LIGHT_PARAM));
-		stParam.nLightEdge = 1; //1è¡¨ç¤ºä¸Šå‡æ²¿  2è¡¨ç¤ºä¸‹é™æ²¿
-		stParam.nDurationTime = 0; //è¡¨ç¤ºäº®ç¯æŒç»­æ—¶é—´
-		stParam.nLightState = 1; //1è¡¨ç¤ºè§¦å‘åäº®(å¸¸ç­) 2è¡¨ç¤ºè§¦å‘åç­(å¸¸äº®)ï¼Œ
+		stParam.nLightEdge = 1; //1±íÊ¾ÉÏÉıÑØ  2±íÊ¾ÏÂ½µÑØ
+		stParam.nDurationTime = 0; //±íÊ¾ÁÁµÆ³ÖĞøÊ±¼ä
+		stParam.nLightState = 1; //1±íÊ¾´¥·¢ºóÁÁ(³£Ãğ) 2±íÊ¾´¥·¢ºóÃğ(³£ÁÁ)£¬
 		stParam.nPortNumber = 0x0f;
-		stParam.nLightValue = 0; //äº®åº¦å€¼ 0 -100
+		stParam.nLightValue = 0; //ÁÁ¶ÈÖµ 0 -100
 		MV_IO_SetLightParam(theApp.m_hHKLightCtrol, &stParam);
 	}
 	else
@@ -539,20 +539,20 @@ void CMainFrame::OnUpdateMainDlgSts(BYTE nWp, UINT nNum )
 LRESULT CMainFrame::OnHomed(WPARAM wParam, LPARAM lParam)
 {
 	LONG sts(0);
-	if ((wParam == 0xff))//çº¿ç¨‹æ¶ˆæ¯
+	if ((wParam == 0xff))//Ïß³ÌÏûÏ¢
 	{
 		ShowHomeProcessDlg(0);
 		if (lParam)
-			AddedProcessMsg(LOG_WARN, _T("å›é›¶æµç¨‹ç»“æŸ"));
+			AddedProcessMsg(LOG_WARN, _T("»ØÁãÁ÷³Ì½áÊø"));
 		else
-			AddedProcessMsg(LOG_INFO, _T("å›é›¶æˆåŠŸå®Œæˆ"));
+			AddedProcessMsg(LOG_INFO, _T("»ØÁã³É¹¦Íê³É"));
 	}
 	else if (wParam == 0xffff) {
 		if (theApp.m_bHomeThreadAlive)
 		{
 			theApp.m_GgMotion.SetEStop(TRUE);
 		}
-		AddedProcessMsg(LOG_INFO, _T("å›é›¶åŠ¨ä½œæ‰‹åŠ¨åœæ­¢"));
+		AddedProcessMsg(LOG_INFO, _T("»ØÁã¶¯×÷ÊÖ¶¯Í£Ö¹"));
 	}
 	else if (wParam & 0x0f) {
 		m_nHomingAx ^= 1 << ((wParam & 0x0f) - 1);
@@ -568,9 +568,9 @@ LRESULT CMainFrame::OnHomed(WPARAM wParam, LPARAM lParam)
 		{
 			ShowHomeProcessDlg(0);
 			if (lParam)
-				AddedProcessMsg(LOG_WARN, _T("å›é›¶æµç¨‹ç»“æŸ"));
+				AddedProcessMsg(LOG_WARN, _T("»ØÁãÁ÷³Ì½áÊø"));
 			else
-				AddedProcessMsg(LOG_INFO, _T("å›é›¶æˆåŠŸå®Œæˆ"));
+				AddedProcessMsg(LOG_INFO, _T("»ØÁã³É¹¦Íê³É"));
 		}
 	}
 	PostMessage(WM_USER_UPDATEUI, 0x20, 1);
@@ -610,8 +610,8 @@ LRESULT CMainFrame::OnIochange(WPARAM wParam, LPARAM lParam)
 			{
 				bNormal = FALSE;
 				theApp.StopAutoRun(TRUE);
-				theApp.m_GgMotion.SetOutput(theApp.m_cParam.Ou_TowerAlarm + 1, TRUE, 2500, MC_GPO);//èœ‚é¸£
-				theApp.AddedErrorMsg(_T("å®‰å…¨å…‰å¹•æŠ¥è­¦ï¼Œè¯·æ£€æŸ¥OKåï¼Œç‚¹å‡»çŠ¶æ€æ¸…é™¤\r\n"));
+				theApp.m_GgMotion.SetOutput(theApp.m_cParam.Ou_TowerAlarm + 1, TRUE, 2500, MC_GPO);//·äÃù
+				theApp.AddedErrorMsg(_T("°²È«¹âÄ»±¨¾¯£¬Çë¼ì²éOKºó£¬µã»÷×´Ì¬Çå³ı\r\n"));
 			}
 			else
 			{
@@ -663,7 +663,7 @@ LRESULT CMainFrame::OnIochange(WPARAM wParam, LPARAM lParam)
 		{
 			theApp.StartAuto(FALSE);
 			theApp.m_GgMotion.EnableInputCounter(theApp.m_cParam.In_ExtStop + 1);
-			AddedProcessMsg(LOG_DEBUG, _T("è®¾å¤‡åœæ­¢æŒ‰é’®è§¦å‘"));
+			AddedProcessMsg(LOG_DEBUG, _T("Éè±¸Í£Ö¹°´Å¥´¥·¢"));
 		}
 	}
 	else if (bNormal&&theApp.m_bAutoThreadAlive)
@@ -683,7 +683,7 @@ LRESULT CMainFrame::OnIochange(WPARAM wParam, LPARAM lParam)
 					if (theApp.m_bWaitforTrigger[i] & 0x01)
 					{
 						SetEvent(theApp.m_hOneCycleStart[i]);
-						str.Format(_T("%cå·¥ä½å¤–éƒ¨å¯åŠ¨æŒ‰é’®è§¦å‘"),theApp.m_szWorkerName[i]);
+						str.Format(_T("%c¹¤Î»Íâ²¿Æô¶¯°´Å¥´¥·¢"),theApp.m_szWorkerName[i]);
 						AddedProcessMsg(LOG_DEBUG, str);
 					}
 					theApp.m_GgMotion.EnableInputCounter(theApp.m_cParam.In_ExtStart[i] + 1);
@@ -713,7 +713,7 @@ LRESULT CMainFrame::OnPositionChange(WPARAM wParam, LPARAM lParam)
 			theApp.SetStop(FALSE);
 	}
 	if (theApp.m_GgMotion.m_nAlarm &DISC_AXIS_INDIC)
-		AddedProcessMsg(LOG_ERROR, _T("æ—‹è½¬è½´é©±åŠ¨å™¨æŠ¥è­¦...å¦‚æ— æ³•å¤„ç†è¯·å…³é—­è½¯ä»¶ï¼Œæ–­ç”µé‡æ–°ä¸Šç”µè®¾å¤‡å†å¼€å¯ç¨‹åºï¼"));
+		AddedProcessMsg(LOG_ERROR, _T("Ğı×ªÖáÇı¶¯Æ÷±¨¾¯...ÈçÎŞ·¨´¦ÀíÇë¹Ø±ÕÈí¼ş£¬¶ÏµçÖØĞÂÉÏµçÉè±¸ÔÙ¿ªÆô³ÌĞò£¡"));
 	return 0;
 }
 
@@ -724,7 +724,7 @@ LRESULT CMainFrame::OnShowErrorInfo(WPARAM wParam, LPARAM lParam)
 
 BOOL CMainFrame::PreTranslateMessage(MSG* pMsg)
 {
-	// TODO: åœ¨æ­¤æ·»åŠ ä¸“ç”¨ä»£ç å’Œ/æˆ–è°ƒç”¨åŸºç±»
+	// TODO: ÔÚ´ËÌí¼Ó×¨ÓÃ´úÂëºÍ/»òµ÷ÓÃ»ùÀà
 	if (0&&WM_KEYUP == pMsg->message)
 	{
 		TCHAR nchar = pMsg->wParam;
@@ -744,7 +744,7 @@ LRESULT CMainFrame::OnClosePopupWnd(WPARAM wParam /*= 0*/, LPARAM lParam /*= 0*/
 {
 	switch (wParam)
 	{
-	case 1://æ‰‹åŠ¨åœæ­¢åŠ å·¥
+	case 1://ÊÖ¶¯Í£Ö¹¼Ó¹¤
 
 		break;
 	}

@@ -1,5 +1,5 @@
-ï»¿
-// ReBallingDlg.cpp : å®ç°æ–‡ä»¶
+
+// ReBallingDlg.cpp : ÊµÏÖÎÄ¼ş
 //
 
 #include "stdafx.h"
@@ -8,7 +8,7 @@
 #include "Common.h"
 #include "MyMessageBox.h"
 
-// CMainDlg å¯¹è¯æ¡†
+// CMainDlg ¶Ô»°¿ò
 
 IMPLEMENT_DYNCREATE(CMainDlg, CFormView)
 
@@ -67,7 +67,7 @@ BEGIN_MESSAGE_MAP(CMainDlg, CFormView)
 END_MESSAGE_MAP()
 
 
-// CMainDlg æ¶ˆæ¯å¤„ç†ç¨‹åº
+// CMainDlg ÏûÏ¢´¦Àí³ÌĞò
 
 void CMainDlg::OnInitialUpdate()
 {
@@ -179,7 +179,7 @@ LRESULT CMainDlg::OnUpdateDlg(WPARAM wParam, LPARAM lParam)
 		sz.Format(_T("ReBalling-%s[%s]<---------%s"), CCommon::GetAppVersion(NULL), theApp.m_cParam.DefaultProjectName, theApp.m_szUserName);
 		SetWindowText(sz);
 		break;
-	case 2://æ›´æ–°åæ ‡
+	case 2://¸üĞÂ×ø±ê
 		if(m_bDisMode)
 			sz.Format(_T("%.4f"), theApp.m_GgMotion.m_dAxisCurPos[DISC_AXIS]);
 		else {
@@ -188,32 +188,32 @@ LRESULT CMainDlg::OnUpdateDlg(WPARAM wParam, LPARAM lParam)
 		}
 		m_lStatus.SetText(sz);
 		break;
-	case 5://å‹å·®
+	case 5://Ñ¹²î
 		sz.Format(_T("%5d"), (short)lParam & 0x0ffff);
 
-	case 6://æ¿€å…‰æ§åˆ¶æ¿çŠ¶æ€
+	case 6://¼¤¹â¿ØÖÆ°å×´Ì¬
 		if ((theApp.m_nBallAlarm & 0x10))
 		{
-			sz = _T("æ•…éšœ");
+			sz = _T("¹ÊÕÏ");
 		}
 		else if (theApp.m_nIsLaserReady)
-			sz = _T("æ­£å¸¸");
+			sz = _T("Õı³£");
 		else
-			sz = _T("å‘å°„");
+			sz = _T("·¢Éä");
 #ifdef USE_CAN
 		switch (theApp.m_LaserCtrl.m_ldpCur.nStatus)
 		{
 		case 0:
-			sz = _T("æ­£å¸¸");
+			sz = _T("Õı³£");
 			break;
 		case 0x5A:
-			sz = _T("æ•…éšœ");
+			sz = _T("¹ÊÕÏ");
 			break;
 		case 0x55:
-			sz = _T("å‘å°„ä¸­");
+			sz = _T("·¢ÉäÖĞ");
 			break;
 		default:
-			sz = _T("æœªçŸ¥");
+			sz = _T("Î´Öª");
 			break;
 		}
 #endif
@@ -227,7 +227,7 @@ LRESULT CMainDlg::OnUpdateDlg(WPARAM wParam, LPARAM lParam)
 		pState = (CStatic*)GetDlgItem(IDC_PICT00);
 		old=pState->SetBitmap((theApp.m_nIsHomeEnd & 0x02) ? m_hGreenBitmap : m_hGrayBitmap);
 		break;
-	case 7://æ›´æ–°å›ºå®šå‚æ•°
+	case 7://¸üĞÂ¹Ì¶¨²ÎÊı
 		sz.Format(_T("%d"), theApp.m_cParam.nTestBall);
 		SetDlgItemText(IDC_EDIT9, sz);
 		sz.Format(_T("%.1f"), theApp.m_cParam.nCleanPower/40.950);
@@ -244,7 +244,7 @@ LRESULT CMainDlg::OnUpdateDlg(WPARAM wParam, LPARAM lParam)
 // 		SetDlgItemText(IDC_EDIT13, sz);
 		if(lParam)
 			break;
-	case 8://æ›´æ–°é€šé“å‚æ•°
+	case 8://¸üĞÂÍ¨µÀ²ÎÊı
 		j=m_cPositionChs.GetCurSel();
 		theApp.m_nTunBallChn = j;
 		if ((j>=0)&&j<theApp.m_cParam.vSprayChanel.size())
@@ -325,7 +325,7 @@ LRESULT CMainDlg::OnUpdateDlg(WPARAM wParam, LPARAM lParam)
 
 void CMainDlg::OnBnClickedCheckEnable()
 {
-	// TODO: åœ¨æ­¤æ·»åŠ æ§ä»¶é€šçŸ¥å¤„ç†ç¨‹åºä»£ç 
+	// TODO: ÔÚ´ËÌí¼Ó¿Ø¼şÍ¨Öª´¦Àí³ÌĞò´úÂë
 	UpdateData();
 	INT nSts = ((CButton*)GetDlgItem(IDC_CHECK_ENABLE))->GetCheck();
 	if (nSts)
@@ -348,27 +348,27 @@ void CMainDlg::OnBnClickedCheckEnable()
 
 void CMainDlg::OnBnClickedButtonHome()
 {
-	// TODO: åœ¨æ­¤æ·»åŠ æ§ä»¶é€šçŸ¥å¤„ç†ç¨‹åºä»£ç 
+	// TODO: ÔÚ´ËÌí¼Ó¿Ø¼şÍ¨Öª´¦Àí³ÌĞò´úÂë
 	theApp.StartReturnHome(theApp.R_HOMING);
 }
 
 
 void CMainDlg::OnBnClickedCheckRed()
 {
-	// TODO: åœ¨æ­¤æ·»åŠ æ§ä»¶é€šçŸ¥å¤„ç†ç¨‹åºä»£ç 
+	// TODO: ÔÚ´ËÌí¼Ó¿Ø¼şÍ¨Öª´¦Àí³ÌĞò´úÂë
 }
 
 
 void CMainDlg::OnCbnSelchangeCombo1()
 {
-	// TODO: åœ¨æ­¤æ·»åŠ æ§ä»¶é€šçŸ¥å¤„ç†ç¨‹åºä»£ç 
+	// TODO: ÔÚ´ËÌí¼Ó¿Ø¼şÍ¨Öª´¦Àí³ÌĞò´úÂë
 	PostMessage(WM_USER_UPDATEUI, 0x08, 0);
 }
 
 
 void CMainDlg::OnBnClickedButtonReset()
 {
-	// TODO: åœ¨æ­¤æ·»åŠ æ§ä»¶é€šçŸ¥å¤„ç†ç¨‹åºä»£ç 
+	// TODO: ÔÚ´ËÌí¼Ó¿Ø¼şÍ¨Öª´¦Àí³ÌĞò´úÂë
 	theApp.SetStop(FALSE);
 	theApp.SetBallAlarm(FALSE);
 	((CButton*)GetDlgItem(IDC_CHECK_ENABLE))->SetCheck(TRUE);
@@ -376,18 +376,18 @@ void CMainDlg::OnBnClickedButtonReset()
 
 void CMainDlg::OnBnClickedButtonPushball()
 {
-	// TODO: åœ¨æ­¤æ·»åŠ æ§ä»¶é€šçŸ¥å¤„ç†ç¨‹åºä»£ç 
+	// TODO: ÔÚ´ËÌí¼Ó¿Ø¼şÍ¨Öª´¦Àí³ÌĞò´úÂë
 	CString sz;
 	int j = m_cPositionChs.GetCurSel();
 	if (j < 0)
 	{
-		sz.Format(_T("é€šé“å·æœªé€‰å®š..."));
+		sz.Format(_T("Í¨µÀºÅÎ´Ñ¡¶¨..."));
 		theApp.AddedProcessMsg(LOG_WARN, sz);
 		return;
 	}
 	if (theApp.m_nSemiBallRun ^ CMainApp::STANDBY)
 	{
-		sz.Format(_T("ä»»åŠ¡è¿›è¡Œä¸­...è¯·ç¨åå†è¯•"));
+		sz.Format(_T("ÈÎÎñ½øĞĞÖĞ...ÇëÉÔºóÔÙÊÔ"));
 
 		theApp.AddedProcessMsg(LOG_WARN, sz);
 		return;
@@ -407,33 +407,33 @@ void CMainDlg::OnBnClickedButtonPushball()
 
 void CMainDlg::OnBnClickedButtonLaser()
 {
-	// TODO: åœ¨æ­¤æ·»åŠ æ§ä»¶é€šçŸ¥å¤„ç†ç¨‹åºä»£ç 
+	// TODO: ÔÚ´ËÌí¼Ó¿Ø¼şÍ¨Öª´¦Àí³ÌĞò´úÂë
 	CString sz;
 	GetDlgItemText(IDC_BUTTON_REDLIGHT, sz);
-	if (sz == _T("å…³çº¢å…‰"))
-		SetDlgItemText(IDC_BUTTON_REDLIGHT, _T("å¼€çº¢å…‰"));
+	if (sz == _T("¹Øºì¹â"))
+		SetDlgItemText(IDC_BUTTON_REDLIGHT, _T("¿ªºì¹â"));
 	theApp.m_GgMotion.SetOutput(theApp.m_cParam.Ou_LaserRed + 1, 0);
 	if (!(theApp.m_nIsHomeEnd & 0x01))
 	{
-		CMyMessageBox dlg(_T("è¯·ç¡®è®¤å–·å˜´ä¸‹æ–¹å®‰å…¨ï¼ˆæ— ç›¸æœºï¼‰ï¼Œæ˜¯å¦ç»§ç»­æ‰§è¡ŒåŠ¨ä½œï¼Ÿ"), _T("é‡è¦æç¤º"), MB_YESNO, theApp.m_cParam.nAutoCloseBox);
+		CMyMessageBox dlg(_T("ÇëÈ·ÈÏÅç×ìÏÂ·½°²È«£¨ÎŞÏà»ú£©£¬ÊÇ·ñ¼ÌĞøÖ´ĞĞ¶¯×÷£¿"), _T("ÖØÒªÌáÊ¾"), MB_YESNO, theApp.m_cParam.nAutoCloseBox);
 		if (dlg.DoModal() == IDNO)
 			return;
 	}else if (!theApp.IsCamSafe())
 	{
-		sz.Format(_T("å–·å˜´åœ¨ç›¸æœºä¸Šæ–¹åŒºåŸŸ...è¯·ç§»å¼€åå†è¯•"));
+		sz.Format(_T("Åç×ìÔÚÏà»úÉÏ·½ÇøÓò...ÇëÒÆ¿ªºóÔÙÊÔ"));
 		theApp.AddedProcessMsg(LOG_WARN, sz);
 		return;
 	}
 	int j = m_cPositionChs.GetCurSel();
 	if (j < 0)
 	{
-		sz.Format(_T("é€šé“å·æœªé€‰å®š..."));
+		sz.Format(_T("Í¨µÀºÅÎ´Ñ¡¶¨..."));
 		theApp.AddedProcessMsg(LOG_WARN, sz);
 		return;
 	}
 	if (theApp.m_nSemiBallRun^ CMainApp::STANDBY)
 	{
-		sz.Format(_T("ä»»åŠ¡è¿›è¡Œä¸­...è¯·ç¨åå†è¯•"));
+		sz.Format(_T("ÈÎÎñ½øĞĞÖĞ...ÇëÉÔºóÔÙÊÔ"));
 		theApp.AddedProcessMsg(LOG_WARN, sz);
 		return;
 	}
@@ -451,24 +451,24 @@ void CMainDlg::OnBnClickedButtonLaser()
 
 void CMainDlg::OnBnClickedButtonClean()
 {
-	// TODO: åœ¨æ­¤æ·»åŠ æ§ä»¶é€šçŸ¥å¤„ç†ç¨‹åºä»£ç 
+	// TODO: ÔÚ´ËÌí¼Ó¿Ø¼şÍ¨Öª´¦Àí³ÌĞò´úÂë
 	if (!(theApp.m_nIsHomeEnd & 0x01))
 	{
-		CMyMessageBox dlg(_T("è¯·ç¡®è®¤å–·å˜´ä¸‹æ–¹å®‰å…¨ï¼ˆæ— ç›¸æœºï¼‰ï¼Œæ˜¯å¦ç»§ç»­æ‰§è¡ŒåŠ¨ä½œï¼Ÿ"), _T("é‡è¦æç¤º"), MB_YESNO, theApp.m_cParam.nAutoCloseBox);
+		CMyMessageBox dlg(_T("ÇëÈ·ÈÏÅç×ìÏÂ·½°²È«£¨ÎŞÏà»ú£©£¬ÊÇ·ñ¼ÌĞøÖ´ĞĞ¶¯×÷£¿"), _T("ÖØÒªÌáÊ¾"), MB_YESNO, theApp.m_cParam.nAutoCloseBox);
 		if (dlg.DoModal() == IDNO)
 			return;
 	}
 	CString sz;
 	if (theApp.m_nSemiBallRun ^ CMainApp::STANDBY)
 	{
-		sz.Format(_T("ä»»åŠ¡è¿›è¡Œä¸­...è¯·ç¨åå†è¯•"));
+		sz.Format(_T("ÈÎÎñ½øĞĞÖĞ...ÇëÉÔºóÔÙÊÔ"));
 
 		theApp.AddedProcessMsg(LOG_WARN, sz);
 		return;
 	}
 	if (!theApp.IsCamSafe())
 	{
-		sz.Format(_T("å–·å˜´åœ¨ç›¸æœºä¸Šæ–¹åŒºåŸŸ...è¯·ç§»å¼€åå†è¯•"));
+		sz.Format(_T("Åç×ìÔÚÏà»úÉÏ·½ÇøÓò...ÇëÒÆ¿ªºóÔÙÊÔ"));
 		theApp.AddedProcessMsg(LOG_WARN, sz);
 		return;
 	}
@@ -481,22 +481,22 @@ void CMainDlg::OnBnClickedButtonClean()
 
 void CMainDlg::OnBnClickedButtonTest()
 {
-	// TODO: åœ¨æ­¤æ·»åŠ æ§ä»¶é€šçŸ¥å¤„ç†ç¨‹åºä»£ç 
+	// TODO: ÔÚ´ËÌí¼Ó¿Ø¼şÍ¨Öª´¦Àí³ÌĞò´úÂë
 	CString sz;
 	if (!(theApp.m_nIsHomeEnd & 0x01))
 	{
-		CMyMessageBox dlg(_T("è¯·ç¡®è®¤å–·å˜´ä¸‹æ–¹å®‰å…¨ï¼ˆæ— ç›¸æœºï¼‰ï¼Œæ˜¯å¦ç»§ç»­æ‰§è¡ŒåŠ¨ä½œï¼Ÿ"), _T("é‡è¦æç¤º"), MB_YESNO, theApp.m_cParam.nAutoCloseBox);
+		CMyMessageBox dlg(_T("ÇëÈ·ÈÏÅç×ìÏÂ·½°²È«£¨ÎŞÏà»ú£©£¬ÊÇ·ñ¼ÌĞøÖ´ĞĞ¶¯×÷£¿"), _T("ÖØÒªÌáÊ¾"), MB_YESNO, theApp.m_cParam.nAutoCloseBox);
 		if (dlg.DoModal() == IDNO)
 			return;
 	}else if (!theApp.IsCamSafe())
 	{
-		sz.Format(_T("å–·å˜´åœ¨ç›¸æœºä¸Šæ–¹åŒºåŸŸ...è¯·ç§»å¼€åå†è¯•"));
+		sz.Format(_T("Åç×ìÔÚÏà»úÉÏ·½ÇøÓò...ÇëÒÆ¿ªºóÔÙÊÔ"));
 		theApp.AddedProcessMsg(LOG_WARN, sz);
 		return;
 	}
 	if (theApp.m_nSemiBallRun ^ CMainApp::STANDBY)
 	{
-		sz.Format(_T("ä»»åŠ¡è¿›è¡Œä¸­...è¯·ç¨åå†è¯•"));
+		sz.Format(_T("ÈÎÎñ½øĞĞÖĞ...ÇëÉÔºóÔÙÊÔ"));
 
 		theApp.AddedProcessMsg(LOG_WARN, sz);
 		return;
@@ -514,7 +514,7 @@ void CMainDlg::OnBnClickedButtonTest()
 	int j = m_cPositionChs.GetCurSel();
 	if (j < 0)
 	{
-		sz.Format(_T("é€šé“å·æœªé€‰å®š..."));
+		sz.Format(_T("Í¨µÀºÅÎ´Ñ¡¶¨..."));
 		theApp.AddedProcessMsg(LOG_WARN, sz);
 		return;
 	}
@@ -532,7 +532,7 @@ void CMainDlg::OnBnClickedButtonTest()
 
 void CMainDlg::OnBnClickedButtonApply()
 {
-	// TODO: åœ¨æ­¤æ·»åŠ æ§ä»¶é€šçŸ¥å¤„ç†ç¨‹åºä»£ç 
+	// TODO: ÔÚ´ËÌí¼Ó¿Ø¼şÍ¨Öª´¦Àí³ÌĞò´úÂë
 	CString sz;
 	UINT nValue(0);
 	double dValue(0);
@@ -540,7 +540,7 @@ void CMainDlg::OnBnClickedButtonApply()
 	int j = m_cPositionChs.GetCurSel();
 	if (j < 0)
 	{
-		sz.Format(_T("é€šé“å·æœªé€‰å®š..."));
+		sz.Format(_T("Í¨µÀºÅÎ´Ñ¡¶¨..."));
 		theApp.AddedProcessMsg(LOG_WARN, sz);
 		return;
 	}
@@ -632,7 +632,7 @@ void CMainDlg::OnBnClickedButtonApply()
 
 void CMainDlg::OnBnClickedButtonApply2()
 {
-	// TODO: åœ¨æ­¤æ·»åŠ æ§ä»¶é€šçŸ¥å¤„ç†ç¨‹åºä»£ç 
+	// TODO: ÔÚ´ËÌí¼Ó¿Ø¼şÍ¨Öª´¦Àí³ÌĞò´úÂë
 	CString sz;
 	UINT nValue(0);
 	double dValue(0);
@@ -697,18 +697,18 @@ void CMainDlg::OnBnClickedButtonApply2()
 
 void CMainDlg::OnBnClickedCheck00()
 {
-	// TODO: åœ¨æ­¤æ·»åŠ æ§ä»¶é€šçŸ¥å¤„ç†ç¨‹åºä»£ç 
+	// TODO: ÔÚ´ËÌí¼Ó¿Ø¼şÍ¨Öª´¦Àí³ÌĞò´úÂë
 	UpdateData();
 }
 
 void CMainDlg::OnBnClickedButtonTun()
 {
-	// TODO: åœ¨æ­¤æ·»åŠ æ§ä»¶é€šçŸ¥å¤„ç†ç¨‹åºä»£ç 
+	// TODO: ÔÚ´ËÌí¼Ó¿Ø¼şÍ¨Öª´¦Àí³ÌĞò´úÂë
 	CString sz;
 	int j = m_cPositionChs.GetCurSel();
 	if (j < 0)
 	{
-		sz.Format(_T("é€šé“å·æœªé€‰å®š..."));
+		sz.Format(_T("Í¨µÀºÅÎ´Ñ¡¶¨..."));
 		theApp.AddedProcessMsg(LOG_WARN, sz);
 		return;
 	}
@@ -717,27 +717,27 @@ void CMainDlg::OnBnClickedButtonTun()
 
 void CMainDlg::OnBnClickedButtonRedlight()
 {
-	// TODO: åœ¨æ­¤æ·»åŠ æ§ä»¶é€šçŸ¥å¤„ç†ç¨‹åºä»£ç 
+	// TODO: ÔÚ´ËÌí¼Ó¿Ø¼şÍ¨Öª´¦Àí³ÌĞò´úÂë
 	CString str;
 	GetDlgItemText(IDC_BUTTON_REDLIGHT, str);
-	if (str == _T("å¼€çº¢å…‰"))
+	if (str == _T("¿ªºì¹â"))
 	{
 		theApp.m_GgMotion.SetOutput(theApp.m_cParam.Ou_LaserRed + 1, 1);
-		SetDlgItemText(IDC_BUTTON_REDLIGHT, _T("å…³çº¢å…‰"));
+		SetDlgItemText(IDC_BUTTON_REDLIGHT, _T("¹Øºì¹â"));
 	}
 	else
 	{
-		SetDlgItemText(IDC_BUTTON_REDLIGHT, _T("å¼€çº¢å…‰"));
+		SetDlgItemText(IDC_BUTTON_REDLIGHT, _T("¿ªºì¹â"));
 		theApp.m_GgMotion.SetOutput(theApp.m_cParam.Ou_LaserRed + 1, 0);
 	}
 }
 
 void CMainDlg::OnBnClickedButtonBallreset()
 {
-	// TODO: åœ¨æ­¤æ·»åŠ æ§ä»¶é€šçŸ¥å¤„ç†ç¨‹åºä»£ç 
+	// TODO: ÔÚ´ËÌí¼Ó¿Ø¼şÍ¨Öª´¦Àí³ÌĞò´úÂë
 	if (theApp.m_cParam.nMaxDurability)
 	{
 		theApp.m_cParam.m_BaseCfg.nDurability = theApp.m_cParam.nMaxDurability;
-		theApp.WriteProfileInt(_T("settings"), _T("å–·å˜´è€ä¹…åº¦"), theApp.m_cParam.nMaxDurability); //å†™å…¥æ•°å­—
+		theApp.WriteProfileInt(_T("settings"), _T("Åç×ìÄÍ¾Ã¶È"), theApp.m_cParam.nMaxDurability); //Ğ´ÈëÊı×Ö
 	}
 }

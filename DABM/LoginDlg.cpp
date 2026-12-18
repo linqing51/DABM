@@ -1,4 +1,4 @@
-ï»¿// LoginDlg.cpp : å®ç°æ–‡ä»¶
+// LoginDlg.cpp : ÊµÏÖÎÄ¼ş
 //
 
 #include "stdafx.h"
@@ -6,7 +6,7 @@
 #include "Mainfrm.h"
 #include "LoginDlg.h"
 
-// CLoginDlg å¯¹è¯æ¡†
+// CLoginDlg ¶Ô»°¿ò
 
 IMPLEMENT_DYNAMIC(CLoginDlg, CDialogEx)
 
@@ -41,7 +41,7 @@ BYTE CLoginDlg::CheckPassword(BOOL bOld)
 	BYTE nSuccess = (rand() % (0xff - 0x03)) + 0x03;
 	int i = ((CComboBox*)GetDlgItem(IDC_COMBO_USERTYPE))->GetCurSel();
 	CString str;
-	CString Str_Wrong = _T("å¯†ç é”™è¯¯!");
+	CString Str_Wrong = _T("ÃÜÂë´íÎó!");
 	if (bOld)
 		GetDlgItem(IDC_EDIT_OLDPASSWORD)->GetWindowText(str);
 	else
@@ -72,31 +72,31 @@ BYTE CLoginDlg::CheckPassword(BOOL bOld)
 }
 
 
-// CLoginDlg æ¶ˆæ¯å¤„ç†ç¨‹åº
+// CLoginDlg ÏûÏ¢´¦Àí³ÌĞò
 
 
 BOOL CLoginDlg::OnInitDialog()
 {
 	CDialogEx::OnInitDialog();
 
-	// TODO:  åœ¨æ­¤æ·»åŠ é¢å¤–çš„åˆå§‹åŒ–
+	// TODO:  ÔÚ´ËÌí¼Ó¶îÍâµÄ³õÊ¼»¯
 	((CComboBox*)GetDlgItem(IDC_COMBO_USERTYPE))->SetCurSel(theApp.GetUserType());
 
 	return TRUE;  // return TRUE unless you set the focus to a control
-	// å¼‚å¸¸:  OCX å±æ€§é¡µåº”è¿”å› FALSE
+	// Òì³£:  OCX ÊôĞÔÒ³Ó¦·µ»Ø FALSE
 }
 
 
 void CLoginDlg::OnBnClickedOk()
 {
-	// TODO:  åœ¨æ­¤æ·»åŠ æ§ä»¶é€šçŸ¥å¤„ç†ç¨‹åºä»£ç 
+	// TODO:  ÔÚ´ËÌí¼Ó¿Ø¼şÍ¨Öª´¦Àí³ÌĞò´úÂë
 
 }
 
 
 void CLoginDlg::OnBnClickedButtonLogin()
 {
-	// TODO:  åœ¨æ­¤æ·»åŠ æ§ä»¶é€šçŸ¥å¤„ç†ç¨‹åºä»£ç 
+	// TODO:  ÔÚ´ËÌí¼Ó¿Ø¼şÍ¨Öª´¦Àí³ÌĞò´úÂë
 	BYTE nSuccess = CheckPassword();
 	if (nSuccess <3)
 	{
@@ -108,9 +108,9 @@ void CLoginDlg::OnBnClickedButtonLogin()
 
 void CLoginDlg::OnBnClickedButtonModify()
 {
-	// TODO:  åœ¨æ­¤æ·»åŠ æ§ä»¶é€šçŸ¥å¤„ç†ç¨‹åºä»£ç 
+	// TODO:  ÔÚ´ËÌí¼Ó¿Ø¼şÍ¨Öª´¦Àí³ÌĞò´úÂë
 	CString str;
-	CString Str_Wrong = _T("é”™è¯¯çš„å¯†ç ! ");
+	CString Str_Wrong = _T("´íÎóµÄÃÜÂë! ");
 	GetDlgItem(IDC_EDIT_PASSWORD)->GetWindowText(str);
 	UINT m = STR_INT(str);
 	nType = CheckPassword(TRUE);
@@ -121,7 +121,7 @@ void CLoginDlg::OnBnClickedButtonModify()
 		theApp.m_cParam.m_PrjCfg.Magic[nType - 1] = m;
 		break;
 	case 0:
-		AfxMessageBox(_T("ä¸æ”¯æŒå½“å‰ç”¨æˆ·ç±»å‹ï¼"));
+		AfxMessageBox(_T("²»Ö§³Öµ±Ç°ÓÃ»§ÀàĞÍ£¡"));
 		break;
 	}
 }
@@ -129,7 +129,7 @@ void CLoginDlg::OnBnClickedButtonModify()
 
 void CLoginDlg::OnClose()
 {
-	// TODO:  åœ¨æ­¤æ·»åŠ æ¶ˆæ¯å¤„ç†ç¨‹åºä»£ç å’Œ/æˆ–è°ƒç”¨é»˜è®¤å€¼
+	// TODO:  ÔÚ´ËÌí¼ÓÏûÏ¢´¦Àí³ÌĞò´úÂëºÍ/»òµ÷ÓÃÄ¬ÈÏÖµ
 
 	CDialogEx::OnClose();
 }
@@ -139,18 +139,18 @@ void CLoginDlg::OnDestroy()
 {
 	CDialogEx::OnDestroy();
 
-	// TODO:  åœ¨æ­¤å¤„æ·»åŠ æ¶ˆæ¯å¤„ç†ç¨‹åºä»£ç 
+	// TODO:  ÔÚ´Ë´¦Ìí¼ÓÏûÏ¢´¦Àí³ÌĞò´úÂë
 }
 
 
 void CLoginDlg::OnCancel()
 {
-	// TODO:  åœ¨æ­¤æ·»åŠ ä¸“ç”¨ä»£ç å’Œ/æˆ–è°ƒç”¨åŸºç±»
+	// TODO:  ÔÚ´ËÌí¼Ó×¨ÓÃ´úÂëºÍ/»òµ÷ÓÃ»ùÀà
 
 	CDialogEx::OnCancel();
 }
 
 void CLoginDlg::OnCbnSelchangeComboUsertype()
 {
-	// TODO: åœ¨æ­¤æ·»åŠ æ§ä»¶é€šçŸ¥å¤„ç†ç¨‹åºä»£ç 
+	// TODO: ÔÚ´ËÌí¼Ó¿Ø¼şÍ¨Öª´¦Àí³ÌĞò´úÂë
 }

@@ -1,9 +1,9 @@
-ï»¿#pragma once
+#pragma once
 #include "Label.h"
 #include "TreeCtrlEX.h"
 #include "gridctrl_src/GridCtrl.h"
 
-// CMainCtrlDlg å¯¹è¯æ¡†
+// CMainCtrlDlg ¶Ô»°¿ò
 
 class CMainCtrlDlg : public CFormView
 {
@@ -20,10 +20,10 @@ class CMainCtrlDlg : public CFormView
 	std::mutex m_mutex;
 
 public:
-	CMainCtrlDlg(CWnd* pParent = NULL);   // æ ‡å‡†æ„é€ å‡½æ•°
+	CMainCtrlDlg(CWnd* pParent = NULL);   // ±ê×¼¹¹Ôìº¯Êı
 	virtual ~CMainCtrlDlg();
 	
-// å¯¹è¯æ¡†æ•°æ®
+// ¶Ô»°¿òÊı¾İ
 	enum { IDD = IDD_DIALOG_NEWMAIN, IDC_STATIC_STATE_P1 = 1300 };
 	enum { NORMAL = 0, VISION_FAIL = 1, VISION_OK = 2, VISION_FAIL_LIMIT = 3, WELDING_OK = 4, WELDING_FAIL = 5 };//
 	enum { FLASH_DISABLE = 0, FLASH_ENABLE = 1};
@@ -42,14 +42,14 @@ public:
 	HTREEITEM		m_selTreeItem;
 	CLabel						m_lStatus;
 	BOOL m_nCurWP;
-	BOOL m_nViewStyle=0;//1å…¨éƒ¨3ï¼šè§†è§‰ï¼›5ï¼šåŠ å·¥ï¼›
+	BOOL m_nViewStyle=0;//1È«²¿3£ºÊÓ¾õ£»5£º¼Ó¹¤£»
 	int            m_nCurrentTask;
 	int            m_nCurrentAct;
 	int            m_nCurrentActType;
 	short            m_nCurrentFlip = 0;
 	short            m_nCurrentClamp = 0;
 protected:
-	virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV æ”¯æŒ
+	virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV Ö§³Ö
 	void UpdateTreeData();
 	void UpdateTreeData(short nIndex,BYTE Modifycode=0);
 	int GetCurrentTask(HTREEITEM hItem);

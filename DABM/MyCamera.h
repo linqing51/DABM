@@ -1,5 +1,5 @@
-ï»¿/************************************************************************/
-/* ä»¥C++æ¥å£ä¸ºåŸºç¡€ï¼Œå¯¹å¸¸ç”¨å‡½æ•°è¿›è¡ŒäºŒæ¬¡å°è£…ï¼Œæ–¹ä¾¿ç”¨æˆ·ä½¿ç”¨                */
+/************************************************************************/
+/* ÒÔC++½Ó¿ÚÎª»ù´¡£¬¶Ô³£ÓÃº¯Êı½øĞĞ¶ş´Î·â×°£¬·½±ãÓÃ»§Ê¹ÓÃ                */
 /************************************************************************/
 
 #ifndef _MY_CAMERA_H_
@@ -11,11 +11,11 @@
 
 #pragma comment(lib, "MvCameraControl.lib")
 
-/// \~chinese å›¾åƒç»“æ„ä½“ï¼Œè¾“å‡ºå›¾åƒæŒ‡é’ˆåœ°å€åŠå›¾åƒä¿¡æ¯    \~english Image Struct, output the pointer of Image and the information of the specific image
+/// \~chinese Í¼Ïñ½á¹¹Ìå£¬Êä³öÍ¼ÏñÖ¸ÕëµØÖ·¼°Í¼ÏñĞÅÏ¢    \~english Image Struct, output the pointer of Image and the information of the specific image
 typedef struct _MY_FRAME_OUT_
 {
-	BYTE**      pBufAddr;           ///< [OUT] \~chinese å›¾åƒæŒ‡é’ˆçš„åœ°å€             \~english  pointer of image
-	MV_FRAME_OUT_INFO_EX    stFrameInfo;    ///< [OUT] \~chinese å›¾åƒä¿¡æ¯                 \~english information of the specific image
+	BYTE**      pBufAddr;           ///< [OUT] \~chinese Í¼ÏñÖ¸ÕëµÄµØÖ·             \~english  pointer of image
+	MV_FRAME_OUT_INFO_EX    stFrameInfo;    ///< [OUT] \~chinese Í¼ÏñĞÅÏ¢                 \~english information of the specific image
 }MY_FRAME_OUT;
 
 class CMyCamera
@@ -36,8 +36,8 @@ class CMyCamera
 	USHORT					m_nBufferCount;
 	float					m_fDisplayFpsLimit;
 
-	int						m_nDeviceID;//ç¡¬ä»¶åºå·
-	int						m_nCameraID;//è¿æ¥åºå·
+	int						m_nDeviceID;//Ó²¼şĞòºÅ
+	int						m_nCameraID;//Á¬½ÓĞòºÅ
 	UINT			m_nInterval=50;
 
 	UINT					m_nAcqMode;//
@@ -59,7 +59,7 @@ public:
 	static int				EnumDevices(CameraList& stDevList);
 	static CString			GetErrorCodeText(int error);
 	static void __stdcall	ReconnectDevice(UINT nMsgType, void* pUser);
-	// ch:åˆ¤æ–­è®¾å¤‡æ˜¯å¦å¯è¾¾ | en:Is the device accessible
+	// ch:ÅĞ¶ÏÉè±¸ÊÇ·ñ¿É´ï | en:Is the device accessible
 	static bool IsDeviceAccessible(MV_CC_DEVICE_INFO* pstDevInfo, UINT nAccessMode);
 	static UINT ImageThread(LPVOID lpParam);
 
@@ -70,9 +70,9 @@ public:
 	HBITMAP CreateBitmap(int nWidth, int nHeight, int nBitCount, BYTE *pBit = NULL);
 	BOOL	ConvertImage(int nWidth, int nHeight, int nBitCount, BYTE * pData, CImage& dst);
 	int		SaveImage(MV_SAVE_IMG_TO_FILE_PARAM &pstParam);
-	//æ˜¾ç¤ºå¹¶è®°å½•å¼‚å¸¸ä¿¡æ¯
+	//ÏÔÊ¾²¢¼ÇÂ¼Òì³£ĞÅÏ¢
 	void		DisplayCameraError(int error, CString info = _T(""));
-	// ch:æ‰“å¼€è®¾å¤‡ | en:Open Device
+	// ch:´ò¿ªÉè±¸ | en:Open Device
 	int     Camera_ReConnect();
 
 	virtual void	SetLogStatus(BYTE bsts){ m_bWriteLog = bsts; };
@@ -101,20 +101,20 @@ public:
 	virtual bool		Camera_GetImage(MY_FRAME_OUT&stImageInfo, USHORT novertime = 50);
 	virtual bool	IsOpen(){ return m_bOpenDevice ? true : false; };
 	virtual bool	IsStartGrabbing(){ return m_bStartGrabbing ? true : false; };
-	// ch:å…³é—­è®¾å¤‡ | en:Close Device
+	// ch:¹Ø±ÕÉè±¸ | en:Close Device
 	virtual int     Camera_Close();
 	virtual int		Camera_SetAcqStrategy(USHORT);
 	virtual int		GetAcqSMode() { return m_nAcqMode; };
 	virtual BOOL	Camera_Live(BOOL bLive = TRUE, USHORT bMode = ACQ_DEFAULT);
-	// ch:æ¢æµ‹ç½‘ç»œæœ€ä½³åŒ…å¤§å°(åªå¯¹GigEç›¸æœºæœ‰æ•ˆ) | en:Detection network optimal package size(It only works for the GigE camera)
+	// ch:Ì½²âÍøÂç×î¼Ñ°ü´óĞ¡(Ö»¶ÔGigEÏà»úÓĞĞ§) | en:Detection network optimal package size(It only works for the GigE camera)
 	virtual int     Camera_GetOptimalPacketSize();
-	// ch:å¼€å¯æŠ“å›¾ | en:Start Grabbing
+	// ch:¿ªÆô×¥Í¼ | en:Start Grabbing
 	virtual int     Camera_StartGrabbing();
-    // ch:åœæ­¢æŠ“å›¾ | en:Stop Grabbing
+    // ch:Í£Ö¹×¥Í¼ | en:Stop Grabbing
 	virtual int     Camera_StopGrabbing();
-    // ch:ä¸»åŠ¨è·å–ä¸€å¸§å›¾åƒæ•°æ® | en:Get one frame initiatively
+    // ch:Ö÷¶¯»ñÈ¡Ò»Ö¡Í¼ÏñÊı¾İ | en:Get one frame initiatively
 	virtual int     Camera_GetOneFrameTimeout(unsigned char* pData, UINT nDataSize, MV_FRAME_OUT_INFO_EX* pFrameInfo, int nMsec);
-    // ch:è®¾ç½®æ˜¾ç¤ºçª—å£å¥æŸ„ | en:Set Display Window Handle
+    // ch:ÉèÖÃÏÔÊ¾´°¿Ú¾ä±ú | en:Set Display Window Handle
 
 	virtual void    Camera_SetDirectDisplayWnd(void* hWnd);
 	virtual void*    GetDirectDisplayWnd(){ return m_hwndDisplay; };
@@ -123,19 +123,19 @@ public:
 	virtual int Camera_SetAutoExposure(BYTE nMode);
 	virtual int Camera_GetAutoExposure();
 	virtual int Camera_SetExposureTime(UINT nexp);
-	virtual int Camera_GetExposureTime(UINT& nexp);               // ch:è®¾ç½®æ›å…‰æ—¶é—´ | en:Set Exposure Time
+	virtual int Camera_GetExposureTime(UINT& nexp);               // ch:ÉèÖÃÆØ¹âÊ±¼ä | en:Set Exposure Time
 	virtual int Camera_SetGain(UINT nexp);
-	virtual int Camera_GetGain(UINT& nexp);               // ch:è®¾ç½®Gain
-	virtual BOOL Camera_SetTriggerMode(BOOL bOn);                // ch:è®¾ç½®è§¦å‘æ¨¡å¼ | en:Set Trigger Mode
+	virtual int Camera_GetGain(UINT& nexp);               // ch:ÉèÖÃGain
+	virtual BOOL Camera_SetTriggerMode(BOOL bOn);                // ch:ÉèÖÃ´¥·¢Ä£Ê½ | en:Set Trigger Mode
 	virtual int Camera_GetExposureMode();
 	virtual int Camera_GetTriggerMode();
-	virtual BOOL Camera_SetTriggerLevel(BOOL bFallingEdge);                // ch:è®¾ç½®è§¦å‘ææ€§ 
+	virtual BOOL Camera_SetTriggerLevel(BOOL bFallingEdge);                // ch:ÉèÖÃ´¥·¢¼«ĞÔ 
 	virtual int Camera_GetTriggerLevel();
-	virtual BOOL Camera_SetTriggerSource(int src);                // ch:è®¾ç½®è§¦å‘æº | en:Set Trigger Mode
+	virtual BOOL Camera_SetTriggerSource(int src);                // ch:ÉèÖÃ´¥·¢Ô´ | en:Set Trigger Mode
 	virtual int Camera_GetTriggerSource();
 	virtual int Camera_SetTriggerSoftware();
 	virtual int Camera_SetMirror(BYTE nexp, BYTE nMask = 3);
-	virtual int Camera_GetMirror(BYTE& nexp, BYTE nMask = 3);               // ch:è®¾ç½®æ›å…‰æ—¶é—´ | en:Set Exposure Time
+	virtual int Camera_GetMirror(BYTE& nexp, BYTE nMask = 3);               // ch:ÉèÖÃÆØ¹âÊ±¼ä | en:Set Exposure Time
 	virtual BOOL		Camera_SetFrameRate(FLOAT fRate);
 	virtual float		Camera_GetFrameRate();
 	virtual BOOL		Camera_StartRecord(BOOL bLive = TRUE);
@@ -144,84 +144,84 @@ public:
 	virtual BOOL		Camera_SetRecordPath(CString strpath);
 	virtual BOOL		Camera_SetRecordRate(float fFrameRate);
 	virtual int		Camera_SetHeartBeatTime(USHORT heartBeatTime);
-	// ch:æ³¨å†Œå›¾åƒæ•°æ®å›è°ƒ | en:Register Image Data CallBack
+	// ch:×¢²áÍ¼ÏñÊı¾İ»Øµ÷ | en:Register Image Data CallBack
 	void     Camera_RegisterImageCallBack(void(__stdcall* cbOutput)(unsigned char * pData, MV_FRAME_OUT_INFO_EX* pFrameInfo, void* pUser));
-	// ch:æ³¨å†Œæ¶ˆæ¯å¼‚å¸¸å›è°ƒ | en:Register Message Exception CallBack
+	// ch:×¢²áÏûÏ¢Òì³£»Øµ÷ | en:Register Message Exception CallBack
 	void     Camera_RegisterExceptionCallBack(void(__stdcall* cbException)(UINT nMsgType, void* pUser));
-	// ch:è®¾ç½®å›¾åƒæ•°æ®å›è°ƒ 
+	// ch:ÉèÖÃÍ¼ÏñÊı¾İ»Øµ÷ 
 	int     SetImageCallBack(void(__stdcall* cbOutput)(unsigned char * pData, MV_FRAME_OUT_INFO_EX* pFrameInfo, void* pUser),
 		void* pUser);
-	// ch:è®¾ç½®æ¶ˆæ¯å¼‚å¸¸å›è°ƒ
+	// ch:ÉèÖÃÏûÏ¢Òì³£»Øµ÷
 	int     SetExceptionCallBack(void(__stdcall* cbException)(UINT nMsgType, void* pUser), void* pUser);
-	// ch:è®¾ç½®æ¶ˆæ¯äº‹ä»¶å›è°ƒ
+	// ch:ÉèÖÃÏûÏ¢ÊÂ¼ş»Øµ÷
 	int     SetEventCallBack(CString strEventName, void(__stdcall *cbEvent)(MV_EVENT_OUT_INFO *pEventInfo, void *pUser), void* pUser);
 
 	int SetImgFormat(MvGvspPixelType nType);
 	int GetImgFormat(MvGvspPixelType& nType);
 	int ConvertPixelType(MV_CC_PIXEL_CONVERT_PARAM* stConvertParam);
-	// ch:çª—å£æ˜¾ç¤ºå›¾ç‰‡
+	// ch:´°¿ÚÏÔÊ¾Í¼Æ¬
 	BOOL     DisplayImage(MV_DISPLAY_FRAME_INFO* pDisplayInfo);
-	// è·å–ç»Ÿè®¡å‚æ•°
+	// »ñÈ¡Í³¼Æ²ÎÊı
 	int     GetAllMatchInfo( OUT UINT *nLostFrame, OUT UINT *nFrameCount);
-	// ch:è®¾ç½®SDKå†…éƒ¨å›¾åƒç¼“å­˜èŠ‚ç‚¹ä¸ªæ•° | en:Set the number of the internal image cache nodes in SDK
+	// ch:ÉèÖÃSDKÄÚ²¿Í¼Ïñ»º´æ½Úµã¸öÊı | en:Set the number of the internal image cache nodes in SDK
 	int		SetImageNodeNum(UINT nNum);
-	// ch:ä¸»åŠ¨è·å–ä¸€å¸§å›¾åƒæ•°æ® | en:Get one frame initiatively
+	// ch:Ö÷¶¯»ñÈ¡Ò»Ö¡Í¼ÏñÊı¾İ | en:Get one frame initiatively
 	int		Camera_GetImageBuffer(MV_FRAME_OUT* pFrame, int nMsec);
-	// ch:é‡Šæ”¾å›¾åƒç¼“å­˜ | en:Free image buffer
+	// ch:ÊÍ·ÅÍ¼Ïñ»º´æ | en:Free image buffer
 	int		Camera_FreeImageBuffer(MV_FRAME_OUT* pFrame);
-	// ch:æ¸…é™¤å…¨éƒ¨å›¾åƒç¼“å­˜ | en:Clear image buffer
+	// ch:Çå³ıÈ«²¿Í¼Ïñ»º´æ | en:Clear image buffer
 	int		Camera_ClearImageBuffer();
 	int     Camera_ReadMemory(void *pBuffer, int64_t nAddress, int64_t nLength);
 	int     Camera_WriteMemory(void *pBuffer, int64_t nAddress, int64_t nLength);
 
 protected:
-	// ch:æ‰“å¼€è®¾å¤‡ | en:Open Device
+	// ch:´ò¿ªÉè±¸ | en:Open Device
 	int	OpenDevice(MV_CC_DEVICE_INFO* pstDeviceInfo);
-	// ch:é”€æ¯è®¾å¤‡ | en:Destroy device
+	// ch:Ïú»ÙÉè±¸ | en:Destroy device
 	void DestroyHandle();
 	void	ReleaseDevice();
-	// ch:ç”Ÿäº§å›¾ç‰‡æ–‡ä»¶å†…å­˜æ•°æ® 
+	// ch:Éú²úÍ¼Æ¬ÎÄ¼şÄÚ´æÊı¾İ 
 	int CreateImageFileData(MV_SAVE_IMAGE_PARAM_EX* pstParam);
-	// ch:è·å–Intå‹å‚æ•°ï¼Œå¦‚ Widthå’ŒHeightï¼Œè¯¦ç»†å†…å®¹å‚è€ƒSDKå®‰è£…ç›®å½•ä¸‹çš„ MvCameraNode.xlsx æ–‡ä»¶
+	// ch:»ñÈ¡IntĞÍ²ÎÊı£¬Èç WidthºÍHeight£¬ÏêÏ¸ÄÚÈİ²Î¿¼SDK°²×°Ä¿Â¼ÏÂµÄ MvCameraNode.xlsx ÎÄ¼ş
 	// en:Get Int type parameters, such as Width and Height, for details please refer to MvCameraNode.xlsx file under SDK installation directory
 	int     GetIntValue(IN const char* strKey, OUT UINT *pnValue);
 	int     SetIntValue(IN const char* strKey, IN UINT nValue);
 
-	// ch:è·å–Floatå‹å‚æ•°ï¼Œå¦‚ ExposureTimeå’ŒGainï¼Œè¯¦ç»†å†…å®¹å‚è€ƒSDKå®‰è£…ç›®å½•ä¸‹çš„ MvCameraNode.xlsx æ–‡ä»¶
+	// ch:»ñÈ¡FloatĞÍ²ÎÊı£¬Èç ExposureTimeºÍGain£¬ÏêÏ¸ÄÚÈİ²Î¿¼SDK°²×°Ä¿Â¼ÏÂµÄ MvCameraNode.xlsx ÎÄ¼ş
 	// en:Get Float type parameters, such as ExposureTime and Gain, for details please refer to MvCameraNode.xlsx file under SDK installation directory
 	int     GetFloatValue(IN const char* strKey, OUT float *pfValue);
 	int     SetFloatValue(IN const char* strKey, IN float fValue);
 
-	// ch:è·å–Enumå‹å‚æ•°ï¼Œå¦‚ PixelFormatï¼Œè¯¦ç»†å†…å®¹å‚è€ƒSDKå®‰è£…ç›®å½•ä¸‹çš„ MvCameraNode.xlsx æ–‡ä»¶
+	// ch:»ñÈ¡EnumĞÍ²ÎÊı£¬Èç PixelFormat£¬ÏêÏ¸ÄÚÈİ²Î¿¼SDK°²×°Ä¿Â¼ÏÂµÄ MvCameraNode.xlsx ÎÄ¼ş
 	// en:Get Enum type parameters, such as PixelFormat, for details please refer to MvCameraNode.xlsx file under SDK installation directory
 	int     GetEnumValue(IN const char* strKey, OUT MVCC_ENUMVALUE *stValue);
 	int     SetEnumValue(IN const char* strKey, IN UINT nValue);
 	int     SetEnumValue(IN const char* strKey, IN const char * strValue);
 
-	// ch:è·å–Boolå‹å‚æ•°ï¼Œå¦‚ ReverseXï¼Œè¯¦ç»†å†…å®¹å‚è€ƒSDKå®‰è£…ç›®å½•ä¸‹çš„ MvCameraNode.xlsx æ–‡ä»¶
+	// ch:»ñÈ¡BoolĞÍ²ÎÊı£¬Èç ReverseX£¬ÏêÏ¸ÄÚÈİ²Î¿¼SDK°²×°Ä¿Â¼ÏÂµÄ MvCameraNode.xlsx ÎÄ¼ş
 	// en:Get Bool type parameters, such as ReverseX, for details please refer to MvCameraNode.xlsx file under SDK installation directory
 	int     GetBoolValue(IN const char* strKey, OUT bool *pbValue);
 	int     SetBoolValue(IN const char* strKey, IN bool bValue);
 
-	// ch:è·å–Stringå‹å‚æ•°ï¼Œå¦‚ DeviceUserIDï¼Œè¯¦ç»†å†…å®¹å‚è€ƒSDKå®‰è£…ç›®å½•ä¸‹çš„ MvCameraNode.xlsx æ–‡ä»¶UserSetSave
+	// ch:»ñÈ¡StringĞÍ²ÎÊı£¬Èç DeviceUserID£¬ÏêÏ¸ÄÚÈİ²Î¿¼SDK°²×°Ä¿Â¼ÏÂµÄ MvCameraNode.xlsx ÎÄ¼şUserSetSave
 	// en:Get String type parameters, such as DeviceUserID, for details please refer to MvCameraNode.xlsx file under SDK installation directory
 	int     GetStringValue(IN const char* strKey, IN OUT char* strValue, IN UINT nSize);
 	int     SetStringValue(IN const char* strKey, IN const char * strValue);
 
-	// ch:æ‰§è¡Œä¸€æ¬¡Commandå‹å‘½ä»¤ï¼Œå¦‚ UserSetSaveï¼Œè¯¦ç»†å†…å®¹å‚è€ƒSDKå®‰è£…ç›®å½•ä¸‹çš„ MvCameraNode.xlsx æ–‡ä»¶
+	// ch:Ö´ĞĞÒ»´ÎCommandĞÍÃüÁî£¬Èç UserSetSave£¬ÏêÏ¸ÄÚÈİ²Î¿¼SDK°²×°Ä¿Â¼ÏÂµÄ MvCameraNode.xlsx ÎÄ¼ş
 	// en:Execute Command once, such as UserSetSave, for details please refer to MvCameraNode.xlsx file under SDK installation directory
 	int     CommandExecute(IN const char* strKey);
 
 
 private:
-	BOOL  m_bOpenDevice;                        // ch:æ˜¯å¦æ‰“å¼€è®¾å¤‡ | en:Whether to open device
-	BOOL  m_bStartGrabbing;                     // ch:æ˜¯å¦å¼€å§‹æŠ“å›¾ | en:Whether to start grabbing
+	BOOL  m_bOpenDevice;                        // ch:ÊÇ·ñ´ò¿ªÉè±¸ | en:Whether to open device
+	BOOL  m_bStartGrabbing;                     // ch:ÊÇ·ñ¿ªÊ¼×¥Í¼ | en:Whether to start grabbing
 
-	unsigned char*  m_pBufForDriver;            // ç”¨äºä»é©±åŠ¨è·å–å›¾åƒçš„ç¼“å­˜
+	unsigned char*  m_pBufForDriver;            // ÓÃÓÚ´ÓÇı¶¯»ñÈ¡Í¼ÏñµÄ»º´æ
 	UINT    m_nBufSizeForDriver;
 /**/
 public:
-    unsigned char*  m_pBufForSaveImage;         // ç”¨äºä¿å­˜å›¾åƒçš„ç¼“å­˜
+    unsigned char*  m_pBufForSaveImage;         // ÓÃÓÚ±£´æÍ¼ÏñµÄ»º´æ
     UINT    m_nBufSizeForSaveImage;
 	HANDLE					m_hGetImageEvent;
 	float					m_fDisplayFps;

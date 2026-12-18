@@ -1,4 +1,4 @@
-ï»¿#include "stdafx.h"
+#include "stdafx.h"
 #include "RotatedRect.h"
 
 
@@ -56,7 +56,7 @@ template<class T>
 template<class T2>
 CRotatedRectT<T> & CRotatedRectT<T>::CreateFromRectangle(CRectangleT<T2>* rorc)
 {
-	// TODO: åœ¨æ­¤å¤„æ’å…¥ return è¯­å¥
+	// TODO: ÔÚ´Ë´¦²åÈë return Óï¾ä
 	rc_angle = 0;
 	rc_center.x = (rorc->a.x + rorc->b.x+ rorc->c.x + rorc->d.x) *0.25;
 	rc_center.y = (rorc->a.y + rorc->b.y + rorc->c.y + rorc->d.y) *0.25;

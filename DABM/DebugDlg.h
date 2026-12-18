@@ -1,25 +1,25 @@
-ï»¿#pragma once
+#pragma once
 #include "afxwin.h"
 #include "afxcmn.h"
 #include "afxcolorbutton.h"
 
 
-// CDebugDlg å¯¹è¯æ¡†
+// CDebugDlg ¶Ô»°¿ò
 
 class CDebugDlg : public CFormView
 {
 	DECLARE_DYNCREATE(CDebugDlg)
 
 public:
-	CDebugDlg();   // æ ‡å‡†æ„é€ å‡½æ•°
+	CDebugDlg();   // ±ê×¼¹¹Ôìº¯Êı
 	virtual ~CDebugDlg();
 
-// å¯¹è¯æ¡†æ•°æ®
+// ¶Ô»°¿òÊı¾İ
 	enum { IDD = IDD_DIALOG_DEBUG };
 	BOOL m_nRow;
 
 protected:
-	virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV æ”¯æŒ
+	virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV Ö§³Ö
 
 	DECLARE_MESSAGE_MAP()
 public:

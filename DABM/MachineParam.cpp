@@ -1,4 +1,4 @@
-ï»¿// CMachineParam.cpp: implementation of the CProjectParam class.
+// CMachineParam.cpp: implementation of the CProjectParam class.
 //
 //////////////////////////////////////////////////////////////////////
 
@@ -24,7 +24,7 @@ static BOOL FlushFilePath(const CString& filePath)
 	return ok;
 }
 
-// ç¡®ä¿ç›®å½•å­˜åœ¨ï¼Œå¦‚æœä¸å­˜åœ¨åˆ™åˆ›å»º / Ensure directory exists, create if missing
+// È·±£Ä¿Â¼´æÔÚ£¬Èç¹û²»´æÔÚÔò´´½¨ / Ensure directory exists, create if missing
 static BOOL EnsureDirectoryExists(const CString& dirPath)
 {
 	if (dirPath.IsEmpty()) return FALSE;
@@ -34,7 +34,7 @@ static BOOL EnsureDirectoryExists(const CString& dirPath)
 	return (gle == ERROR_ALREADY_EXISTS);
 }
 
-// åŒæ­¥æ–‡ä»¶å¤åˆ¶ï¼ˆå¤åˆ¶åå°½åŠ›åˆ·æ–°ï¼‰ / Synchronous file copy with flush attempt
+// Í¬²½ÎÄ¼ş¸´ÖÆ£¨¸´ÖÆºó¾¡Á¦Ë¢ĞÂ£© / Synchronous file copy with flush attempt
 static BOOL CopyFileSync(const CString& srcPath, const CString& dstPath)
 {
 	if (!::CopyFileW(srcPath, dstPath, FALSE))
@@ -43,7 +43,7 @@ static BOOL CopyFileSync(const CString& srcPath, const CString& dstPath)
 	return TRUE;
 }
 
-// é€’å½’å¤åˆ¶ç›®å½•å†…å®¹ / Recursively copy directory contents
+// µİ¹é¸´ÖÆÄ¿Â¼ÄÚÈİ / Recursively copy directory contents
 static BOOL CopyDirectoryRecursive(const CString& srcDir, const CString& dstDir)
 {
 	if (srcDir.IsEmpty() || dstDir.IsEmpty()) return FALSE;
@@ -57,7 +57,7 @@ static BOOL CopyDirectoryRecursive(const CString& srcDir, const CString& dstDir)
 	WIN32_FIND_DATAW ffd{};
 	HANDLE hFind = ::FindFirstFileW(src + L"*.*", &ffd);
 	if (hFind == INVALID_HANDLE_VALUE)
-		return FALSE; // æºç›®å½•ä¸å¯æšä¸¾ / Source directory not enumerable
+		return FALSE; // Ô´Ä¿Â¼²»¿ÉÃ¶¾Ù / Source directory not enumerable
 
 	BOOL result = TRUE;
 	do {
@@ -82,7 +82,7 @@ static BOOL CopyDirectoryRecursive(const CString& srcDir, const CString& dstDir)
 	return result;
 }
 
-// åŒæ­¥é€’å½’åˆ é™¤ç›®å½• / Synchronous recursive directory deletion
+// Í¬²½µİ¹éÉ¾³ıÄ¿Â¼ / Synchronous recursive directory deletion
 static BOOL DeleteDirectoryRecursive(const CString& dirPath)
 {
 	if (dirPath.IsEmpty()) return FALSE;
@@ -94,7 +94,7 @@ static BOOL DeleteDirectoryRecursive(const CString& dirPath)
 	HANDLE hFind = ::FindFirstFileW(dir + L"*.*", &ffd);
 	if (hFind == INVALID_HANDLE_VALUE)
 	{
-		// ä¸å­˜åœ¨åˆ™è§†ä¸ºæˆåŠŸï¼›ä¸å¯è®¿é—®åˆ™å¤±è´¥/ If not exist, treat as success; if inaccessible, fail
+		// ²»´æÔÚÔòÊÓÎª³É¹¦£»²»¿É·ÃÎÊÔòÊ§°Ü/ If not exist, treat as success; if inaccessible, fail
 		DWORD attr = ::GetFileAttributesW(dirPath);
 		if (attr == INVALID_FILE_ATTRIBUTES && ::GetLastError() == ERROR_FILE_NOT_FOUND)
 			return TRUE;
@@ -123,26 +123,26 @@ static BOOL DeleteDirectoryRecursive(const CString& dirPath)
 
 	return result;
 }
-// åŸå­XMLä¿å­˜è¾…åŠ©å‡½æ•°ï¼šå…ˆå†™ä¸´æ—¶æ–‡ä»¶ï¼ŒéªŒè¯ååŸå­æ›¿æ¢ / Atomic XML save helper: write temp file, validate then atomic replace
+// Ô­×ÓXML±£´æ¸¨Öúº¯Êı£ºÏÈĞ´ÁÙÊ±ÎÄ¼ş£¬ÑéÖ¤ºóÔ­×ÓÌæ»» / Atomic XML save helper: write temp file, validate then atomic replace
 BOOL CMachineParam::SaveDocumentAtomic(const pugi::xml_document& doc, const CString& finalPath,
 	const TCHAR* indent = _T("\t"),
 	unsigned int flags = pugi::format_indent | pugi::format_no_empty_element_tags)
 {
-	// ç”Ÿæˆä¸´æ—¶å’Œå¤‡ä»½æ–‡ä»¶è·¯å¾„ / Generate temp and backup paths
+	// Éú³ÉÁÙÊ±ºÍ±¸·İÎÄ¼şÂ·¾¶ / Generate temp and backup paths
 	CString tempPath = finalPath + _T(".tmp");
 	CString backupPath = m_szCurrentFolder + _T("xml.bk");
 
-	// 1) ä¿å­˜åˆ°ä¸´æ—¶æ–‡ä»¶ / Save to temporary file first
+	// 1) ±£´æµ½ÁÙÊ±ÎÄ¼ş / Save to temporary file first
 	if (!doc.save_file(tempPath, indent, flags))
 	{
-		::DeleteFileW(tempPath); // æ¸…ç†å¤±è´¥æ–‡ä»¶ / Clean up on failure
+		::DeleteFileW(tempPath); // ÇåÀíÊ§°ÜÎÄ¼ş / Clean up on failure
 		return FALSE;
 	}
 
-	// 2) åˆ·æ–°ä¸´æ—¶æ–‡ä»¶åˆ°ç£ç›˜ / Flush temporary file to disk
+	// 2) Ë¢ĞÂÁÙÊ±ÎÄ¼şµ½´ÅÅÌ / Flush temporary file to disk
 	FlushFilePath(tempPath);
 
-	// 3) é€šè¿‡é‡æ–°è§£æéªŒè¯æ–‡ä»¶æœ‰æ•ˆæ€§ / Validate by reloading the file
+	// 3) Í¨¹ıÖØĞÂ½âÎöÑéÖ¤ÎÄ¼şÓĞĞ§ĞÔ / Validate by reloading the file
 	pugi::xml_document testDoc;
 	pugi::xml_parse_result testResult = testDoc.load_file(tempPath, pugi::parse_default | pugi::parse_declaration | pugi::parse_comments, pugi::encoding_auto);
 	if (testResult.status != pugi::status_ok)
@@ -151,7 +151,7 @@ BOOL CMachineParam::SaveDocumentAtomic(const pugi::xml_document& doc, const CStr
 		return FALSE;
 	}
 
-	// 4) å¤‡ä»½åŸæ–‡ä»¶ï¼ˆè‹¥å­˜åœ¨ï¼‰/ Backup original file if exists
+	// 4) ±¸·İÔ­ÎÄ¼ş£¨Èô´æÔÚ£©/ Backup original file if exists
 	if (::GetFileAttributesW(finalPath) != INVALID_FILE_ATTRIBUTES)
 	{
 		::DeleteFileW(backupPath);
@@ -162,10 +162,10 @@ BOOL CMachineParam::SaveDocumentAtomic(const pugi::xml_document& doc, const CStr
 		}
 	}
 
-	// 5) åŸå­æ›¿æ¢ï¼šå°†ä¸´æ—¶æ–‡ä»¶é‡å‘½åä¸ºæœ€ç»ˆæ–‡ä»¶ / Atomic replace via rename
+	// 5) Ô­×ÓÌæ»»£º½«ÁÙÊ±ÎÄ¼şÖØÃüÃûÎª×îÖÕÎÄ¼ş / Atomic replace via rename
 	if (!::MoveFileW(tempPath, finalPath))
 	{
-		// æ¢å¤å¤‡ä»½å¹¶æ¸…ç† / Restore backup if rename fails
+		// »Ö¸´±¸·İ²¢ÇåÀí / Restore backup if rename fails
 		if (::GetFileAttributesW(backupPath) != INVALID_FILE_ATTRIBUTES)
 		{
 			::MoveFileW(backupPath, finalPath);
@@ -174,7 +174,7 @@ BOOL CMachineParam::SaveDocumentAtomic(const pugi::xml_document& doc, const CStr
 		return FALSE;
 	}
 
-	// 6) åˆ·æ–°æœ€ç»ˆæ–‡ä»¶å¹¶åˆ é™¤å¤‡ä»½ / Flush final file and remove backup
+	// 6) Ë¢ĞÂ×îÖÕÎÄ¼ş²¢É¾³ı±¸·İ / Flush final file and remove backup
 	FlushFilePath(finalPath);
 
 	return TRUE;
@@ -226,7 +226,7 @@ CMachineParam::CMachineParam()
 	nlQuantity[1] = 0;
 	nVersion = 0;
 	nDefaultFontSize = 0;
-	DefaultProjectName = _T("é»˜è®¤æ–¹æ¡ˆ");
+	DefaultProjectName = _T("Ä¬ÈÏ·½°¸");
 	nPrjNum = 0;
 	nModifyRecord = 1;
 	nCleanTime = 50;
@@ -236,8 +236,8 @@ CMachineParam::CMachineParam()
 	nCrdWaitDone = 5;
 	nVisionFailedDropOutMode = 0;
 	GetCurrentPath();
-	DefaultProjectFolder = m_szCurrentFolder + _T("é»˜è®¤æ–¹æ¡ˆ\\");
-	CreatePrjFolders(_T("é»˜è®¤æ–¹æ¡ˆ"));
+	DefaultProjectFolder = m_szCurrentFolder + _T("Ä¬ÈÏ·½°¸\\");
+	CreatePrjFolders(_T("Ä¬ÈÏ·½°¸"));
 	m_szCurrentSol=DefaultProjectFolder + DefaultProjectName + _T(".sol");
 // 	m_cListPrjName.RemoveAll();
 	FindPrjFolders();
@@ -257,46 +257,46 @@ CMachineParam::CMachineParam()
 	fLaserMaxPower = 300.f;
 	fLaserMaxVolt = 10.f;
 	fLaserMaxCurrent = 10.f;
-	mapInputName.InsertAt(0, _T("æœªå®šä¹‰"), 16);
-	mapOutputName.InsertAt(0, _T("æœªå®šä¹‰"), 16);
+	mapInputName.InsertAt(0, _T("Î´¶¨Òå"), 16);
+	mapOutputName.InsertAt(0, _T("Î´¶¨Òå"), 16);
 
-	mapInputName.SetAt(0, _T("å®‰å…¨è¿é”"));
-	mapInputName.SetAt(1, _T("å®‰å…¨å…‰å¹•"));
-	mapInputName.SetAt(2, _T("æ°®æ°”é˜€"));
-	mapInputName.SetAt(3, _T("çº¢è‰²æŒ‰é”®"));
-	mapInputName.SetAt(4, _T("ç»¿è‰²æŒ‰é”®1"));
-	mapInputName.SetAt(5, _T("æ¿€å…‰å™¨æ•…éšœ"));
-	mapInputName.SetAt(6, _T("æ¿€å…‰å™¨å°±ç»ª"));
-	mapInputName.SetAt(7, _T("ç»¿è‰²æŒ‰é”®2"));
-	mapInputName.SetAt(8, _T("æœªå®šä¹‰"));
-	mapInputName.SetAt(9, _T("æœªå®šä¹‰"));
-	mapInputName.SetAt(10, _T("æœªå®šä¹‰"));
-	mapInputName.SetAt(11, _T("æœªå®šä¹‰"));
-	mapInputName.SetAt(12, _T("æœªå®šä¹‰"));
-	mapInputName.SetAt(13, _T("æœªå®šä¹‰"));
-	mapInputName.SetAt(14, _T("æœªå®šä¹‰"));
-	mapInputName.SetAt(15, _T("æœªå®šä¹‰"));
+	mapInputName.SetAt(0, _T("°²È«Á¬Ëø"));
+	mapInputName.SetAt(1, _T("°²È«¹âÄ»"));
+	mapInputName.SetAt(2, _T("µªÆø·§"));
+	mapInputName.SetAt(3, _T("ºìÉ«°´¼ü"));
+	mapInputName.SetAt(4, _T("ÂÌÉ«°´¼ü1"));
+	mapInputName.SetAt(5, _T("¼¤¹âÆ÷¹ÊÕÏ"));
+	mapInputName.SetAt(6, _T("¼¤¹âÆ÷¾ÍĞ÷"));
+	mapInputName.SetAt(7, _T("ÂÌÉ«°´¼ü2"));
+	mapInputName.SetAt(8, _T("Î´¶¨Òå"));
+	mapInputName.SetAt(9, _T("Î´¶¨Òå"));
+	mapInputName.SetAt(10, _T("Î´¶¨Òå"));
+	mapInputName.SetAt(11, _T("Î´¶¨Òå"));
+	mapInputName.SetAt(12, _T("Î´¶¨Òå"));
+	mapInputName.SetAt(13, _T("Î´¶¨Òå"));
+	mapInputName.SetAt(14, _T("Î´¶¨Òå"));
+	mapInputName.SetAt(15, _T("Î´¶¨Òå"));
 	
-	mapOutputName.SetAt(0, _T("Z1è½´åˆ¹è½¦"));
-	mapOutputName.SetAt(1, _T("Z2è½´åˆ¹è½¦"));
-	mapOutputName.SetAt(2, _T("æ°®æ°”ç”µç£é˜€"));
-	mapOutputName.SetAt(3, _T("ç¯å¡”çº¢è‰²"));
+	mapOutputName.SetAt(0, _T("Z1ÖáÉ²³µ"));
+	mapOutputName.SetAt(1, _T("Z2ÖáÉ²³µ"));
+	mapOutputName.SetAt(2, _T("µªÆøµç´Å·§"));
+	mapOutputName.SetAt(3, _T("µÆËşºìÉ«"));
 	vEnableUseIO[3] = mapOutputName[3];
-	mapOutputName.SetAt(4, _T("ç¯å¡”é»„è‰²"));
+	mapOutputName.SetAt(4, _T("µÆËş»ÆÉ«"));
 	vEnableUseIO[4] = mapOutputName[4];
-	mapOutputName.SetAt(5, _T("ç¯å¡”ç»¿è‰²"));
+	mapOutputName.SetAt(5, _T("µÆËşÂÌÉ«"));
 	vEnableUseIO[5] = mapOutputName[5];
-	mapOutputName.SetAt(6, _T("ç¯å¡”èœ‚é¸£"));
+	mapOutputName.SetAt(6, _T("µÆËş·äÃù"));
 	vEnableUseIO[6] = mapOutputName[6];
-	mapOutputName.SetAt(7, _T("æ¿€å…‰å™¨çº¢å…‰"));
-	mapOutputName.SetAt(8, _T("æ¿€å…‰å™¨æ€¥åœ"));
-	mapOutputName.SetAt(9, _T("æ¿€å…‰å™¨ä½¿èƒ½"));
-	mapOutputName.SetAt(10, _T("æ¿€å…‰å™¨å‡ºå…‰"));
-	mapOutputName.SetAt(11, _T("æ¿€å…‰å™¨å¤ä½"));
-	mapOutputName.SetAt(12, _T("æœªå®šä¹‰"));
-	mapOutputName.SetAt(13, _T("æœªå®šä¹‰"));
-	mapOutputName.SetAt(14, _T("æœªå®šä¹‰"));
-	mapOutputName.SetAt(15, _T("æœªå®šä¹‰"));
+	mapOutputName.SetAt(7, _T("¼¤¹âÆ÷ºì¹â"));
+	mapOutputName.SetAt(8, _T("¼¤¹âÆ÷¼±Í£"));
+	mapOutputName.SetAt(9, _T("¼¤¹âÆ÷Ê¹ÄÜ"));
+	mapOutputName.SetAt(10, _T("¼¤¹âÆ÷³ö¹â"));
+	mapOutputName.SetAt(11, _T("¼¤¹âÆ÷¸´Î»"));
+	mapOutputName.SetAt(12, _T("Î´¶¨Òå"));
+	mapOutputName.SetAt(13, _T("Î´¶¨Òå"));
+	mapOutputName.SetAt(14, _T("Î´¶¨Òå"));
+	mapOutputName.SetAt(15, _T("Î´¶¨Òå"));
 	vEnableUseIO[15] = mapOutputName[15];
 }
 
@@ -336,7 +336,7 @@ void CMachineParam::InitializePrjParam()
 	Cfg.nType = 2;
 	Cfg.nPenWidth = 0;
 	Cfg.color = DarkRed;
-	_tcsncpy_s(Cfg.name, _countof(Cfg.name), _T("å–·å˜´ä»°è§†å›¾"), _TRUNCATE);
+	_tcsncpy_s(Cfg.name, _countof(Cfg.name), _T("Åç×ìÑöÊÓÍ¼"), _TRUNCATE);
 	Cfg.obj.rect = { 320,240,450,350 };
 	Cfg.SetFlag(CFlags::FlagUpdate);
 	vMark.insert(pair<UINT, Obj_Cfg>(0, Cfg));
@@ -346,7 +346,7 @@ void CMachineParam::InitializePrjParam()
 	Cfg.obj.rotatedRect.rc_size.cx = 200;
 	Cfg.obj.rotatedRect.rc_size.cy = 100;
 	Cfg.SetFlag(CFlags::FlagNoLabel);
-	_tcsncpy_s(Cfg.name, _countof(Cfg.name), _T("å›¾åƒä¸­å¿ƒ"), _TRUNCATE);
+	_tcsncpy_s(Cfg.name, _countof(Cfg.name), _T("Í¼ÏñÖĞĞÄ"), _TRUNCATE);
 	vMark.insert(pair<UINT, Obj_Cfg>(0x0100, Cfg));
 	cfg_RunColor[0] = DarkGray;
 	cfg_RunColor[1] = AliceBlue;
@@ -445,12 +445,12 @@ BOOL CMachineParam::CreateLocalDataStoragePath(CString strDir)
 BOOL CMachineParam::LoadParameter(BOOL bLoadSave)
 {
 	BOOL bSuccess(FALSE);
-	CString	pFileName = m_szCurrentFolder + _T("é…ç½®æ–‡ä»¶.xml");//
+	CString	pFileName = m_szCurrentFolder + _T("ÅäÖÃÎÄ¼ş.xml");//
 	CString str;
 	LoadCfgData(bLoadSave);
 	LoadCleanData(bLoadSave);
 
-	//è¯»å–åŸºæœ¬é…ç½®å‚æ•°
+	//¶ÁÈ¡»ù±¾ÅäÖÃ²ÎÊı
 	bSuccess = LoadXmlParameter(pFileName, bLoadSave);
 	return bSuccess;
 }
@@ -460,7 +460,7 @@ BOOL CMachineParam::CreatePrjFolders(LPCTSTR lpPrjName)
 	CString FolderPathName;
 	FolderPathName.Format(_T("%s%s\\"), m_szCurrentFolder, lpPrjName);
 // 	CreateLocalDataStoragePath(FolderPathName + _T("NG"));
-// 	CreateLocalDataStoragePath(FolderPathName + _T("è®°å½•"));
+// 	CreateLocalDataStoragePath(FolderPathName + _T("¼ÇÂ¼"));
 	if (CreateLocalDataStoragePath(FolderPathName + _T("Images/")))
 		CreateLocalDataStoragePath(FolderPathName + _T("Templates/"));
 	else
@@ -479,7 +479,7 @@ void CMachineParam::FindPrjFolders()
 	while (bFound)
 	{
 		bFound = tempFind.FindNextFile();
-		//åˆ°ä¸‹ä¸€ä¸ªæ–‡ä»¶
+		//µ½ÏÂÒ»¸öÎÄ¼ş
 		if (tempFind.IsDots()) continue;
 		if (tempFind.IsSystem()) continue;
 		if (tempFind.IsDirectory())
@@ -520,26 +520,26 @@ BOOL CMachineParam::PrjFilesOP(CString lpPrjName, CString lpNewPrjName, BYTE nMo
 	
 	switch (nMode)
 	{
-	case 0://æ‰§è¡Œæ–‡ä»¶å¤¹å¤åˆ¶æ“ä½œ;
-		opName = _T("æ‰§è¡Œæ–‡ä»¶å¤¹å¤åˆ¶æ“ä½œ");
+	case 0://Ö´ĞĞÎÄ¼ş¼Ğ¸´ÖÆ²Ù×÷;
+		opName = _T("Ö´ĞĞÎÄ¼ş¼Ğ¸´ÖÆ²Ù×÷");
 		ok = CopyDirectoryRecursive(lpPrjName, lpNewPrjName);
 		break;
-	case 4://æ‰§è¡Œæ–‡ä»¶å¤åˆ¶æ“ä½œ;
-		opName = _T("æ‰§è¡Œæ–‡ä»¶å¤åˆ¶æ“ä½œ");
+	case 4://Ö´ĞĞÎÄ¼ş¸´ÖÆ²Ù×÷;
+		opName = _T("Ö´ĞĞÎÄ¼ş¸´ÖÆ²Ù×÷");
 		ok = CopyFileSync(lpPrjName, lpNewPrjName);
 		break;
-	case 1://é‡å‘½å
-		opName = _T("æ‰§è¡Œæ–‡ä»¶é‡å‘½åæ“ä½œ");
+	case 1://ÖØÃüÃû
+		opName = _T("Ö´ĞĞÎÄ¼şÖØÃüÃû²Ù×÷");
 		ok = ::MoveFileExW(lpPrjName, lpNewPrjName, MOVEFILE_REPLACE_EXISTING | MOVEFILE_COPY_ALLOWED | MOVEFILE_WRITE_THROUGH);
 
 		break;
-	case 2://æ­¤æ ‡å¿—ä½¿åˆ é™¤æ–‡ä»¶å¤‡ä»½åˆ°Windowså›æ”¶ç«™ 
+	case 2://´Ë±êÖ¾Ê¹É¾³ıÎÄ¼ş±¸·İµ½Windows»ØÊÕÕ¾ 
 	{
-		opName = _T("æ‰§è¡Œæ–‡ä»¶/ç›®å½•åˆ é™¤æ“ä½œ");
+		opName = _T("Ö´ĞĞÎÄ¼ş/Ä¿Â¼É¾³ı²Ù×÷");
 		DWORD attr = ::GetFileAttributesW(lpPrjName);
 		if (attr != INVALID_FILE_ATTRIBUTES && (attr & FILE_ATTRIBUTE_DIRECTORY))
 		{
-			// é€’å½’åˆ é™¤ç›®å½• / Recursive directory deletion
+			// µİ¹éÉ¾³ıÄ¿Â¼ / Recursive directory deletion
 			ok = DeleteDirectoryRecursive(lpPrjName);
 		}
 		else
@@ -547,12 +547,12 @@ BOOL CMachineParam::PrjFilesOP(CString lpPrjName, CString lpNewPrjName, BYTE nMo
 			::SetFileAttributesW(lpPrjName, FILE_ATTRIBUTE_NORMAL);
 			ok = ::DeleteFileW(lpPrjName);
 			if (!ok && ::GetLastError() == ERROR_FILE_NOT_FOUND)
-				ok = TRUE; // ç›®æ ‡ä¸å­˜åœ¨è§†ä¸ºæˆåŠŸ/ Treat missing as success
+				ok = TRUE; // Ä¿±ê²»´æÔÚÊÓÎª³É¹¦/ Treat missing as success
 		}
 		break;
 	}
 	case 3:
-		opName = _T("æ‰§è¡Œæ–‡ä»¶ç§»åŠ¨æ“ä½œ");
+		opName = _T("Ö´ĞĞÎÄ¼şÒÆ¶¯²Ù×÷");
 		ok = ::MoveFileExW(lpPrjName, lpNewPrjName, MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH);
 		break;
 	default:
@@ -562,7 +562,7 @@ BOOL CMachineParam::PrjFilesOP(CString lpPrjName, CString lpNewPrjName, BYTE nMo
 	{
 		DWORD gle = ::GetLastError();
 		CString msg;
-		msg.Format(_T("%så‡ºé”™ï¼Œé”™è¯¯ç %lu"), (LPCTSTR)opName, gle);
+		msg.Format(_T("%s³ö´í£¬´íÎóÂë%lu"), (LPCTSTR)opName, gle);
 		AfxMessageBox(msg);
 		return FALSE;
 	}
@@ -608,18 +608,18 @@ BOOL CMachineParam::PrjMng(LPCTSTR lpPrjName, LPCTSTR lpNewPrjName, BOOL nMode)
 						if (PrjFilesOP(FolderPathOld, PathNew, 1))
 							bSuccess = TRUE;
 						else
-							AfxMessageBox(_T("å¤±è´¥ï¼šé‡å‘½åsol"));
+							AfxMessageBox(_T("Ê§°Ü£ºÖØÃüÃûsol"));
 					}
 					else
-						AfxMessageBox(_T("å¤±è´¥ï¼šæ²¡æœ‰è§†è§‰æ–¹æ¡ˆæ–‡ä»¶.sol"));
+						AfxMessageBox(_T("Ê§°Ü£ºÃ»ÓĞÊÓ¾õ·½°¸ÎÄ¼ş.sol"));
 				}
 				else
-					AfxMessageBox(_T("å¤±è´¥ï¼šé‡å‘½åprj"));
+					AfxMessageBox(_T("Ê§°Ü£ºÖØÃüÃûprj"));
 			}
 			else
-				AfxMessageBox(_T("å¤±è´¥ï¼šé‡å‘½åmdata"));
+				AfxMessageBox(_T("Ê§°Ü£ºÖØÃüÃûmdata"));
 		}else
-			AfxMessageBox(_T("å¤±è´¥ï¼šå¤åˆ¶åˆ°æ–°æ–‡ä»¶å¤¹")+ FolderPathNew);
+			AfxMessageBox(_T("Ê§°Ü£º¸´ÖÆµ½ĞÂÎÄ¼ş¼Ğ")+ FolderPathNew);
 
 		if (bSuccess)
 		{
@@ -718,7 +718,7 @@ BOOL CMachineParam::LoadPrjData(LPCTSTR lpszFileName, BOOL bIn_Out /*= TRUE*/)
 		}
 		for (i = 0; i < 2; i++)
 		{
-			//ä»»åŠ¡ç‚¹
+			//ÈÎÎñµã
 			vTaskPoint[i].nCount = 0;
 			file.Read(&vTaskPoint[i].nCount, sizeof(num));
 			vTaskPoint[i].vTaskList.resize(vTaskPoint[i].nCount);
@@ -727,7 +727,7 @@ BOOL CMachineParam::LoadPrjData(LPCTSTR lpszFileName, BOOL bIn_Out /*= TRUE*/)
 				file.Read(&v, sizeof(_TaskNode));
 				if (v.nRunSts)
 					v.nRunSts = 1;
-				//åŠ¨ä½œ
+				//¶¯×÷
 				file.Read(&v.cAction.nCount, sizeof(j));
 				file.Read(&v.cAction.nOverTime, sizeof(j));
 				v.cAction.vAction.resize(v.cAction.nCount);
@@ -748,7 +748,7 @@ BOOL CMachineParam::LoadPrjData(LPCTSTR lpszFileName, BOOL bIn_Out /*= TRUE*/)
 				}
 				if (m_PrjCfg.nVersion > 1)
 				{
-					//å‰ç½®åŠ¨ä½œ
+					//Ç°ÖÃ¶¯×÷
 					file.Read(&v.cPreAction.nCount, sizeof(j));
 					file.Read(&v.cPreAction.nOverTime, sizeof(j));
 					v.cPreAction.vAction.resize(v.cPreAction.nCount);
@@ -772,7 +772,7 @@ BOOL CMachineParam::LoadPrjData(LPCTSTR lpszFileName, BOOL bIn_Out /*= TRUE*/)
 			}
 		}
 		num = 0;
-		//å·¥è‰ºåŒ…
+		//¹¤ÒÕ°ü
 		file.Read(&num, sizeof(num));
 		ProcessPackage pp;
 		for (i = 0; i < num; i++)
@@ -802,7 +802,7 @@ BOOL CMachineParam::LoadPrjData(LPCTSTR lpszFileName, BOOL bIn_Out /*= TRUE*/)
 			UserPP[j] = pp;
 		}
 		num = 0;
-		//é™„åŠ æ¸…æ´—å·¥è‰º
+		//¸½¼ÓÇåÏ´¹¤ÒÕ
 		file.Read(&num, sizeof(num));
 		if (num)
 		{
@@ -830,7 +830,7 @@ BOOL CMachineParam::LoadPrjData(LPCTSTR lpszFileName, BOOL bIn_Out /*= TRUE*/)
 		if (num)
 			file.Write(vSprayChanel.data(), num * sizeof(SprayBallDataPackage));
 
-		//å›¾å±‚
+		//Í¼²ã
 		num = vMark.size();
 		file.Write(&num, sizeof(num));
 		for (auto& c : vMark)
@@ -841,7 +841,7 @@ BOOL CMachineParam::LoadPrjData(LPCTSTR lpszFileName, BOOL bIn_Out /*= TRUE*/)
 			file.Write(c.second.vContour.data(),j* sizeof(POINT));
 			file.Write(&c.first, sizeof(num));
 		}
-		//ä»»åŠ¡ç‚¹
+		//ÈÎÎñµã
 		for (i = 0; i < 2; i++)
 		{
 			num = vTaskPoint[i].vTaskList.size();
@@ -877,7 +877,7 @@ BOOL CMachineParam::LoadPrjData(LPCTSTR lpszFileName, BOOL bIn_Out /*= TRUE*/)
 				}
 			}
 		}
-		//å·¥è‰ºåŒ…
+		//¹¤ÒÕ°ü
 		num = UserPP.size();
 		file.Write(&num, sizeof(num));
 		for (auto& pp : UserPP)
@@ -898,7 +898,7 @@ BOOL CMachineParam::LoadPrjData(LPCTSTR lpszFileName, BOOL bIn_Out /*= TRUE*/)
 			}
 			file.Write(&pp.first, sizeof(j));
 		}
-		//é™„åŠ æ¸…æ´—å·¥è‰º
+		//¸½¼ÓÇåÏ´¹¤ÒÕ
 		num = vCleanAction.size();
 		if(num)
 			file.Write(vCleanAction.data(), num * sizeof(_CLEANACTION_NODE));
@@ -913,7 +913,7 @@ BOOL CMachineParam::LoadPrjData(LPCTSTR lpszFileName, BOOL bIn_Out /*= TRUE*/)
 		m_szCurrentSol = DefaultProjectFolder + DefaultProjectName + _T(".sol");
 	}
 	if (berrorfile)
-		AfxMessageBox(_T("æ•°æ®æœ‰è¯¯æˆ–æœªè¢«æœ‰æ•ˆè§£æï¼Œè¯·æ£€æŸ¥æ•°æ®æˆ–æ–‡ä»¶"));
+		AfxMessageBox(_T("Êı¾İÓĞÎó»òÎ´±»ÓĞĞ§½âÎö£¬Çë¼ì²éÊı¾İ»òÎÄ¼ş"));
 
 	return TRUE;
 }
@@ -954,7 +954,7 @@ BOOL CMachineParam::LoadCfgData(BOOL bIn_Out /*= TRUE*/)
 		PrjFilesOP(tempPathName, FilePathName, 3);
 	}
 	if (berrorfile)
-		AfxMessageBox(_T("DABM.datæ•°æ®æœ‰è¯¯æˆ–æœªè¢«æœ‰æ•ˆè§£æï¼Œè¯·æ£€æŸ¥æ•°æ®æˆ–æ–‡ä»¶æ˜¯å¦è¢«æŸåï¼"));
+		AfxMessageBox(_T("DABM.datÊı¾İÓĞÎó»òÎ´±»ÓĞĞ§½âÎö£¬Çë¼ì²éÊı¾İ»òÎÄ¼şÊÇ·ñ±»Ëğ»µ£¡"));
 
 	return TRUE;
 }
@@ -976,7 +976,7 @@ BOOL CMachineParam::FixedParamSave()
 BOOL CMachineParam::InitializeContext()
 {
 	BOOL bSuccess(FALSE);
-	CString	pFileName = m_szCurrentFolder + _T("é…ç½®æ–‡ä»¶.xml");//
+	CString	pFileName = m_szCurrentFolder + _T("ÅäÖÃÎÄ¼ş.xml");//
 	CString str;
 	BOOL bExisted = IsFileExisted(pFileName);
 	if (!bExisted)
@@ -988,11 +988,11 @@ BOOL CMachineParam::InitializeContext()
 	{
 		LoadCleanData(0);
 	}
-	//è¯»å–åŸºæœ¬é…ç½®å‚æ•°
+	//¶ÁÈ¡»ù±¾ÅäÖÃ²ÎÊı
 	bSuccess = LoadParameter( bExisted);
 	if (!bSuccess)
 	{
-		if (bExisted && (IDNO == ::MessageBox(0, _T("é…ç½®æ–‡ä»¶.xmlæˆ–è€…æ–¹æ¡ˆçš„prjæ–‡ä»¶è¯»å–å¼‚å¸¸ï¼Œæ˜¯å¦é‡æ–°ç”Ÿæˆé»˜è®¤ï¼Ÿ\nå¦‚æœ‰å¤‡ä»½è¯·é€‰æ‹©å¦ï¼Œå¹¶å…³é—­è½¯ä»¶å»æ‰‹åŠ¨æ¢å¤"), _T("é‡è¦æç¤º"), MB_YESNO)))
+		if (bExisted && (IDNO == ::MessageBox(0, _T("ÅäÖÃÎÄ¼ş.xml»òÕß·½°¸µÄprjÎÄ¼ş¶ÁÈ¡Òì³££¬ÊÇ·ñÖØĞÂÉú³ÉÄ¬ÈÏ£¿\nÈçÓĞ±¸·İÇëÑ¡Ôñ·ñ£¬²¢¹Ø±ÕÈí¼şÈ¥ÊÖ¶¯»Ö¸´"), _T("ÖØÒªÌáÊ¾"), MB_YESNO)))
 			return bSuccess;
 		LoadParameter(0);
 	}
@@ -1023,12 +1023,12 @@ int CMachineParam::ChangePrj(UINT nTarget)
 
 BOOL CMachineParam::AutoSaveParam()
 {
-	pugi::xml_document doc;//åˆ›å»ºä¸€ä¸ªDOCæŒ‡é’ˆ
+	pugi::xml_document doc;//´´½¨Ò»¸öDOCÖ¸Õë
 	pugi::xml_node root;
 	pugi::xml_node BaseInit;
 	pugi::xml_node Run_Status;
 	pugi::xml_node xNode;
-	CString	strFileName = m_szCurrentFolder + _T("é…ç½®æ–‡ä»¶.xml");//
+	CString	strFileName = m_szCurrentFolder + _T("ÅäÖÃÎÄ¼ş.xml");//
 	pugi::xml_parse_result result = doc.load_file(strFileName, pugi::parse_default
 		| pugi::parse_declaration
 		| pugi::parse_comments
@@ -1040,24 +1040,24 @@ BOOL CMachineParam::AutoSaveParam()
 	if (!root)
 	{
 		root = doc.append_child(_T("DABM"));
-		BaseInit = root.append_child(_T("åŸºç¡€è®¾ç½®"));
-		Run_Status = root.append_child(_T("çŠ¶æ€ä¿¡æ¯"));
+		BaseInit = root.append_child(_T("»ù´¡ÉèÖÃ"));
+		Run_Status = root.append_child(_T("×´Ì¬ĞÅÏ¢"));
 	}
 	else{
-		BaseInit = root.child(_T("åŸºç¡€è®¾ç½®"));
-		Run_Status = root.child(_T("çŠ¶æ€ä¿¡æ¯"));
+		BaseInit = root.child(_T("»ù´¡ÉèÖÃ"));
+		Run_Status = root.child(_T("×´Ì¬ĞÅÏ¢"));
 	}
 
 	if (BaseInit)
 	{
-		BaseInit.attribute(_T("ç‰ˆæœ¬")).set_value(nVersion);
-		BaseInit.child(_T("è¿è¡Œé…ç½®")).child(_T("é»˜è®¤æ–¹æ¡ˆ")).text().set(DefaultProjectName);
-		BaseInit.child(_T("è¿è¡Œé…ç½®")).child(_T("é»˜è®¤æ–¹æ¡ˆæ–‡ä»¶å¤¹")).text().set(DefaultProjectFolder);
+		BaseInit.attribute(_T("°æ±¾")).set_value(nVersion);
+		BaseInit.child(_T("ÔËĞĞÅäÖÃ")).child(_T("Ä¬ÈÏ·½°¸")).text().set(DefaultProjectName);
+		BaseInit.child(_T("ÔËĞĞÅäÖÃ")).child(_T("Ä¬ÈÏ·½°¸ÎÄ¼ş¼Ğ")).text().set(DefaultProjectFolder);
 	}
 	if (Run_Status)
 	{
-		Run_Status.child(_T("æ¥æ–™è®¡æ•°")).text().set(nlQuantity[0]);
-		Run_Status.child(_T("åŠ å·¥è®¡æ•°")).text().set(nlQuantity[1]);
+		Run_Status.child(_T("À´ÁÏ¼ÆÊı")).text().set(nlQuantity[0]);
+		Run_Status.child(_T("¼Ó¹¤¼ÆÊı")).text().set(nlQuantity[1]);
 	}
 	return doc.save_file(strFileName, _T("\t"), pugi::format_indent | pugi::format_no_empty_element_tags);
 }
@@ -1080,7 +1080,7 @@ void CMachineParam::AutoDeleteRecordFiles(CString strFolderName)
 	while (bFound)
 	{
 		bFound = tempFind.FindNextFile();
-		//åˆ°ä¸‹ä¸€ä¸ªæ–‡ä»¶
+		//µ½ÏÂÒ»¸öÎÄ¼ş
 		if (tempFind.IsDots()) continue;
 		if (tempFind.IsSystem()) continue;
 		if (tempFind.IsDirectory())
@@ -1118,12 +1118,12 @@ BOOL CMachineParam::LoadXmlParameter(CString strFileName, BOOL bLoadSave)
 	USHORT j(0);
 	CString str;
 	const CString	IOString[2][16] = {
-		_T("ç»¿è‰²æŒ‰é”®å·¦"), _T("çº¢è‰²æŒ‰é”®"),_T("æ°®æ°”é˜€"), _T("å®‰å…¨å…‰å¹•æŠ¥è­¦"), _T("é—¨1å¼€å…³"), _T("é—¨2å¼€å…³"), _T("é—¨3å¼€å…³"), _T("é—¨4å¼€å…³"), _T("å®‰å…¨è¿é”"), _T("æ¿€å…‰æŠ¥è­¦"),  _T("æ¿€å…‰å°±ç»ª"), _T("ç»¿è‰²æŒ‰é”®å³"), _T("ReserveI12"), _T("ReserveI13"), _T("ReserveI14"), _T("ReserveI15"),
+		_T("ÂÌÉ«°´¼ü×ó"), _T("ºìÉ«°´¼ü"),_T("µªÆø·§"), _T("°²È«¹âÄ»±¨¾¯"), _T("ÃÅ1¿ª¹Ø"), _T("ÃÅ2¿ª¹Ø"), _T("ÃÅ3¿ª¹Ø"), _T("ÃÅ4¿ª¹Ø"), _T("°²È«Á¬Ëø"), _T("¼¤¹â±¨¾¯"),  _T("¼¤¹â¾ÍĞ÷"), _T("ÂÌÉ«°´¼üÓÒ"), _T("ReserveI12"), _T("ReserveI13"), _T("ReserveI14"), _T("ReserveI15"),
 		//OUT
-		 _T("Z1è½´åˆ¹è½¦"),_T("è®¾å¤‡å¼€é—¨"), _T("è®¾å¤‡å…³é—¨"),_T("ç¯å¡”çº¢è‰²"), _T("ç¯å¡”é»„è‰²"), _T("ç¯å¡”ç»¿è‰²"), _T("ç¯å¡”èœ‚é¸£"),_T("æ°®æ°”é˜€"),_T("ç©ºæ°”é˜€"), _T("æ¿€å…‰ä½¿èƒ½"), _T("é—¨åˆ¹è½¦"),_T("æ¿€å…‰çº¢å…‰"), _T("æ¿€å…‰æ€¥åœ"),_T("æ¿€å…‰å‘å°„"),_T("æ¿€å…‰å¤ä½"),   _T("Z2è½´åˆ¹è½¦"),
+		 _T("Z1ÖáÉ²³µ"),_T("Éè±¸¿ªÃÅ"), _T("Éè±¸¹ØÃÅ"),_T("µÆËşºìÉ«"), _T("µÆËş»ÆÉ«"), _T("µÆËşÂÌÉ«"), _T("µÆËş·äÃù"),_T("µªÆø·§"),_T("¿ÕÆø·§"), _T("¼¤¹âÊ¹ÄÜ"), _T("ÃÅÉ²³µ"),_T("¼¤¹âºì¹â"), _T("¼¤¹â¼±Í£"),_T("¼¤¹â·¢Éä"),_T("¼¤¹â¸´Î»"),   _T("Z2ÖáÉ²³µ"),
 	};
 	if (strFileName.IsEmpty())
-		strFileName = m_szCurrentFolder + _T("é…ç½®æ–‡ä»¶.xml");//
+		strFileName = m_szCurrentFolder + _T("ÅäÖÃÎÄ¼ş.xml");//
 	//xml_parse_result result = doc.load_file(_T(strXmlFile), pugi::parse_default, pugi::encoding_utf8);
 	pugi::xml_parse_result result = doc.load_file(strFileName, pugi::parse_default | pugi::parse_declaration
 		| pugi::parse_comments
@@ -1133,19 +1133,19 @@ BOOL CMachineParam::LoadXmlParameter(CString strFileName, BOOL bLoadSave)
 	{
 		if (result.status != pugi::status_ok)
 		{
-			str.Format(_T("æ‰“å¼€%sæ–‡ä»¶å¤±è´¥ï¼š%d"), strFileName, result.status);
+			str.Format(_T("´ò¿ª%sÎÄ¼şÊ§°Ü£º%d"), strFileName, result.status);
 			AfxMessageBox(str);
 			return FALSE;
 		}
 		root=doc.child(_T("DABM"));
 		if (root)
 		{
-			BaseInit = root.child(_T("åŸºç¡€è®¾ç½®"));
-			Run_Status = root.child(_T("çŠ¶æ€ä¿¡æ¯"));
+			BaseInit = root.child(_T("»ù´¡ÉèÖÃ"));
+			Run_Status = root.child(_T("×´Ì¬ĞÅÏ¢"));
 		}
 		if (BaseInit)
 		{
-			attr = BaseInit.attribute(_T("ç‰ˆæœ¬"));
+			attr = BaseInit.attribute(_T("°æ±¾"));
 			nVersion = attr.as_uint();
 			switch (nVersion)
 			{
@@ -1154,14 +1154,14 @@ BOOL CMachineParam::LoadXmlParameter(CString strFileName, BOOL bLoadSave)
 				break;
 			}
 
-			xNode = BaseInit.child(_T("é€šè®¯é…ç½®"));
+			xNode = BaseInit.child(_T("Í¨Ñ¶ÅäÖÃ"));
 			m_UseCommDev.clear();
 			for (pugi::xml_node com_node : xNode)
 			{
 				attr = com_node.first_attribute();
 
 				str = attr.name();
-				if (str == _T("åç§°"))
+				if (str == _T("Ãû³Æ"))
 				{
 					str = attr.value();
 				}
@@ -1170,67 +1170,67 @@ BOOL CMachineParam::LoadXmlParameter(CString strFileName, BOOL bLoadSave)
 				for (attr = attr.next_attribute(); attr; attr = attr.next_attribute())
 				{
 					CString str_attr = attr.name();
-					if (str_attr == _T("è®¾å¤‡ID"))
+					if (str_attr == _T("Éè±¸ID"))
 					{
 						m_UseCommDev[str].nID = attr.as_uint();
 						continue;
 					}
-					if (str_attr == _T("ç±»å‹"))
+					if (str_attr == _T("ÀàĞÍ"))
 					{
 						m_UseCommDev[str].nType = attr.as_uint();
 						continue;
 					}
-					if (str_attr == _T("IPåœ°å€"))
+					if (str_attr == _T("IPµØÖ·"))
 					{
 						m_UseCommDev[str].strAddres = attr.as_string();
 						continue;
 					}
-					if (str_attr == _T("ç«¯å£å·"))
+					if (str_attr == _T("¶Ë¿ÚºÅ"))
 					{
 						m_UseCommDev[str].nPortnr = attr.as_uint(1);
 						continue;
 					}
-					if (str_attr == _T("èµ·å§‹å¤´"))
+					if (str_attr == _T("ÆğÊ¼Í·"))
 					{
 						m_UseCommDev[str].HeadChar = attr.as_uint(35);
 						continue;
 					}
-					if (str_attr == _T("ä¸²å£æ³¢ç‰¹ç‡"))
+					if (str_attr == _T("´®¿Ú²¨ÌØÂÊ"))
 					{
 						m_UseCommDev[str].nBaud = attr.as_uint(9600);
 						continue;
 					}
-					if (str_attr == _T("ä¸²å£å¥‡å¶æ ¡éªŒ"))
+					if (str_attr == _T("´®¿ÚÆæÅ¼Ğ£Ñé"))
 					{
 						m_UseCommDev[str].nParity = attr.as_uint(78);
 						continue;
 					}
-					if (str_attr == _T("ä¸²å£æ•°æ®ä½é•¿"))
+					if (str_attr == _T("´®¿ÚÊı¾İÎ»³¤"))
 					{
 						m_UseCommDev[str].nDatabits = attr.as_uint(8);
 						continue;
 					}
-					if (str_attr == _T("ä¸²å£åœæ­¢ä½é•¿"))
+					if (str_attr == _T("´®¿ÚÍ£Ö¹Î»³¤"))
 					{
 						m_UseCommDev[str].nStopbits = attr.as_uint(1);
 						continue;
 					}
-					if (str_attr == _T("ä¸²å£æ•°æ®æ ¡éªŒèµ·å§‹ä½"))
+					if (str_attr == _T("´®¿ÚÊı¾İĞ£ÑéÆğÊ¼Î»"))
 					{
 						m_UseCommDev[str].nCheckOut = attr.as_uint();
 						continue;
 					}
-					if (str_attr == _T("æ•°æ®æ ¡éªŒç±»å‹"))
+					if (str_attr == _T("Êı¾İĞ£ÑéÀàĞÍ"))
 					{
 						m_UseCommDev[str].nCheckOutType = attr.as_uint();
 						continue;
 					}
-					if (str_attr == _T("æ¡æ‰‹ç±»å‹"))
+					if (str_attr == _T("ÎÕÊÖÀàĞÍ"))
 					{
 						m_UseCommDev[str].nHandShakeType = attr.as_uint();
 						continue;
 					}
-					if (str_attr == _T("ç»“æŸç¬¦"))
+					if (str_attr == _T("½áÊø·û"))
 					{
 						m_UseCommDev[str].strEnd = attr.as_string();
 						continue;
@@ -1238,13 +1238,13 @@ BOOL CMachineParam::LoadXmlParameter(CString strFileName, BOOL bLoadSave)
 				}
 			}
 
-			xNode = BaseInit.child(_T("IOé…ç½®"));
+			xNode = BaseInit.child(_T("IOÅäÖÃ"));
 			mapInputName.RemoveAll();
-			mapInputName.InsertAt(0, _T("æœªå®šä¹‰"), 16);
+			mapInputName.InsertAt(0, _T("Î´¶¨Òå"), 16);
 			mapOutputName.RemoveAll();
-			mapOutputName.InsertAt(0, _T("æœªå®šä¹‰"), 16);
+			mapOutputName.InsertAt(0, _T("Î´¶¨Òå"), 16);
 
-			str = _T("è¾“å…¥");
+			str = _T("ÊäÈë");
 			In_SafetyInterLock= xNode.child(str).child(IOString[0][8]).text().as_int(16);
 			if (In_SafetyInterLock < 16)
 				mapInputName.SetAt(In_SafetyInterLock, IOString[0][8]);
@@ -1287,41 +1287,41 @@ BOOL CMachineParam::LoadXmlParameter(CString strFileName, BOOL bLoadSave)
 			In_ExtStart[1] = xNode.child(str).child(IOString[0][11]).text().as_int(3);
 			if (In_ExtStart[1] < 16)
 				mapInputName.SetAt(In_ExtStart[1], IOString[0][11]);
-			In_Cylinder[0][0] = xNode.child(str).child(_T("å·¦æ—‹è½¬æ°”ç¼¸çŠ¶æ€æ­£")).text().as_int(4);
+			In_Cylinder[0][0] = xNode.child(str).child(_T("×óĞı×ªÆø¸××´Ì¬Õı")).text().as_int(4);
 			if (In_Cylinder[0][0] < 16)
-				mapInputName.SetAt(In_Cylinder[0][0], _T("å·¦æ—‹æ­£"));
-			In_Cylinder[0][1] = xNode.child(str).child(_T("å·¦æ—‹è½¬æ°”ç¼¸çŠ¶æ€å")).text().as_int(5);
+				mapInputName.SetAt(In_Cylinder[0][0], _T("×óĞıÕı"));
+			In_Cylinder[0][1] = xNode.child(str).child(_T("×óĞı×ªÆø¸××´Ì¬·´")).text().as_int(5);
 			if (In_Cylinder[0][1] < 16)
-				mapInputName.SetAt(In_Cylinder[0][1], _T("å·¦æ—‹å"));
-			In_Cylinder[1][0] = xNode.child(str).child(_T("å³æ—‹è½¬æ°”ç¼¸çŠ¶æ€æ­£")).text().as_int(6);
+				mapInputName.SetAt(In_Cylinder[0][1], _T("×óĞı·´"));
+			In_Cylinder[1][0] = xNode.child(str).child(_T("ÓÒĞı×ªÆø¸××´Ì¬Õı")).text().as_int(6);
 			if (In_Cylinder[1][0] < 16)
-				mapInputName.SetAt(In_Cylinder[1][0], _T("å³æ—‹æ­£"));
-			In_Cylinder[1][1] = xNode.child(str).child(_T("å³æ—‹è½¬æ°”ç¼¸çŠ¶æ€å")).text().as_int(7);
+				mapInputName.SetAt(In_Cylinder[1][0], _T("ÓÒĞıÕı"));
+			In_Cylinder[1][1] = xNode.child(str).child(_T("ÓÒĞı×ªÆø¸××´Ì¬·´")).text().as_int(7);
 			if (In_Cylinder[1][1] < 16)
-				mapInputName.SetAt(In_Cylinder[1][1], _T("å³æ—‹å"));
-			In_ClampCylinder[0][0] = xNode.child(str).child(_T("å·¦æ²»å…·æ„Ÿåº”çŠ¶æ€")).text().as_int(8);
+				mapInputName.SetAt(In_Cylinder[1][1], _T("ÓÒĞı·´"));
+			In_ClampCylinder[0][0] = xNode.child(str).child(_T("×óÖÎ¾ß¸ĞÓ¦×´Ì¬")).text().as_int(8);
 			if (In_ClampCylinder[0][0] < 16)
-				mapInputName.SetAt(In_ClampCylinder[0][0], _T("å·¦æ„Ÿåº”"));
-			In_ClampCylinder[0][1] = xNode.child(str).child(_T("å·¦æ²»å…·å¤¹æŒçŠ¶æ€")).text().as_int(9);
+				mapInputName.SetAt(In_ClampCylinder[0][0], _T("×ó¸ĞÓ¦"));
+			In_ClampCylinder[0][1] = xNode.child(str).child(_T("×óÖÎ¾ß¼Ğ³Ö×´Ì¬")).text().as_int(9);
 			if (In_ClampCylinder[0][1] < 16)
-				mapInputName.SetAt(In_ClampCylinder[0][1], _T("å·¦å¤¹æŒ"));
-			In_ClampCylinder[1][0] = xNode.child(str).child(_T("å³æ²»å…·æ„Ÿåº”çŠ¶æ€")).text().as_int(10);
+				mapInputName.SetAt(In_ClampCylinder[0][1], _T("×ó¼Ğ³Ö"));
+			In_ClampCylinder[1][0] = xNode.child(str).child(_T("ÓÒÖÎ¾ß¸ĞÓ¦×´Ì¬")).text().as_int(10);
 			if (In_ClampCylinder[1][0] < 16)
-				mapInputName.SetAt(In_ClampCylinder[1][0], _T("å³æ„Ÿåº”"));
-			In_ClampCylinder[1][1] = xNode.child(str).child(_T("å³æ²»å…·å¤¹æŒçŠ¶æ€")).text().as_int(11);
+				mapInputName.SetAt(In_ClampCylinder[1][0], _T("ÓÒ¸ĞÓ¦"));
+			In_ClampCylinder[1][1] = xNode.child(str).child(_T("ÓÒÖÎ¾ß¼Ğ³Ö×´Ì¬")).text().as_int(11);
 			if (In_ClampCylinder[1][1] < 16)
-				mapInputName.SetAt(In_ClampCylinder[1][1], _T("å³å¤¹æŒ"));
-			In_Home[0] = xNode.child(str).child(_T("å·¦æ—‹è½¬å›é›¶")).text().as_int(13);
+				mapInputName.SetAt(In_ClampCylinder[1][1], _T("ÓÒ¼Ğ³Ö"));
+			In_Home[0] = xNode.child(str).child(_T("×óĞı×ª»ØÁã")).text().as_int(13);
 			if (In_Home[0] < 16)
-				mapInputName.SetAt(In_Home[0], _T("å·¦å›é›¶"));
-			In_Home[1] = xNode.child(str).child(_T("å³æ—‹è½¬å›é›¶")).text().as_int(12);
+				mapInputName.SetAt(In_Home[0], _T("×ó»ØÁã"));
+			In_Home[1] = xNode.child(str).child(_T("ÓÒĞı×ª»ØÁã")).text().as_int(12);
 			if (In_Home[1] < 16)
-				mapInputName.SetAt(In_Home[1], _T("å³å›é›¶"));
+				mapInputName.SetAt(In_Home[1], _T("ÓÒ»ØÁã"));
 
-			In_AD_N2 = xNode.child(str).child(_T("N2åé¦ˆæ¨¡æ‹Ÿå£")).text().as_int(2);
-			In_AD_N2Diff = xNode.child(str).child(_T("N2å‹å·®æ¨¡æ‹Ÿå£")).text().as_int(1);
-			In_AD_LaserReady = xNode.child(str).child(_T("æ¿€å…‰å°±ç»ªæ¨¡æ‹Ÿå£")).text().as_int(7);
-			In_AD_LaserAlarm = xNode.child(str).child(_T("æ¿€å…‰æŠ¥è­¦æ¨¡æ‹Ÿå£")).text().as_int(8);
+			In_AD_N2 = xNode.child(str).child(_T("N2·´À¡Ä£Äâ¿Ú")).text().as_int(2);
+			In_AD_N2Diff = xNode.child(str).child(_T("N2Ñ¹²îÄ£Äâ¿Ú")).text().as_int(1);
+			In_AD_LaserReady = xNode.child(str).child(_T("¼¤¹â¾ÍĞ÷Ä£Äâ¿Ú")).text().as_int(7);
+			In_AD_LaserAlarm = xNode.child(str).child(_T("¼¤¹â±¨¾¯Ä£Äâ¿Ú")).text().as_int(8);
 
 			if (In_AD_N2 > 8)
 				In_AD_N2 = 8;
@@ -1339,7 +1339,7 @@ BOOL CMachineParam::LoadXmlParameter(CString strFileName, BOOL bLoadSave)
 				In_AD_LaserAlarm = 8;
 			else if (!In_AD_LaserAlarm)
 				In_AD_LaserAlarm = 1;
-			str = _T("è¾“å‡º");
+			str = _T("Êä³ö");
 			Ou_ZBreaker[0] = xNode.child(str).child(IOString[1][0]).text().as_int(0);
 			if (Ou_ZBreaker[0] < 16)
 				mapOutputName.SetAt(Ou_ZBreaker[0], IOString[1][0]);
@@ -1407,126 +1407,126 @@ BOOL CMachineParam::LoadXmlParameter(CString strFileName, BOOL bLoadSave)
 			if (Ou_LaserReset < 16)
 				mapOutputName.SetAt(Ou_LaserReset, IOString[1][14]);
 
-			Ou_DA_Laser = xNode.child(str).child(_T("æ¿€å…‰æ¨¡æ‹Ÿå£")).text().as_int(0);
+			Ou_DA_Laser = xNode.child(str).child(_T("¼¤¹âÄ£Äâ¿Ú")).text().as_int(0);
 			if (Ou_DA_Laser > 3)
 				Ou_DA_Laser = 3;
-			Ou_DA_N2 = xNode.child(str).child(_T("N2ä¾›æ°”æ¨¡æ‹Ÿå£")).text().as_int(1);
+			Ou_DA_N2 = xNode.child(str).child(_T("N2¹©ÆøÄ£Äâ¿Ú")).text().as_int(1);
 
-			Ou_Home[0] = xNode.child(str).child(_T("è¾“å‡ºå·¦æ—‹è½¬å›é›¶")).text().as_int(11);
+			Ou_Home[0] = xNode.child(str).child(_T("Êä³ö×óĞı×ª»ØÁã")).text().as_int(11);
 			if (Ou_Home[0] < 16)
-				mapOutputName.SetAt(Ou_Home[0], _T("å·¦å›é›¶"));
-			Ou_Home[1] = xNode.child(str).child(_T("è¾“å‡ºå³æ—‹è½¬å›é›¶")).text().as_int(12);
+				mapOutputName.SetAt(Ou_Home[0], _T("×ó»ØÁã"));
+			Ou_Home[1] = xNode.child(str).child(_T("Êä³öÓÒĞı×ª»ØÁã")).text().as_int(12);
 			if (Ou_Home[1] < 16)
-				mapOutputName.SetAt(Ou_Home[1], _T("å³å›é›¶"));
+				mapOutputName.SetAt(Ou_Home[1], _T("ÓÒ»ØÁã"));
 
-			Ou_Cylinder[0][0] = xNode.child(str).child(_T("è¾“å‡ºå·¦æ—‹è½¬æ°”ç¼¸æ­£")).text().as_int(5);
+			Ou_Cylinder[0][0] = xNode.child(str).child(_T("Êä³ö×óĞı×ªÆø¸×Õı")).text().as_int(5);
 			if (Ou_Cylinder[0][0] < 16)
-				mapOutputName.SetAt(Ou_Cylinder[0][0], _T("å·¦æ—‹æ­£"));
-			Ou_Cylinder[0][1] = xNode.child(str).child(_T("è¾“å‡ºå·¦æ—‹è½¬æ°”ç¼¸å")).text().as_int(6);
+				mapOutputName.SetAt(Ou_Cylinder[0][0], _T("×óĞıÕı"));
+			Ou_Cylinder[0][1] = xNode.child(str).child(_T("Êä³ö×óĞı×ªÆø¸×·´")).text().as_int(6);
 			if (Ou_Cylinder[0][1] < 16)
-				mapOutputName.SetAt(Ou_Cylinder[0][1], _T("å·¦æ—‹å"));
-			Ou_Cylinder[1][0] = xNode.child(str).child(_T("è¾“å‡ºå³æ—‹è½¬æ°”ç¼¸æ­£")).text().as_int(7);
+				mapOutputName.SetAt(Ou_Cylinder[0][1], _T("×óĞı·´"));
+			Ou_Cylinder[1][0] = xNode.child(str).child(_T("Êä³öÓÒĞı×ªÆø¸×Õı")).text().as_int(7);
 			if (Ou_Cylinder[1][0] < 16)
-				mapOutputName.SetAt(Ou_Cylinder[1][0], _T("å³æ—‹æ­£"));
-			Ou_Cylinder[1][1] = xNode.child(str).child(_T("è¾“å‡ºå³æ—‹è½¬æ°”ç¼¸å")).text().as_int(8);
+				mapOutputName.SetAt(Ou_Cylinder[1][0], _T("ÓÒĞıÕı"));
+			Ou_Cylinder[1][1] = xNode.child(str).child(_T("Êä³öÓÒĞı×ªÆø¸×·´")).text().as_int(8);
 			if (Ou_Cylinder[1][1] < 16)
-				mapOutputName.SetAt(Ou_Cylinder[1][1], _T("å³æ—‹å"));
+				mapOutputName.SetAt(Ou_Cylinder[1][1], _T("ÓÒĞı·´"));
 
-			Ou_ClampCylinder[0][0] = xNode.child(str).child(_T("è¾“å‡ºå·¦å¤¹æŒæ°”ç¼¸æ¾")).text().as_int(16);
+			Ou_ClampCylinder[0][0] = xNode.child(str).child(_T("Êä³ö×ó¼Ğ³ÖÆø¸×ËÉ")).text().as_int(16);
 			if (Ou_ClampCylinder[0][0] < 16)
-				mapOutputName.SetAt(Ou_ClampCylinder[0][0], _T("å·¦å¤¹æ¾"));
-			Ou_ClampCylinder[0][1] = xNode.child(str).child(_T("è¾“å‡ºå·¦å¤¹æŒæ°”ç¼¸ç´§")).text().as_int(10);
+				mapOutputName.SetAt(Ou_ClampCylinder[0][0], _T("×ó¼ĞËÉ"));
+			Ou_ClampCylinder[0][1] = xNode.child(str).child(_T("Êä³ö×ó¼Ğ³ÖÆø¸×½ô")).text().as_int(10);
 			if (Ou_ClampCylinder[0][1] < 16)
-				mapOutputName.SetAt(Ou_ClampCylinder[0][1], _T("å·¦å¤¹ç´§"));
-			Ou_ClampCylinder[1][0] = xNode.child(str).child(_T("è¾“å‡ºå³å¤¹æŒæ°”ç¼¸æ¾")).text().as_int(16);
+				mapOutputName.SetAt(Ou_ClampCylinder[0][1], _T("×ó¼Ğ½ô"));
+			Ou_ClampCylinder[1][0] = xNode.child(str).child(_T("Êä³öÓÒ¼Ğ³ÖÆø¸×ËÉ")).text().as_int(16);
 			if (Ou_ClampCylinder[1][0] < 16)
-				mapOutputName.SetAt(Ou_ClampCylinder[1][0], _T("å³å¤¹æ¾"));
-			Ou_ClampCylinder[1][1] = xNode.child(str).child(_T("è¾“å‡ºå³å¤¹æŒæ°”ç¼¸ç´§")).text().as_int(12);
+				mapOutputName.SetAt(Ou_ClampCylinder[1][0], _T("ÓÒ¼ĞËÉ"));
+			Ou_ClampCylinder[1][1] = xNode.child(str).child(_T("Êä³öÓÒ¼Ğ³ÖÆø¸×½ô")).text().as_int(12);
 			if (Ou_ClampCylinder[1][1] < 16)
-				mapOutputName.SetAt(Ou_ClampCylinder[1][1], _T("å³å¤¹ç´§"));
+				mapOutputName.SetAt(Ou_ClampCylinder[1][1], _T("ÓÒ¼Ğ½ô"));
 
-			xNode = BaseInit.child(_T("è¿è¡Œé…ç½®"));
-			nFlipHomeOverTime = xNode.child(_T("ç¿»è½¬å›é›¶è¶…æ—¶")).text().as_uint(50);
-			nEnableCylinder = xNode.child(_T("ç¿»è½¬æ°”ç¼¸")).text().as_uint(0);
-			uCylinderTime=xNode.child(_T("æ°”ç¼¸åŠ¨ä½œè¶…æ—¶")).text().as_uint(1000);
-			nLaserType = xNode.child(_T("æ¿€å…‰å™¨ç±»å‹")).text().as_uint(2);
-			nAutoHome = xNode.child(_T("å®šæ—¶å›é›¶")).text().as_uint(360);
-			nAutoCleanTimes = xNode.child(_T("å®šæœŸæ¸…æ´—")).text().as_uint(7500);
-			nDrvDelayTime = xNode.child(_T("è½´ä½¿èƒ½å»¶æ—¶")).text().as_uint(500);
-			nStagesHomeMode = xNode.child(_T("å¹³å°å›é›¶æ¨¡å¼")).text().as_uint(0);
-			nTaskOverTime = xNode.child(_T("ä»»åŠ¡é»˜è®¤è¶…æ—¶æ—¶é—´")).text().as_uint(30000);
-			nKqMode = xNode.child(_T("ç©ºç¼ºç­–ç•¥")).text().as_uint(6);
-			nKqSkip = xNode.child(_T("ç©ºç¼ºä¿ç•™é‡")).text().as_uint(2);
-			nStopMode = xNode.child(_T("åŠ å·¥å¼‚å¸¸è¿›åº¦çŠ¶æ€")).text().as_uint(1);
-			bSaveEnable = xNode.child(_T("æç¤ºä¿å­˜")).text().as_uint(1);
-			nShowGlobalData = xNode.child(_T("æ˜¾ç¤ºå…¨å±€ç³»ç»Ÿæ•°æ®")).text().as_uint(0);
-			nDbOffset = xNode.child(_T("åŒåç§»")).text().as_uint(0);
-			nAutoCloseBox = xNode.child(_T("æç¤ºæ¡†è‡ªåŠ¨å…³é—­")).text().as_uint(0);
-			nModifyRecord = xNode.child(_T("ä¿®æ”¹ç•™å­˜æ·±åº¦")).text().as_uint(1);
-			nFilesKeepDays = xNode.child(_T("å®šæœŸæ¸…é™¤è®°å½•")).text().as_uint(7);
-			DefaultProjectName = xNode.child(_T("é»˜è®¤æ–¹æ¡ˆ")).text().as_string(_T("é»˜è®¤æ–¹æ¡ˆ"));
+			xNode = BaseInit.child(_T("ÔËĞĞÅäÖÃ"));
+			nFlipHomeOverTime = xNode.child(_T("·­×ª»ØÁã³¬Ê±")).text().as_uint(50);
+			nEnableCylinder = xNode.child(_T("·­×ªÆø¸×")).text().as_uint(0);
+			uCylinderTime=xNode.child(_T("Æø¸×¶¯×÷³¬Ê±")).text().as_uint(1000);
+			nLaserType = xNode.child(_T("¼¤¹âÆ÷ÀàĞÍ")).text().as_uint(2);
+			nAutoHome = xNode.child(_T("¶¨Ê±»ØÁã")).text().as_uint(360);
+			nAutoCleanTimes = xNode.child(_T("¶¨ÆÚÇåÏ´")).text().as_uint(7500);
+			nDrvDelayTime = xNode.child(_T("ÖáÊ¹ÄÜÑÓÊ±")).text().as_uint(500);
+			nStagesHomeMode = xNode.child(_T("Æ½Ì¨»ØÁãÄ£Ê½")).text().as_uint(0);
+			nTaskOverTime = xNode.child(_T("ÈÎÎñÄ¬ÈÏ³¬Ê±Ê±¼ä")).text().as_uint(30000);
+			nKqMode = xNode.child(_T("¿ÕÈ±²ßÂÔ")).text().as_uint(6);
+			nKqSkip = xNode.child(_T("¿ÕÈ±±£ÁôÁ¿")).text().as_uint(2);
+			nStopMode = xNode.child(_T("¼Ó¹¤Òì³£½ø¶È×´Ì¬")).text().as_uint(1);
+			bSaveEnable = xNode.child(_T("ÌáÊ¾±£´æ")).text().as_uint(1);
+			nShowGlobalData = xNode.child(_T("ÏÔÊ¾È«¾ÖÏµÍ³Êı¾İ")).text().as_uint(0);
+			nDbOffset = xNode.child(_T("Ë«Æ«ÒÆ")).text().as_uint(0);
+			nAutoCloseBox = xNode.child(_T("ÌáÊ¾¿ò×Ô¶¯¹Ø±Õ")).text().as_uint(0);
+			nModifyRecord = xNode.child(_T("ĞŞ¸ÄÁô´æÉî¶È")).text().as_uint(1);
+			nFilesKeepDays = xNode.child(_T("¶¨ÆÚÇå³ı¼ÇÂ¼")).text().as_uint(7);
+			DefaultProjectName = xNode.child(_T("Ä¬ÈÏ·½°¸")).text().as_string(_T("Ä¬ÈÏ·½°¸"));
 			DefaultProjectFolder = m_szCurrentFolder + DefaultProjectName + _T("/");
-			nCrossSize = xNode.child(_T("åå­—å‰é•¿")).text().as_uint(10);
-			nDefaultFontSize = xNode.child(_T("å›¾åƒå­—ä½“é»˜è®¤å¤§å°")).text().as_uint(0);
-			bSaveLog = xNode.child(_T("ä¿å­˜è¿è¡Œæ—¥å¿—")).text().as_uint(1);
-			nBuzzerTime = xNode.child(_T("èœ‚é¸£æ—¶é•¿")).text().as_uint(0);
-			bRedlight = xNode.child(_T("çº¢å…‰å¯æ§")).text().as_uint(0);
-			nImgMoveMode = xNode.child(_T("å…è®¸å›¾åƒå¹³å°è”åŠ¨æ§åˆ¶")).text().as_uint(0);
-			nDisksolderMode = xNode.child(_T("é€çƒæ¨¡å¼")).text().as_uint(1);
-			nDiskHomeMode = xNode.child(_T("ç¢Ÿç‰‡å›é›¶æ¨¡å¼")).text().as_uint(1);
-			nEmptyBall = xNode.child(_T("æ— çƒé˜ˆå€¼")).text().as_uint(2);
+			nCrossSize = xNode.child(_T("Ê®×Ö²æ³¤")).text().as_uint(10);
+			nDefaultFontSize = xNode.child(_T("Í¼Ïñ×ÖÌåÄ¬ÈÏ´óĞ¡")).text().as_uint(0);
+			bSaveLog = xNode.child(_T("±£´æÔËĞĞÈÕÖ¾")).text().as_uint(1);
+			nBuzzerTime = xNode.child(_T("·äÃùÊ±³¤")).text().as_uint(0);
+			bRedlight = xNode.child(_T("ºì¹â¿É¿Ø")).text().as_uint(0);
+			nImgMoveMode = xNode.child(_T("ÔÊĞíÍ¼ÏñÆ½Ì¨Áª¶¯¿ØÖÆ")).text().as_uint(0);
+			nDisksolderMode = xNode.child(_T("ËÍÇòÄ£Ê½")).text().as_uint(1);
+			nDiskHomeMode = xNode.child(_T("µúÆ¬»ØÁãÄ£Ê½")).text().as_uint(1);
+			nEmptyBall = xNode.child(_T("ÎŞÇòãĞÖµ")).text().as_uint(2);
 			if (!nEmptyBall)
 				nEmptyBall = 1;
-			nSupplyN2 = xNode.child(_T("ä¾›æ°”é˜€å€¼")).text().as_uint(500);
-			nSupplyN2Low = xNode.child(_T("ä¾›æ°”ä½å‹é˜ˆå€¼")).text().as_uint(500);
-			nValLow = xNode.child(_T("æ¨¡æ‹Ÿé‡ä½å‹é˜ˆå€¼")).text().as_uint(6554);
-			nCheckSensor = xNode.child(_T("è½¬çƒå¯¹å°„æ£€æµ‹")).text().as_uint(0);
-			nFallOverTime = xNode.child(_T("è½çƒè¶…æ—¶")).text().as_uint(500);
-			nFallMinTime = xNode.child(_T("è½çƒæœ€ä½å»¶æ—¶")).text().as_uint(50);
-			nTimelimit = xNode.child(_T("å‡ºå…‰æ—¶é•¿é™åˆ¶")).text().as_uint(5000);
-			nLaserOnDelay = xNode.child(_T("å‡ºå…‰å»¶æ—¶")).text().as_uint(5);
-			nLaserOnDelay2 = xNode.child(_T("æ¿€å…‰å‡å‹å»¶æ—¶")).text().as_uint(50);
-			nOutMinTime = xNode.child(_T("å–·çƒæœ€ä½å»¶æ—¶")).text().as_uint(5);
-			nDoneDelay = xNode.child(_T("å–˜æ¯é—´éš”")).text().as_uint(0);
-			nTestDelay = xNode.child(_T("è¯•æ‰“é—´éš”")).text().as_uint(0);
+			nSupplyN2 = xNode.child(_T("¹©Æø·§Öµ")).text().as_uint(500);
+			nSupplyN2Low = xNode.child(_T("¹©ÆøµÍÑ¹ãĞÖµ")).text().as_uint(500);
+			nValLow = xNode.child(_T("Ä£ÄâÁ¿µÍÑ¹ãĞÖµ")).text().as_uint(6554);
+			nCheckSensor = xNode.child(_T("×ªÇò¶ÔÉä¼ì²â")).text().as_uint(0);
+			nFallOverTime = xNode.child(_T("ÂäÇò³¬Ê±")).text().as_uint(500);
+			nFallMinTime = xNode.child(_T("ÂäÇò×îµÍÑÓÊ±")).text().as_uint(50);
+			nTimelimit = xNode.child(_T("³ö¹âÊ±³¤ÏŞÖÆ")).text().as_uint(5000);
+			nLaserOnDelay = xNode.child(_T("³ö¹âÑÓÊ±")).text().as_uint(5);
+			nLaserOnDelay2 = xNode.child(_T("¼¤¹âÉıÑ¹ÑÓÊ±")).text().as_uint(50);
+			nOutMinTime = xNode.child(_T("ÅçÇò×îµÍÑÓÊ±")).text().as_uint(5);
+			nDoneDelay = xNode.child(_T("´­Ï¢¼ä¸ô")).text().as_uint(0);
+			nTestDelay = xNode.child(_T("ÊÔ´ò¼ä¸ô")).text().as_uint(0);
 			if (nVersion < 22042900)
 			{
 				nTestDelay = nDoneDelay;
 				nDoneDelay = 0;
 			}
-			nSnapDelay = xNode.child(_T("æ‹ç…§å‰å»¶æ—¶")).text().as_uint(250);
-			nSnapAfterDelay = xNode.child(_T("æ‹ç…§åå»¶æ—¶")).text().as_uint(250);
-			nActVision = xNode.child(_T("åŠ¨ä½œæ”¯æŒè§¦å‘è§†è§‰")).text().as_uint(0);
-			nEnableMulitVision = xNode.child(_T("æ”¯æŒå¤šé‡è§†è§‰")).text().as_uint(0);
-			nTestBall = xNode.child(_T("æµ‹è¯•çƒé‡")).text().as_uint(50);
-			nCleanPower = xNode.child(_T("æ¸…æ´—èƒ½é‡")).text().as_uint(500);
-			nCleanTime = xNode.child(_T("æ¸…æ´—æ—¶é•¿ms")).text().as_uint(50);
-			nEnableSafetyDev = xNode.child(_T("å¯ç”¨å®‰å…¨è®¾æ–½")).text().as_uint();
-			uGateDelayTime = xNode.child(_T("é—¨åŠ¨ä½œæ—¶é—´ms")).text().as_uint(10000);
+			nSnapDelay = xNode.child(_T("ÅÄÕÕÇ°ÑÓÊ±")).text().as_uint(250);
+			nSnapAfterDelay = xNode.child(_T("ÅÄÕÕºóÑÓÊ±")).text().as_uint(250);
+			nActVision = xNode.child(_T("¶¯×÷Ö§³Ö´¥·¢ÊÓ¾õ")).text().as_uint(0);
+			nEnableMulitVision = xNode.child(_T("Ö§³Ö¶àÖØÊÓ¾õ")).text().as_uint(0);
+			nTestBall = xNode.child(_T("²âÊÔÇòÁ¿")).text().as_uint(50);
+			nCleanPower = xNode.child(_T("ÇåÏ´ÄÜÁ¿")).text().as_uint(500);
+			nCleanTime = xNode.child(_T("ÇåÏ´Ê±³¤ms")).text().as_uint(50);
+			nEnableSafetyDev = xNode.child(_T("ÆôÓÃ°²È«ÉèÊ©")).text().as_uint();
+			uGateDelayTime = xNode.child(_T("ÃÅ¶¯×÷Ê±¼äms")).text().as_uint(10000);
 			if (uGateDelayTime < 10000)uGateDelayTime = 10000;
-			nFollowLaser = xNode.child(_T("æ¿€å…‰å™¨è¿½å…‰æ¨¡å¼")).text().as_uint(0);
-			fLaserMaxPower = xNode.child(_T("æ¿€å…‰å™¨é¢å®šåŠŸç‡")).text().as_float(40);
-			fLaserMaxVolt = xNode.child(_T("æ¿€å…‰å™¨æ§åˆ¶ç”µå‹Max")).text().as_float(10);
+			nFollowLaser = xNode.child(_T("¼¤¹âÆ÷×·¹âÄ£Ê½")).text().as_uint(0);
+			fLaserMaxPower = xNode.child(_T("¼¤¹âÆ÷¶î¶¨¹¦ÂÊ")).text().as_float(40);
+			fLaserMaxVolt = xNode.child(_T("¼¤¹âÆ÷¿ØÖÆµçÑ¹Max")).text().as_float(10);
 			if (fLaserMaxVolt < ZERO_FL)
 				fLaserMaxVolt = 1;
-			fLaserMaxCurrent = xNode.child(_T("æ¿€å…‰å™¨åé¦ˆç”µæµMax")).text().as_float(10);
+			fLaserMaxCurrent = xNode.child(_T("¼¤¹âÆ÷·´À¡µçÁ÷Max")).text().as_float(10);
 			if (fLaserMaxCurrent < ZERO_FL)
 				fLaserMaxCurrent = 1;
-			nMaxDurability = xNode.child(_T("å–·å˜´æ»¡è€ä¹…åº¦")).text().as_uint(500000);
-			nEnableHikLight = xNode.child(_T("å¯ç”¨æµ·åº·å…‰æºæ§åˆ¶")).text().as_uint(1);
+			nMaxDurability = xNode.child(_T("Åç×ìÂúÄÍ¾Ã¶È")).text().as_uint(500000);
+			nEnableHikLight = xNode.child(_T("ÆôÓÃº£¿µ¹âÔ´¿ØÖÆ")).text().as_uint(1);
 			if (nEnableHikLight) {
-				CString name_str = _T("æµ·åº·å…‰æºæ§åˆ¶å™¨");
+				CString name_str = _T("º£¿µ¹âÔ´¿ØÖÆÆ÷");
 				m_UseCommDev[name_str].nPortnr = 3;
 				m_UseCommDev[name_str].nType = 0;
 			}
-			nPlatformAutoRzero = xNode.child(_T("å¹³å°è‡ªåŠ¨å›é›¶")).text().as_uint(0);
-			nCrdWaitDone = xNode.child(_T("ç­‰å¾…è¿åŠ¨å®Œæˆ")).text().as_uint(5);
+			nPlatformAutoRzero = xNode.child(_T("Æ½Ì¨×Ô¶¯»ØÁã")).text().as_uint(0);
+			nCrdWaitDone = xNode.child(_T("µÈ´ıÔË¶¯Íê³É")).text().as_uint(5);
 			nCrdWaitDone = nCrdWaitDone > 5 ? nCrdWaitDone : 5;
 			nCrdWaitDone = nCrdWaitDone > 30 ? 30 : nCrdWaitDone;
 
-			nVisionFailedDropOutMode = xNode.child(_T("è¯†åˆ«å¤±è´¥é€€æ–™å¼€å¯æ¨¡å¼")).text().as_uint(0);
+			nVisionFailedDropOutMode = xNode.child(_T("Ê¶±ğÊ§°ÜÍËÁÏ¿ªÆôÄ£Ê½")).text().as_uint(0);
 
-			xNode = BaseInit.child(_T("å¯æ§IO"));
+			xNode = BaseInit.child(_T("¿É¿ØIO"));
 			if(xNode) vEnableUseIO.clear();
 			for (pugi::xml_node CA_node : xNode)
 			{
@@ -1534,19 +1534,19 @@ BOOL CMachineParam::LoadXmlParameter(CString strFileName, BOOL bLoadSave)
 				if (i<mapOutputName.GetSize())
 					vEnableUseIO[i] = mapOutputName.GetAt(i);
 			}
-			xNode = BaseInit.child(_T("å¹³å°é…ç½®"));
-			nHomeDir = xNode.attribute(_T("å¹³å°å›é›¶æ–¹å‘")).as_uint(0);
-			nAxDirType = xNode.attribute(_T("å¹³å°åæ ‡æ–¹å‘")).as_uint(0);
-			nPPU = xNode.attribute(_T("å¹³å°è„‰å†²åˆ†è¾¨ç‡")).as_uint(1000);
-			rPPU = xNode.attribute(_T("æ—‹è½¬è„‰å†²åˆ†è¾¨ç‡")).as_uint(1000);
-			fPosError = xNode.attribute(_T("è„‰å†²åˆ°ä½è¯¯å·®")).as_double(10);
-			fTolerance = xNode.attribute(_T("å®‰å…¨ä½å®¹å·®")).as_double(0.1);
-			Run_VEL[0] = xNode.attribute(_T("ç©ºè·‘é€Ÿåº¦")).as_double(100);
-			Run_VEL[1] = xNode.attribute(_T("åŠ å·¥é€Ÿåº¦")).as_double(100);
-			Run_VEL[2] = xNode.attribute(_T("æ—‹è½¬é€Ÿåº¦")).as_double(5);
-			Run_ACC[0] = xNode.attribute(_T("ç©ºè·‘åŠ é€Ÿåº¦")).as_double(1000);
-			Run_ACC[1] = xNode.attribute(_T("åŠ å·¥åŠ é€Ÿåº¦")).as_double(1000);
-			Run_ACC[2] = xNode.attribute(_T("æ—‹è½¬åŠ é€Ÿåº¦")).as_double(20);
+			xNode = BaseInit.child(_T("Æ½Ì¨ÅäÖÃ"));
+			nHomeDir = xNode.attribute(_T("Æ½Ì¨»ØÁã·½Ïò")).as_uint(0);
+			nAxDirType = xNode.attribute(_T("Æ½Ì¨×ø±ê·½Ïò")).as_uint(0);
+			nPPU = xNode.attribute(_T("Æ½Ì¨Âö³å·Ö±æÂÊ")).as_uint(1000);
+			rPPU = xNode.attribute(_T("Ğı×ªÂö³å·Ö±æÂÊ")).as_uint(1000);
+			fPosError = xNode.attribute(_T("Âö³åµ½Î»Îó²î")).as_double(10);
+			fTolerance = xNode.attribute(_T("°²È«Î»Èİ²î")).as_double(0.1);
+			Run_VEL[0] = xNode.attribute(_T("¿ÕÅÜËÙ¶È")).as_double(100);
+			Run_VEL[1] = xNode.attribute(_T("¼Ó¹¤ËÙ¶È")).as_double(100);
+			Run_VEL[2] = xNode.attribute(_T("Ğı×ªËÙ¶È")).as_double(5);
+			Run_ACC[0] = xNode.attribute(_T("¿ÕÅÜ¼ÓËÙ¶È")).as_double(1000);
+			Run_ACC[1] = xNode.attribute(_T("¼Ó¹¤¼ÓËÙ¶È")).as_double(1000);
+			Run_ACC[2] = xNode.attribute(_T("Ğı×ª¼ÓËÙ¶È")).as_double(20);
 			for (i = 0; i < 3; ++i)
 			{
 				str.Format(_T("Home_Vel_%c"), 88 + i);
@@ -1561,44 +1561,44 @@ BOOL CMachineParam::LoadXmlParameter(CString strFileName, BOOL bLoadSave)
 			
 			for (i = 0; i < 3; ++i)
 			{
-				str.Format(_T("å•è½´_%c_é€Ÿåº¦"), 88 + i);
+				str.Format(_T("µ¥Öá_%c_ËÙ¶È"), 88 + i);
 				SingleAx_VEL[i] = xNode.child(str).text().as_float(255);
-				str.Format(_T("å•è½´_%c_åŠ é€Ÿåº¦"), 88 + i);
+				str.Format(_T("µ¥Öá_%c_¼ÓËÙ¶È"), 88 + i);
 				SingleAx_ACC[i] = xNode.child(str).text().as_float(2500);
 			}
 
 			for (i = 0; i < 6; ++i)
 			{
-				str.Format(_T("è½´%dè´Ÿè½¯é™ä½"), 1 + i);
+				str.Format(_T("Öá%d¸ºÈíÏŞÎ»"), 1 + i);
 				dSoftLimit[i][0] = xNode.child(str).text().as_float(-50);
-				str.Format(_T("è½´%dæ­£è½¯é™ä½"), 1 + i);
+				str.Format(_T("Öá%dÕıÈíÏŞÎ»"), 1 + i);
 				dSoftLimit[i][1] = xNode.child(str).text().as_float(500);
 			}
 
-			str.Format(_T("Zè½´_å®‰å…¨ä½å®¹å·®_ä¸Š"));
+			str.Format(_T("ZÖá_°²È«Î»Èİ²î_ÉÏ"));
 			dTolerance_zUp = xNode.child(str).text().as_double(0.15);
-			str.Format(_T("Zè½´_å®‰å…¨ä½å®¹å·®_ä¸‹"));
+			str.Format(_T("ZÖá_°²È«Î»Èİ²î_ÏÂ"));
 			dTolerance_zAbs = xNode.child(str).text().as_double(0.12);
 
-			str.Format(_T("è§†è§‰åç§»Dxé˜€å€¼"));
+			str.Format(_T("ÊÓ¾õÆ«ÒÆDx·§Öµ"));
 			dVisionOffsetX = xNode.child(str).text().as_double(0);
-			str.Format(_T("è§†è§‰åç§»Dyé˜€å€¼"));
+			str.Format(_T("ÊÓ¾õÆ«ÒÆDy·§Öµ"));
 			dVisionOffsetY = xNode.child(str).text().as_double(0);
-			str.Format(_T("è§†è§‰åç§»Dré˜€å€¼"));
+			str.Format(_T("ÊÓ¾õÆ«ÒÆDr·§Öµ"));
 			dVisionAngle = xNode.child(str).text().as_double(0);
 
-			xNode = BaseInit.child(_T("ç›¸æœºé…ç½®"));
-			nCameraViewStyle = xNode.attribute(_T("å¤šç›¸æœºè§†å›¾é£æ ¼")).as_uint(1);
-			fupxu = xNode.attribute(_T("é»˜è®¤xåƒç´ ç²¾åº¦")).as_float(1);
-			fupyu = xNode.attribute(_T("é»˜è®¤yåƒç´ ç²¾åº¦")).as_float(1);
-			fAngle = xNode.attribute(_T("é»˜è®¤åº§æ ‡ç³»åè§’")).as_float(0);
+			xNode = BaseInit.child(_T("Ïà»úÅäÖÃ"));
+			nCameraViewStyle = xNode.attribute(_T("¶àÏà»úÊÓÍ¼·ç¸ñ")).as_uint(1);
+			fupxu = xNode.attribute(_T("Ä¬ÈÏxÏñËØ¾«¶È")).as_float(1);
+			fupyu = xNode.attribute(_T("Ä¬ÈÏyÏñËØ¾«¶È")).as_float(1);
+			fAngle = xNode.attribute(_T("Ä¬ÈÏ×ù±êÏµÆ«½Ç")).as_float(0);
 			m_UseCamera.clear();
 			for (pugi::xml_node cam_node : xNode)
 			{
 				attr = cam_node.first_attribute();
 				
 				str = attr.name();
-				if (str==_T("åç§°"))
+				if (str==_T("Ãû³Æ"))
 				{
 					str = attr.value();
 				}else
@@ -1610,52 +1610,52 @@ BOOL CMachineParam::LoadXmlParameter(CString strFileName, BOOL bLoadSave)
 				for (attr = attr.next_attribute(); attr; attr = attr.next_attribute())
 				{
 					CString str_attr = attr.name();
-					if (str_attr == _T("è‡ªåŠ¨æ›å…‰"))
+					if (str_attr == _T("×Ô¶¯ÆØ¹â"))
 					{
 						m_UseCamera[str].bAutoExp = attr.as_uint();
 						continue;
 					}
-					if (str_attr == _T("å›ºå®šæ›å…‰"))
+					if (str_attr == _T("¹Ì¶¨ÆØ¹â"))
 					{
 						m_UseCamera[str].nExposure = attr.as_uint();
 						continue;
 					}
-					if (str_attr == _T("ç›¸æœºå¸§ç‡"))
+					if (str_attr == _T("Ïà»úÖ¡ÂÊ"))
 					{
 						m_UseCamera[str].nFps = attr.as_uint();
 						continue;
 					}
-					if (str_attr == _T("å›¾åƒç¿»è½¬"))
+					if (str_attr == _T("Í¼Ïñ·­×ª"))
 					{
 						m_UseCamera[str].nMirror = attr.as_uint();
 						continue;
 					}
-					if (str_attr == _T("é‡‡é›†æ¨¡å¼æ ‡è¯†"))
+					if (str_attr == _T("²É¼¯Ä£Ê½±êÊ¶"))
 					{
 						m_UseCamera[str].bAcqMode = attr.as_uint(0x10);
 						continue;
 					}
-					if (str_attr == _T("ç›¸æœºç¼“å­˜å¸§æ•°"))
+					if (str_attr == _T("Ïà»ú»º´æÖ¡Êı"))
 					{
 						m_UseCamera[str].nBufferCounter = attr.as_uint();
 						continue;
 					}
-					if (str_attr == _T("åƒç´ xç²¾åº¦"))
+					if (str_attr == _T("ÏñËØx¾«¶È"))
 					{
 						m_UseCamera[str].upxu = attr.as_float(1);
 						continue;
 					}
-					if (str_attr == _T("åƒç´ yç²¾åº¦"))
+					if (str_attr == _T("ÏñËØy¾«¶È"))
 					{
 						m_UseCamera[str].upyu = attr.as_float(1);
 						continue;
 					}
-					if (str_attr == _T("åº§æ ‡ç³»åè§’"))
+					if (str_attr == _T("×ù±êÏµÆ«½Ç"))
 					{
 						m_UseCamera[str].fAngle = attr.as_float(0);
 						continue;
 					}
-					if (str_attr == _T("ç›¸æœºé»˜è®¤æ ‡è¯†"))
+					if (str_attr == _T("Ïà»úÄ¬ÈÏ±êÊ¶"))
 					{
 						m_UseCamera[str].nCameraID = attr.as_uint(0xff);
 						continue;
@@ -1689,43 +1689,43 @@ BOOL CMachineParam::LoadXmlParameter(CString strFileName, BOOL bLoadSave)
 				m_UseCamera[name_str].upyu = 1;
 				m_UseCamera[name_str].fAngle = 0;
 			}
-			xNode = BaseInit.child(_T("ä¹ç‚¹æ ‡å®šé…ç½®"));
+			xNode = BaseInit.child(_T("¾Åµã±ê¶¨ÅäÖÃ"));
 			for (pugi::xml_node CA_node : xNode)
 			{
 				str = CA_node.name();
-				if (str.Left(1) != _T("ç‚¹"))
+				if (str.Left(1) != _T("µã"))
 					continue;
 				str.Delete(0, 1);
 				j = STR_INT(str)-1;
 				TrackPoint lcp;
 				ZeroMemory(&lcp, sizeof(lcp));
-				lcp.EndPoint[0] = CA_node.attribute(_T("åç§»X")).as_float(0);
-				lcp.EndPoint[1] = CA_node.attribute(_T("åç§»Y")).as_float(0);
+				lcp.EndPoint[0] = CA_node.attribute(_T("Æ«ÒÆX")).as_float(0);
+				lcp.EndPoint[1] = CA_node.attribute(_T("Æ«ÒÆY")).as_float(0);
 
 				if (j < vClibration.vActionPoint.size())
 					vClibration.vActionPoint.at(j) = lcp;
 				else
 					vClibration.vActionPoint.push_back(lcp);
 			}
-			xNode = BaseInit.child(_T("å…‰æºé…ç½®"));
+			xNode = BaseInit.child(_T("¹âÔ´ÅäÖÃ"));
 			vLightValue.clear();
 			for (pugi::xml_node CA_node : xNode)
 			{
 				str = CA_node.name();
-				if (str.Left(2) != _T("å…‰æº"))
+				if (str.Left(2) != _T("¹âÔ´"))
 					continue;
 				str.Delete(0, 2);
 				j = STR_INT(str);
 				i = CA_node.text().as_int(100);
 				
-				vLightValue[j - 1] = CA_node.attribute(_T("åˆå§‹ç­")).as_bool() ? (0x100 | i) : i;
+				vLightValue[j - 1] = CA_node.attribute(_T("³õÊ¼Ãğ")).as_bool() ? (0x100 | i) : i;
 			}
 			if (vLightValue.size() == 0)
 			{
 				vLightValue[0] = 10;
 				vLightValue[1] = 11;
 			}
-			xNode = BaseInit.child(_T("æŒ‡ç¤ºå™¨é¢œè‰²é…ç½®"));
+			xNode = BaseInit.child(_T("Ö¸Ê¾Æ÷ÑÕÉ«ÅäÖÃ"));
 			i = 0;
 			for (pugi::xml_node CA_node : xNode)
 			{
@@ -1737,27 +1737,27 @@ BOOL CMachineParam::LoadXmlParameter(CString strFileName, BOOL bLoadSave)
 		}
 		else
 		{
-			AfxMessageBox(_T("è·å–åŸºç¡€è®¾ç½®å¤±è´¥!"));
+			AfxMessageBox(_T("»ñÈ¡»ù´¡ÉèÖÃÊ§°Ü!"));
 			return FALSE;
 		}
 		if (Run_Status)
 		{
-			nlQuantity[0] = Run_Status.child(_T("æ¥æ–™è®¡æ•°")).text().as_uint();
-			nlQuantity[1] = Run_Status.child(_T("åŠ å·¥è®¡æ•°")).text().as_uint();
-			nDemoMode = Run_Status.child(_T("æ¼”ç¤ºæ¨¡å¼")).text().as_uint();
-			xNode = Run_Status.child(_T("å›¾åƒçª—å£æ˜¾ç¤ºæ¨¡å¼"));
+			nlQuantity[0] = Run_Status.child(_T("À´ÁÏ¼ÆÊı")).text().as_uint();
+			nlQuantity[1] = Run_Status.child(_T("¼Ó¹¤¼ÆÊı")).text().as_uint();
+			nDemoMode = Run_Status.child(_T("ÑİÊ¾Ä£Ê½")).text().as_uint();
+			xNode = Run_Status.child(_T("Í¼Ïñ´°¿ÚÏÔÊ¾Ä£Ê½"));
 			for (pugi::xml_node UI_node : xNode)
 			{
 				str = UI_node.name();
-				if (str.Left(2) != _T("çª—å£"))
+				if (str.Left(2) != _T("´°¿Ú"))
 					continue;
 				ImgViewZoom lcp;
-				lcp.nZoomType = UI_node.attribute(_T("ç¼©æ”¾ç±»å‹")).as_uint(1);
-				lcp.fZoom = UI_node.attribute(_T("ç¼©æ”¾æ¯”ä¾‹")).as_float(1);
-				lcp.fZoomlimit[1] = UI_node.attribute(_T("ç¼©æ”¾ä¸Šé™")).as_float(5);
-				lcp.fZoomlimit[0] = UI_node.attribute(_T("ç¼©æ”¾ä¸‹é™")).as_float(0.1);
-				lcp.offset.cx = UI_node.attribute(_T("åç§»X")).as_int(0);
-				lcp.offset.cy = UI_node.attribute(_T("åç§»Y")).as_int(0);
+				lcp.nZoomType = UI_node.attribute(_T("Ëõ·ÅÀàĞÍ")).as_uint(1);
+				lcp.fZoom = UI_node.attribute(_T("Ëõ·Å±ÈÀı")).as_float(1);
+				lcp.fZoomlimit[1] = UI_node.attribute(_T("Ëõ·ÅÉÏÏŞ")).as_float(5);
+				lcp.fZoomlimit[0] = UI_node.attribute(_T("Ëõ·ÅÏÂÏŞ")).as_float(0.1);
+				lcp.offset.cx = UI_node.attribute(_T("Æ«ÒÆX")).as_int(0);
+				lcp.offset.cy = UI_node.attribute(_T("Æ«ÒÆY")).as_int(0);
 
 				if (j < vImgViewZoom.size())
 				{
@@ -1775,20 +1775,20 @@ BOOL CMachineParam::LoadXmlParameter(CString strFileName, BOOL bLoadSave)
 		}
 	}
 	else{//Save
-		pugi::xml_node Record_Node = doc.child(_T("é…ç½®ä¿®æ”¹å†å²"));
+		pugi::xml_node Record_Node = doc.child(_T("ÅäÖÃĞŞ¸ÄÀúÊ·"));
 		if (result.status != pugi::status_ok)
 		{
 			pugi::xml_node xdec = doc.prepend_child(pugi::node_declaration);
 			xdec.append_attribute(_T("version")).set_value(_T("1.0"));
 			xdec.append_attribute(_T("encoding")).set_value(_T("utf-8"));
-			Record_Node = doc.append_child(_T("é…ç½®ä¿®æ”¹å†å²"));
-			Record_Node.append_child(pugi::node_comment).set_value(_T("ä»¥ä¸‹æ•°æ®ä¸å½±å“ç¨‹åºè¿è¡Œ\n\tä»…è®°å½•æœ¬é…ç½®æ–‡ä»¶çš„ä¿å­˜å†å²ä¾›è°ƒè¯•è€…å›æº¯\n\tè®°å½•æ¬¡æ•°å–å†³äºå‚æ•°ï¼šä¿®æ”¹ç•™å­˜æ·±åº¦"));
+			Record_Node = doc.append_child(_T("ÅäÖÃĞŞ¸ÄÀúÊ·"));
+			Record_Node.append_child(pugi::node_comment).set_value(_T("ÒÔÏÂÊı¾İ²»Ó°Ïì³ÌĞòÔËĞĞ\n\t½ö¼ÇÂ¼±¾ÅäÖÃÎÄ¼şµÄ±£´æÀúÊ·¹©µ÷ÊÔÕß»ØËİ\n\t¼ÇÂ¼´ÎÊıÈ¡¾öÓÚ²ÎÊı£ºĞŞ¸ÄÁô´æÉî¶È"));
 		}
 		else{
 			if (!Record_Node)
 			{
-				Record_Node = doc.append_child(_T("é…ç½®ä¿®æ”¹å†å²"));
-				Record_Node.append_child(pugi::node_comment).set_value(_T("ä»¥ä¸‹æ•°æ®ä¸å½±å“ç¨‹åºè¿è¡Œ\n\tä»…è®°å½•æœ¬é…ç½®æ–‡ä»¶çš„ä¿å­˜å†å²ä¾›è°ƒè¯•è€…å›æº¯\n\tè®°å½•æ¬¡æ•°å–å†³äºå‚æ•°ï¼šä¿®æ”¹ç•™å­˜æ·±åº¦"));
+				Record_Node = doc.append_child(_T("ÅäÖÃĞŞ¸ÄÀúÊ·"));
+				Record_Node.append_child(pugi::node_comment).set_value(_T("ÒÔÏÂÊı¾İ²»Ó°Ïì³ÌĞòÔËĞĞ\n\t½ö¼ÇÂ¼±¾ÅäÖÃÎÄ¼şµÄ±£´æÀúÊ·¹©µ÷ÊÔÕß»ØËİ\n\t¼ÇÂ¼´ÎÊıÈ¡¾öÓÚ²ÎÊı£ºĞŞ¸ÄÁô´æÉî¶È"));
 			}
 			if (nModifyRecord)
 			{
@@ -1804,56 +1804,56 @@ BOOL CMachineParam::LoadXmlParameter(CString strFileName, BOOL bLoadSave)
 				while (Record_Node.remove_child(_T("old")));
 				xNode = Record_Node.insert_move_after(doc.child(_T("DABM")), Record_Node.first_child());
 				CTime time = CTime::GetCurrentTime();
-				xNode.append_attribute(_T("ä¿å­˜æ—¶é—´")).set_value(time.Format(_T("%Y%m%d_%H-%M-%S")));
+				xNode.append_attribute(_T("±£´æÊ±¼ä")).set_value(time.Format(_T("%Y%m%d_%H-%M-%S")));
 			}
 			else
 				while (doc.remove_child(_T("DABM")));
 		}
 		root = doc.insert_child_before(_T("DABM"),Record_Node);
-		BaseInit = root.append_child(_T("åŸºç¡€è®¾ç½®"));
-		Run_Status = root.append_child(_T("çŠ¶æ€ä¿¡æ¯"));
+		BaseInit = root.append_child(_T("»ù´¡ÉèÖÃ"));
+		Run_Status = root.append_child(_T("×´Ì¬ĞÅÏ¢"));
 
-		BaseInit.append_attribute(_T("ç‰ˆæœ¬")).set_value(nVersion);
-		xNode = BaseInit.append_child(_T("é€šè®¯é…ç½®"));
+		BaseInit.append_attribute(_T("°æ±¾")).set_value(nVersion);
+		xNode = BaseInit.append_child(_T("Í¨Ñ¶ÅäÖÃ"));
 		if (m_UseCommDev.size() == 0)
 		{
-			m_UseCommDev[_T("æœåŠ¡å™¨FORè§†è§‰")].nPortnr = 9527;
-			m_UseCommDev[_T("æœåŠ¡å™¨FORè§†è§‰")].nType = 2;
-			m_UseCommDev[_T("æœåŠ¡å™¨FORè§†è§‰")].strEnd = _T("");
-			m_UseCommDev[_T("æœåŠ¡å™¨FORè§†è§‰")].strAddres =_T("127.0.0.1") ;
+			m_UseCommDev[_T("·şÎñÆ÷FORÊÓ¾õ")].nPortnr = 9527;
+			m_UseCommDev[_T("·şÎñÆ÷FORÊÓ¾õ")].nType = 2;
+			m_UseCommDev[_T("·şÎñÆ÷FORÊÓ¾õ")].strEnd = _T("");
+			m_UseCommDev[_T("·şÎñÆ÷FORÊÓ¾õ")].strAddres =_T("127.0.0.1") ;
 			CString name_str;
-			name_str = _T("æµ·åº·å…‰æºæ§åˆ¶å™¨");
+			name_str = _T("º£¿µ¹âÔ´¿ØÖÆÆ÷");
 			m_UseCommDev[name_str].nPortnr = 3;
 			m_UseCommDev[name_str].nType = 0;
 
 		}
-		xNode.append_child(pugi::node_comment).set_value(_T("è®¾å¤‡ç±»å‹-0ï¼šä¸²å£ï¼›1:packç½‘å£æœåŠ¡ç«¯2:å¸¸è§„ç½‘å£æœåŠ¡ç«¯ï¼›3:packç½‘å£å®¢æˆ·ç«¯;4:å¸¸è§„ç½‘å£å®¢æˆ·ç«¯"));
+		xNode.append_child(pugi::node_comment).set_value(_T("Éè±¸ÀàĞÍ-0£º´®¿Ú£»1:packÍø¿Ú·şÎñ¶Ë2:³£¹æÍø¿Ú·şÎñ¶Ë£»3:packÍø¿Ú¿Í»§¶Ë;4:³£¹æÍø¿Ú¿Í»§¶Ë"));
 		for (auto c : m_UseCommDev)
 		{
-			pugi::xml_node cam_node = xNode.append_child(_T("è®¾å¤‡"));
-			cam_node.append_attribute(_T("åç§°")).set_value(c.first);
-			cam_node.append_attribute(_T("è®¾å¤‡ID")).set_value(c.second.nID);
-			cam_node.append_attribute(_T("ç±»å‹")).set_value(c.second.nType);
-			cam_node.append_attribute(_T("ç«¯å£å·")).set_value(c.second.nPortnr);
-			cam_node.append_attribute(_T("ç»“æŸç¬¦")).set_value(c.second.strEnd);
-			cam_node.append_attribute(_T("æ•°æ®æ ¡éªŒç±»å‹")).set_value(c.second.nCheckOutType);
-			cam_node.append_attribute(_T("æ¡æ‰‹ç±»å‹")).set_value(c.second.nHandShakeType);
-			cam_node.append_attribute(_T("èµ·å§‹å¤´")).set_value(c.second.HeadChar);
+			pugi::xml_node cam_node = xNode.append_child(_T("Éè±¸"));
+			cam_node.append_attribute(_T("Ãû³Æ")).set_value(c.first);
+			cam_node.append_attribute(_T("Éè±¸ID")).set_value(c.second.nID);
+			cam_node.append_attribute(_T("ÀàĞÍ")).set_value(c.second.nType);
+			cam_node.append_attribute(_T("¶Ë¿ÚºÅ")).set_value(c.second.nPortnr);
+			cam_node.append_attribute(_T("½áÊø·û")).set_value(c.second.strEnd);
+			cam_node.append_attribute(_T("Êı¾İĞ£ÑéÀàĞÍ")).set_value(c.second.nCheckOutType);
+			cam_node.append_attribute(_T("ÎÕÊÖÀàĞÍ")).set_value(c.second.nHandShakeType);
+			cam_node.append_attribute(_T("ÆğÊ¼Í·")).set_value(c.second.HeadChar);
 			if (c.second.nType == 0)
 			{
-				cam_node.append_attribute(_T("ä¸²å£æ³¢ç‰¹ç‡")).set_value(c.second.nBaud);
-				cam_node.append_attribute(_T("ä¸²å£å¥‡å¶æ ¡éªŒ")).set_value(c.second.nParity);
-				cam_node.append_attribute(_T("ä¸²å£æ•°æ®ä½é•¿")).set_value(c.second.nDatabits);
-				cam_node.append_attribute(_T("ä¸²å£åœæ­¢ä½é•¿")).set_value(c.second.nStopbits);
-				cam_node.append_attribute(_T("ä¸²å£æ•°æ®æ ¡éªŒèµ·å§‹ä½")).set_value(c.second.nCheckOut);
+				cam_node.append_attribute(_T("´®¿Ú²¨ÌØÂÊ")).set_value(c.second.nBaud);
+				cam_node.append_attribute(_T("´®¿ÚÆæÅ¼Ğ£Ñé")).set_value(c.second.nParity);
+				cam_node.append_attribute(_T("´®¿ÚÊı¾İÎ»³¤")).set_value(c.second.nDatabits);
+				cam_node.append_attribute(_T("´®¿ÚÍ£Ö¹Î»³¤")).set_value(c.second.nStopbits);
+				cam_node.append_attribute(_T("´®¿ÚÊı¾İĞ£ÑéÆğÊ¼Î»")).set_value(c.second.nCheckOut);
 			} 
 			else
 			{
-				cam_node.append_attribute(_T("IPåœ°å€")).set_value(c.second.strAddres);
+				cam_node.append_attribute(_T("IPµØÖ·")).set_value(c.second.strAddres);
 			}
 		}
-		xNode = BaseInit.append_child(_T("IOé…ç½®"));
-		str = _T("è¾“å…¥");
+		xNode = BaseInit.append_child(_T("IOÅäÖÃ"));
+		str = _T("ÊäÈë");
 		xNode.append_child(str).append_child(IOString[0][0]).text().set(In_ExtStart[0]);
 		xNode.child(str).append_child(IOString[0][11]).text().set(In_ExtStart[1]);
 		xNode.child(str).append_child(IOString[0][1]).text().set(In_ExtStop);
@@ -1865,23 +1865,23 @@ BOOL CMachineParam::LoadXmlParameter(CString strFileName, BOOL bLoadSave)
 		xNode.child(str).append_child(IOString[0][8]).text().set(In_SafetyInterLock);
 		xNode.child(str).append_child(IOString[0][9]).text().set(In_LaserAlarm);
 		xNode.child(str).append_child(IOString[0][10]).text().set(In_LaserReady);
-		xNode.child(str).append_child(_T("å·¦æ—‹è½¬æ°”ç¼¸çŠ¶æ€æ­£")).text().set(In_Cylinder[0][0]);
-		xNode.child(str).append_child(_T("å·¦æ—‹è½¬æ°”ç¼¸çŠ¶æ€å")).text().set(In_Cylinder[0][1]);
-		xNode.child(str).append_child(_T("å³æ—‹è½¬æ°”ç¼¸çŠ¶æ€æ­£")).text().set(In_Cylinder[1][0]);
-		xNode.child(str).append_child(_T("å³æ—‹è½¬æ°”ç¼¸çŠ¶æ€å")).text().set(In_Cylinder[1][1]);
-		xNode.child(str).append_child(_T("å·¦æ²»å…·æ„Ÿåº”çŠ¶æ€")).text().set(In_ClampCylinder[0][0]);
-		xNode.child(str).append_child(_T("å·¦æ²»å…·å¤¹æŒçŠ¶æ€")).text().set(In_ClampCylinder[0][1]);
-		xNode.child(str).append_child(_T("å³æ²»å…·æ„Ÿåº”çŠ¶æ€")).text().set(In_ClampCylinder[1][0]);
-		xNode.child(str).append_child(_T("å³æ²»å…·å¤¹æŒçŠ¶æ€")).text().set(In_ClampCylinder[1][1]);
-		xNode.child(str).append_child(_T("å·¦æ—‹è½¬å›é›¶")).text().set(In_Home[0]);
-		xNode.child(str).append_child(_T("å³æ—‹è½¬å›é›¶")).text().set(In_Home[1]);
+		xNode.child(str).append_child(_T("×óĞı×ªÆø¸××´Ì¬Õı")).text().set(In_Cylinder[0][0]);
+		xNode.child(str).append_child(_T("×óĞı×ªÆø¸××´Ì¬·´")).text().set(In_Cylinder[0][1]);
+		xNode.child(str).append_child(_T("ÓÒĞı×ªÆø¸××´Ì¬Õı")).text().set(In_Cylinder[1][0]);
+		xNode.child(str).append_child(_T("ÓÒĞı×ªÆø¸××´Ì¬·´")).text().set(In_Cylinder[1][1]);
+		xNode.child(str).append_child(_T("×óÖÎ¾ß¸ĞÓ¦×´Ì¬")).text().set(In_ClampCylinder[0][0]);
+		xNode.child(str).append_child(_T("×óÖÎ¾ß¼Ğ³Ö×´Ì¬")).text().set(In_ClampCylinder[0][1]);
+		xNode.child(str).append_child(_T("ÓÒÖÎ¾ß¸ĞÓ¦×´Ì¬")).text().set(In_ClampCylinder[1][0]);
+		xNode.child(str).append_child(_T("ÓÒÖÎ¾ß¼Ğ³Ö×´Ì¬")).text().set(In_ClampCylinder[1][1]);
+		xNode.child(str).append_child(_T("×óĞı×ª»ØÁã")).text().set(In_Home[0]);
+		xNode.child(str).append_child(_T("ÓÒĞı×ª»ØÁã")).text().set(In_Home[1]);
 
-		xNode.child(str).append_child(_T("N2åé¦ˆæ¨¡æ‹Ÿå£")).text().set(In_AD_N2);
-		xNode.child(str).append_child(_T("N2å‹å·®æ¨¡æ‹Ÿå£")).text().set(In_AD_N2Diff);
-		xNode.child(str).append_child(_T("æ¿€å…‰æŠ¥è­¦æ¨¡æ‹Ÿå£")).text().set(In_AD_LaserAlarm);
-		xNode.child(str).append_child(_T("æ¿€å…‰å°±ç»ªæ¨¡æ‹Ÿå£")).text().set(In_AD_LaserReady);
+		xNode.child(str).append_child(_T("N2·´À¡Ä£Äâ¿Ú")).text().set(In_AD_N2);
+		xNode.child(str).append_child(_T("N2Ñ¹²îÄ£Äâ¿Ú")).text().set(In_AD_N2Diff);
+		xNode.child(str).append_child(_T("¼¤¹â±¨¾¯Ä£Äâ¿Ú")).text().set(In_AD_LaserAlarm);
+		xNode.child(str).append_child(_T("¼¤¹â¾ÍĞ÷Ä£Äâ¿Ú")).text().set(In_AD_LaserReady);
 
-		str = _T("è¾“å‡º");
+		str = _T("Êä³ö");
 		xNode.append_child(str).append_child(IOString[1][0]).text().set(Ou_ZBreaker[0]);
 		xNode.child(str).append_child(IOString[1][15]).text().set(Ou_ZBreaker[1]);
 // 		xNode.child(str).append_child(IOString[1][1]).text().set(Ou_OpenGate);
@@ -1899,110 +1899,110 @@ BOOL CMachineParam::LoadXmlParameter(CString strFileName, BOOL bLoadSave)
 		xNode.child(str).append_child(IOString[1][12]).text().set(Ou_LaserEmg);
 		xNode.child(str).append_child(IOString[1][13]).text().set(Ou_LaserOn);
 		xNode.child(str).append_child(IOString[1][14]).text().set(Ou_LaserReset);
-		xNode.child(str).append_child(_T("è¾“å‡ºå·¦æ—‹è½¬å›é›¶")).text().set(Ou_Home[0]);
-		xNode.child(str).append_child(_T("è¾“å‡ºå³æ—‹è½¬å›é›¶")).text().set(Ou_Home[1]);
-		xNode.child(str).append_child(_T("è¾“å‡ºå·¦æ—‹è½¬æ°”ç¼¸æ­£")).text().set(Ou_Cylinder[0][0]);
-		xNode.child(str).append_child(_T("è¾“å‡ºå·¦æ—‹è½¬æ°”ç¼¸å")).text().set(Ou_Cylinder[0][1]);
-		xNode.child(str).append_child(_T("è¾“å‡ºå³æ—‹è½¬æ°”ç¼¸æ­£")).text().set(Ou_Cylinder[1][0]);
-		xNode.child(str).append_child(_T("è¾“å‡ºå³æ—‹è½¬æ°”ç¼¸å")).text().set(Ou_Cylinder[1][1]);
+		xNode.child(str).append_child(_T("Êä³ö×óĞı×ª»ØÁã")).text().set(Ou_Home[0]);
+		xNode.child(str).append_child(_T("Êä³öÓÒĞı×ª»ØÁã")).text().set(Ou_Home[1]);
+		xNode.child(str).append_child(_T("Êä³ö×óĞı×ªÆø¸×Õı")).text().set(Ou_Cylinder[0][0]);
+		xNode.child(str).append_child(_T("Êä³ö×óĞı×ªÆø¸×·´")).text().set(Ou_Cylinder[0][1]);
+		xNode.child(str).append_child(_T("Êä³öÓÒĞı×ªÆø¸×Õı")).text().set(Ou_Cylinder[1][0]);
+		xNode.child(str).append_child(_T("Êä³öÓÒĞı×ªÆø¸×·´")).text().set(Ou_Cylinder[1][1]);
 
-		xNode.child(str).append_child(_T("è¾“å‡ºå·¦å¤¹æŒæ°”ç¼¸æ¾")).text().set(Ou_ClampCylinder[0][0]);
-		xNode.child(str).append_child(_T("è¾“å‡ºå·¦å¤¹æŒæ°”ç¼¸ç´§")).text().set(Ou_ClampCylinder[0][1]);
-		xNode.child(str).append_child(_T("è¾“å‡ºå³å¤¹æŒæ°”ç¼¸æ¾")).text().set(Ou_ClampCylinder[1][0]);
-		xNode.child(str).append_child(_T("è¾“å‡ºå³å¤¹æŒæ°”ç¼¸ç´§")).text().set(Ou_ClampCylinder[1][1]);
+		xNode.child(str).append_child(_T("Êä³ö×ó¼Ğ³ÖÆø¸×ËÉ")).text().set(Ou_ClampCylinder[0][0]);
+		xNode.child(str).append_child(_T("Êä³ö×ó¼Ğ³ÖÆø¸×½ô")).text().set(Ou_ClampCylinder[0][1]);
+		xNode.child(str).append_child(_T("Êä³öÓÒ¼Ğ³ÖÆø¸×ËÉ")).text().set(Ou_ClampCylinder[1][0]);
+		xNode.child(str).append_child(_T("Êä³öÓÒ¼Ğ³ÖÆø¸×½ô")).text().set(Ou_ClampCylinder[1][1]);
 
-		xNode.child(str).append_child(_T("N2ä¾›æ°”æ¨¡æ‹Ÿå£")).text().set(Ou_DA_N2);
-		xNode.child(str).append_child(_T("æ¿€å…‰æ¨¡æ‹Ÿå£")).text().set(Ou_DA_Laser);
+		xNode.child(str).append_child(_T("N2¹©ÆøÄ£Äâ¿Ú")).text().set(Ou_DA_N2);
+		xNode.child(str).append_child(_T("¼¤¹âÄ£Äâ¿Ú")).text().set(Ou_DA_Laser);
 
 
 
-		xNode = BaseInit.append_child(_T("è¿è¡Œé…ç½®"));
-		xNode.append_child(_T("ç¿»è½¬å›é›¶è¶…æ—¶")).text().set(nFlipHomeOverTime);
-		xNode.append_child(_T("ç¿»è½¬æ°”ç¼¸")).text().set(nEnableCylinder);
-		xNode.append_child(_T("å®šæ—¶å›é›¶")).text().set(nAutoHome);
-		xNode.append_child(_T("å®šæœŸæ¸…æ´—")).text().set(nAutoCleanTimes);
-		xNode.append_child(_T("æ°”ç¼¸åŠ¨ä½œè¶…æ—¶")).text().set(uCylinderTime);
-		xNode.append_child(_T("æ¿€å…‰å™¨ç±»å‹")).text().set(nLaserType);
-		xNode.append_child(_T("ä»»åŠ¡é»˜è®¤è¶…æ—¶æ—¶é—´")).text().set(nTaskOverTime);
-		xNode.append_child(pugi::node_comment).set_value(_T("0:ä¸å¯ç”¨;1~15:Nä¸ªç©ºç¼ºåˆ¤å®šä¸ºNGè·³è¿‡;"));
-		xNode.append_child(_T("ç©ºç¼ºç­–ç•¥")).text().set(nKqMode);
-		xNode.append_child(_T("ç©ºç¼ºä¿ç•™é‡")).text().set(nKqSkip);
-		xNode.append_child(pugi::node_comment).set_value(_T("0:å½“å‰ä»»åŠ¡ç‚¹;1:ä¸‹ä¸€ä»»åŠ¡ç‚¹;"));
-		xNode.append_child(_T("åŠ å·¥å¼‚å¸¸è¿›åº¦çŠ¶æ€")).text().set(nStopMode);
-		xNode.append_child(pugi::node_comment).set_value(_T("0:ä¸ä¿å­˜è‡³æ–‡ä»¶;1:æç¤ºä¿å­˜;2:å§‹ç»ˆä¿å­˜è‡³æ–‡ä»¶"));
-		xNode.append_child(_T("æç¤ºä¿å­˜")).text().set(bSaveEnable);
-		xNode.append_child(pugi::node_comment).set_value(_T("è®°å½•é…ç½®æ–‡ä»¶çš„ä¿®æ”¹æ¬¡æ•°"));
-		xNode.append_child(_T("ä¿®æ”¹ç•™å­˜æ·±åº¦")).text().set(nModifyRecord);
-		xNode.append_child(pugi::node_comment).set_value(_T("0:ä¸æ¸…ç†æ—¥å¿—æ–‡ä»¶;1~n:ä¿ç•™Nå¤©çš„æ–‡ä»¶"));
-		xNode.append_child(_T("å®šæœŸæ¸…é™¤è®°å½•")).text().set(nFilesKeepDays);
-		xNode.append_child(_T("é»˜è®¤æ–¹æ¡ˆ")).text().set(DefaultProjectName);
-		xNode.append_child(pugi::node_comment).set_value(_T("ä»…ä¾›å‚è€ƒï¼Œä¿®æ”¹æ— æ•ˆ"));
-		xNode.append_child(_T("é»˜è®¤æ–¹æ¡ˆæ–‡ä»¶å¤¹")).text().set(DefaultProjectFolder);
-		xNode.append_child(_T("ä¿å­˜è¿è¡Œæ—¥å¿—")).text().set(bSaveLog);
-		xNode.append_child(_T("å›¾åƒå­—ä½“é»˜è®¤å¤§å°")).text().set(nDefaultFontSize);
-		xNode.append_child(_T("èœ‚é¸£æ—¶é•¿")).text().set(nBuzzerTime);
-		xNode.append_child(_T("çº¢å…‰å¯æ§")).text().set(bRedlight);
-		xNode.append_child(_T("å…è®¸å›¾åƒå¹³å°è”åŠ¨æ§åˆ¶")).text().set(nImgMoveMode);
-		xNode.append_child(_T("æ˜¾ç¤ºå…¨å±€ç³»ç»Ÿæ•°æ®")).text().set(nShowGlobalData);
-		xNode.append_child(_T("åŒåç§»")).text().set(nDbOffset);
+		xNode = BaseInit.append_child(_T("ÔËĞĞÅäÖÃ"));
+		xNode.append_child(_T("·­×ª»ØÁã³¬Ê±")).text().set(nFlipHomeOverTime);
+		xNode.append_child(_T("·­×ªÆø¸×")).text().set(nEnableCylinder);
+		xNode.append_child(_T("¶¨Ê±»ØÁã")).text().set(nAutoHome);
+		xNode.append_child(_T("¶¨ÆÚÇåÏ´")).text().set(nAutoCleanTimes);
+		xNode.append_child(_T("Æø¸×¶¯×÷³¬Ê±")).text().set(uCylinderTime);
+		xNode.append_child(_T("¼¤¹âÆ÷ÀàĞÍ")).text().set(nLaserType);
+		xNode.append_child(_T("ÈÎÎñÄ¬ÈÏ³¬Ê±Ê±¼ä")).text().set(nTaskOverTime);
+		xNode.append_child(pugi::node_comment).set_value(_T("0:²»ÆôÓÃ;1~15:N¸ö¿ÕÈ±ÅĞ¶¨ÎªNGÌø¹ı;"));
+		xNode.append_child(_T("¿ÕÈ±²ßÂÔ")).text().set(nKqMode);
+		xNode.append_child(_T("¿ÕÈ±±£ÁôÁ¿")).text().set(nKqSkip);
+		xNode.append_child(pugi::node_comment).set_value(_T("0:µ±Ç°ÈÎÎñµã;1:ÏÂÒ»ÈÎÎñµã;"));
+		xNode.append_child(_T("¼Ó¹¤Òì³£½ø¶È×´Ì¬")).text().set(nStopMode);
+		xNode.append_child(pugi::node_comment).set_value(_T("0:²»±£´æÖÁÎÄ¼ş;1:ÌáÊ¾±£´æ;2:Ê¼ÖÕ±£´æÖÁÎÄ¼ş"));
+		xNode.append_child(_T("ÌáÊ¾±£´æ")).text().set(bSaveEnable);
+		xNode.append_child(pugi::node_comment).set_value(_T("¼ÇÂ¼ÅäÖÃÎÄ¼şµÄĞŞ¸Ä´ÎÊı"));
+		xNode.append_child(_T("ĞŞ¸ÄÁô´æÉî¶È")).text().set(nModifyRecord);
+		xNode.append_child(pugi::node_comment).set_value(_T("0:²»ÇåÀíÈÕÖ¾ÎÄ¼ş;1~n:±£ÁôNÌìµÄÎÄ¼ş"));
+		xNode.append_child(_T("¶¨ÆÚÇå³ı¼ÇÂ¼")).text().set(nFilesKeepDays);
+		xNode.append_child(_T("Ä¬ÈÏ·½°¸")).text().set(DefaultProjectName);
+		xNode.append_child(pugi::node_comment).set_value(_T("½ö¹©²Î¿¼£¬ĞŞ¸ÄÎŞĞ§"));
+		xNode.append_child(_T("Ä¬ÈÏ·½°¸ÎÄ¼ş¼Ğ")).text().set(DefaultProjectFolder);
+		xNode.append_child(_T("±£´æÔËĞĞÈÕÖ¾")).text().set(bSaveLog);
+		xNode.append_child(_T("Í¼Ïñ×ÖÌåÄ¬ÈÏ´óĞ¡")).text().set(nDefaultFontSize);
+		xNode.append_child(_T("·äÃùÊ±³¤")).text().set(nBuzzerTime);
+		xNode.append_child(_T("ºì¹â¿É¿Ø")).text().set(bRedlight);
+		xNode.append_child(_T("ÔÊĞíÍ¼ÏñÆ½Ì¨Áª¶¯¿ØÖÆ")).text().set(nImgMoveMode);
+		xNode.append_child(_T("ÏÔÊ¾È«¾ÖÏµÍ³Êı¾İ")).text().set(nShowGlobalData);
+		xNode.append_child(_T("Ë«Æ«ÒÆ")).text().set(nDbOffset);
 
 		xNode.append_child(pugi::node_comment).set_value(_T("0:ORG&&Z;1:LMT&&Z;2:LMT;3:ORG"));
-		xNode.append_child(_T("å¹³å°å›é›¶æ¨¡å¼")).text().set(nStagesHomeMode);
-		xNode.append_child(_T("è½´ä½¿èƒ½å»¶æ—¶")).text().set(nDrvDelayTime);
-		xNode.append_child(_T("å¯ç”¨å®‰å…¨è®¾æ–½")).text().set(nEnableSafetyDev);
-		xNode.append_child(_T("é—¨åŠ¨ä½œæ—¶é—´ms")).text().set(uGateDelayTime);
-		xNode.append_child(_T("æ¿€å…‰å™¨è¿½å…‰æ¨¡å¼")).text().set(nFollowLaser);
-		xNode.append_child(_T("æ¿€å…‰å™¨é¢å®šåŠŸç‡")).text().set(fLaserMaxPower);
-		xNode.append_child(_T("æ¿€å…‰å™¨æ§åˆ¶ç”µå‹Max")).text().set(fLaserMaxVolt);
-		xNode.append_child(_T("æ¿€å…‰å™¨åé¦ˆç”µæµMax")).text().set(fLaserMaxCurrent);
-		xNode.append_child(_T("æ¸…æ´—æ—¶é•¿ms")).text().set(nCleanTime);
-		xNode.append_child(_T("æ¸…æ´—èƒ½é‡")).text().set(nCleanPower);
-		xNode.append_child(_T("æ— çƒé˜ˆå€¼")).text().set(nEmptyBall);
+		xNode.append_child(_T("Æ½Ì¨»ØÁãÄ£Ê½")).text().set(nStagesHomeMode);
+		xNode.append_child(_T("ÖáÊ¹ÄÜÑÓÊ±")).text().set(nDrvDelayTime);
+		xNode.append_child(_T("ÆôÓÃ°²È«ÉèÊ©")).text().set(nEnableSafetyDev);
+		xNode.append_child(_T("ÃÅ¶¯×÷Ê±¼äms")).text().set(uGateDelayTime);
+		xNode.append_child(_T("¼¤¹âÆ÷×·¹âÄ£Ê½")).text().set(nFollowLaser);
+		xNode.append_child(_T("¼¤¹âÆ÷¶î¶¨¹¦ÂÊ")).text().set(fLaserMaxPower);
+		xNode.append_child(_T("¼¤¹âÆ÷¿ØÖÆµçÑ¹Max")).text().set(fLaserMaxVolt);
+		xNode.append_child(_T("¼¤¹âÆ÷·´À¡µçÁ÷Max")).text().set(fLaserMaxCurrent);
+		xNode.append_child(_T("ÇåÏ´Ê±³¤ms")).text().set(nCleanTime);
+		xNode.append_child(_T("ÇåÏ´ÄÜÁ¿")).text().set(nCleanPower);
+		xNode.append_child(_T("ÎŞÇòãĞÖµ")).text().set(nEmptyBall);
 
-		xNode.append_child(pugi::node_comment).set_value(_T("0:è§¦å‘æ—¶é€çƒï¼›1:å®Œæˆåç«‹å³é€çƒ"));
-		xNode.append_child(_T("é€çƒæ¨¡å¼")).text().set(nDisksolderMode);
-		xNode.append_child(_T("ç¢Ÿç‰‡å›é›¶æ¨¡å¼")).text().set(nDiskHomeMode);
-		xNode.append_child(_T("ä¾›æ°”é˜€å€¼")).text().set(nSupplyN2);
-		xNode.append_child(_T("ä¾›æ°”ä½å‹é˜ˆå€¼")).text().set(nSupplyN2Low);
-		xNode.append_child(_T("æ¨¡æ‹Ÿé‡ä½å‹é˜ˆå€¼")).text().set(nValLow);
-		xNode.append_child(_T("è½¬çƒå¯¹å°„æ£€æµ‹")).text().set(nCheckSensor);
-		xNode.append_child(_T("è½çƒè¶…æ—¶")).text().set(nFallOverTime);
-		xNode.append_child(_T("è½çƒæœ€ä½å»¶æ—¶")).text().set(nFallMinTime);
-		xNode.append_child(_T("å‡ºå…‰æ—¶é•¿é™åˆ¶")).text().set(nTimelimit);
-		xNode.append_child(_T("å‡ºå…‰å»¶æ—¶")).text().set(nLaserOnDelay);
-		xNode.append_child(_T("å–·çƒæœ€ä½å»¶æ—¶")).text().set(nOutMinTime);
-		xNode.append_child(_T("æ¿€å…‰å‡å‹å»¶æ—¶")).text().set(nLaserOnDelay2);
-		xNode.append_child(pugi::node_comment).set_value(_T("ä¸‹æ¬¡é€çƒä¸å‰æ¬¡æœ€å°é—´éš”æ—¶é•¿"));
-		xNode.append_child(_T("å–˜æ¯é—´éš”")).text().set(nDoneDelay);
-		xNode.append_child(_T("è¯•æ‰“é—´éš”")).text().set(nTestDelay);
-		xNode.append_child(_T("æµ‹è¯•çƒé‡")).text().set(nTestBall);
-		xNode.append_child(_T("æ‹ç…§å‰å»¶æ—¶")).text().set(nSnapDelay);
-		xNode.append_child(_T("æ‹ç…§åå»¶æ—¶")).text().set(nSnapAfterDelay);
-		xNode.append_child(_T("åŠ¨ä½œæ”¯æŒè§¦å‘è§†è§‰")).text().set(nActVision);
-		xNode.append_child(_T("æ”¯æŒå¤šé‡è§†è§‰")).text().set(nEnableMulitVision);
-		xNode.append_child(_T("å–·å˜´æ»¡è€ä¹…åº¦")).text().set(nMaxDurability);
-		xNode.append_child(_T("å¯ç”¨æµ·åº·å…‰æºæ§åˆ¶")).text().set(nEnableHikLight);
-		xNode.append_child(_T("å¹³å°è‡ªåŠ¨å›é›¶")).text().set(nPlatformAutoRzero);
-		xNode.append_child(_T("ç­‰å¾…è¿åŠ¨å®Œæˆ")).text().set(nCrdWaitDone);
-		xNode.append_child(_T("è¯†åˆ«å¤±è´¥é€€æ–™å¼€å¯æ¨¡å¼")).text().set(nVisionFailedDropOutMode);
+		xNode.append_child(pugi::node_comment).set_value(_T("0:´¥·¢Ê±ËÍÇò£»1:Íê³ÉºóÁ¢¼´ËÍÇò"));
+		xNode.append_child(_T("ËÍÇòÄ£Ê½")).text().set(nDisksolderMode);
+		xNode.append_child(_T("µúÆ¬»ØÁãÄ£Ê½")).text().set(nDiskHomeMode);
+		xNode.append_child(_T("¹©Æø·§Öµ")).text().set(nSupplyN2);
+		xNode.append_child(_T("¹©ÆøµÍÑ¹ãĞÖµ")).text().set(nSupplyN2Low);
+		xNode.append_child(_T("Ä£ÄâÁ¿µÍÑ¹ãĞÖµ")).text().set(nValLow);
+		xNode.append_child(_T("×ªÇò¶ÔÉä¼ì²â")).text().set(nCheckSensor);
+		xNode.append_child(_T("ÂäÇò³¬Ê±")).text().set(nFallOverTime);
+		xNode.append_child(_T("ÂäÇò×îµÍÑÓÊ±")).text().set(nFallMinTime);
+		xNode.append_child(_T("³ö¹âÊ±³¤ÏŞÖÆ")).text().set(nTimelimit);
+		xNode.append_child(_T("³ö¹âÑÓÊ±")).text().set(nLaserOnDelay);
+		xNode.append_child(_T("ÅçÇò×îµÍÑÓÊ±")).text().set(nOutMinTime);
+		xNode.append_child(_T("¼¤¹âÉıÑ¹ÑÓÊ±")).text().set(nLaserOnDelay2);
+		xNode.append_child(pugi::node_comment).set_value(_T("ÏÂ´ÎËÍÇòÓëÇ°´Î×îĞ¡¼ä¸ôÊ±³¤"));
+		xNode.append_child(_T("´­Ï¢¼ä¸ô")).text().set(nDoneDelay);
+		xNode.append_child(_T("ÊÔ´ò¼ä¸ô")).text().set(nTestDelay);
+		xNode.append_child(_T("²âÊÔÇòÁ¿")).text().set(nTestBall);
+		xNode.append_child(_T("ÅÄÕÕÇ°ÑÓÊ±")).text().set(nSnapDelay);
+		xNode.append_child(_T("ÅÄÕÕºóÑÓÊ±")).text().set(nSnapAfterDelay);
+		xNode.append_child(_T("¶¯×÷Ö§³Ö´¥·¢ÊÓ¾õ")).text().set(nActVision);
+		xNode.append_child(_T("Ö§³Ö¶àÖØÊÓ¾õ")).text().set(nEnableMulitVision);
+		xNode.append_child(_T("Åç×ìÂúÄÍ¾Ã¶È")).text().set(nMaxDurability);
+		xNode.append_child(_T("ÆôÓÃº£¿µ¹âÔ´¿ØÖÆ")).text().set(nEnableHikLight);
+		xNode.append_child(_T("Æ½Ì¨×Ô¶¯»ØÁã")).text().set(nPlatformAutoRzero);
+		xNode.append_child(_T("µÈ´ıÔË¶¯Íê³É")).text().set(nCrdWaitDone);
+		xNode.append_child(_T("Ê¶±ğÊ§°ÜÍËÁÏ¿ªÆôÄ£Ê½")).text().set(nVisionFailedDropOutMode);
 
-		xNode = BaseInit.append_child(_T("å¯æ§IO"));
+		xNode = BaseInit.append_child(_T("¿É¿ØIO"));
 		for (auto&c:vEnableUseIO)
-			xNode.append_child(_T("è¾“å‡º")).text().set(c.first);
+			xNode.append_child(_T("Êä³ö")).text().set(c.first);
 
-		xNode = BaseInit.append_child(_T("å¹³å°é…ç½®"));
-		xNode.append_attribute(_T("å¹³å°å›é›¶æ–¹å‘")).set_value(nHomeDir);
-		xNode.append_attribute(_T("å¹³å°åæ ‡æ–¹å‘")).set_value(nAxDirType);
-		xNode.append_attribute(_T("å¹³å°è„‰å†²åˆ†è¾¨ç‡")).set_value(nPPU);
-		xNode.append_attribute(_T("æ—‹è½¬è„‰å†²åˆ†è¾¨ç‡")).set_value(rPPU);
-		xNode.append_attribute(_T("è„‰å†²åˆ°ä½è¯¯å·®")).set_value(fPosError);
-		xNode.append_attribute(_T("å®‰å…¨ä½å®¹å·®")).set_value(fTolerance);
-		xNode.append_attribute(_T("ç©ºè·‘é€Ÿåº¦")).set_value(Run_VEL[0]);
-		xNode.append_attribute(_T("åŠ å·¥é€Ÿåº¦")).set_value(Run_VEL[1]);
-		xNode.append_attribute(_T("ç©ºè·‘åŠ é€Ÿåº¦")).set_value(Run_ACC[0]);
-		xNode.append_attribute(_T("åŠ å·¥åŠ é€Ÿåº¦")).set_value(Run_ACC[1]);
-		xNode.append_attribute(_T("æ—‹è½¬é€Ÿåº¦")).set_value(Run_VEL[2]);
-		xNode.append_attribute(_T("æ—‹è½¬åŠ é€Ÿåº¦")).set_value(Run_ACC[2]);
+		xNode = BaseInit.append_child(_T("Æ½Ì¨ÅäÖÃ"));
+		xNode.append_attribute(_T("Æ½Ì¨»ØÁã·½Ïò")).set_value(nHomeDir);
+		xNode.append_attribute(_T("Æ½Ì¨×ø±ê·½Ïò")).set_value(nAxDirType);
+		xNode.append_attribute(_T("Æ½Ì¨Âö³å·Ö±æÂÊ")).set_value(nPPU);
+		xNode.append_attribute(_T("Ğı×ªÂö³å·Ö±æÂÊ")).set_value(rPPU);
+		xNode.append_attribute(_T("Âö³åµ½Î»Îó²î")).set_value(fPosError);
+		xNode.append_attribute(_T("°²È«Î»Èİ²î")).set_value(fTolerance);
+		xNode.append_attribute(_T("¿ÕÅÜËÙ¶È")).set_value(Run_VEL[0]);
+		xNode.append_attribute(_T("¼Ó¹¤ËÙ¶È")).set_value(Run_VEL[1]);
+		xNode.append_attribute(_T("¿ÕÅÜ¼ÓËÙ¶È")).set_value(Run_ACC[0]);
+		xNode.append_attribute(_T("¼Ó¹¤¼ÓËÙ¶È")).set_value(Run_ACC[1]);
+		xNode.append_attribute(_T("Ğı×ªËÙ¶È")).set_value(Run_VEL[2]);
+		xNode.append_attribute(_T("Ğı×ª¼ÓËÙ¶È")).set_value(Run_ACC[2]);
 		for (i = 0; i < 3; ++i)
 		{
 			str.Format(_T("Home_Vel_%c"), 88 + i);
@@ -2017,54 +2017,54 @@ BOOL CMachineParam::LoadXmlParameter(CString strFileName, BOOL bLoadSave)
 
 		for (i = 0; i < 3; ++i)
 		{
-			str.Format(_T("å•è½´_%c_é€Ÿåº¦"), 88 + i);
+			str.Format(_T("µ¥Öá_%c_ËÙ¶È"), 88 + i);
 			xNode.append_child(str).text().set(SingleAx_VEL[i]);
-			str.Format(_T("å•è½´_%c_åŠ é€Ÿåº¦"), 88 + i);
+			str.Format(_T("µ¥Öá_%c_¼ÓËÙ¶È"), 88 + i);
 			xNode.append_child(str).text().set(SingleAx_ACC[i]);
 		}
 
 		for ( i = 0; i < 6; i++)
 		{
-			str.Format(_T("è½´%dè´Ÿè½¯é™ä½"), 1 + i);
+			str.Format(_T("Öá%d¸ºÈíÏŞÎ»"), 1 + i);
 			xNode.append_child(str).text().set(dSoftLimit[i][0]);
-			str.Format(_T("è½´%dæ­£è½¯é™ä½"), 1 + i);
+			str.Format(_T("Öá%dÕıÈíÏŞÎ»"), 1 + i);
 			xNode.append_child(str).text().set(dSoftLimit[i][1]);
 		}
-		str.Format(_T("Zè½´_å®‰å…¨ä½å®¹å·®_ä¸Š"));
+		str.Format(_T("ZÖá_°²È«Î»Èİ²î_ÉÏ"));
 		xNode.append_child(str).text().set(dTolerance_zUp);
-		str.Format(_T("Zè½´_å®‰å…¨ä½å®¹å·®_ä¸‹"));
+		str.Format(_T("ZÖá_°²È«Î»Èİ²î_ÏÂ"));
 		xNode.append_child(str).text().set(dTolerance_zAbs);
 
-		str.Format(_T("è§†è§‰åç§»Dxé˜€å€¼"));
+		str.Format(_T("ÊÓ¾õÆ«ÒÆDx·§Öµ"));
 		xNode.append_child(str).text().set(dVisionOffsetX);
-		str.Format(_T("è§†è§‰åç§»Dyé˜€å€¼"));
+		str.Format(_T("ÊÓ¾õÆ«ÒÆDy·§Öµ"));
 		xNode.append_child(str).text().set(dVisionOffsetY);
-		str.Format(_T("è§†è§‰åç§»Dré˜€å€¼"));
+		str.Format(_T("ÊÓ¾õÆ«ÒÆDr·§Öµ"));
 		xNode.append_child(str).text().set(dVisionAngle);
 
-		xNode = BaseInit.append_child(_T("ç›¸æœºé…ç½®"));
-		xNode.append_attribute(_T("å¤šç›¸æœºè§†å›¾é£æ ¼")).set_value(nCameraViewStyle);
-		xNode.append_attribute(_T("é£æ ¼è¯´æ˜")).set_value(_T("0:å•ç”»é¢;1:å¹¶åˆ—å¤šç”»é¢;2:å¤§å°ç¯ç»•1;3:å¤§å°ç¯ç»•2;4:å¤§å°ç¯ç»•3"));
-		xNode.append_attribute(_T("é»˜è®¤xåƒç´ ç²¾åº¦")).set_value(fupxu);
-		xNode.append_attribute(_T("é»˜è®¤yåƒç´ ç²¾åº¦")).set_value(fupyu);
-		xNode.append_attribute(_T("é»˜è®¤åº§æ ‡ç³»åè§’")).set_value(fAngle);
-		xNode.append_child(pugi::node_comment).set_value(_T("æ¯ä¸ªç›¸æœºå‚æ•°å¿…é¡»ä»¥ç›¸æœºåç§°å¼€å§‹ï¼Œåç»­å‚æ•°æ— é¡ºåºè¦æ±‚\n\t"));
+		xNode = BaseInit.append_child(_T("Ïà»úÅäÖÃ"));
+		xNode.append_attribute(_T("¶àÏà»úÊÓÍ¼·ç¸ñ")).set_value(nCameraViewStyle);
+		xNode.append_attribute(_T("·ç¸ñËµÃ÷")).set_value(_T("0:µ¥»­Ãæ;1:²¢ÁĞ¶à»­Ãæ;2:´óĞ¡»·ÈÆ1;3:´óĞ¡»·ÈÆ2;4:´óĞ¡»·ÈÆ3"));
+		xNode.append_attribute(_T("Ä¬ÈÏxÏñËØ¾«¶È")).set_value(fupxu);
+		xNode.append_attribute(_T("Ä¬ÈÏyÏñËØ¾«¶È")).set_value(fupyu);
+		xNode.append_attribute(_T("Ä¬ÈÏ×ù±êÏµÆ«½Ç")).set_value(fAngle);
+		xNode.append_child(pugi::node_comment).set_value(_T("Ã¿¸öÏà»ú²ÎÊı±ØĞëÒÔÏà»úÃû³Æ¿ªÊ¼£¬ºóĞø²ÎÊıÎŞË³ĞòÒªÇó\n\t"));
 		for (auto c : m_UseCamera)
 		{
-			pugi::xml_node cam_node = xNode.append_child(_T("ç›¸æœº"));
-			cam_node.append_attribute(_T("åç§°")).set_value(c.first);
-			cam_node.append_attribute(_T("è‡ªåŠ¨æ›å…‰")).set_value(c.second.bAutoExp);
-			cam_node.append_attribute(_T("å›ºå®šæ›å…‰")).set_value(c.second.nExposure);
-			cam_node.append_attribute(_T("å›¾åƒç¿»è½¬")).set_value(c.second.nMirror);
-			cam_node.append_attribute(_T("é‡‡é›†æ¨¡å¼æ ‡è¯†")).set_value(c.second.bAcqMode);
-			cam_node.append_attribute(_T("ç›¸æœºç¼“å­˜å¸§æ•°")).set_value(c.second.nBufferCounter);
-			cam_node.append_attribute(_T("ç›¸æœºå¸§ç‡")).set_value(c.second.nFps);
-			cam_node.append_attribute(_T("åƒç´ xç²¾åº¦")).set_value(c.second.upxu);
-			cam_node.append_attribute(_T("åƒç´ yç²¾åº¦")).set_value(c.second.upyu);
-			cam_node.append_attribute(_T("åº§æ ‡ç³»åè§’")).set_value(c.second.fAngle);
+			pugi::xml_node cam_node = xNode.append_child(_T("Ïà»ú"));
+			cam_node.append_attribute(_T("Ãû³Æ")).set_value(c.first);
+			cam_node.append_attribute(_T("×Ô¶¯ÆØ¹â")).set_value(c.second.bAutoExp);
+			cam_node.append_attribute(_T("¹Ì¶¨ÆØ¹â")).set_value(c.second.nExposure);
+			cam_node.append_attribute(_T("Í¼Ïñ·­×ª")).set_value(c.second.nMirror);
+			cam_node.append_attribute(_T("²É¼¯Ä£Ê½±êÊ¶")).set_value(c.second.bAcqMode);
+			cam_node.append_attribute(_T("Ïà»ú»º´æÖ¡Êı")).set_value(c.second.nBufferCounter);
+			cam_node.append_attribute(_T("Ïà»úÖ¡ÂÊ")).set_value(c.second.nFps);
+			cam_node.append_attribute(_T("ÏñËØx¾«¶È")).set_value(c.second.upxu);
+			cam_node.append_attribute(_T("ÏñËØy¾«¶È")).set_value(c.second.upyu);
+			cam_node.append_attribute(_T("×ù±êÏµÆ«½Ç")).set_value(c.second.fAngle);
 			if (c.second.nCameraID>>4)
 			{
-				cam_node.append_attribute(_T("ç›¸æœºé»˜è®¤æ ‡è¯†")).set_value(c.second.nCameraID);
+				cam_node.append_attribute(_T("Ïà»úÄ¬ÈÏ±êÊ¶")).set_value(c.second.nCameraID);
 			}
 			i = 1;
 			for (auto&dm:c.second.CalibMatrix)
@@ -2073,46 +2073,46 @@ BOOL CMachineParam::LoadXmlParameter(CString strFileName, BOOL bLoadSave)
 				cam_node.append_attribute(str).set_value(dm,6);
 			}
 		}
-		xNode = BaseInit.append_child(_T("ä¹ç‚¹æ ‡å®šé…ç½®"));
+		xNode = BaseInit.append_child(_T("¾Åµã±ê¶¨ÅäÖÃ"));
 		i = 1;
 		for (auto& p : vClibration.vActionPoint)
 		{
-			str.Format(_T("ç‚¹%d"),i);
+			str.Format(_T("µã%d"),i);
 			pugi::xml_node ui_node = xNode.append_child(str);
-			ui_node.append_attribute(_T("åç§»X")).set_value(p.EndPoint[0],4);
-			ui_node.append_attribute(_T("åç§»Y")).set_value(p.EndPoint[1],4);
+			ui_node.append_attribute(_T("Æ«ÒÆX")).set_value(p.EndPoint[0],4);
+			ui_node.append_attribute(_T("Æ«ÒÆY")).set_value(p.EndPoint[1],4);
 			i++;
 		}
-		xNode = BaseInit.append_child(_T("å…‰æºé…ç½®"));
+		xNode = BaseInit.append_child(_T("¹âÔ´ÅäÖÃ"));
 		for (auto& p : vLightValue)
 		{
-			str.Format(_T("å…‰æº%d"), p.first + 1);
+			str.Format(_T("¹âÔ´%d"), p.first + 1);
 			xNode.append_child(str).text().set((UINT)p.second&0xff);
-			xNode.child(str).append_attribute(_T("åˆå§‹ç­")).set_value((p.second >> 8) ? true : false);
+			xNode.child(str).append_attribute(_T("³õÊ¼Ãğ")).set_value((p.second >> 8) ? true : false);
 		}
-		xNode = BaseInit.append_child(_T("æŒ‡ç¤ºå™¨é¢œè‰²é…ç½®"));
+		xNode = BaseInit.append_child(_T("Ö¸Ê¾Æ÷ÑÕÉ«ÅäÖÃ"));
 		for (auto& p : cfg_RunColor)
 		{
 			CString str_attr;
-			str.Format(_T("é¢œè‰²%d"), p.first);
+			str.Format(_T("ÑÕÉ«%d"), p.first);
 			str_attr.Format(_T("0x%06X"), p.second);
 			xNode.append_child(str).text().set(str_attr);
 		}
 
-		Run_Status.append_child(_T("æ¥æ–™è®¡æ•°")).text().set(nlQuantity[0]);
-		Run_Status.append_child(_T("åŠ å·¥è®¡æ•°")).text().set(nlQuantity[1]);
-		Run_Status.append_child(_T("æ¼”ç¤ºæ¨¡å¼")).text().set(nDemoMode);
-		xNode = Run_Status.append_child(_T("å›¾åƒçª—å£æ˜¾ç¤ºæ¨¡å¼"));
+		Run_Status.append_child(_T("À´ÁÏ¼ÆÊı")).text().set(nlQuantity[0]);
+		Run_Status.append_child(_T("¼Ó¹¤¼ÆÊı")).text().set(nlQuantity[1]);
+		Run_Status.append_child(_T("ÑİÊ¾Ä£Ê½")).text().set(nDemoMode);
+		xNode = Run_Status.append_child(_T("Í¼Ïñ´°¿ÚÏÔÊ¾Ä£Ê½"));
 
 		for (auto& p : vImgViewZoom)
 		{
-			pugi::xml_node ui_node = xNode.append_child(_T("çª—å£"));
-			ui_node.append_attribute(_T("ç¼©æ”¾ç±»å‹")).set_value(p.nZoomType);
-			ui_node.append_attribute(_T("ç¼©æ”¾æ¯”ä¾‹")).set_value(p.fZoom);
-			ui_node.append_attribute(_T("ç¼©æ”¾ä¸Šé™")).set_value(p.fZoomlimit[1]);
-			ui_node.append_attribute(_T("ç¼©æ”¾ä¸‹é™")).set_value(p.fZoomlimit[0]);
-			ui_node.append_attribute(_T("åç§»X")).set_value(p.offset.cx);
-			ui_node.append_attribute(_T("åç§»Y")).set_value(p.offset.cy);
+			pugi::xml_node ui_node = xNode.append_child(_T("´°¿Ú"));
+			ui_node.append_attribute(_T("Ëõ·ÅÀàĞÍ")).set_value(p.nZoomType);
+			ui_node.append_attribute(_T("Ëõ·Å±ÈÀı")).set_value(p.fZoom);
+			ui_node.append_attribute(_T("Ëõ·ÅÉÏÏŞ")).set_value(p.fZoomlimit[1]);
+			ui_node.append_attribute(_T("Ëõ·ÅÏÂÏŞ")).set_value(p.fZoomlimit[0]);
+			ui_node.append_attribute(_T("Æ«ÒÆX")).set_value(p.offset.cx);
+			ui_node.append_attribute(_T("Æ«ÒÆY")).set_value(p.offset.cy);
 		}
 		SaveDocumentAtomic(doc,strFileName, _T("\t"), pugi::format_indent | pugi::format_no_empty_element_tags);
 	}
@@ -2129,13 +2129,13 @@ BOOL CMachineParam::LoadHikXml(CString strFileName, BOOL bLoadSave)
 	USHORT j(0);
 	CString str;
 	if (strFileName.IsEmpty())
-		strFileName = m_szCurrentFolder + _T("æ ‡å®šæ–‡ä»¶.xml");//
+		strFileName = m_szCurrentFolder + _T("±ê¶¨ÎÄ¼ş.xml");//
 	pugi::xml_parse_result result = doc.load_file(strFileName, pugi::parse_default | pugi::parse_declaration
 		| pugi::parse_comments
 		, pugi::encoding_auto);
 	if (result.status != pugi::status_ok)
 	{
-		str.Format(_T("æ‰“å¼€%sæ–‡ä»¶å¤±è´¥ï¼š%d"), strFileName, result.status);
+		str.Format(_T("´ò¿ª%sÎÄ¼şÊ§°Ü£º%d"), strFileName, result.status);
 		AfxMessageBox(str);
 		return FALSE;
 	}
@@ -2153,14 +2153,14 @@ BOOL CMachineParam::LoadHikXml(CString strFileName, BOOL bLoadSave)
 		}
 		else
 		{
-			AfxMessageBox(_T("è·å–åƒç´ ç²¾åº¦å¤±è´¥!"));
+			AfxMessageBox(_T("»ñÈ¡ÏñËØ¾«¶ÈÊ§°Ü!"));
 			return FALSE;
 		}
 		BaseInit = root.child(_T("CalibOutputParam"));
 		xNode = BaseInit.child(_T("CalibFloatListParam"));
 		if (!xNode)
 		{
-			AfxMessageBox(_T("è·å–è½¬æ¢çŸ©é˜µå¤±è´¥!"));
+			AfxMessageBox(_T("»ñÈ¡×ª»»¾ØÕóÊ§°Ü!"));
 			return FALSE;
 		}
 		m_CalibMatrix.clear();
@@ -2180,7 +2180,7 @@ BOOL CMachineParam::LoadHikXml(CString strFileName, BOOL bLoadSave)
 		xNode = BaseInit.child(_T("CalibFloatListParam"));
 		if (!xNode)
 		{
-			AfxMessageBox(_T("è·å–è½¬æ¢çŸ©é˜µå¤±è´¥!"));
+			AfxMessageBox(_T("»ñÈ¡×ª»»¾ØÕóÊ§°Ü!"));
 			return FALSE;
 		}
 		for (pugi::xml_node cal_node : xNode)
@@ -2295,84 +2295,84 @@ BOOL CMachineParam::Get(CString str_Name, CString& str_Value)
 {
 	CString str_temp;
 	CString str_content;
-	if (str_Name == _T("æ”¯æŒç¡¬ä»¶"))
+	if (str_Name == _T("Ö§³ÖÓ²¼ş"))
 	{
-		str_Value.Format(_T("æ”¯æŒç¡¬ä»¶:0x%X;"), m_BaseCfg.nModeSupport);
+		str_Value.Format(_T("Ö§³ÖÓ²¼ş:0x%X;"), m_BaseCfg.nModeSupport);
 		if (m_BaseCfg.nModeSupport & 0x001)
-			str_Value += _T("ç›¸æœº;");
+			str_Value += _T("Ïà»ú;");
 
 		if (m_BaseCfg.nModeSupport & 0x010)
-			str_Value += _T("æ‰“æ ‡å¡;");
+			str_Value += _T("´ò±ê¿¨;");
 	} 
-	else if(str_Name == _T("å¯†ç "))
-		str_Value.Format(_T("æŠ€æœ¯å‘˜:%d;å·¥ç¨‹å¸ˆ:%d;"), m_PrjCfg.Magic[0], m_PrjCfg.Magic[1]);
-	else if (str_Name == _T("è½¬çƒå¯¹å°„æ£€æµ‹"))
+	else if(str_Name == _T("ÃÜÂë"))
+		str_Value.Format(_T("¼¼ÊõÔ±:%d;¹¤³ÌÊ¦:%d;"), m_PrjCfg.Magic[0], m_PrjCfg.Magic[1]);
+	else if (str_Name == _T("×ªÇò¶ÔÉä¼ì²â"))
 	{
-		str_Value.Format(_T("è½¬çƒå¯¹å°„æ£€æµ‹=%d"), nCheckSensor);
+		str_Value.Format(_T("×ªÇò¶ÔÉä¼ì²â=%d"), nCheckSensor);
 	}
-	else if (str_Name == _T("æ‹ç…§å‰å»¶æ—¶"))
+	else if (str_Name == _T("ÅÄÕÕÇ°ÑÓÊ±"))
 	{
-		str_Value.Format(_T("æ‹ç…§å‰å»¶æ—¶=%dms"), nSnapDelay);
+		str_Value.Format(_T("ÅÄÕÕÇ°ÑÓÊ±=%dms"), nSnapDelay);
 	}
-	else if (str_Name == _T("æ‹ç…§åå»¶æ—¶"))
+	else if (str_Name == _T("ÅÄÕÕºóÑÓÊ±"))
 	{
-		str_Value.Format(_T("æ‹ç…§åå»¶æ—¶=%dms"), nSnapAfterDelay);
+		str_Value.Format(_T("ÅÄÕÕºóÑÓÊ±=%dms"), nSnapAfterDelay);
 	}
-	else if (str_Name == _T("è½çƒæœ€ä½å»¶æ—¶"))
+	else if (str_Name == _T("ÂäÇò×îµÍÑÓÊ±"))
 	{
-		str_Value.Format(_T("è½çƒæœ€ä½å»¶æ—¶=%dms"), nFallMinTime);
+		str_Value.Format(_T("ÂäÇò×îµÍÑÓÊ±=%dms"), nFallMinTime);
 	}
-	else if (str_Name == _T("è½çƒè¶…æ—¶"))
+	else if (str_Name == _T("ÂäÇò³¬Ê±"))
 	{
-		str_Value.Format(_T("è½çƒè¶…æ—¶=%dms"), nFallOverTime);
+		str_Value.Format(_T("ÂäÇò³¬Ê±=%dms"), nFallOverTime);
 	}
-	else if (str_Name == _T("å‡ºå…‰å»¶æ—¶"))
+	else if (str_Name == _T("³ö¹âÑÓÊ±"))
 	{
-		str_Value.Format(_T("å‡ºå…‰å»¶æ—¶=%dms"), nLaserOnDelay);
+		str_Value.Format(_T("³ö¹âÑÓÊ±=%dms"), nLaserOnDelay);
 	}
-	else if (str_Name == _T("å®Œæˆå»¶æ—¶"))
+	else if (str_Name == _T("Íê³ÉÑÓÊ±"))
 	{
-		str_Value.Format(_T("å®Œæˆå»¶æ—¶=%dms"), nDoneDelay);
+		str_Value.Format(_T("Íê³ÉÑÓÊ±=%dms"), nDoneDelay);
 	}
-	else if (str_Name == _T("å–·å˜´æ»¡è€ä¹…åº¦"))
+	else if (str_Name == _T("Åç×ìÂúÄÍ¾Ã¶È"))
 	{
-		str_Value.Format(_T("å–·å˜´æ»¡è€ä¹…åº¦=%dæ¬¡"), nMaxDurability);
+		str_Value.Format(_T("Åç×ìÂúÄÍ¾Ã¶È=%d´Î"), nMaxDurability);
 	}
-	else if (str_Name == _T("æ—‹è½¬é€Ÿåº¦"))
+	else if (str_Name == _T("Ğı×ªËÙ¶È"))
 	{
-		str_Value.Format(_T("æ—‹è½¬é€Ÿåº¦=%.0fæ¬¡/æ¯ç§’"), Run_VEL[2]);
+		str_Value.Format(_T("Ğı×ªËÙ¶È=%.0f´Î/Ã¿Ãë"), Run_VEL[2]);
 	}
-	else if (str_Name == _T("æ—‹è½¬åŠ é€Ÿåº¦"))
+	else if (str_Name == _T("Ğı×ª¼ÓËÙ¶È"))
 	{
-		str_Value.Format(_T("æ—‹è½¬åŠ é€Ÿåº¦=%.0f"), Run_ACC[2]);
+		str_Value.Format(_T("Ğı×ª¼ÓËÙ¶È=%.0f"), Run_ACC[2]);
 	}
-	else if (str_Name == _T("è¯•æ‰“é—´éš”"))
+	else if (str_Name == _T("ÊÔ´ò¼ä¸ô"))
 	{
-		str_Value.Format(_T("è¯•æ‰“é—´éš”=%dms"), nTestDelay);
+		str_Value.Format(_T("ÊÔ´ò¼ä¸ô=%dms"), nTestDelay);
 	}
-	else if (str_Name == _T("å–·çƒæœ€ä½å»¶æ—¶"))
+	else if (str_Name == _T("ÅçÇò×îµÍÑÓÊ±"))
 	{
-		str_Value.Format(_T("å–·çƒæœ€ä½å»¶æ—¶=%dms"), nOutMinTime);
+		str_Value.Format(_T("ÅçÇò×îµÍÑÓÊ±=%dms"), nOutMinTime);
 	}
-	else if (str_Name == _T("ç‹¬ç«‹ä¾›æ°”å‹æ¨¡å¼"))
+	else if (str_Name == _T("¶ÀÁ¢¹©ÆøÑ¹Ä£Ê½"))
 	{
-		str_Value.Format(_T("ç‹¬ç«‹ä¾›æ°”å‹æ¨¡å¼=%d"), m_PrjCfg.bFixedN2Mode);
+		str_Value.Format(_T("¶ÀÁ¢¹©ÆøÑ¹Ä£Ê½=%d"), m_PrjCfg.bFixedN2Mode);
 	}
-	else if (str_Name == _T("å‹å·®æ•°æ®è®°å½•æ—¶é•¿"))
+	else if (str_Name == _T("Ñ¹²îÊı¾İ¼ÇÂ¼Ê±³¤"))
 	{
-		str_Value.Format(_T("å‹å·®æ•°æ®è®°å½•æ—¶é•¿=%dms"), nTunRecord * 5);
+		str_Value.Format(_T("Ñ¹²îÊı¾İ¼ÇÂ¼Ê±³¤=%dms"), nTunRecord * 5);
 	}
-	else if (str_Name == _T("ç©ºç¼ºç­–ç•¥"))
+	else if (str_Name == _T("¿ÕÈ±²ßÂÔ"))
 	{
-		str_Value.Format(_T("ç©ºç¼ºç­–ç•¥=%d"), nKqMode);
+		str_Value.Format(_T("¿ÕÈ±²ßÂÔ=%d"), nKqMode);
 	}
-	else if (str_Name == _T("ç©ºç¼ºä¿ç•™é‡"))
+	else if (str_Name == _T("¿ÕÈ±±£ÁôÁ¿"))
 	{
-		str_Value.Format(_T("ç©ºç¼ºä¿ç•™é‡=%d"), nKqSkip);
+		str_Value.Format(_T("¿ÕÈ±±£ÁôÁ¿=%d"), nKqSkip);
 	}
-	else if (str_Name == _T("è°ƒè¯•æ¨¡å¼"))
+	else if (str_Name == _T("µ÷ÊÔÄ£Ê½"))
 	{
-		str_Value.Format(_T("è°ƒè¯•æ¨¡å¼=%d"), nDebugMode);
+		str_Value.Format(_T("µ÷ÊÔÄ£Ê½=%d"), nDebugMode);
 	}
 	else
 		return FALSE;
@@ -2385,16 +2385,16 @@ BOOL CMachineParam::Set(CString str_Name, CString& str_Value)
 	CString str_type;
 	CString str_content;
 	int nValue(0);
-	if (str_Name == _T("æ”¯æŒç¡¬ä»¶"))
+	if (str_Name == _T("Ö§³ÖÓ²¼ş"))
 	{
 		if (StrToIntEx(str_Value, STIF_SUPPORT_HEX, &nValue))
 		{
 			m_BaseCfg.nModeSupport = nValue;
 			bSuccess = TRUE;
-			str_Value.Format(_T("æ”¯æŒç¡¬ä»¶=0x%X"), m_BaseCfg.nModeSupport);
+			str_Value.Format(_T("Ö§³ÖÓ²¼ş=0x%X"), m_BaseCfg.nModeSupport);
 		}
 	}
-	else if (str_Name == _T("æ”¯æŒç›¸æœº"))
+	else if (str_Name == _T("Ö§³ÖÏà»ú"))
 	{
 		if (StrToIntEx(str_Value, STIF_SUPPORT_HEX, &nValue))
 		{
@@ -2405,7 +2405,7 @@ BOOL CMachineParam::Set(CString str_Name, CString& str_Value)
 			bSuccess = TRUE;
 		}
 	}
-	else if (str_Name == _T("æ”¯æŒæ‰“æ ‡å¡"))
+	else if (str_Name == _T("Ö§³Ö´ò±ê¿¨"))
 	{
 		if (StrToIntEx(str_Value, STIF_SUPPORT_HEX, &nValue))
 		{
@@ -2416,182 +2416,182 @@ BOOL CMachineParam::Set(CString str_Name, CString& str_Value)
 			bSuccess = TRUE;
 		}
 	}
-	else if (str_Name == _T("è½¬çƒå¯¹å°„æ£€æµ‹"))
+	else if (str_Name == _T("×ªÇò¶ÔÉä¼ì²â"))
 	{
 		nCheckSensor = STR_INT(str_Value);
 		bSuccess = TRUE;
-		str_Value.Format(_T("è½¬çƒå¯¹å°„æ£€æµ‹=%d"), nCheckSensor);
+		str_Value.Format(_T("×ªÇò¶ÔÉä¼ì²â=%d"), nCheckSensor);
 	}
-	else if (str_Name == _T("æ‹ç…§å‰å»¶æ—¶"))
+	else if (str_Name == _T("ÅÄÕÕÇ°ÑÓÊ±"))
 	{
 		nSnapDelay = STR_INT(str_Value);
 		bSuccess = TRUE;
-		str_Value.Format(_T("æ‹ç…§å‰å»¶æ—¶=%dms"), nSnapDelay);
+		str_Value.Format(_T("ÅÄÕÕÇ°ÑÓÊ±=%dms"), nSnapDelay);
 	}
-	else if (str_Name == _T("æ‹ç…§åå»¶æ—¶"))
+	else if (str_Name == _T("ÅÄÕÕºóÑÓÊ±"))
 	{
 		nSnapAfterDelay = STR_INT(str_Value);
 		bSuccess = TRUE;
-		str_Value.Format(_T("æ‹ç…§åå»¶æ—¶=%dms"), nSnapAfterDelay);
+		str_Value.Format(_T("ÅÄÕÕºóÑÓÊ±=%dms"), nSnapAfterDelay);
 	}
-	else if (str_Name == _T("è½çƒæœ€ä½å»¶æ—¶"))
+	else if (str_Name == _T("ÂäÇò×îµÍÑÓÊ±"))
 	{
 		nFallMinTime = STR_INT(str_Value);
 		bSuccess = TRUE;
-		str_Value.Format(_T("è½çƒæœ€ä½å»¶æ—¶=%dms"), nFallMinTime);
+		str_Value.Format(_T("ÂäÇò×îµÍÑÓÊ±=%dms"), nFallMinTime);
 	}
-	else if (str_Name == _T("å–·çƒæœ€ä½å»¶æ—¶"))
+	else if (str_Name == _T("ÅçÇò×îµÍÑÓÊ±"))
 	{
 		nOutMinTime = STR_INT(str_Value);
 		bSuccess = TRUE;
-		str_Value.Format(_T("å–·çƒæœ€ä½å»¶æ—¶=%dms"), nOutMinTime);
+		str_Value.Format(_T("ÅçÇò×îµÍÑÓÊ±=%dms"), nOutMinTime);
 	}
-	else if (str_Name == _T("è½çƒè¶…æ—¶"))
+	else if (str_Name == _T("ÂäÇò³¬Ê±"))
 	{
 		nFallOverTime = STR_INT(str_Value);
 		bSuccess = TRUE;
-		str_Value.Format(_T("è½çƒè¶…æ—¶=%dms"), nFallOverTime);
+		str_Value.Format(_T("ÂäÇò³¬Ê±=%dms"), nFallOverTime);
 	}
-	else if (str_Name == _T("å‡ºå…‰å»¶æ—¶"))
+	else if (str_Name == _T("³ö¹âÑÓÊ±"))
 	{
 		nLaserOnDelay = STR_INT(str_Value);
 		bSuccess = TRUE;
-		str_Value.Format(_T("å‡ºå…‰å»¶æ—¶=%dms"), nLaserOnDelay);
+		str_Value.Format(_T("³ö¹âÑÓÊ±=%dms"), nLaserOnDelay);
 	}
-	else if (str_Name == _T("æ¿€å…‰å‡å‹å»¶æ—¶"))
+	else if (str_Name == _T("¼¤¹âÉıÑ¹ÑÓÊ±"))
 	{
 		nLaserOnDelay2 = STR_INT(str_Value);
 		bSuccess = TRUE;
-		str_Value.Format(_T("æ¿€å…‰å‡å‹å»¶æ—¶=%dms"), nLaserOnDelay2);
+		str_Value.Format(_T("¼¤¹âÉıÑ¹ÑÓÊ±=%dms"), nLaserOnDelay2);
 	}
-	else if (str_Name == _T("å®Œæˆå»¶æ—¶"))
+	else if (str_Name == _T("Íê³ÉÑÓÊ±"))
 	{
 		nDoneDelay = STR_INT(str_Value);
 		bSuccess = TRUE;
-		str_Value.Format(_T("å®Œæˆå»¶æ—¶=%dms"), nDoneDelay);
+		str_Value.Format(_T("Íê³ÉÑÓÊ±=%dms"), nDoneDelay);
 	}
-	else if (str_Name == _T("è¯•æ‰“é—´éš”"))
+	else if (str_Name == _T("ÊÔ´ò¼ä¸ô"))
 	{
 		nTestDelay = STR_INT(str_Value);
 		bSuccess = TRUE;
-		str_Value.Format(_T("è¯•æ‰“é—´éš”=%dms"), nTestDelay);
+		str_Value.Format(_T("ÊÔ´ò¼ä¸ô=%dms"), nTestDelay);
 	}
-	else if (str_Name == _T("å‹å·®æ•°æ®è®°å½•æ—¶é•¿"))
+	else if (str_Name == _T("Ñ¹²îÊı¾İ¼ÇÂ¼Ê±³¤"))
 	{
 		nTunRecord = STR_INT(str_Value)*0.2;
 		bSuccess = TRUE;
-		str_Value.Format(_T("å‹å·®æ•°æ®è®°å½•æ—¶é•¿=%dms"), nTunRecord*5);
+		str_Value.Format(_T("Ñ¹²îÊı¾İ¼ÇÂ¼Ê±³¤=%dms"), nTunRecord*5);
 	}
-	else if (str_Name == _T("å–·å˜´æ»¡è€ä¹…åº¦"))
+	else if (str_Name == _T("Åç×ìÂúÄÍ¾Ã¶È"))
 	{
 		nMaxDurability = STR_INT(str_Value);
 		bSuccess = TRUE;
-		str_Value.Format(_T("å–·å˜´æ»¡è€ä¹…åº¦=%uæ¬¡"), nMaxDurability);
+		str_Value.Format(_T("Åç×ìÂúÄÍ¾Ã¶È=%u´Î"), nMaxDurability);
 	}
-	else if (str_Name == _T("ç‹¬ç«‹ä¾›æ°”å‹æ¨¡å¼"))
+	else if (str_Name == _T("¶ÀÁ¢¹©ÆøÑ¹Ä£Ê½"))
 	{
 		m_PrjCfg.bFixedN2Mode = STR_INT(str_Value);
 		bSuccess = TRUE;
-		str_Value.Format(_T("ç‹¬ç«‹ä¾›æ°”å‹æ¨¡å¼=%d"), m_PrjCfg.bFixedN2Mode);
+		str_Value.Format(_T("¶ÀÁ¢¹©ÆøÑ¹Ä£Ê½=%d"), m_PrjCfg.bFixedN2Mode);
 	}
-	else if (str_Name == _T("ç©ºç¼ºç­–ç•¥"))
+	else if (str_Name == _T("¿ÕÈ±²ßÂÔ"))
 	{
 		nKqMode = STR_INT(str_Value);
 		bSuccess = TRUE;
-		str_Value.Format(_T("ç©ºç¼ºç­–ç•¥=%d"), nKqMode);
+		str_Value.Format(_T("¿ÕÈ±²ßÂÔ=%d"), nKqMode);
 	}
-	else if (str_Name == _T("ç©ºç¼ºä¿ç•™é‡"))
+	else if (str_Name == _T("¿ÕÈ±±£ÁôÁ¿"))
 	{
 		nKqSkip = STR_INT(str_Value);
 		bSuccess = TRUE;
-		str_Value.Format(_T("ç©ºç¼ºä¿ç•™é‡=%d"), nKqSkip);
+		str_Value.Format(_T("¿ÕÈ±±£ÁôÁ¿=%d"), nKqSkip);
 	}
-	else if (str_Name == _T("æ—‹è½¬é€Ÿåº¦"))
+	else if (str_Name == _T("Ğı×ªËÙ¶È"))
 	{
 		Run_VEL[2] = STR_DOUBLE(str_Value);
 		if (Run_VEL[2] < 1) {
 			Run_VEL[2] = 1;
 		}			
 		bSuccess = TRUE;
-		str_Value.Format(_T("æ—‹è½¬é€Ÿåº¦=%.1fæ¬¡/æ¯ç§’"), Run_VEL[2]);
+		str_Value.Format(_T("Ğı×ªËÙ¶È=%.1f´Î/Ã¿Ãë"), Run_VEL[2]);
 	}
-	else if (str_Name == _T("æ—‹è½¬åŠ é€Ÿåº¦"))
+	else if (str_Name == _T("Ğı×ª¼ÓËÙ¶È"))
 	{
 		Run_ACC[2] = STR_DOUBLE(str_Value);
 		if (Run_ACC[2] < Run_VEL[2])
 			Run_ACC[2] = Run_VEL[2];
 		bSuccess = TRUE;
-		str_Value.Format(_T("æ—‹è½¬åŠ é€Ÿåº¦=%.1f"), Run_ACC[2]);
+		str_Value.Format(_T("Ğı×ª¼ÓËÙ¶È=%.1f"), Run_ACC[2]);
 	}
-	else if (str_Name == _T("è„‰å†²åˆ°ä½è¯¯å·®"))
+	else if (str_Name == _T("Âö³åµ½Î»Îó²î"))
 	{
 		fPosError = STR_DOUBLE(str_Value);
 		if (fPosError < 1)
 			fPosError = 1;
 		bSuccess = TRUE;
-		str_Value.Format(_T("è„‰å†²åˆ°ä½è¯¯å·®=%.0fä¸ªè„‰å†²"), fPosError);
+		str_Value.Format(_T("Âö³åµ½Î»Îó²î=%.0f¸öÂö³å"), fPosError);
 	}
-	else if (str_Name == _T("å®‰å…¨ä½å®¹å·®"))
+	else if (str_Name == _T("°²È«Î»Èİ²î"))
 	{
 		fTolerance = STR_DOUBLE(str_Value);
 		if (fTolerance < 0.005)
 			fTolerance = 0.005;
 		bSuccess = TRUE;
-		str_Value.Format(_T("å®‰å…¨ä½å®¹å·®=%.3f"), fTolerance);
+		str_Value.Format(_T("°²È«Î»Èİ²î=%.3f"), fTolerance);
 	}
-	else if (str_Name == _T("Zè½´_å®‰å…¨ä½å®¹å·®_ä¸Š"))
+	else if (str_Name == _T("ZÖá_°²È«Î»Èİ²î_ÉÏ"))
 	{
 		dTolerance_zUp = STR_DOUBLE(str_Value);
 		if (dTolerance_zUp < 0.005)
 			dTolerance_zUp = 0.005;
 		bSuccess = TRUE;
-		str_Value.Format(_T("Zè½´_å®‰å…¨ä½å®¹å·®_ä¸Š=%.3f"), dTolerance_zUp);
+		str_Value.Format(_T("ZÖá_°²È«Î»Èİ²î_ÉÏ=%.3f"), dTolerance_zUp);
 	}
-	else if (str_Name == _T("Zè½´_å®‰å…¨ä½å®¹å·®_ä¸‹"))
+	else if (str_Name == _T("ZÖá_°²È«Î»Èİ²î_ÏÂ"))
 	{
 		dTolerance_zAbs = STR_DOUBLE(str_Value);
 		if (dTolerance_zAbs < 0.005)
 			dTolerance_zAbs = 0.005;
 		bSuccess = TRUE;
-		str_Value.Format(_T("Zè½´_å®‰å…¨ä½å®¹å·®_ä¸‹=%.3f"), dTolerance_zAbs);
+		str_Value.Format(_T("ZÖá_°²È«Î»Èİ²î_ÏÂ=%.3f"), dTolerance_zAbs);
 	}
-	else if (str_Name == _T("æ— bond"))
+	else if (str_Name == _T("ÎŞbond"))
 	{
 		nSkipBond = STR_INT(str_Value);
 		bSuccess = TRUE;
-		str_Value.Format(_T("æ— bond=%d"), nSkipBond);
+		str_Value.Format(_T("ÎŞbond=%d"), nSkipBond);
 	}
-	else if (str_Name == _T("é¢å®šåŠŸç‡"))
+	else if (str_Name == _T("¶î¶¨¹¦ÂÊ"))
 	{
 		fLaserMaxPower = STR_DOUBLE(str_Value);
 		if (fLaserMaxPower < 1)
 			fLaserMaxPower = 1;
 		bSuccess = TRUE;
-		str_Value.Format(_T("é¢å®šåŠŸç‡=%.1fW"), fLaserMaxPower);
+		str_Value.Format(_T("¶î¶¨¹¦ÂÊ=%.1fW"), fLaserMaxPower);
 	}
-	else if (str_Name == _T("è°ƒè¯•æ¨¡å¼"))
+	else if (str_Name == _T("µ÷ÊÔÄ£Ê½"))
 	{
 		nDebugMode = STR_INT(str_Value);
 		bSuccess = TRUE;
-		str_Value.Format(_T("è°ƒè¯•æ¨¡å¼=%d"), nDebugMode);
+		str_Value.Format(_T("µ÷ÊÔÄ£Ê½=%d"), nDebugMode);
 	}
-	else if (str_Name == _T("é—¨åŠ¨ä½œæ—¶é—´"))
+	else if (str_Name == _T("ÃÅ¶¯×÷Ê±¼ä"))
 	{
 		uGateDelayTime = STR_INT(str_Value);
 		bSuccess = TRUE;
-		str_Value.Format(_T("é—¨åŠ¨ä½œæ—¶é—´=%dms"), uGateDelayTime);
+		str_Value.Format(_T("ÃÅ¶¯×÷Ê±¼ä=%dms"), uGateDelayTime);
 	}
-	else if (str_Name == _T("æ“¦æ‹­å°å®½X"))
+	else if (str_Name == _T("²ÁÊÃÌ¨¿íX"))
 	{
 		fCleanRang[0] = abs(STR_DOUBLE(str_Value)) * 0.5;
 		bSuccess = TRUE;
-		str_Value.Format(_T("æ“¦æ‹­å°å®½X=%.3f"), fCleanRang[0]);
+		str_Value.Format(_T("²ÁÊÃÌ¨¿íX=%.3f"), fCleanRang[0]);
 		}
-	else if (str_Name == _T("æ“¦æ‹­å°é•¿Y"))
+	else if (str_Name == _T("²ÁÊÃÌ¨³¤Y"))
 	{
 		fCleanRang[1] = abs(STR_DOUBLE(str_Value)) * 0.5;
 		bSuccess = TRUE;
-		str_Value.Format(_T("æ“¦æ‹­å°é•¿Y=%.3f"), fCleanRang[1]);
+		str_Value.Format(_T("²ÁÊÃÌ¨³¤Y=%.3f"), fCleanRang[1]);
 		}
 
 	return bSuccess;
@@ -2602,7 +2602,7 @@ BOOL CMachineParam::ActNodeRW(CFile * pfile, CProcessAction& tp, BYTE ReadorWrit
 	UINT i(0), j(0);
 	if (!pfile)
 		return FALSE;
-	//ä»»åŠ¡ç‚¹
+	//ÈÎÎñµã
 	if (!ReadorWrite)
 	{
 		pfile->Read(&tp.nCount, sizeof(UINT));
@@ -2647,7 +2647,7 @@ BOOL CMachineParam::TaskNodeRW(CFile * pfile, CTaskPoint& tp, BYTE ReadorWrite)
 	UINT i(0), j(0);
 	if (!pfile)
 		return FALSE;
-	//ä»»åŠ¡ç‚¹
+	//ÈÎÎñµã
 	if (!ReadorWrite)
 	{
 		pfile->Read(&tp.nCount, sizeof(UINT));
@@ -2674,7 +2674,7 @@ BOOL CMachineParam::TaskNodeRW(CFile * pfile, CTaskPoint& tp, BYTE ReadorWrite)
 			}
 			if (m_PrjCfg.nVersion > 1)
 			{
-				//å‰ç½®åŠ¨ä½œ
+				//Ç°ÖÃ¶¯×÷
 				pfile->Read(&v.cPreAction.nCount, sizeof(j));
 				pfile->Read(&v.cPreAction.nOverTime, sizeof(j));
 				v.cPreAction.vAction.resize(v.cPreAction.nCount);

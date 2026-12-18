@@ -1,4 +1,4 @@
-ï»¿// HeadDlg.cpp : å®žçŽ°æ–‡ä»¶
+// HeadDlg.cpp : ÊµÏÖÎÄ¼þ
 //
 
 #include "stdafx.h"
@@ -65,7 +65,7 @@ BEGIN_MESSAGE_MAP(CHeadDlg, CFormView)
 END_MESSAGE_MAP()
 
 
-// CHeadDlg è¯Šæ–­
+// CHeadDlg Õï¶Ï
 
 #ifdef _DEBUG
 void CHeadDlg::AssertValid() const
@@ -83,7 +83,7 @@ void CHeadDlg::Dump(CDumpContext& dc) const
 
 
 
-// CHeadDlg æ¶ˆæ¯å¤„ç†ç¨‹åº
+// CHeadDlg ÏûÏ¢´¦Àí³ÌÐò
 
 void CHeadDlg::OnBnClickedMenubuttonUser()
 {
@@ -93,14 +93,14 @@ void CHeadDlg::OnBnClickedMenubuttonUser()
 void CHeadDlg::OnInitialUpdate()
 {
 	CFormView::OnInitialUpdate();
-	// TODO:  åœ¨æ­¤æ·»åŠ ä¸“ç”¨ä»£ç å’Œ/æˆ–è°ƒç”¨åŸºç±»
+	// TODO:  ÔÚ´ËÌí¼Ó×¨ÓÃ´úÂëºÍ/»òµ÷ÓÃ»ùÀà
 	// 	pBtn->SizeToContent();
 	HDC hdc = ::GetDC(NULL); 
 	float dpi = GetDeviceCaps(hdc, LOGPIXELSY);
 	::ReleaseDC(NULL, hdc);
 	dpi *= 0.0139;
 	LOGFONT lf = {0};
-	_tcsncpy_s(lf.lfFaceName, _countof(lf.lfFaceName), _T("å¾®è½¯é›…é»‘"), _TRUNCATE);
+	_tcsncpy_s(lf.lfFaceName, _countof(lf.lfFaceName), _T("Î¢ÈíÑÅºÚ"), _TRUNCATE);
 	lf.lfWeight = FW_BOLD;
 	lf.lfHeight= dpi*16;
 
@@ -154,7 +154,7 @@ void CHeadDlg::OnInitialUpdate()
 	m_lStatus[3].SetFont(lf, FALSE);
 	m_lStatus[3].SetBkColor(FloralWhite, FALSE);
 	m_lStatus[3].SetTextColor(DarkBlue);
-	m_lStatus[3].SetText(_T("è¯·åŠæ—¶æ›´æ¢å–·å˜´"), FALSE);
+	m_lStatus[3].SetText(_T("Çë¼°Ê±¸ü»»Åç×ì"), FALSE);
 
 	PostMessage(WM_USER_UPDATEUI, 7, 1);
 }
@@ -162,14 +162,14 @@ void CHeadDlg::OnInitialUpdate()
 
 void CHeadDlg::OnBnClickedButtonViewSetting()
 {
-	// TODO:  åœ¨æ­¤æ·»åŠ æŽ§ä»¶é€šçŸ¥å¤„ç†ç¨‹åºä»£ç 
+	// TODO:  ÔÚ´ËÌí¼Ó¿Ø¼þÍ¨Öª´¦Àí³ÌÐò´úÂë
 	theApp.OnViewLaserParamDlg();
 }
 
 void CHeadDlg::OnBnClickedButtonHome()
 {	
 	if (theApp.m_bNeedClose) {
-		theApp.AddedErrorMsg(_T("è¯·é‡å¯ç¨‹åºåŽå†æ“ä½œï¼\nè¯·é‡å¯ç¨‹åºåŽå†æ“ä½œï¼\nè¯·é‡å¯ç¨‹åºåŽå†æ“ä½œï¼\n)"));
+		theApp.AddedErrorMsg(_T("ÇëÖØÆô³ÌÐòºóÔÙ²Ù×÷£¡\nÇëÖØÆô³ÌÐòºóÔÙ²Ù×÷£¡\nÇëÖØÆô³ÌÐòºóÔÙ²Ù×÷£¡\n)"));
 		return;
 	}
 	CMainFrame* pFrame = (CMainFrame*)AfxGetMainWnd();	
@@ -182,8 +182,8 @@ void CHeadDlg::OnBnClickedButtonAuto()
 	BOOL bSuccess(FALSE);
 	m_BtnAuto.GetWindowText(strContent);
 
-	theApp.AddedProcessMsg(LOG_DEBUG, strContent+ _T("æŒ‰é’®è¢«ç‚¹å‡»"));
-	if (strContent.Find(_T("è¿›å…¥è‡ªåŠ¨"))!= -1)
+	theApp.AddedProcessMsg(LOG_DEBUG, strContent+ _T("°´Å¥±»µã»÷"));
+	if (strContent.Find(_T("½øÈë×Ô¶¯"))!= -1)
 	{
 		theApp.StartAuto(TRUE);
 	}
@@ -196,7 +196,7 @@ void CHeadDlg::OnBnClickedButtonAuto()
 
 void CHeadDlg::OnBnClickedButtonStop()
 {
-	theApp.AddedProcessMsg(LOG_DEBUG, _T("åœæ­¢æŒ‰é’®è¢«ç‚¹å‡»"));
+	theApp.AddedProcessMsg(LOG_DEBUG, _T("Í£Ö¹°´Å¥±»µã»÷"));
 	theApp.StopAutoRun(FALSE);
 	if (theApp.m_nCurrentRunMode & 0x0f)
 		theApp.m_GgMotion.SetEStop();
@@ -215,7 +215,7 @@ void CHeadDlg::OnBnClickedButtonReset()
 
 void CHeadDlg::OnBnClickedButtonSavecfg()
 {
-	// TODO:  åœ¨æ­¤æ·»åŠ æŽ§ä»¶é€šçŸ¥å¤„ç†ç¨‹åºä»£ç 
+	// TODO:  ÔÚ´ËÌí¼Ó¿Ø¼þÍ¨Öª´¦Àí³ÌÐò´úÂë
 	if (theApp.m_bAutoThreadAlive || theApp.GetUserType() == 0)
 		return;
 	if (m_pPrjFileMngDlg == NULL)
@@ -298,7 +298,7 @@ void CHeadDlg::OnSize(UINT nType, int cx, int cy)
 	}
 
 
-	// TODO:  åœ¨æ­¤å¤„æ·»åŠ æ¶ˆæ¯å¤„ç†ç¨‹åºä»£ç 
+	// TODO:  ÔÚ´Ë´¦Ìí¼ÓÏûÏ¢´¦Àí³ÌÐò´úÂë
 }
 
 LRESULT CHeadDlg::OnUpdateDlg(WPARAM wParam /*= 0*/, LPARAM lParam /*= 0*/)
@@ -331,24 +331,24 @@ LRESULT CHeadDlg::OnUpdateDlg(WPARAM wParam /*= 0*/, LPARAM lParam /*= 0*/)
 	case 4:
 		if (lParam)
 		{
-			m_BtnAuto.SetWindowText(_T("é€€å‡ºè‡ªåŠ¨"));
+			m_BtnAuto.SetWindowText(_T("ÍË³ö×Ô¶¯"));
 		}
 		else
 		{
-			m_BtnAuto.SetWindowText(_T("è¿›å…¥è‡ªåŠ¨"));
+			m_BtnAuto.SetWindowText(_T("½øÈë×Ô¶¯"));
 		}
 		break;
-	case 5://åŽ‹å·®
+	case 5://Ñ¹²î
 		str.Format(_T("%5d"), (short)(lParam & 0x0ffff));
 		m_lStatus[0].SetText(str);
-	case 6://æ¿€å…‰æŽ§åˆ¶æ¿çŠ¶æ€
+	case 6://¼¤¹â¿ØÖÆ°å×´Ì¬
 		if ((theApp.m_nBallAlarm & 0x10))
 		{
-			str = _T("æ•…éšœ");
+			str = _T("¹ÊÕÏ");
 		}else if (theApp.m_nIsLaserReady)
-			str = _T("æ­£å¸¸");
+			str = _T("Õý³£");
 		else
-			str = _T("å‘å°„");
+			str = _T("·¢Éä");
 		m_lStatus[1].SetText(str);
 		if (theApp.m_cParam.nMaxDurability)
 		{
@@ -383,7 +383,7 @@ LRESULT CHeadDlg::OnUpdateDlg(WPARAM wParam /*= 0*/, LPARAM lParam /*= 0*/)
 
 void CHeadDlg::OnTimer(UINT_PTR nIDEvent)
 {
-	// TODO:  åœ¨æ­¤æ·»åŠ æ¶ˆæ¯å¤„ç†ç¨‹åºä»£ç å’Œ/æˆ–è°ƒç”¨é»˜è®¤å€¼
+	// TODO:  ÔÚ´ËÌí¼ÓÏûÏ¢´¦Àí³ÌÐò´úÂëºÍ/»òµ÷ÓÃÄ¬ÈÏÖµ
 	switch (nIDEvent)
 	{
 	case 1:
@@ -411,7 +411,7 @@ void CHeadDlg::OnTimer(UINT_PTR nIDEvent)
 
 BOOL CHeadDlg::PreCreateWindow(CREATESTRUCT& cs)
 {
-	// TODO: åœ¨æ­¤æ·»åŠ ä¸“ç”¨ä»£ç å’Œ/æˆ–è°ƒç”¨åŸºç±»
+	// TODO: ÔÚ´ËÌí¼Ó×¨ÓÃ´úÂëºÍ/»òµ÷ÓÃ»ùÀà
 	cs.style &= ~(WS_VSCROLL | WS_HSCROLL);
 
 	return CFormView::PreCreateWindow(cs);
@@ -420,7 +420,7 @@ BOOL CHeadDlg::PreCreateWindow(CREATESTRUCT& cs)
 
 void CHeadDlg::OnBnClickedButtonIoview()
 {
-	// TODO:  åœ¨æ­¤æ·»åŠ æŽ§ä»¶é€šçŸ¥å¤„ç†ç¨‹åºä»£ç 
+	// TODO:  ÔÚ´ËÌí¼Ó¿Ø¼þÍ¨Öª´¦Àí³ÌÐò´úÂë
 	theApp.OnViewIODlg();
 }
 
@@ -443,7 +443,7 @@ void CHeadDlg::OnBnClickedButtonDataView()
 
 void CHeadDlg::OnBnClickedCheckN2()
 {
-	// TODO: åœ¨æ­¤æ·»åŠ æŽ§ä»¶é€šçŸ¥å¤„ç†ç¨‹åºä»£ç 
+	// TODO: ÔÚ´ËÌí¼Ó¿Ø¼þÍ¨Öª´¦Àí³ÌÐò´úÂë
 	UpdateData();
 	INT nSts = ((CButton*)GetDlgItem(IDC_CHECK_N2))->GetCheck();
 	if (theApp.m_cParam.Ou_Emv_N2<16)
@@ -455,14 +455,14 @@ void CHeadDlg::OnBnClickedCheckN2()
 
 void CHeadDlg::OnStnDblclickStatic2()
 {
-	// TODO: åœ¨æ­¤æ·»åŠ æŽ§ä»¶é€šçŸ¥å¤„ç†ç¨‹åºä»£ç 
+	// TODO: ÔÚ´ËÌí¼Ó¿Ø¼þÍ¨Öª´¦Àí³ÌÐò´úÂë
 	theApp.m_GgMotion.SetOutput(theApp.m_cParam.Ou_LaserReset + 1, TRUE, 10, MC_GPO);//
 }
 
 void CHeadDlg::OnStnClickedStatic3()
 {
-	// TODO: åœ¨æ­¤æ·»åŠ æŽ§ä»¶é€šçŸ¥å¤„ç†ç¨‹åºä»£ç 
-	CMyMessageBox dlg(_T("ç¡®å®šç„ŠæŽ¥å¤´å·²ç»äººå·¥å¤„ç†å¹¶å‡†å¤‡å¥½äº†ï¼Ÿ"), _T("é‡è¦æç¤º"), MB_YESNO, 5);
+	// TODO: ÔÚ´ËÌí¼Ó¿Ø¼þÍ¨Öª´¦Àí³ÌÐò´úÂë
+	CMyMessageBox dlg(_T("È·¶¨º¸½ÓÍ·ÒÑ¾­ÈË¹¤´¦Àí²¢×¼±¸ºÃÁË£¿"), _T("ÖØÒªÌáÊ¾"), MB_YESNO, 5);
 	if (dlg.DoModal() == IDNO)
 		return;
 	m_lStatus[2].FlashText(FALSE);
@@ -473,10 +473,10 @@ void CHeadDlg::OnStnClickedStatic3()
 
 void CHeadDlg::OnStnClickedStatic4()
 {
-	// TODO: åœ¨æ­¤æ·»åŠ æŽ§ä»¶é€šçŸ¥å¤„ç†ç¨‹åºä»£ç 
+	// TODO: ÔÚ´ËÌí¼Ó¿Ø¼þÍ¨Öª´¦Àí³ÌÐò´úÂë
 	if (theApp.m_cParam.nMaxDurability)
 	{
 		theApp.m_cParam.m_BaseCfg.nDurability = theApp.m_cParam.nMaxDurability;
-		theApp.WriteProfileInt(_T("settings"), _T("å–·å˜´è€ä¹…åº¦"), theApp.m_cParam.nMaxDurability); //å†™å…¥æ•°å­—
+		theApp.WriteProfileInt(_T("settings"), _T("Åç×ìÄÍ¾Ã¶È"), theApp.m_cParam.nMaxDurability); //Ð´ÈëÊý×Ö
 	}
 }

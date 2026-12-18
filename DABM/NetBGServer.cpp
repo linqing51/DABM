@@ -1,4 +1,4 @@
-ï»¿#include "stdafx.h"
+#include "stdafx.h"
 #include "DABM.h"
 #include "NetBGServer.h"
 
@@ -146,7 +146,7 @@ BOOL CNetBGServer::DealPacket(ITcpServer * pSender, CONNID dwConnID, LPCTSTR lps
 
 			if (m_NetCmd[nClientId].nId!=-1)
 			{
-				str.Format(_T("å†²çªï¼šå·²å­˜åœ¨è®¾å¤‡:%d"), nClientId);
+				str.Format(_T("³åÍ»£ºÒÑ´æÔÚÉè±¸:%d"), nClientId);
 				if (fnShowMessage)
 					fnShowMessage(str, TRUE, 2);
 				SendMsg(dwConnID, _T("Duplicated ID"));
@@ -159,7 +159,7 @@ BOOL CNetBGServer::DealPacket(ITcpServer * pSender, CONNID dwConnID, LPCTSTR lps
 			{
 				if (str.IsEmpty())
 				{
-					str.Format(_T("è®¾å¤‡:%d,åç§°æœªè¡¨æ˜"), nClientId+1);
+					str.Format(_T("Éè±¸:%d,Ãû³ÆÎ´±íÃ÷"), nClientId+1);
 					if (fnShowMessage)
 						fnShowMessage(str, TRUE, 1);
 					m_NetCmd[nClientId].name = _T("");
@@ -167,7 +167,7 @@ BOOL CNetBGServer::DealPacket(ITcpServer * pSender, CONNID dwConnID, LPCTSTR lps
 				else
 					m_NetCmd[nClientId].name = str;
 			}
-			str.Format(_T("è®¾å¤‡:%då·²è¿æ¥"), nClientId+1);
+			str.Format(_T("Éè±¸:%dÒÑÁ¬½Ó"), nClientId+1);
 			if (fnShowMessage)
 				fnShowMessage(str, TRUE, 3);
 			pSender->SetConnectionExtra(dwConnID, (PVOID)nClientId);
@@ -177,7 +177,7 @@ BOOL CNetBGServer::DealPacket(ITcpServer * pSender, CONNID dwConnID, LPCTSTR lps
 			m_NetCmd[nClientId].bEnableRev = 1;
 			return 1;
 		}
-		str.Format(_T("å®¢æˆ·ç¼–å·:%dè®¾å¤‡æ ‡è¯†å·æœªè¡¨æ˜"), dwConnID);
+		str.Format(_T("¿Í»§±àºÅ:%dÉè±¸±êÊ¶ºÅÎ´±íÃ÷"), dwConnID);
 		if (fnShowMessage)
 			fnShowMessage(str, TRUE, 1);
 		SendMsg(dwConnID, _T("Missing ID"));
@@ -196,7 +196,7 @@ BOOL CNetBGServer::DealPacket(ITcpServer * pSender, CONNID dwConnID, LPCTSTR lps
 				SetEvent(context.evt);
 		}
 		SetEvent(theApp.m_hNetEvent);
-/*		str.Format(_T("æ¥æ”¶å®¢æˆ·ç«¯:%d,æ¶ˆæ¯å†…å®¹: %s"), nID, Cmd_str);
+/*		str.Format(_T("½ÓÊÕ¿Í»§¶Ë:%d,ÏûÏ¢ÄÚÈİ: %s"), nID, Cmd_str);
 		if (fnShowMessage)
 			fnShowMessage(str, TRUE, 5);
 */	}
@@ -220,12 +220,12 @@ EnHandleResult CNetBGServer::OnAccept(ITcpServer* pSender, CONNID dwConnID, UINT
 	int iAddressLen = sizeof(szAddress) / sizeof(TCHAR);
 	USHORT usPort;
 	pSender->GetRemoteAddress(dwConnID, szAddress, iAddressLen, usPort);
-	str.Format(_T("å®¢æˆ·è®¾å¤‡%lluï¼š%så·²è¿æ¥"), dwConnID, szAddress);
+	str.Format(_T("¿Í»§Éè±¸%llu£º%sÒÑÁ¬½Ó"), dwConnID, szAddress);
 	if (m_ServerType & 0xf0)
 	{
 
 		SendMsg(dwConnID, _T("Who"));
-		str+=_T(",ç­‰å¾…å…¶è¡¨æ˜èº«ä»½æ ‡è¯†");
+		str+=_T(",µÈ´ıÆä±íÃ÷Éí·İ±êÊ¶");
 	}
 	else
 	{
@@ -276,7 +276,7 @@ EnHandleResult CNetBGServer::OnReceive(ITcpServer* pSender, CONNID dwConnID, int
 				continue;
 			}
 			strRec = CA2T((LPCSTR)((LPCSTR)buffer.data()));
-			str.Format(_T("æ¥æ”¶è‡ªå®¢æˆ·ç¼–å·:%llu,é•¿åº¦ï¼š%ld,å†…å®¹%d: %s"), dwConnID, strRec.GetLength(), nSeg++, strRec);
+			str.Format(_T("½ÓÊÕ×Ô¿Í»§±àºÅ:%llu,³¤¶È£º%ld,ÄÚÈİ%d: %s"), dwConnID, strRec.GetLength(), nSeg++, strRec);
 			if (fnShowMessage)
 				fnShowMessage(str, TRUE, 3);
 			if (!m_EndChar.IsEmpty())
@@ -316,7 +316,7 @@ EnHandleResult CNetBGServer::OnReceive(ITcpServer* pSender, CONNID dwConnID, con
 			continue;
 		}
 		Cmd_str = CA2T((LPCSTR)((LPCSTR)buffer.data()));
-		str.Format(_T("æ¥æ”¶è‡ªå®¢æˆ·ç¼–å·:%llu,é•¿åº¦ï¼š%ld,å†…å®¹%d: %s"), dwConnID, Cmd_str.GetLength(), iLength++, Cmd_str);
+		str.Format(_T("½ÓÊÕ×Ô¿Í»§±àºÅ:%llu,³¤¶È£º%ld,ÄÚÈİ%d: %s"), dwConnID, Cmd_str.GetLength(), iLength++, Cmd_str);
 		if (fnShowMessage)
 			fnShowMessage(str, TRUE, 3);
 		DealPacket(pSender, dwConnID, Cmd_str);
@@ -339,7 +339,7 @@ EnHandleResult CNetBGServer::OnSend(ITcpServer* pSender, CONNID dwConnID, const 
 	p.push_back(0);
 	CString Cmd_str;
 	Cmd_str = CA2T((LPCSTR)p.data(), CP_UTF8/* nCurCodePage*/);
-	str.Format(_T("å‘é€è‡³å®¢æˆ·ç¼–å·:%d,é•¿åº¦ï¼š%d,å†…å®¹: %s"), dwConnID, iLength, Cmd_str);
+	str.Format(_T("·¢ËÍÖÁ¿Í»§±àºÅ:%d,³¤¶È£º%d,ÄÚÈİ: %s"), dwConnID, iLength, Cmd_str);
 	if (fnShowMessage)
 		fnShowMessage(str, TRUE, 3);
 	return HR_OK;
@@ -353,29 +353,29 @@ EnHandleResult CNetBGServer::OnClose(ITcpServer* pSender, CONNID dwConnID, EnSoc
 	switch (enOperation)
 	{
 	case SO_UNKNOWN:
-		str2 = _T("æœªçŸ¥");
+		str2 = _T("Î´Öª");
 		break;
 	case SO_ACCEPT:
-		str2 = _T("æ¥å—è¿æ¥");
+		str2 = _T("½ÓÊÜÁ¬½Ó");
 		break;
 	case SO_CONNECT:
-		str2 = _T("è¿æ¥");
+		str2 = _T("Á¬½Ó");
 		break;
 	case SO_SEND:
-		str2 = _T("å‘é€");
+		str2 = _T("·¢ËÍ");
 		break;
 	case SO_RECEIVE:
-		str2 = _T("æ¥æ”¶");
+		str2 = _T("½ÓÊÕ");
 		break;
 	case SO_CLOSE:
-		str2 = _T("å…³é—­");
+		str2 = _T("¹Ø±Õ");
 		break;
 	}
 //	_wcserror_s(str3,iErrorCode);
 	if (iErrorCode != SE_OK)
-		str.Format(_T("<è¿æ¥æ ‡è¯†å®¢æˆ·ç¼–å·:%ldå¼‚å¸¸æ–­å¼€,æ“ä½œ:%s%så¼‚å¸¸ç ï¼š%d>"), dwConnID, str2, str3, iErrorCode);
+		str.Format(_T("<Á¬½Ó±êÊ¶¿Í»§±àºÅ:%ldÒì³£¶Ï¿ª,²Ù×÷:%s%sÒì³£Âë£º%d>"), dwConnID, str2, str3, iErrorCode);
 	else
-		str.Format(_T("<è¿æ¥æ ‡è¯†å®¢æˆ·ç¼–å·:%ldæ–­å¼€>"), dwConnID);
+		str.Format(_T("<Á¬½Ó±êÊ¶¿Í»§±àºÅ:%ld¶Ï¿ª>"), dwConnID);
 	if (fnShowMessage)
 		fnShowMessage(str, TRUE, 5);
 	PVOID pnID = 0;

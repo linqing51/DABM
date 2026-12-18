@@ -1,4 +1,4 @@
-ï»¿// MotionDlg.cpp : å®ç°æ–‡ä»¶
+// MotionDlg.cpp : ÊµÏÖÎÄ¼ş
 //
 
 #include "stdafx.h"
@@ -8,7 +8,7 @@
 #include "CalculateOffsetDlg.h"
 #include "MyMessageBox.h"
 
-// CMotionDlg å¯¹è¯æ¡†
+// CMotionDlg ¶Ô»°¿ò
 
 IMPLEMENT_DYNCREATE(CMotionDlg, CAdjustableViewEx)
 
@@ -65,7 +65,7 @@ void CMotionDlg::FillComplexComponentList(PVOID param)
 	}
 }
 
-// CMotionDlg æ¶ˆæ¯å¤„ç†ç¨‹åº
+// CMotionDlg ÏûÏ¢´¦Àí³ÌĞò
 void CMotionDlg::OnCommandMy(UINT nID)
 {
 	CCalculateOffsetDlg dlg;
@@ -95,23 +95,23 @@ void  CMotionDlg::OnInitialUpdate()
 	dwStyle |= LVS_EX_FULLROWSELECT;
 	dwStyle |= LVS_EX_GRIDLINES;
 	m_cPositionChs.SetExtendedStyle(dwStyle);
-	// TODO:  åœ¨æ­¤æ·»åŠ é¢å¤–çš„åˆå§‹åŒ–ä»£ç 
+	// TODO:  ÔÚ´ËÌí¼Ó¶îÍâµÄ³õÊ¼»¯´úÂë
 	CRect ClientRc;
 	m_cPositionChs.GetClientRect(ClientRc);
 
-	m_cPositionChs.InsertColumn(0, _T("ç±»å‹"), LVCFMT_LEFT, 140);
-	m_cPositionChs.InsertColumn(1, _T("åæ ‡"), LVCFMT_CENTER, ClientRc.Width() - 140);
-	m_cPositionChs.InsertItem(0, _T("ç›¸æœºå®‰å…¨é«˜åº¦"));
-	m_cPositionChs.InsertItem(1, _T("ç„Šæ¥å®‰å…¨é«˜åº¦"));
-	m_cPositionChs.InsertItem(2, _T("ä¸Šæ–™ä½"));
-	m_cPositionChs.InsertItem(3, _T("å–·å˜´æ¸…æ´ä½"));
-	m_cPositionChs.InsertItem(4, _T("å–·å˜´æ£€æŸ¥ä½"));
-	m_cPositionChs.InsertItem(5, _T("å·¥ä½åˆ†ç•Œ-X1"));
-	m_cPositionChs.InsertItem(6, _T("å·¥ä½åˆ†ç•Œ-X2"));
-	m_cPositionChs.InsertItem(7, _T("è¯•å·¥ä½"));
-	m_cPositionChs.InsertItem(8, _T("è¯•å·¥æ£€è§†ä½"));
-	m_cPositionChs.InsertItem(9, _T("å–·å˜´æ“¦æ‹­ä½"));
-	//	m_cPositionChs.InsertItem(9, _T("æ‰«ç ä½"));
+	m_cPositionChs.InsertColumn(0, _T("ÀàĞÍ"), LVCFMT_LEFT, 140);
+	m_cPositionChs.InsertColumn(1, _T("×ø±ê"), LVCFMT_CENTER, ClientRc.Width() - 140);
+	m_cPositionChs.InsertItem(0, _T("Ïà»ú°²È«¸ß¶È"));
+	m_cPositionChs.InsertItem(1, _T("º¸½Ó°²È«¸ß¶È"));
+	m_cPositionChs.InsertItem(2, _T("ÉÏÁÏÎ»"));
+	m_cPositionChs.InsertItem(3, _T("Åç×ìÇå½àÎ»"));
+	m_cPositionChs.InsertItem(4, _T("Åç×ì¼ì²éÎ»"));
+	m_cPositionChs.InsertItem(5, _T("¹¤Î»·Ö½ç-X1"));
+	m_cPositionChs.InsertItem(6, _T("¹¤Î»·Ö½ç-X2"));
+	m_cPositionChs.InsertItem(7, _T("ÊÔ¹¤Î»"));
+	m_cPositionChs.InsertItem(8, _T("ÊÔ¹¤¼ìÊÓÎ»"));
+	m_cPositionChs.InsertItem(9, _T("Åç×ì²ÁÊÃÎ»"));
+	//	m_cPositionChs.InsertItem(9, _T("É¨ÂëÎ»"));
 
 	m_cPaceChs.SetCurSel(7);
 	((CButton*)GetDlgItem(IDC_CHECK_INCHING))->SetCheck(m_bInching);
@@ -240,7 +240,7 @@ void CMotionDlg::OnBnDownMove(UINT idCtl)
 
 void CMotionDlg::OnLButtonUp(UINT nFlags, CPoint point)
 {
-	// TODO:  åœ¨æ­¤æ·»åŠ æ¶ˆæ¯å¤„ç†ç¨‹åºä»£ç å’Œ/æˆ–è°ƒç”¨é»˜è®¤å€¼
+	// TODO:  ÔÚ´ËÌí¼ÓÏûÏ¢´¦Àí³ÌĞò´úÂëºÍ/»òµ÷ÓÃÄ¬ÈÏÖµ
 	CMainFrame* pFrame = (CMainFrame*)AfxGetMainWnd();
 	CAdjustableViewEx::OnLButtonUp(nFlags, point);
 }
@@ -257,7 +257,7 @@ void CMotionDlg::OnBnClickedCheckInching()
 
 void CMotionDlg::OnBnClickedButtonMovStop()
 {
-	// TODO:  åœ¨æ­¤æ·»åŠ æ§ä»¶é€šçŸ¥å¤„ç†ç¨‹åºä»£ç 
+	// TODO:  ÔÚ´ËÌí¼Ó¿Ø¼şÍ¨Öª´¦Àí³ÌĞò´úÂë
 	CMainFrame* pFrame = (CMainFrame*)AfxGetMainWnd();
 	if (theApp.m_nCurrentRunMode &0x0f)
 		theApp.m_GgMotion.SetEStop();
@@ -335,7 +335,7 @@ LRESULT CMotionDlg::OnUpdateDlg(WPARAM wParam /*= 0*/, LPARAM lParam /*= 0*/)
 */
 		break;
 	case 2:
-	case 3://æ›´æ–°åæ ‡
+	case 3://¸üĞÂ×ø±ê
 		str = DOUBLE_STR07(theApp.m_GgMotion.m_dAxisCurPos[X1_AXIS_NO]);
 		m_lStatus[0].SetText(str);
 		str = DOUBLE_STR07(theApp.m_GgMotion.m_dAxisCurPos[Y1_AXIS_NO]);
@@ -349,7 +349,7 @@ LRESULT CMotionDlg::OnUpdateDlg(WPARAM wParam /*= 0*/, LPARAM lParam /*= 0*/)
 		str = DOUBLE_STR07(theApp.m_GgMotion.m_dAxisCurPos[Z2_AXIS_NO]);
 		m_lStatus[5].SetText(str);
 		break;
-	case 4://é¡¹ç›®å‚æ•°æ›´æ–°
+	case 4://ÏîÄ¿²ÎÊı¸üĞÂ
 	case 5:
 		
 	case 6:
@@ -364,7 +364,7 @@ LRESULT CMotionDlg::OnUpdateDlg(WPARAM wParam /*= 0*/, LPARAM lParam /*= 0*/)
 void CMotionDlg::OnNMClickListData(NMHDR *pNMHDR, LRESULT *pResult)
 {
 	LPNMITEMACTIVATE pNMItemActivate = reinterpret_cast<LPNMITEMACTIVATE>(pNMHDR);
-	// TODO: åœ¨æ­¤æ·»åŠ æ§ä»¶é€šçŸ¥å¤„ç†ç¨‹åºä»£ç 
+	// TODO: ÔÚ´ËÌí¼Ó¿Ø¼şÍ¨Öª´¦Àí³ÌĞò´úÂë
 	m_nCurrentPosType = pNMItemActivate->iItem;
 	if (m_nCurrentPosType < 0)
 		return;
@@ -375,7 +375,7 @@ void CMotionDlg::OnNMClickListData(NMHDR *pNMHDR, LRESULT *pResult)
 void CMotionDlg::OnNMRClickListPos(NMHDR *pNMHDR, LRESULT *pResult)
 {
 	LPNMITEMACTIVATE pNMItemActivate = reinterpret_cast<LPNMITEMACTIVATE>(pNMHDR);
-	// TODO: åœ¨æ­¤æ·»åŠ æ§ä»¶é€šçŸ¥å¤„ç†ç¨‹åºä»£ç 
+	// TODO: ÔÚ´ËÌí¼Ó¿Ø¼şÍ¨Öª´¦Àí³ÌĞò´úÂë
 	BOOL	bEnable = theApp.GetUserType() && !theApp.m_bAutoThreadAlive;
 	if (!bEnable)
 		return;
@@ -388,15 +388,15 @@ void CMotionDlg::OnNMRClickListPos(NMHDR *pNMHDR, LRESULT *pResult)
 	CMenu menu;
 	menu.CreatePopupMenu();
 
-	menu.AppendMenuW(MF_STRING, MOVE_TO, _T("ç§»åŠ¨è‡³ç›®æ ‡ä½"));
+	menu.AppendMenuW(MF_STRING, MOVE_TO, _T("ÒÆ¶¯ÖÁÄ¿±êÎ»"));
 	menu.AppendMenuW(MF_SEPARATOR);
 	menu.AppendMenuW(MF_SEPARATOR);
 	menu.AppendMenuW(MF_SEPARATOR);
-	menu.AppendMenuW(MF_STRING, UPDATE_POS, _T("æ›´æ–°ç›®æ ‡ä½"));
+	menu.AppendMenuW(MF_STRING, UPDATE_POS, _T("¸üĞÂÄ¿±êÎ»"));
 	if (m_nCurrentPosType==7|| m_nCurrentPosType == 8)
 	{
 		menu.AppendMenuW(MF_SEPARATOR);
-		menu.AppendMenuW(MF_STRING, VIEW_OFFSET, _T("ç¡¬ä»¶åç§»å€¼"));
+		menu.AppendMenuW(MF_STRING, VIEW_OFFSET, _T("Ó²¼şÆ«ÒÆÖµ"));
 	}
 	if (menu.GetMenuItemCount())
 		menu.TrackPopupMenu(TPM_LEFTALIGN | TPM_LEFTBUTTON, pt.x, pt.y, this);
@@ -443,7 +443,7 @@ void CMotionDlg::PositionAct(BYTE nWp,UINT bSave)
 		case 3://
 			if (!theApp.IsCamSafe())
 			{
-				CMyMessageBox dlg(_T("è­¦å‘Šï¼šæ— æ•ˆï¼Œè¯·ç¡®è®¤ç›¸æœºå®‰å…¨"), _T("é‡è¦æç¤º"), MB_OK, 5);
+				CMyMessageBox dlg(_T("¾¯¸æ£ºÎŞĞ§£¬ÇëÈ·ÈÏÏà»ú°²È«"), _T("ÖØÒªÌáÊ¾"), MB_OK, 5);
 				dlg.DoModal();
 				break;
 			}
@@ -464,7 +464,7 @@ void CMotionDlg::PositionAct(BYTE nWp,UINT bSave)
 		case 7://
 			if (nWrn>>1)
 			{
-					CMyMessageBox dlg(_T("è­¦å‘Šï¼šæ— æ•ˆï¼Œè¯·ç¡®è®¤æ‰€å¤„å·¥ä½"), _T("é‡è¦æç¤º"), MB_OK, 5);
+					CMyMessageBox dlg(_T("¾¯¸æ£ºÎŞĞ§£¬ÇëÈ·ÈÏËù´¦¹¤Î»"), _T("ÖØÒªÌáÊ¾"), MB_OK, 5);
 					dlg.DoModal();
 					break;
 			}
@@ -475,7 +475,7 @@ void CMotionDlg::PositionAct(BYTE nWp,UINT bSave)
 		case 8://
 			if (nWrn&0x01)
 			{
-				CMyMessageBox dlg(_T("è­¦å‘Šï¼šæ— æ•ˆï¼Œè¯·ç¡®è®¤æ‰€å¤„å·¥ä½"), _T("é‡è¦æç¤º"), MB_OK, 5);
+				CMyMessageBox dlg(_T("¾¯¸æ£ºÎŞĞ§£¬ÇëÈ·ÈÏËù´¦¹¤Î»"), _T("ÖØÒªÌáÊ¾"), MB_OK, 5);
 				dlg.DoModal();
 				break;
 			}
@@ -486,7 +486,7 @@ void CMotionDlg::PositionAct(BYTE nWp,UINT bSave)
 		case 10://
 			if (nWrn & 0x01)
 			{
-				CMyMessageBox dlg(_T("è­¦å‘Šï¼šæ— æ•ˆï¼Œè¯·ç¡®è®¤æ‰€å¤„å·¥ä½"), _T("é‡è¦æç¤º"), MB_OK, 5);
+				CMyMessageBox dlg(_T("¾¯¸æ£ºÎŞĞ§£¬ÇëÈ·ÈÏËù´¦¹¤Î»"), _T("ÖØÒªÌáÊ¾"), MB_OK, 5);
 				dlg.DoModal();
 				break;
 			}
@@ -528,7 +528,7 @@ void CMotionDlg::PositionAct(BYTE nWp,UINT bSave)
 			}
 			if (nWrn)
 			{
-				CMyMessageBox dlg(_T("è­¦å‘Šï¼šæ— æ•ˆï¼Œè¯·ç¡®è®¤æ‰€å¤„å·¥ä½åŒºåŸŸ"), _T("é‡è¦æç¤º"), MB_OK, 5);
+				CMyMessageBox dlg(_T("¾¯¸æ£ºÎŞĞ§£¬ÇëÈ·ÈÏËù´¦¹¤Î»ÇøÓò"), _T("ÖØÒªÌáÊ¾"), MB_OK, 5);
 				dlg.DoModal();
 				break;
 			}
@@ -545,7 +545,7 @@ void CMotionDlg::PositionAct(BYTE nWp,UINT bSave)
 	}
 	else if(theApp.m_GgMotion.m_bCrdDone[0]){
 		if (nRow>1) {
-			CMyMessageBox dlg(_T("è­¦å‘Šï¼šç§»åŠ¨å‰è¯·ç¡®è®¤å®‰å…¨"), _T("é‡è¦æç¤º"), MB_YESNO, 5);
+			CMyMessageBox dlg(_T("¾¯¸æ£ºÒÆ¶¯Ç°ÇëÈ·ÈÏ°²È«"), _T("ÖØÒªÌáÊ¾"), MB_YESNO, 5);
 			if(dlg.DoModal()== IDNO)
 				return;
 		}
@@ -608,7 +608,7 @@ void CMotionDlg::PositionAct(BYTE nWp,UINT bSave)
 
 BOOL CMotionDlg::PreTranslateMessage(MSG* pMsg)
 {
-	// TODO:  åœ¨æ­¤æ·»åŠ ä¸“ç”¨ä»£ç å’Œ/æˆ–è°ƒç”¨åŸºç±»
+	// TODO:  ÔÚ´ËÌí¼Ó×¨ÓÃ´úÂëºÍ/»òµ÷ÓÃ»ùÀà
 	CMainFrame* pFrame = (CMainFrame*)AfxGetMainWnd();
 	if (pMsg->message == WM_LBUTTONDOWN)
 	{
@@ -628,7 +628,7 @@ BOOL CMotionDlg::PreTranslateMessage(MSG* pMsg)
 
 void CMotionDlg::OnTimer(UINT_PTR nIDEvent)
 {
-	// TODO:  åœ¨æ­¤æ·»åŠ æ¶ˆæ¯å¤„ç†ç¨‹åºä»£ç å’Œ/æˆ–è°ƒç”¨é»˜è®¤å€¼
+	// TODO:  ÔÚ´ËÌí¼ÓÏûÏ¢´¦Àí³ÌĞò´úÂëºÍ/»òµ÷ÓÃÄ¬ÈÏÖµ
 	switch (nIDEvent)
 	{
 	case 1:
@@ -647,12 +647,12 @@ void CMotionDlg::OnTimer(UINT_PTR nIDEvent)
 void CMotionDlg::OnSize(UINT nType, int cx, int cy)
 {
 	CAdjustableViewEx::OnSize(nType, cx, cy);
-	// TODO: åœ¨æ­¤å¤„æ·»åŠ æ¶ˆæ¯å¤„ç†ç¨‹åºä»£ç 
+	// TODO: ÔÚ´Ë´¦Ìí¼ÓÏûÏ¢´¦Àí³ÌĞò´úÂë
 	if (!::IsWindow(m_hWnd))
 		return;
 	CRect rc;
 	GetClientRect(rc);
-	TraceMsg(_T("OnOnSize:(%d,%d)---->å®½ï¼š%d  é«˜ï¼š%d\n"),cx,cy, rc.Width(), rc.Height());
+	TraceMsg(_T("OnOnSize:(%d,%d)---->¿í£º%d  ¸ß£º%d\n"),cx,cy, rc.Width(), rc.Height());
 	if (cx&&cy)
 	{
 		float rw =1;
@@ -710,16 +710,16 @@ void CMotionDlg::OnSize(UINT nType, int cx, int cy)
 
 void CMotionDlg::OnBnClickedButton1()
 {
-	// TODO: åœ¨æ­¤æ·»åŠ æ§ä»¶é€šçŸ¥å¤„ç†ç¨‹åºä»£ç 
+	// TODO: ÔÚ´ËÌí¼Ó¿Ø¼şÍ¨Öª´¦Àí³ÌĞò´úÂë
 	m_nCurrentWP ^= 0x01;
 	HBITMAP old(NULL);
 	if (m_nCurrentWP)
 	{
 		old = m_btnSwitch.SetBitmap(theApp.m_RightBitmap);
-		SetDlgItemText(IDC_BUTTON1, _T("å³"));
+		SetDlgItemText(IDC_BUTTON1, _T("ÓÒ"));
 	}
 	else {
-		SetDlgItemText(IDC_BUTTON1, _T("å·¦"));
+		SetDlgItemText(IDC_BUTTON1, _T("×ó"));
 		old = m_btnSwitch.SetBitmap(theApp.m_LeftBitmap);
 	}
 	SAFE_DELETEOBJ(old);

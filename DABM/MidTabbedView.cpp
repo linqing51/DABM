@@ -1,4 +1,4 @@
-ï»¿// This is a part of the Microsoft Foundation Classes C++ library.
+// This is a part of the Microsoft Foundation Classes C++ library.
 // Copyright (C) Microsoft Corporation
 // All rights reserved.
 //
@@ -113,7 +113,7 @@ int CMidTabbedView::OnCreate(LPCREATESTRUCT lpCreateStruct)
 	m_wndTabs.AutoDestroyWindow(FALSE);//Must Be
 	m_wndTabs.HideSingleTab();
 	int nId;
-	nId = AddView(RUNTIME_CLASS(CImageView), _T("è§†è§‰å›¾åƒ")/*,-1,&context*/);
+	nId = AddView(RUNTIME_CLASS(CImageView), _T("ÊÓ¾õÍ¼Ïñ")/*,-1,&context*/);
 	if (nId == -1)
 		return -1;
 	m_vpDisplayWnd.push_back((CImageView*)m_wndTabs.GetTabWnd(nId));
@@ -166,13 +166,13 @@ void CMidTabbedView::OnInitialUpdate()
  	m_wndTabs.AutoSizeWindow();
 // 	m_wndTabs.SetResizeMode(CMFCTabCtrl::RESIZE_NO);
 	m_wndTabs.EnableTabSwap(FALSE);
-	// TODO:  åœ¨æ­¤æ·»åŠ ä¸“ç”¨ä»£ç å’Œ/æˆ–è°ƒç”¨åŸºç±»
+	// TODO:  ÔÚ´ËÌí¼Ó×¨ÓÃ´úÂëºÍ/»òµ÷ÓÃ»ùÀà
 }
 
 void CMidTabbedView::OnSize(UINT nType, int cx, int cy)
 {
 	CTabViewEx::OnSize(nType, cx, cy);
-	// TODO:  åœ¨æ­¤å¤„æ·»åŠ æ¶ˆæ¯å¤„ç†ç¨‹åºä»£ç 
+	// TODO:  ÔÚ´Ë´¦Ìí¼ÓÏûÏ¢´¦Àí³ÌĞò´úÂë
 }
 
 LRESULT CMidTabbedView::OnCloseTab(WPARAM wParam /*= 0*/, LPARAM lParam /*= 0*/)
@@ -207,7 +207,7 @@ LRESULT CMidTabbedView::OnUpdateDisplay(WPARAM wParam /*= 0*/, LPARAM lParam /*=
 	case 2:
 		break;
 	case 3:
-		str.Format(_T("ç›¸æœº%dï¼šåœæ­¢å®æ—¶é‡‡é›†"),wParam+1);
+		str.Format(_T("Ïà»ú%d£ºÍ£Ö¹ÊµÊ±²É¼¯"),wParam+1);
 		theApp.AddedProcessMsg(LOG_WARN, str);
 		break;
 
@@ -388,7 +388,7 @@ BOOL CMidTabbedView::EnableRMoveFromImageInfo(BYTE bOn, BYTE nIndex)
 
 BOOL CMidTabbedView::CreatProcessImageView()
 {
-	int nId = AddView(RUNTIME_CLASS(CImageView), _T("åº•éƒ¨ç›¸æœº")/*,-1,&context*/);
+	int nId = AddView(RUNTIME_CLASS(CImageView), _T("µ×²¿Ïà»ú")/*,-1,&context*/);
 	if (nId == -1)
 		return -1;
 	CImageView* pView = (CImageView*)m_wndTabs.GetTabWnd(nId);
@@ -407,7 +407,7 @@ int CMidTabbedView::AddSettingView(int nIndex)
 		{
 		case 0:
 		case 1:
-			nId = AddView(RUNTIME_CLASS(CTuningDlg), _T("å‹å·®æ›²çº¿"));
+			nId = AddView(RUNTIME_CLASS(CTuningDlg), _T("Ñ¹²îÇúÏß"));
 			break;
 		case 2:
 			break;
@@ -444,13 +444,13 @@ void CMidTabbedView::OnDestroy()
 {
 	CTabViewEx::OnDestroy();
 
-	// TODO: åœ¨æ­¤å¤„æ·»åŠ æ¶ˆæ¯å¤„ç†ç¨‹åºä»£ç 
+	// TODO: ÔÚ´Ë´¦Ìí¼ÓÏûÏ¢´¦Àí³ÌĞò´úÂë
 }
 
 
 BOOL CMidTabbedView::OnNotify(WPARAM wParam, LPARAM lParam, LRESULT* pResult)
 {
-	// TODO: åœ¨æ­¤æ·»åŠ ä¸“ç”¨ä»£ç å’Œ/æˆ–è°ƒç”¨åŸºç±»
+	// TODO: ÔÚ´ËÌí¼Ó×¨ÓÃ´úÂëºÍ/»òµ÷ÓÃ»ùÀà
 
 	CSize imgsize;
 	CPoint pt;

@@ -1,4 +1,4 @@
-ï»¿// SettingCCD.cpp : å®ç°æ–‡ä»¶
+// SettingCCD.cpp : ÊµÏÖÎÄ¼ş
 //
 
 #include "stdafx.h"
@@ -7,7 +7,7 @@
 #include "afxdialogex.h"
 
 
-// CSettingCCD å¯¹è¯æ¡†
+// CSettingCCD ¶Ô»°¿ò
 
 IMPLEMENT_DYNAMIC(CSettingCCD, CDialogEx)
 
@@ -40,12 +40,12 @@ BEGIN_MESSAGE_MAP(CSettingCCD, CDialogEx)
 END_MESSAGE_MAP()
 
 
-// CSettingCCD æ¶ˆæ¯å¤„ç†ç¨‹åº
+// CSettingCCD ÏûÏ¢´¦Àí³ÌĞò
 
 
 void CSettingCCD::OnCbnSelchangeComboCcd()
 {
-	// TODO:  åœ¨æ­¤æ·»åŠ æ§ä»¶é€šçŸ¥å¤„ç†ç¨‹åºä»£ç 
+	// TODO:  ÔÚ´ËÌí¼Ó¿Ø¼şÍ¨Öª´¦Àí³ÌĞò´úÂë
 	CString str;
 	int nCur(0);
 	CComboBox* pComboBox;
@@ -126,7 +126,7 @@ void CSettingCCD::OnBnClickedReverse(UINT idCtl)
 
 void CSettingCCD::OnBnClickedCheckAutoexp()
 {
-	// TODO:  åœ¨æ­¤æ·»åŠ æ§ä»¶é€šçŸ¥å¤„ç†ç¨‹åºä»£ç 
+	// TODO:  ÔÚ´ËÌí¼Ó¿Ø¼şÍ¨Öª´¦Àí³ÌĞò´úÂë
 	CString str;
 	CComboBox* pComboBox;
 	pComboBox = (CComboBox*)GetDlgItem(IDC_COMBO_CCD);
@@ -164,7 +164,7 @@ void CSettingCCD::OnBnClickedCheckAutoexp()
 
 void CSettingCCD::OnHScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBar)
 {
-	// TODO:  åœ¨æ­¤æ·»åŠ æ¶ˆæ¯å¤„ç†ç¨‹åºä»£ç å’Œ/æˆ–è°ƒç”¨é»˜è®¤å€¼
+	// TODO:  ÔÚ´ËÌí¼ÓÏûÏ¢´¦Àí³ÌĞò´úÂëºÍ/»òµ÷ÓÃÄ¬ÈÏÖµ
 	CString str;
 	CSliderCtrl* pSlider = (CSliderCtrl*)pScrollBar;
 	CComboBox* pComboBox;
@@ -201,7 +201,7 @@ BOOL CSettingCCD::OnInitDialog()
 	CComboBox* pComboBox;
 	pComboBox = (CComboBox*)GetDlgItem(IDC_COMBO_CCD);
 
-	// TODO:  åœ¨æ­¤æ·»åŠ é¢å¤–çš„åˆå§‹åŒ–
+	// TODO:  ÔÚ´ËÌí¼Ó¶îÍâµÄ³õÊ¼»¯
 	for (auto a : theApp.m_mapCamera)
 	{
 		for (auto c:theApp.m_cParam.m_UseCamera)
@@ -224,7 +224,7 @@ BOOL CSettingCCD::OnInitDialog()
 
 	OnCbnSelchangeComboCcd();
 	return TRUE;  // return TRUE unless you set the focus to a control
-	// å¼‚å¸¸:  OCX å±æ€§é¡µåº”è¿”å› FALSE
+	// Òì³£:  OCX ÊôĞÔÒ³Ó¦·µ»Ø FALSE
 }
 
 void CSettingCCD::OnEnKillfocusEditExpose()
@@ -273,7 +273,7 @@ void CSettingCCD::OnEnKillfocusEditFPS()
 
 void CSettingCCD::OnTimer(UINT_PTR nIDEvent)
 {
-	// TODO: åœ¨æ­¤æ·»åŠ æ¶ˆæ¯å¤„ç†ç¨‹åºä»£ç å’Œ/æˆ–è°ƒç”¨é»˜è®¤å€¼
+	// TODO: ÔÚ´ËÌí¼ÓÏûÏ¢´¦Àí³ÌĞò´úÂëºÍ/»òµ÷ÓÃÄ¬ÈÏÖµ
 	CString str;
 	int nCur(0);
 	UINT	nexp(0);
@@ -295,7 +295,7 @@ void CSettingCCD::OnTimer(UINT_PTR nIDEvent)
 		if (nCur > -1)
 		{
 			float fps = theApp.m_mapCamera.at(nCur)->Camera_GetFrameRate();
-			str.Format(_T("å½“å‰%.1f"), fps);
+			str.Format(_T("µ±Ç°%.1f"), fps);
 			SetDlgItemText(IDC_STATIC_MAX, str);
 		}
 		KillTimer(nIDEvent);
@@ -308,6 +308,6 @@ void CSettingCCD::OnTimer(UINT_PTR nIDEvent)
 
 void CSettingCCD::OnBnClickedOk()
 {
-	// TODO: åœ¨æ­¤æ·»åŠ æ§ä»¶é€šçŸ¥å¤„ç†ç¨‹åºä»£ç 
+	// TODO: ÔÚ´ËÌí¼Ó¿Ø¼şÍ¨Öª´¦Àí³ÌĞò´úÂë
 	CDialogEx::OnOK();
 }

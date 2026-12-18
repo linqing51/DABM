@@ -1,4 +1,4 @@
-ï»¿// CGgMotion.h: implementation of the CGgMotion class.
+// CGgMotion.h: implementation of the CGgMotion class.
 //
 //////////////////////////////////////////////////////////////////////
 
@@ -64,13 +64,13 @@ class CGgMotion
 public:
 	CGgMotion(int nID=0);
 	virtual ~CGgMotion(void);
-// ç‰¹æ€§
+// ÌØĞÔ
 public:
 	int			m_nCardID;
 	BOOL		m_bEStop;
-	USHORT		m_ulAxisCount;			//è½´æ•°
+	USHORT		m_ulAxisCount;			//ÖáÊı
 										/*signal*/
-	USHORT		m_ulAxisIndependent;			//ç‹¬ç«‹è½´æ ‡è¯†
+	USHORT		m_ulAxisIndependent;			//¶ÀÁ¢Öá±êÊ¶
 	UINT		m_nAlarm;
 	UINT		m_nLimPostive;
 	UINT		m_nLimNegative;
@@ -81,15 +81,15 @@ public:
 	BOOL		m_bIsRuninMode[2];
 	BOOL		m_bAxisMotionDone[MAX_AXIS_NUM];
 	BOOL		m_bCrdDone[2];
-	double		m_dAxisCurPos[MAX_AXIS_NUM];		//å„è½´ä½ç½®å­˜å‚¨
-	double		m_dAxisResolution[MAX_AXIS_NUM];	//PPU  :mm or Î¼å•ä½è„‰å†²æ•°>=1
+	double		m_dAxisCurPos[MAX_AXIS_NUM];		//¸÷ÖáÎ»ÖÃ´æ´¢
+	double		m_dAxisResolution[MAX_AXIS_NUM];	//PPU  :mm or ¦Ìµ¥Î»Âö³åÊı>=1
 	double		m_dHomeVel[MAX_AXIS_NUM];
 	double      m_dHomeAcc[MAX_AXIS_NUM];
 	double		m_dLimitVel[MAX_AXIS_NUM];
 	double      m_dLimitAcc[MAX_AXIS_NUM];
-	double		m_dCrdVel[2];//é¢„è®¾é€Ÿåº¦
+	double		m_dCrdVel[2];//Ô¤ÉèËÙ¶È
 	double		m_dCrdAcc[2];//
-	TCrdData	m_tForeData[2][200];//å‰ç»ç¼“å†²æ•°æ®
+	TCrdData	m_tForeData[2][200];//Ç°Õ°»º³åÊı¾İ
 	CString		m_sErrorMsg;
 	//I/O
 public:
@@ -110,16 +110,16 @@ public:
 	//zero for all
 	BOOL GetGPInput(int nIndex);//
 	BOOL GetInput(UINT nIndex, LONG &uValue, int nType = MC_GPI);//zero for all
-	BOOL SetOutput(UINT nIndex, BOOL bOnoff, int nType = MC_GPO);//èµ·å§‹ä½ä¸º1
+	BOOL SetOutput(UINT nIndex, BOOL bOnoff, int nType = MC_GPO);//ÆğÊ¼Î»Îª1
 	BOOL SetOutput(USHORT nIndex, BOOL bOnoff, USHORT nHoldTime, int nType,BYTE bQuarter=0);//250us
 	BOOL GetAD(UINT nIndex, double &dValue, BOOL bInOut = TRUE);
 	BOOL GetAD(UINT nIndex, short & sGetValue);
 	BOOL GetAD(BYTE iStart, short* sGetValue,BYTE nCount = 1);
-	//èµ·å§‹ä½ä¸º1;0---è¾“å‡ºï¼›1---è¾“å…¥
-	BOOL GetDAC(UINT nIndex, short &dValue);//èµ·å§‹ä½ä¸º1;
+	//ÆğÊ¼Î»Îª1;0---Êä³ö£»1---ÊäÈë
+	BOOL GetDAC(UINT nIndex, short &dValue);//ÆğÊ¼Î»Îª1;
 	BOOL GetDA(UINT nIndex, double& dValue);
-	BOOL SetDA(UINT nIndex, double dVol);//èµ·å§‹ä½ä¸º1
-	//æ¿€å…‰æ§åˆ¶
+	BOOL SetDA(UINT nIndex, double dVol);//ÆğÊ¼Î»Îª1
+	//¼¤¹â¿ØÖÆ
 	BOOL GetLaserOutput(UINT nIndex);//
 	void SetIndependentAxis(USHORT nIndex, BOOL bOnoff);
 
@@ -136,10 +136,10 @@ private:
 protected:
 	BOOL				m_bInit;
 	CCriticalSection	m_CriticalCard;	
-// æ“ä½œ
+// ²Ù×÷
 public:
 public:
-	BOOL InitDevice(USHORT AxisUsedNum,CString CfgPath=_T(""));//devicenum:æ¿€æ´»è½´æ•°
+	BOOL InitDevice(USHORT AxisUsedNum,CString CfgPath=_T(""));//devicenum:¼¤»îÖáÊı
 	BOOL LoadConfig(CString CfgPath);
 	BOOL CloseDevice();
 	double UnitToPulse(USHORT AxisNum, double dValue);
@@ -154,34 +154,34 @@ public:
 	BOOL AxMoveEx(USHORT AxisNum, double dVel, double dAcc, double EndPoint, BOOL bAbsOrRel = TRUE);
 	BOOL AxMovePtp(USHORT AxisNum, double dVel, double dAcc, double EndPoint, BOOL bAbsOrRel = TRUE);
 	BOOL AxMoveP(USHORT AxisNum, double dVel, double dAcc, long EndPoint, BOOL bAbsOrRel = TRUE);
-	BOOL AddInpTo(BYTE Crd, const TrackPoint& tPoint, BOOL bNotEnd = FALSE);//æ·»åŠ ç›´çº¿æ’è¡¥æ®µ
-	BOOL AddInpTo2D(BYTE Crd, const TrackPoint& tPoint, BOOL bNotEnd = FALSE);//æ·»åŠ ç›´çº¿æ’è¡¥æ®µ
-	BOOL AddInpTo4D(BYTE Crd, const TrackPoint& tPoint, BOOL bNotEnd = FALSE);//æ·»åŠ ç›´çº¿æ’è¡¥æ®µ
+	BOOL AddInpTo(BYTE Crd, const TrackPoint& tPoint, BOOL bNotEnd = FALSE);//Ìí¼ÓÖ±Ïß²å²¹¶Î
+	BOOL AddInpTo2D(BYTE Crd, const TrackPoint& tPoint, BOOL bNotEnd = FALSE);//Ìí¼ÓÖ±Ïß²å²¹¶Î
+	BOOL AddInpTo4D(BYTE Crd, const TrackPoint& tPoint, BOOL bNotEnd = FALSE);//Ìí¼ÓÖ±Ïß²å²¹¶Î
 	BOOL AddArcInpTo(BYTE Crd, const TrackPoint& tPoint, double dRad);
 	BOOL AddArcInpTo(BYTE Crd,const TrackPoint& tPoint  );
 	BOOL RuninMove(BYTE Crd, BOOL bStart=TRUE);
 	void ResetRuninMoveDoneFlag(BYTE Crd);
 	BOOL GetRuninMoveDone(BYTE Crd,USHORT nBuffer=0);
-	BOOL SetLaserMode(short laserPowerMode, double maxValue, double	minValue, short channel,short delaymode=0);//0å ç©ºæ¯” 1é¢‘ç‡ 2æ¨¡æ‹Ÿé‡ç”µå‹
-	BOOL SetDirectLaserDAOut(UINT nIndex, BOOL bOnoff, double dPower);//èµ·å§‹ä½ä¸º1
-	BOOL SetDirectLaserFreqOut(UINT nIndex, BOOL bOnoff, double dPower);//èµ·å§‹ä½ä¸º1
-	BOOL SetBufLaserFreqMode(BYTE Crd, UINT nIndex, double dRatio);//èµ·å§‹ä½ä¸º1
-	BOOL SetBufLaserFollowMode(BYTE Crd, BYTE bOn,UINT nIndex, double dRatio, double dValmax, double dValmin = 0);//èµ·å§‹ä½ä¸º1
-	BOOL Buf_LaserOut(BYTE Crd, UINT nIndex, BOOL bOnoff, BYTE bMode = 0, double dPower = 0);//èµ·å§‹ä½ä¸º1
-	BOOL Buf_SetOutput(BYTE Crd, UINT nIndex, BOOL bOnoff);//èµ·å§‹ä½ä¸º1
-	BOOL Buf_SetDelay(BYTE Crd, USHORT nTime, BYTE bComfirm = TRUE);//èµ·å§‹ä½ä¸º1
-	BOOL Buf_SetDA(BYTE Crd, BYTE nIndex, double dVol);//èµ·å§‹ä½ä¸º1~12
-	BOOL GearConfig(USHORT masterIndex, USHORT slaveIndex, BYTE nFactor=1);//èµ·å§‹ä¸º1
+	BOOL SetLaserMode(short laserPowerMode, double maxValue, double	minValue, short channel,short delaymode=0);//0Õ¼¿Õ±È 1ÆµÂÊ 2Ä£ÄâÁ¿µçÑ¹
+	BOOL SetDirectLaserDAOut(UINT nIndex, BOOL bOnoff, double dPower);//ÆğÊ¼Î»Îª1
+	BOOL SetDirectLaserFreqOut(UINT nIndex, BOOL bOnoff, double dPower);//ÆğÊ¼Î»Îª1
+	BOOL SetBufLaserFreqMode(BYTE Crd, UINT nIndex, double dRatio);//ÆğÊ¼Î»Îª1
+	BOOL SetBufLaserFollowMode(BYTE Crd, BYTE bOn,UINT nIndex, double dRatio, double dValmax, double dValmin = 0);//ÆğÊ¼Î»Îª1
+	BOOL Buf_LaserOut(BYTE Crd, UINT nIndex, BOOL bOnoff, BYTE bMode = 0, double dPower = 0);//ÆğÊ¼Î»Îª1
+	BOOL Buf_SetOutput(BYTE Crd, UINT nIndex, BOOL bOnoff);//ÆğÊ¼Î»Îª1
+	BOOL Buf_SetDelay(BYTE Crd, USHORT nTime, BYTE bComfirm = TRUE);//ÆğÊ¼Î»Îª1
+	BOOL Buf_SetDA(BYTE Crd, BYTE nIndex, double dVol);//ÆğÊ¼Î»Îª1~12
+	BOOL GearConfig(USHORT masterIndex, USHORT slaveIndex, BYTE nFactor=1);//ÆğÊ¼Îª1
 	BOOL GearMove(USHORT slaveIndex, BYTE nFactor = 0);
-	BOOL HomeConfig(USHORT AxisNum, ULONG HighLow);//èµ·å§‹ä¸º1
-	BOOL CheckRuninConfig(BYTE nCrd = 0);//å¤æ ¸æ’è¡¥é…ç½®
-	BOOL RuninConfig(BYTE nCrd = 0, BYTE AxisNum = 3, BYTE X = 0, BYTE Y = 1, BYTE Z = 2, BYTE A = 0);//æ’è¡¥é…ç½®
-	BOOL RuninConfigRel(BYTE nCrd = 0, BYTE AxisNum = 3, BYTE X = 0, BYTE Y = 1, BYTE Z = 2, BYTE A = 0);//æ’è¡¥é…ç½®
+	BOOL HomeConfig(USHORT AxisNum, ULONG HighLow);//ÆğÊ¼Îª1
+	BOOL CheckRuninConfig(BYTE nCrd = 0);//¸´ºË²å²¹ÅäÖÃ
+	BOOL RuninConfig(BYTE nCrd = 0, BYTE AxisNum = 3, BYTE X = 0, BYTE Y = 1, BYTE Z = 2, BYTE A = 0);//²å²¹ÅäÖÃ
+	BOOL RuninConfigRel(BYTE nCrd = 0, BYTE AxisNum = 3, BYTE X = 0, BYTE Y = 1, BYTE Z = 2, BYTE A = 0);//²å²¹ÅäÖÃ
 	BOOL BreakRunin(USHORT AxisNum);
 	BOOL ConfigForAssessTime(BYTE Crd, BYTE bOn = TRUE, TPreStartPos* pPreStartPos = NULL);
 	BOOL GetAssessTime(BYTE Crd, double& dCostTime, USHORT nSegment=0);
-	BOOL HardLimitConfig(USHORT AxisNum=0,ULONG OnOff=1,ULONG HighLow=1);//èµ·å§‹ä¸º1
-	BOOL SoftLimitConfig(USHORT AxisNum,ULONG OnOff,double PosLimit=0,double NegLimit=0);//èµ·å§‹ä¸º1
+	BOOL HardLimitConfig(USHORT AxisNum=0,ULONG OnOff=1,ULONG HighLow=1);//ÆğÊ¼Îª1
+	BOOL SoftLimitConfig(USHORT AxisNum,ULONG OnOff,double PosLimit=0,double NegLimit=0);//ÆğÊ¼Îª1
 	BOOL SetAxSvOn(BOOL OnOff = TRUE, USHORT AxisNum = ALL_AXES, USHORT			nDrvDelayTime = 1000);
 	BOOL SetAxDelaySvOn(USHORT AxisNum = ALL_AXES, USHORT			nDrvDelayTime = 1000);
 	BOOL SetAxVelLimit(USHORT AxisNum, double dvel = 400, double dAcc = 9800);
@@ -206,16 +206,16 @@ public:
 	int AxisComplexHomeByLimit(USHORT AxisNum, USHORT nDireFlag);
 	int AxisHomeMid(USHORT AxisNum, USHORT nDireFlag, BYTE nNextOrgMode = 0);
 /*
-	å›åŸç‚¹æ¨¡å¼å®å®šä¹‰ï¼š
-		HOME_MODE_LIMIT(10)ï¼šé™ä½å›åŸç‚¹
-		HOME_MODE_LIMIT_HOME(11)ï¼šé™ä½ + Homeå›åŸç‚¹
-		HOME_MODE_LIMIT_INDEX(12)ï¼šé™ä½ + Indexå›åŸç‚¹
-		HOME_MODE_LIMIT_HOME_INDEX(13)ï¼šé™ä½ + Home + Indexå›åŸç‚¹
-		HOME_MODE_HOME(20)ï¼šHomeå›åŸç‚¹
-		HOME_MODE_HOME_INDEX(22)ï¼šHome + Indexå›åŸç‚¹
-		HOME_MODE_INDEX(30)ï¼šIndexå›åŸç‚¹
-		HOME_MODE_FORCED_HOME(40)ï¼šå¼ºåˆ¶Homeå›åŸç‚¹
-		HOME_MODE_FORCED_HOME_INDEX(41)ï¼šå¼ºåˆ¶Home + Indexå›åŸç‚¹
+	»ØÔ­µãÄ£Ê½ºê¶¨Òå£º
+		HOME_MODE_LIMIT(10)£ºÏŞÎ»»ØÔ­µã
+		HOME_MODE_LIMIT_HOME(11)£ºÏŞÎ» + Home»ØÔ­µã
+		HOME_MODE_LIMIT_INDEX(12)£ºÏŞÎ» + Index»ØÔ­µã
+		HOME_MODE_LIMIT_HOME_INDEX(13)£ºÏŞÎ» + Home + Index»ØÔ­µã
+		HOME_MODE_HOME(20)£ºHome»ØÔ­µã
+		HOME_MODE_HOME_INDEX(22)£ºHome + Index»ØÔ­µã
+		HOME_MODE_INDEX(30)£ºIndex»ØÔ­µã
+		HOME_MODE_FORCED_HOME(40)£ºÇ¿ÖÆHome»ØÔ­µã
+		HOME_MODE_FORCED_HOME_INDEX(41)£ºÇ¿ÖÆHome + Index»ØÔ­µã
 */
 	int AxisHome(USHORT AxisNum, USHORT nDireFlag, BYTE bedge, BYTE nMode);
 

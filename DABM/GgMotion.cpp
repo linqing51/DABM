@@ -1,4 +1,4 @@
-ï»¿// CGgMotion.cpp: implementation of the CGgMotion class.
+// CGgMotion.cpp: implementation of the CGgMotion class.
 //
 //////////////////////////////////////////////////////////////////////
 
@@ -64,10 +64,10 @@ CGgMotion::CGgMotion(int nID)
 	{
 		m_bIsRuninMode[i] = FALSE;
 		m_bCrdDone[i] = TRUE;
-		m_nCrdPrm[i].synVelMax = 2500;                      // åæ ‡ç³»çš„æœ€å¤§åˆæˆé€Ÿåº¦(0-32767)pulse/ms
-		m_nCrdPrm[i].synAccMax = 1000;                        // åæ ‡ç³»çš„æœ€å¤§åˆæˆåŠ é€Ÿåº¦(0-32767)pulse/ms^2
-		m_nCrdPrm[i].evenTime = 25;                         // åæ ‡ç³»çš„æœ€å°åŒ€é€Ÿæ—¶é—´(0-32767)ms
-		m_nCrdPrm[i].setOriginFlag = 1;                    // éœ€è¦è®¾ç½®åŠ å·¥åæ ‡ç³»åŸç‚¹ä½ç½®
+		m_nCrdPrm[i].synVelMax = 2500;                      // ×ø±êÏµµÄ×î´óºÏ³ÉËÙ¶È(0-32767)pulse/ms
+		m_nCrdPrm[i].synAccMax = 1000;                        // ×ø±êÏµµÄ×î´óºÏ³É¼ÓËÙ¶È(0-32767)pulse/ms^2
+		m_nCrdPrm[i].evenTime = 25;                         // ×ø±êÏµµÄ×îĞ¡ÔÈËÙÊ±¼ä(0-32767)ms
+		m_nCrdPrm[i].setOriginFlag = 1;                    // ĞèÒªÉèÖÃ¼Ó¹¤×ø±êÏµÔ­µãÎ»ÖÃ
 	}
 	m_ulAxisIndependent = 0;
 	_mutex = std::make_shared<std::mutex>();
@@ -116,7 +116,7 @@ BOOL CGgMotion::InitDevice(USHORT AxisUsedNum,CString CfgPath)
 		
 	if(bResult)
 	{
-		m_sErrorMsg.Format(_T("%då·è¿åŠ¨æ§åˆ¶å™¨æ‰“å¼€å¤±è´¥!"),m_nCardID);
+		m_sErrorMsg.Format(_T("%dºÅÔË¶¯¿ØÖÆÆ÷´ò¿ªÊ§°Ü!"),m_nCardID);
 		if (ShowMessage)
 		{
 			ShowMessage(m_sErrorMsg, TRUE, 5);
@@ -129,7 +129,7 @@ BOOL CGgMotion::InitDevice(USHORT AxisUsedNum,CString CfgPath)
 		bResult = CfgPath == _T("") ? bResult : GT_LoadConfig(m_nCardID, p);
 		if (bResult)
 		{
-			m_sErrorMsg.Format(_T("è¯»å–è¿åŠ¨æ§åˆ¶å™¨é…ç½®æ–‡ä»¶å¤±è´¥ï¼Œè¯·æ£€æŸ¥æ–‡ä»¶ï¼š%s!"), CfgPath);
+			m_sErrorMsg.Format(_T("¶ÁÈ¡ÔË¶¯¿ØÖÆÆ÷ÅäÖÃÎÄ¼şÊ§°Ü£¬Çë¼ì²éÎÄ¼ş£º%s!"), CfgPath);
 			if (ShowMessage)
 			{
 				ShowMessage(m_sErrorMsg, TRUE, 5);
@@ -148,10 +148,10 @@ BOOL CGgMotion::InitDevice(USHORT AxisUsedNum,CString CfgPath)
 		GT_AxisOn(m_nCardID,i);
 // 		GT_EncOff(m_nCardID,i);
  		GT_SetStopDec(m_nCardID,i,10,150);
-// 		GT_SetStopIo(m_nCardID,i,0,MC_GPI,i);//5--æ€¥åœIOç«¯å£å·
+// 		GT_SetStopIo(m_nCardID,i,0,MC_GPI,i);//5--¼±Í£IO¶Ë¿ÚºÅ
 // 		GT_SetStopIo(m_nCardID,i,1,MC_ARRIVE,i);
-// 		GT_SetAdcFilter(m_nCardID,i,25);//2--æ¨¡æ‹Ÿé‡IOç«¯å£å·
-		GT_SetAxisBand(m_nCardID,i,10,10);//è®¾ç½®è½´åˆ°ä½è¯¯å·®å¸¦ã€‚ 
+// 		GT_SetAdcFilter(m_nCardID,i,25);//2--Ä£ÄâÁ¿IO¶Ë¿ÚºÅ
+		GT_SetAxisBand(m_nCardID,i,10,10);//ÉèÖÃÖáµ½Î»Îó²î´ø¡£ 
 // 		GT_SetPosErr(m_nCardID,i,100);//?
 		GT_SetSoftLimit(m_nCardID, i, 0x7fffffff, 0x80000000);
 	}
@@ -184,7 +184,7 @@ void CGgMotion::SetCrdOrigin(BYTE nCrd, AxCoordinate Axcoor)
 {
 	if (!m_bInit)
 	{
-		m_sErrorMsg = _T("æœªåˆå§‹åŒ–");
+		m_sErrorMsg = _T("Î´³õÊ¼»¯");
 		if (ShowMessage)
 		{
 			ShowMessage(m_sErrorMsg, TRUE, 5);
@@ -261,7 +261,7 @@ void CGgMotion::AxStop(USHORT AxisNum,BOOL bEmg)//AxisNum is zero for all Axis
 	{
 		for (BYTE i = 1; i < 3; i++)
 		{
-			//åŒæ¸…
+			//Ë«Çå
 			GT_CrdClear(m_nCardID, i, 0);
 			if (USING_NEWLOOKAHEAD)
 				GT_CrdDataEx(m_nCardID, i, NULL);
@@ -296,7 +296,7 @@ void CGgMotion::AxCrdStop(USHORT nCrd, BOOL bEmg)
 	{
 		if (nCrd&i)
 		{
-			//åŒæ¸…
+			//Ë«Çå
 			GT_CrdClear(m_nCardID, i, 0);
 			if (USING_NEWLOOKAHEAD)
 				GT_CrdDataEx(m_nCardID, i, NULL);
@@ -316,7 +316,7 @@ BOOL CGgMotion::GetCurCrdPos(BYTE nCrd, double * pdPosition)
 	bResult = GT_GetCrdPos(m_nCardID, nCrd + 1, pdPosition);
 	if (bResult != 0)
 	{
-		m_sErrorMsg = GetErrorCodeText(bResult, _T("è·å–åæ ‡ç³»åæ ‡:"));
+		m_sErrorMsg = GetErrorCodeText(bResult, _T("»ñÈ¡×ø±êÏµ×ø±ê:"));
 		if (ShowMessage)
 		{
 			ShowMessage(m_sErrorMsg, TRUE, 5);
@@ -334,7 +334,7 @@ double CGgMotion::GetMpgPos()
 	BOOL bResult;
 	if (!m_bInit)
 	{
-		m_sErrorMsg = _T("æœªåˆå§‹åŒ–");
+		m_sErrorMsg = _T("Î´³õÊ¼»¯");
 		if (ShowMessage)
 		{
 			ShowMessage(m_sErrorMsg, TRUE, 5);
@@ -352,7 +352,7 @@ BOOL CGgMotion::SetMpgPos(double dPosition)
 	BOOL bResult;
 	if (!m_bInit)
 	{
-		m_sErrorMsg = _T("æœªåˆå§‹åŒ–");
+		m_sErrorMsg = _T("Î´³õÊ¼»¯");
 		if (ShowMessage)
 		{
 			ShowMessage(m_sErrorMsg, TRUE, 5);
@@ -363,7 +363,7 @@ BOOL CGgMotion::SetMpgPos(double dPosition)
 	bResult = GT_SetEncPos(m_nCardID, 11, dPosition);
 	if (bResult != 0)
 	{
-		m_sErrorMsg = GetErrorCodeText(bResult, _T("è®¾ç½®æ‰‹è½®ç¼–ç å™¨å€¼:"));
+		m_sErrorMsg = GetErrorCodeText(bResult, _T("ÉèÖÃÊÖÂÖ±àÂëÆ÷Öµ:"));
 		if (ShowMessage)
 		{
 			ShowMessage(m_sErrorMsg, TRUE, 5);
@@ -379,7 +379,7 @@ BOOL CGgMotion::GetCurPos(USHORT AxisNum,double *pdPosition,int nCount)//AxisNum
     BOOL bResult;
 	if (!m_bInit)
 	{
-		m_sErrorMsg = _T("æœªåˆå§‹åŒ–");
+		m_sErrorMsg = _T("Î´³õÊ¼»¯");
 		if (ShowMessage)
 		{
 			ShowMessage(m_sErrorMsg, TRUE, 5);
@@ -412,7 +412,7 @@ BOOL CGgMotion::GetMotionStatus(ULONG &lChangeAxis)
 	LONG lSignal(0);
 	if (!m_bInit)
 	{
-		m_sErrorMsg = _T("æœªåˆå§‹åŒ–");
+		m_sErrorMsg = _T("Î´³õÊ¼»¯");
 		if (ShowMessage)
 		{
 			ShowMessage(m_sErrorMsg, TRUE, 5);
@@ -516,7 +516,7 @@ BOOL CGgMotion::AxMovePtp(USHORT AxisNum,double Vel,double dAcc,double EndPoint,
 	int bResult(1);
 	if (AxisNum>m_ulAxisCount || AxisNum == 0 || m_bEStop || !m_bAxisMotionDone[AxisNum - 1] || !m_bInit)
 	{
-		m_sErrorMsg.Format(_T("%då·æ§åˆ¶å™¨%då·è½´å¯åŠ¨è¿åŠ¨å¤±è´¥:çŠ¶æ€ä¸æ»¡è¶³"), m_nCardID, AxisNum);
+		m_sErrorMsg.Format(_T("%dºÅ¿ØÖÆÆ÷%dºÅÖáÆô¶¯ÔË¶¯Ê§°Ü:×´Ì¬²»Âú×ã"), m_nCardID, AxisNum);
 		if (ShowMessage)
 		{
 			ShowMessage(m_sErrorMsg, TRUE, 5);
@@ -558,7 +558,7 @@ BOOL CGgMotion::AxMovePtp(USHORT AxisNum,double Vel,double dAcc,double EndPoint,
 	m_CriticalCard.Unlock();
 	if (m_nErrorID != SUCCESS)
 	{
-		m_sErrorMsg.Format(_T("%då·æ§åˆ¶å™¨%då·è½´å¯åŠ¨è¿åŠ¨å¤±è´¥"), m_nCardID, AxisNum);
+		m_sErrorMsg.Format(_T("%dºÅ¿ØÖÆÆ÷%dºÅÖáÆô¶¯ÔË¶¯Ê§°Ü"), m_nCardID, AxisNum);
 		if (ShowMessage)
 		{
 			ShowMessage(m_sErrorMsg, TRUE, 5);
@@ -632,7 +632,7 @@ BOOL CGgMotion::AxVelMove(USHORT AxisNum,double Vel,double dAcc,USHORT Direction
 		dAcc = 0.00025;
 	}
 	dVel = Direction ? Vel:-Vel;
-	// å°†AXISè½´è®¾ä¸ºJogæ¨¡å¼
+	// ½«AXISÖáÉèÎªJogÄ£Ê½
 	GT_GetPrfMode(m_nCardID,AxisNum,&MotionMod);
 	if(MotionMod!=1)
 		GT_PrfJog(m_nCardID,AxisNum);
@@ -641,19 +641,19 @@ BOOL CGgMotion::AxVelMove(USHORT AxisNum,double Vel,double dAcc,USHORT Direction
 		if (m_bIsRuninMode[i] && m_nCrdPrm[i].profile[AxisNum - 1])
 			m_bIsRuninMode[i] = FALSE;
 	}
-	// è¯»å–Jogè¿åŠ¨å‚æ•°
+	// ¶ÁÈ¡JogÔË¶¯²ÎÊı
 	GT_GetJogPrm(m_nCardID,AxisNum, &jog);
 	jog.acc = dAcc;
 	jog.dec = dAcc;
-	// è®¾ç½®Jogè¿åŠ¨å‚æ•°
+	// ÉèÖÃJogÔË¶¯²ÎÊı
 	GT_SetJogPrm(m_nCardID,AxisNum, &jog);
-	// è®¾ç½®AXISè½´çš„ç›®æ ‡é€Ÿåº¦
+	// ÉèÖÃAXISÖáµÄÄ¿±êËÙ¶È
 	GT_SetVel(m_nCardID,AxisNum, dVel);
-	// å¯åŠ¨AXISè½´çš„è¿åŠ¨
+	// Æô¶¯AXISÖáµÄÔË¶¯
 	int  m_nErrorID=GT_Update(m_nCardID,1<<(AxisNum-1));
 	if (m_nErrorID!=SUCCESS)
 	{
-		m_sErrorMsg.Format(_T("%då·æ§åˆ¶å™¨%då·è½´å¯åŠ¨jogè¿åŠ¨å¤±è´¥"),m_nCardID, AxisNum);
+		m_sErrorMsg.Format(_T("%dºÅ¿ØÖÆÆ÷%dºÅÖáÆô¶¯jogÔË¶¯Ê§°Ü"),m_nCardID, AxisNum);
 		if (ShowMessage)
 		{
 			ShowMessage(m_sErrorMsg, TRUE, 5);
@@ -759,7 +759,7 @@ BOOL CGgMotion::CheckCrdMotionDone(BYTE nCrd, UINT nWaitTime, double dAxisErr)
 		if (m_bEStop || (AxisNum == 0 || AxisNum > MAX_AXIS_NUM))
 		{
 			bSuccess = 0;
-			str.Format(_T("%då·æ§åˆ¶å™¨ï¼Œ%då·è½´åˆ°ä½æ£€æŸ¥:å¼‚å¸¸ç»ˆæ­¢"), m_nCardID, AxisNum);
+			str.Format(_T("%dºÅ¿ØÖÆÆ÷£¬%dºÅÖáµ½Î»¼ì²é:Òì³£ÖÕÖ¹"), m_nCardID, AxisNum);
 			break;
 		}
 		do
@@ -774,7 +774,7 @@ BOOL CGgMotion::CheckCrdMotionDone(BYTE nCrd, UINT nWaitTime, double dAxisErr)
 			bSuccess = 0;
 			GT_GetAxisPrfPos(m_nCardID, AxisNum, &dPrfPos, 1);
 			GT_GetAxisEncPos(m_nCardID, AxisNum, &dEncPos, 1);
-			str.Format(_T("%då·è½´->åˆ°ä½æ£€æŸ¥:å¼‚å¸¸,ç›®æ ‡=%.1f,å½“å‰=%.1f"), AxisNum, dPrfPos, dEncPos);
+			str.Format(_T("%dºÅÖá->µ½Î»¼ì²é:Òì³£,Ä¿±ê=%.1f,µ±Ç°=%.1f"), AxisNum, dPrfPos, dEncPos);
 			break;
 		}
 	}
@@ -874,7 +874,7 @@ void CGgMotion::Debug_CrdInfo(BYTE nCrd)
 	short sRun(0);
 	double dPosition[4] = {0};
 	CString str;
-	GT_CrdStatus(m_nCardID, nCrd + 1, &sRun, &lSegment, 0);// æŸ¥è¯¢åæ ‡ç³»çš„FIFOçš„æ’è¡¥è¿åŠ¨çŠ¶æ€  
+	GT_CrdStatus(m_nCardID, nCrd + 1, &sRun, &lSegment, 0);// ²éÑ¯×ø±êÏµµÄFIFOµÄ²å²¹ÔË¶¯×´Ì¬  
 	GT_GetRemainderSegNum(m_nCardID, nCrd + 1, &lSegment2, 0);
 	GT_CrdSpace(m_nCardID, nCrd + 1, &space);
 	GT_GetCrdPos(m_nCardID, nCrd + 1, dPosition);
@@ -891,7 +891,7 @@ int CGgMotion::AxisGoLimit(USHORT AxisNum, USHORT nDireFlag)
 {
 	if (!m_bInit)
 	{
-		m_sErrorMsg = _T("æœªåˆå§‹åŒ–");
+		m_sErrorMsg = _T("Î´³õÊ¼»¯");
 		if (ShowMessage)
 		{
 			ShowMessage(m_sErrorMsg, TRUE, 5);
@@ -918,7 +918,7 @@ int CGgMotion::AxisGoLimit(USHORT AxisNum, USHORT nDireFlag)
 			GT_ClrSts(m_nCardID, i);
 			if (m_bEStop || m_nAlarm&j)
 			{
-				m_sErrorMsg.Format(_T("%då·æ§åˆ¶å™¨%dè½´æŠ¥è­¦çŠ¶æ€"), m_nCardID, i);
+				m_sErrorMsg.Format(_T("%dºÅ¿ØÖÆÆ÷%dÖá±¨¾¯×´Ì¬"), m_nCardID, i);
 				AxStop(0, TRUE);
 				return -1;
 			}
@@ -934,10 +934,10 @@ int CGgMotion::AxisGoLimit(USHORT AxisNum, USHORT nDireFlag)
 			nResult = AxVelMove(i, m_dHomeVel[i - 1], m_dHomeAcc[i - 1], nDireFlag & j);
 			if (!nResult)
 			{
-				m_sErrorMsg.Format(_T("%då·æ§åˆ¶å™¨%dè½´èµ°æé™ä½è¿åŠ¨å¯åŠ¨å¤±è´¥"), m_nCardID, i);
+				m_sErrorMsg.Format(_T("%dºÅ¿ØÖÆÆ÷%dÖá×ß¼«ÏŞÎ»ÔË¶¯Æô¶¯Ê§°Ü"), m_nCardID, i);
 				return -2;
 			}
-			nNumber++;//åŒæ—¶è¿åŠ¨è½´æ•°;
+			nNumber++;//Í¬Ê±ÔË¶¯ÖáÊı;
 		}
 	}
 
@@ -964,9 +964,9 @@ int CGgMotion::AxisGoLimit(USHORT AxisNum, USHORT nDireFlag)
 
 				long Axstatus(0);
 				GT_GetSts(m_nCardID, i, &Axstatus);
-				if (Axstatus & 0x400)//è¿åŠ¨ä¸­
+				if (Axstatus & 0x400)//ÔË¶¯ÖĞ
 				{
-					if ((bPosLimit && (nDir&j)) || (bNegLimit && !(nDir&j)))//åœæ­¢
+					if ((bPosLimit && (nDir&j)) || (bNegLimit && !(nDir&j)))//Í£Ö¹
 						AxStop(i);
 				}
 				else
@@ -1026,7 +1026,7 @@ BOOL CGgMotion::SetAxSvOn(BOOL OnOff, USHORT AxisNum, USHORT			nDrvDelayTime)
 	USHORT i(1);
 	if (!m_bInit)
 	{
-		m_sErrorMsg = _T("æœªåˆå§‹åŒ–");
+		m_sErrorMsg = _T("Î´³õÊ¼»¯");
 		if (ShowMessage)
 		{
 			ShowMessage(m_sErrorMsg, TRUE, 5);
@@ -1056,7 +1056,7 @@ BOOL CGgMotion::SetAxDelaySvOn(USHORT AxisNum, USHORT	nDrvDelayTime)
 	USHORT i(1);
 	if (!m_bInit)
 	{
-		m_sErrorMsg = _T("æœªåˆå§‹åŒ–");
+		m_sErrorMsg = _T("Î´³õÊ¼»¯");
 		if (ShowMessage)
 		{
 			ShowMessage(m_sErrorMsg, TRUE, 5);
@@ -1102,7 +1102,7 @@ BOOL CGgMotion:: HardLimitConfig(USHORT AxisNum,ULONG OnOff,ULONG HighLow)
 		return FALSE;
 	if (OnOff)
 	{
-		 GT_LmtsOn(m_nCardID,AxisNum);//è¿”å›å€¼æ£€æµ‹ï¼Ÿ
+		 GT_LmtsOn(m_nCardID,AxisNum);//·µ»ØÖµ¼ì²â£¿
 		if (!HighLow)
 		{
 			GT_LmtSns(m_nCardID,1<<(AxisNum-1));
@@ -1154,8 +1154,8 @@ BOOL CGgMotion::RuninConfig(BYTE nCrd, BYTE AxisNum , BYTE X , BYTE Y , BYTE Z ,
 	int nResult(0);
 	ZeroMemory(Mod, sizeof(Mod));
 	ZeroMemory(axisLimitMode, sizeof(axisLimitMode));
-	m_nCrdPrm[nCrd].dimension = AxisNum;  // å»ºç«‹Nç»´çš„åæ ‡ç³»
-	m_nCrdPrm[nCrd].setOriginFlag = 1;                    // éœ€è¦è®¾ç½®åŠ å·¥åæ ‡ç³»åŸç‚¹ä½ç½®
+	m_nCrdPrm[nCrd].dimension = AxisNum;  // ½¨Á¢NÎ¬µÄ×ø±êÏµ
+	m_nCrdPrm[nCrd].setOriginFlag = 1;                    // ĞèÒªÉèÖÃ¼Ó¹¤×ø±êÏµÔ­µãÎ»ÖÃ
 	ZeroMemory(&m_nCrdPrm[nCrd].originPos, sizeof(m_nCrdPrm[nCrd].originPos));
 	ZeroMemory(&m_nCrdPrm[nCrd].profile, sizeof(m_nCrdPrm[nCrd].profile));
 	ZeroMemory(&m_nCrdAxis[nCrd], sizeof(m_nCrdAxis[nCrd]));
@@ -1168,14 +1168,14 @@ BOOL CGgMotion::RuninConfig(BYTE nCrd, BYTE AxisNum , BYTE X , BYTE Y , BYTE Z ,
 		m_nCrdPrm[nCrd].profile[A] = 4;
 		GT_PrfTrap(m_nCardID, m_nCrdAxis[nCrd][3]);
 		mask |= 1 << A;
-		axisLimitMode[3] = AXIS_LIMIT_MAX_VEL | AXIS_LIMIT_MAX_ACC;//aè½´é™åˆ¶é€Ÿåº¦å’ŒåŠ é€Ÿåº¦
+		axisLimitMode[3] = AXIS_LIMIT_MAX_VEL | AXIS_LIMIT_MAX_ACC;//aÖáÏŞÖÆËÙ¶ÈºÍ¼ÓËÙ¶È
 	case 3:
 	default:
 		m_nCrdAxis[nCrd][2] = Z+1;
 		m_nCrdPrm[nCrd].profile[Z] = 3;
 		GT_PrfTrap(m_nCardID, m_nCrdAxis[nCrd][2]);
 		mask |= 1 << Z;
-		axisLimitMode[2] = AXIS_LIMIT_MAX_VEL | AXIS_LIMIT_MAX_ACC;//zè½´é™åˆ¶é€Ÿåº¦å’ŒåŠ é€Ÿåº¦
+		axisLimitMode[2] = AXIS_LIMIT_MAX_VEL | AXIS_LIMIT_MAX_ACC;//zÖáÏŞÖÆËÙ¶ÈºÍ¼ÓËÙ¶È
 	case 2:
 		m_nCrdAxis[nCrd][0] = X+1;
 		m_nCrdAxis[nCrd][1] = Y+1;
@@ -1185,8 +1185,8 @@ BOOL CGgMotion::RuninConfig(BYTE nCrd, BYTE AxisNum , BYTE X , BYTE Y , BYTE Z ,
 		GT_PrfTrap(m_nCardID, m_nCrdAxis[nCrd][1]);
 		mask |= 1 << X;
 		mask |= 1 << Y;
-		axisLimitMode[0] = AXIS_LIMIT_MAX_VEL | AXIS_LIMIT_MAX_ACC;//xè½´é™åˆ¶é€Ÿåº¦å’ŒåŠ é€Ÿåº¦
-		axisLimitMode[1] = AXIS_LIMIT_MAX_VEL | AXIS_LIMIT_MAX_ACC;//yè½´é™åˆ¶é€Ÿåº¦å’ŒåŠ é€Ÿåº¦
+		axisLimitMode[0] = AXIS_LIMIT_MAX_VEL | AXIS_LIMIT_MAX_ACC;//xÖáÏŞÖÆËÙ¶ÈºÍ¼ÓËÙ¶È
+		axisLimitMode[1] = AXIS_LIMIT_MAX_VEL | AXIS_LIMIT_MAX_ACC;//yÖáÏŞÖÆËÙ¶ÈºÍ¼ÓËÙ¶È
 		break;
 	}
 	GT_Stop(m_nCardID, mask, 0);
@@ -1194,7 +1194,7 @@ BOOL CGgMotion::RuninConfig(BYTE nCrd, BYTE AxisNum , BYTE X , BYTE Y , BYTE Z ,
 	nResult = GT_SetCrdPrm(m_nCardID, nCrd+1, &m_nCrdPrm[nCrd]);
 	if (nResult != 0)
 	{
-		m_sErrorMsg = GetErrorCodeText(nResult, _T("é…ç½®åº§æ ‡ç³»:"));
+		m_sErrorMsg = GetErrorCodeText(nResult, _T("ÅäÖÃ×ù±êÏµ:"));
 		if (ShowMessage)
 		{
 			ShowMessage(m_sErrorMsg, TRUE, 5);
@@ -1204,29 +1204,29 @@ BOOL CGgMotion::RuninConfig(BYTE nCrd, BYTE AxisNum , BYTE X , BYTE Y , BYTE Z ,
 	}
 	nResult = GT_SetCrdStopDec(m_nCardID, nCrd + 1, 10, 100);
 	if (USING_NEWLOOKAHEAD){
-		EMachineMode machineMode = NORMAL_THREE_AXIS;// æœºåºŠç±»å‹
-		TLookAheadParameter lookAheadPara = {0};     // å‰ç»å‚æ•°
-		lookAheadPara.lookAheadNum= 200;// å‰ç»ç¼“å†²åŒºå¤§å°æ®µ
-		lookAheadPara.time= 0.05;// æ—¶é—´å¸¸æ•°-é€šè¿‡è°ƒèŠ‚æ—¶é—´å¸¸æ•°å¯ä»¥è°ƒèŠ‚å°–è§’å¤„çš„å‡é€Ÿå¹…åº¦ï¼Œä¸€èˆ¬è®¾ç½®ä¸º0.01ï¼Œæ—¶é—´å¸¸æ•°è¶Šå°ï¼Œæ’è¡¥åˆæˆç»ˆç‚¹é€Ÿåº¦é™çš„è¶Šä½ï¼Œæ—¶é—´å¸¸æ•°è¶Šå¤§ï¼Œæ’è¡¥åˆæˆç»ˆç‚¹é€Ÿåº¦è¶Šé«˜
-		lookAheadPara.radiusRatio= 0.1;//æ›²ç‡å‚æ•°-é€šè¿‡è°ƒèŠ‚å‚æ•°å¯ä»¥è°ƒèŠ‚æ›²ç‡çš„é™åˆ¶å¹…åº¦ï¼Œåˆå§‹å¯è®¾ç½®æˆ1ï¼Œæ¯”ç‡è¶Šå¤§ï¼Œå…è®¸é€Ÿåº¦è¶Šé«˜ã€‚
+		EMachineMode machineMode = NORMAL_THREE_AXIS;// »ú´²ÀàĞÍ
+		TLookAheadParameter lookAheadPara = {0};     // Ç°Õ°²ÎÊı
+		lookAheadPara.lookAheadNum= 200;// Ç°Õ°»º³åÇø´óĞ¡¶Î
+		lookAheadPara.time= 0.05;// Ê±¼ä³£Êı-Í¨¹ıµ÷½ÚÊ±¼ä³£Êı¿ÉÒÔµ÷½Ú¼â½Ç´¦µÄ¼õËÙ·ù¶È£¬Ò»°ãÉèÖÃÎª0.01£¬Ê±¼ä³£ÊıÔ½Ğ¡£¬²å²¹ºÏ³ÉÖÕµãËÙ¶È½µµÄÔ½µÍ£¬Ê±¼ä³£ÊıÔ½´ó£¬²å²¹ºÏ³ÉÖÕµãËÙ¶ÈÔ½¸ß
+		lookAheadPara.radiusRatio= 0.1;//ÇúÂÊ²ÎÊı-Í¨¹ıµ÷½Ú²ÎÊı¿ÉÒÔµ÷½ÚÇúÂÊµÄÏŞÖÆ·ù¶È£¬³õÊ¼¿ÉÉèÖÃ³É1£¬±ÈÂÊÔ½´ó£¬ÔÊĞíËÙ¶ÈÔ½¸ß¡£
 		for (BYTE i = 0; i < 8; ++i){
-			lookAheadPara.vMax[i] = m_dLimitVel[i];//è½´æœ€å¤§é€Ÿåº¦é™åˆ¶
-			lookAheadPara.aMax[i] = m_dLimitAcc[i];//è½´æœ€å¤§åŠ é€Ÿåº¦é™åˆ¶
-			lookAheadPara.DVMax[i] = 5000;//è½´é€Ÿåº¦è·³å˜é™åˆ¶
-			lookAheadPara.axisRelation[i] = i + 1;//<4?m_nCrdAxis[nCrd][i]:0;//åæ ‡ç³»è½´ä¸å‰ç»è½´æ˜ å°„
-			lookAheadPara.scale[i] = m_dAxisResolution[X];//è„‰å†²å½“é‡
-			axisLimitMode[i] = AXIS_LIMIT_MAX_VEL | AXIS_LIMIT_MAX_ACC;//yè½´é™åˆ¶é€Ÿåº¦å’ŒåŠ é€Ÿåº¦
+			lookAheadPara.vMax[i] = m_dLimitVel[i];//Öá×î´óËÙ¶ÈÏŞÖÆ
+			lookAheadPara.aMax[i] = m_dLimitAcc[i];//Öá×î´ó¼ÓËÙ¶ÈÏŞÖÆ
+			lookAheadPara.DVMax[i] = 5000;//ÖáËÙ¶ÈÌø±äÏŞÖÆ
+			lookAheadPara.axisRelation[i] = i + 1;//<4?m_nCrdAxis[nCrd][i]:0;//×ø±êÏµÖáÓëÇ°Õ°ÖáÓ³Éä
+			lookAheadPara.scale[i] = m_dAxisResolution[X];//Âö³åµ±Á¿
+			axisLimitMode[i] = AXIS_LIMIT_MAX_VEL | AXIS_LIMIT_MAX_ACC;//yÖáÏŞÖÆËÙ¶ÈºÍ¼ÓËÙ¶È
 		}
-		nResult = GT_SetupLookAheadCrd(m_nCardID, nCrd + 1, machineMode);//åŠ è½½å‰ç»ï¼Œè®¾ç½®æœºåºŠæ¨¡å‹
+		nResult = GT_SetupLookAheadCrd(m_nCardID, nCrd + 1, machineMode);//¼ÓÔØÇ°Õ°£¬ÉèÖÃ»ú´²Ä£ĞÍ
 		if (nResult == 0)
 		{
- 			nResult = GT_SetAxisLimitModeLa(m_nCardID, nCrd + 1, axisLimitMode);         //  è®¾ç½®è½´é™åˆ¶
+ 			nResult = GT_SetAxisLimitModeLa(m_nCardID, nCrd + 1, axisLimitMode);         //  ÉèÖÃÖáÏŞÖÆ
 			nResult = GT_SetAxisVelValidModeLa(m_nCardID, nCrd + 1, ((1<< AxisNum)-1)&0x07);
-			nResult = GT_InitLookAheadEx(m_nCardID, nCrd + 1, &lookAheadPara, 0, 0);//åˆå§‹åŒ–å‰ç»
+			nResult = GT_InitLookAheadEx(m_nCardID, nCrd + 1, &lookAheadPara, 0, 0);//³õÊ¼»¯Ç°Õ°
 		}
 		else
 		{
-			m_sErrorMsg = GetErrorCodeText(nResult, _T("é…ç½®å‰ç»:"));
+			m_sErrorMsg = GetErrorCodeText(nResult, _T("ÅäÖÃÇ°Õ°:"));
 			if (ShowMessage)
 			{
 				ShowMessage(m_sErrorMsg, TRUE, 5);
@@ -1238,16 +1238,16 @@ BOOL CGgMotion::RuninConfig(BYTE nCrd, BYTE AxisNum , BYTE X , BYTE Y , BYTE Z ,
 	}
 	else
 	{
-		nResult = GT_InitLookAhead(m_nCardID, nCrd + 1, 0, 5, 50, 100, m_tForeData[nCrd]);//åˆå§‹åŒ–æ’è¡¥å‰ç»ç¼“å­˜åŒºã€‚ 
+		nResult = GT_InitLookAhead(m_nCardID, nCrd + 1, 0, 5, 50, 100, m_tForeData[nCrd]);//³õÊ¼»¯²å²¹Ç°Õ°»º´æÇø¡£ 
 		nResult = GT_InitLookAhead(m_nCardID, nCrd + 1, 1, 5, 50, 100, &m_tForeData[nCrd][100]);
 
 	}
-	GT_CrdClear(m_nCardID, nCrd + 1, 0);// æ¸…é™¤fifoæ•°æ®
+	GT_CrdClear(m_nCardID, nCrd + 1, 0);// Çå³ıfifoÊı¾İ
 	GT_CrdClear(m_nCardID, nCrd + 1, 1);
 	m_bIsRuninMode[nCrd] = FALSE;
 	if (nResult != 0)
 	{
-		m_sErrorMsg = GetErrorCodeText(nResult, _T("åˆå§‹åŒ–å‰ç»:"));
+		m_sErrorMsg = GetErrorCodeText(nResult, _T("³õÊ¼»¯Ç°Õ°:"));
 		if (ShowMessage)
 		{
 			ShowMessage(m_sErrorMsg, TRUE, 5);
@@ -1260,7 +1260,7 @@ BOOL CGgMotion::RuninConfig(BYTE nCrd, BYTE AxisNum , BYTE X , BYTE Y , BYTE Z ,
 		nResult = GT_GetPrfMode(m_nCardID, m_nCrdAxis[nCrd][i], &Mod[i]);
 		if (Mod[i] != 5)
 		{
-			m_sErrorMsg.Format(_T("åæ ‡ç³»%dè½´%dæ¨¡å¼%d!=5ä¸æ­£ç¡®"), nCrd+1, m_nCrdAxis[nCrd][i], Mod[i]);
+			m_sErrorMsg.Format(_T("×ø±êÏµ%dÖá%dÄ£Ê½%d!=5²»ÕıÈ·"), nCrd+1, m_nCrdAxis[nCrd][i], Mod[i]);
 			if (ShowMessage)
 			{
 				ShowMessage(m_sErrorMsg, TRUE, 5);
@@ -1282,8 +1282,8 @@ BOOL CGgMotion::RuninConfigRel(BYTE nCrd, BYTE AxisNum, BYTE X, BYTE Y, BYTE Z, 
 	ZeroMemory(Mod, sizeof(Mod));
 	int axisLimitMode[8] = { 0 };
 	ZeroMemory(axisLimitMode, sizeof(axisLimitMode));
-	m_nCrdPrm[nCrd].dimension = AxisNum;  // å»ºç«‹Nç»´çš„åæ ‡ç³»
-	m_nCrdPrm[nCrd].setOriginFlag = 0;                    // éœ€è¦è®¾ç½®åŠ å·¥åæ ‡ç³»åŸç‚¹ä½ç½®
+	m_nCrdPrm[nCrd].dimension = AxisNum;  // ½¨Á¢NÎ¬µÄ×ø±êÏµ
+	m_nCrdPrm[nCrd].setOriginFlag = 0;                    // ĞèÒªÉèÖÃ¼Ó¹¤×ø±êÏµÔ­µãÎ»ÖÃ
 	ZeroMemory(&m_nCrdPrm[nCrd].profile, sizeof(m_nCrdPrm[nCrd].profile));
 	ZeroMemory(&m_nCrdAxis[nCrd], sizeof(m_nCrdAxis[nCrd]));
 	long mask = 0;
@@ -1316,29 +1316,29 @@ BOOL CGgMotion::RuninConfigRel(BYTE nCrd, BYTE AxisNum, BYTE X, BYTE Y, BYTE Z, 
 	nResult = GT_SetCrdPrm(m_nCardID, nCrd + 1, &m_nCrdPrm[nCrd]);
 	nResult = GT_SetCrdStopDec(m_nCardID, nCrd + 1, 10, 100);
 	if (USING_NEWLOOKAHEAD) {
-		EMachineMode machineMode = NORMAL_THREE_AXIS;// æœºåºŠç±»å‹
-		TLookAheadParameter lookAheadPara = {0};     // å‰ç»å‚æ•°
-		lookAheadPara.lookAheadNum = 1024;// å‰ç»ç¼“å†²åŒºå¤§å°æ®µ
-		lookAheadPara.time = 0.1;// æ—¶é—´å¸¸æ•°-é€šè¿‡è°ƒèŠ‚æ—¶é—´å¸¸æ•°å¯ä»¥è°ƒèŠ‚å°–è§’å¤„çš„å‡é€Ÿå¹…åº¦ï¼Œä¸€èˆ¬è®¾ç½®ä¸º0.01ï¼Œæ—¶é—´å¸¸æ•°è¶Šå°ï¼Œæ’è¡¥åˆæˆç»ˆç‚¹é€Ÿåº¦é™çš„è¶Šä½ï¼Œæ—¶é—´å¸¸æ•°è¶Šå¤§ï¼Œæ’è¡¥åˆæˆç»ˆç‚¹é€Ÿåº¦è¶Šé«˜
-		lookAheadPara.radiusRatio = 0.01;//æ›²ç‡å‚æ•°-é€šè¿‡è°ƒèŠ‚å‚æ•°å¯ä»¥è°ƒèŠ‚æ›²ç‡çš„é™åˆ¶å¹…åº¦ï¼Œåˆå§‹å¯è®¾ç½®æˆ1ï¼Œæ¯”ç‡è¶Šå¤§ï¼Œå…è®¸é€Ÿåº¦è¶Šé«˜ã€‚
+		EMachineMode machineMode = NORMAL_THREE_AXIS;// »ú´²ÀàĞÍ
+		TLookAheadParameter lookAheadPara = {0};     // Ç°Õ°²ÎÊı
+		lookAheadPara.lookAheadNum = 1024;// Ç°Õ°»º³åÇø´óĞ¡¶Î
+		lookAheadPara.time = 0.1;// Ê±¼ä³£Êı-Í¨¹ıµ÷½ÚÊ±¼ä³£Êı¿ÉÒÔµ÷½Ú¼â½Ç´¦µÄ¼õËÙ·ù¶È£¬Ò»°ãÉèÖÃÎª0.01£¬Ê±¼ä³£ÊıÔ½Ğ¡£¬²å²¹ºÏ³ÉÖÕµãËÙ¶È½µµÄÔ½µÍ£¬Ê±¼ä³£ÊıÔ½´ó£¬²å²¹ºÏ³ÉÖÕµãËÙ¶ÈÔ½¸ß
+		lookAheadPara.radiusRatio = 0.01;//ÇúÂÊ²ÎÊı-Í¨¹ıµ÷½Ú²ÎÊı¿ÉÒÔµ÷½ÚÇúÂÊµÄÏŞÖÆ·ù¶È£¬³õÊ¼¿ÉÉèÖÃ³É1£¬±ÈÂÊÔ½´ó£¬ÔÊĞíËÙ¶ÈÔ½¸ß¡£
 		for (BYTE i = 0; i < 8; ++i) {
-			lookAheadPara.vMax[i] = 1000;//è½´æœ€å¤§é€Ÿåº¦é™åˆ¶
-			lookAheadPara.aMax[i] = 98000;//è½´æœ€å¤§åŠ é€Ÿåº¦é™åˆ¶
-			lookAheadPara.DVMax[i] = 5000;//è½´é€Ÿåº¦è·³å˜é™åˆ¶
-			lookAheadPara.axisRelation[i] = i+1;//< 4 ? m_nCrdAxis[nCrd][i] : 0;//åæ ‡ç³»è½´ä¸å‰ç»è½´æ˜ å°„
-			lookAheadPara.scale[i] = m_dAxisResolution[X];//è„‰å†²å½“é‡
-			axisLimitMode[i] = AXIS_LIMIT_MAX_VEL | AXIS_LIMIT_MAX_ACC;//yè½´é™åˆ¶é€Ÿåº¦å’ŒåŠ é€Ÿåº¦
+			lookAheadPara.vMax[i] = 1000;//Öá×î´óËÙ¶ÈÏŞÖÆ
+			lookAheadPara.aMax[i] = 98000;//Öá×î´ó¼ÓËÙ¶ÈÏŞÖÆ
+			lookAheadPara.DVMax[i] = 5000;//ÖáËÙ¶ÈÌø±äÏŞÖÆ
+			lookAheadPara.axisRelation[i] = i+1;//< 4 ? m_nCrdAxis[nCrd][i] : 0;//×ø±êÏµÖáÓëÇ°Õ°ÖáÓ³Éä
+			lookAheadPara.scale[i] = m_dAxisResolution[X];//Âö³åµ±Á¿
+			axisLimitMode[i] = AXIS_LIMIT_MAX_VEL | AXIS_LIMIT_MAX_ACC;//yÖáÏŞÖÆËÙ¶ÈºÍ¼ÓËÙ¶È
 		}
-		nResult = GT_SetupLookAheadCrd(m_nCardID, nCrd + 1, machineMode);//åŠ è½½å‰ç»ï¼Œè®¾ç½®æœºåºŠæ¨¡å‹
+		nResult = GT_SetupLookAheadCrd(m_nCardID, nCrd + 1, machineMode);//¼ÓÔØÇ°Õ°£¬ÉèÖÃ»ú´²Ä£ĞÍ
 		if (nResult == 0)
 		{
-			nResult = GT_SetAxisLimitModeLa(m_nCardID, nCrd + 1, axisLimitMode);         //  è®¾ç½®è½´é™åˆ¶
+			nResult = GT_SetAxisLimitModeLa(m_nCardID, nCrd + 1, axisLimitMode);         //  ÉèÖÃÖáÏŞÖÆ
 			nResult = GT_SetAxisVelValidModeLa(m_nCardID, nCrd + 1, (1 << AxisNum) - 1);
-			nResult = GT_InitLookAheadEx(m_nCardID, nCrd + 1, &lookAheadPara, 0, 0);//åˆå§‹åŒ–å‰ç»
+			nResult = GT_InitLookAheadEx(m_nCardID, nCrd + 1, &lookAheadPara, 0, 0);//³õÊ¼»¯Ç°Õ°
 		}
 		else
 		{
-			m_sErrorMsg = GetErrorCodeText(nResult, _T("é…ç½®å‰ç»:"));
+			m_sErrorMsg = GetErrorCodeText(nResult, _T("ÅäÖÃÇ°Õ°:"));
 			if (ShowMessage)
 			{
 				ShowMessage(m_sErrorMsg, TRUE, 5);
@@ -1349,16 +1349,16 @@ BOOL CGgMotion::RuninConfigRel(BYTE nCrd, BYTE AxisNum, BYTE X, BYTE Y, BYTE Z, 
 	}
 	else
 	{
-		nResult = GT_InitLookAhead(m_nCardID, nCrd + 1, 0, 5, 50, 100, m_tForeData[nCrd]);//åˆå§‹åŒ–æ’è¡¥å‰ç»ç¼“å­˜åŒºã€‚ 
+		nResult = GT_InitLookAhead(m_nCardID, nCrd + 1, 0, 5, 50, 100, m_tForeData[nCrd]);//³õÊ¼»¯²å²¹Ç°Õ°»º´æÇø¡£ 
 		nResult = GT_InitLookAhead(m_nCardID, nCrd + 1, 1, 5, 50, 100, &m_tForeData[nCrd][100]);
 
 	}
-	GT_CrdClear(m_nCardID, nCrd + 1, 0);// æ¸…é™¤fifoæ•°æ®
+	GT_CrdClear(m_nCardID, nCrd + 1, 0);// Çå³ıfifoÊı¾İ
 	GT_CrdClear(m_nCardID, nCrd + 1, 1);
 	m_bIsRuninMode[nCrd] = FALSE;
 	if (nResult != 0)
 	{
-		m_sErrorMsg = GetErrorCodeText(nResult, _T("åˆå§‹åŒ–å‰ç»:"));
+		m_sErrorMsg = GetErrorCodeText(nResult, _T("³õÊ¼»¯Ç°Õ°:"));
 		if (ShowMessage)
 		{
 			ShowMessage(m_sErrorMsg, TRUE, 5);
@@ -1394,30 +1394,30 @@ BOOL CGgMotion::ConfigForAssessTime(BYTE nCrd, BYTE bOn, TPreStartPos* pPreStart
 	nResult = GT_SetCrdStopDec(m_nCardID, nCrd+1, 1, 100);
 	m_bIsRuninMode[nCrd] = FALSE;
 
-	EMachineMode machineMode = NORMAL_THREE_AXIS;// æœºåºŠç±»å‹
-	TLookAheadParameter lookAheadPara;     // å‰ç»å‚æ•°
-	lookAheadPara.lookAheadNum = 1024;// å‰ç»ç¼“å†²åŒºå¤§å°æ®µ
-	lookAheadPara.time = 0.1;// æ—¶é—´å¸¸æ•°-é€šè¿‡è°ƒèŠ‚æ—¶é—´å¸¸æ•°å¯ä»¥è°ƒèŠ‚å°–è§’å¤„çš„å‡é€Ÿå¹…åº¦ï¼Œä¸€èˆ¬è®¾ç½®ä¸º0.01ï¼Œæ—¶é—´å¸¸æ•°è¶Šå°ï¼Œæ’è¡¥åˆæˆç»ˆç‚¹é€Ÿåº¦é™çš„è¶Šä½ï¼Œæ—¶é—´å¸¸æ•°è¶Šå¤§ï¼Œæ’è¡¥åˆæˆç»ˆç‚¹é€Ÿåº¦è¶Šé«˜
-	lookAheadPara.radiusRatio = 0.01;//æ›²ç‡å‚æ•°-é€šè¿‡è°ƒèŠ‚å‚æ•°å¯ä»¥è°ƒèŠ‚æ›²ç‡çš„é™åˆ¶å¹…åº¦ï¼Œåˆå§‹å¯è®¾ç½®æˆ1ï¼Œæ¯”ç‡è¶Šå¤§ï¼Œå…è®¸é€Ÿåº¦è¶Šé«˜ã€‚
+	EMachineMode machineMode = NORMAL_THREE_AXIS;// »ú´²ÀàĞÍ
+	TLookAheadParameter lookAheadPara;     // Ç°Õ°²ÎÊı
+	lookAheadPara.lookAheadNum = 1024;// Ç°Õ°»º³åÇø´óĞ¡¶Î
+	lookAheadPara.time = 0.1;// Ê±¼ä³£Êı-Í¨¹ıµ÷½ÚÊ±¼ä³£Êı¿ÉÒÔµ÷½Ú¼â½Ç´¦µÄ¼õËÙ·ù¶È£¬Ò»°ãÉèÖÃÎª0.01£¬Ê±¼ä³£ÊıÔ½Ğ¡£¬²å²¹ºÏ³ÉÖÕµãËÙ¶È½µµÄÔ½µÍ£¬Ê±¼ä³£ÊıÔ½´ó£¬²å²¹ºÏ³ÉÖÕµãËÙ¶ÈÔ½¸ß
+	lookAheadPara.radiusRatio = 0.01;//ÇúÂÊ²ÎÊı-Í¨¹ıµ÷½Ú²ÎÊı¿ÉÒÔµ÷½ÚÇúÂÊµÄÏŞÖÆ·ù¶È£¬³õÊ¼¿ÉÉèÖÃ³É1£¬±ÈÂÊÔ½´ó£¬ÔÊĞíËÙ¶ÈÔ½¸ß¡£
 	for (int i = 0; i < 8; ++i){
-		lookAheadPara.vMax[i] = 500;//è½´æœ€å¤§é€Ÿåº¦é™åˆ¶
-		lookAheadPara.aMax[i] = 10000;//è½´æœ€å¤§åŠ é€Ÿåº¦é™åˆ¶
-		lookAheadPara.DVMax[i] = 500;//è½´é€Ÿåº¦è·³å˜é™åˆ¶
-		lookAheadPara.axisRelation[i] = i + 1;//<4 ? m_nCrdAxis[nCrd][i] : 0;//åæ ‡ç³»è½´ä¸å‰ç»è½´æ˜ å°„
-		lookAheadPara.scale[i] = m_dAxisResolution[m_nCrdAxis[nCrd][0]];//è„‰å†²å½“é‡
+		lookAheadPara.vMax[i] = 500;//Öá×î´óËÙ¶ÈÏŞÖÆ
+		lookAheadPara.aMax[i] = 10000;//Öá×î´ó¼ÓËÙ¶ÈÏŞÖÆ
+		lookAheadPara.DVMax[i] = 500;//ÖáËÙ¶ÈÌø±äÏŞÖÆ
+		lookAheadPara.axisRelation[i] = i + 1;//<4 ? m_nCrdAxis[nCrd][i] : 0;//×ø±êÏµÖáÓëÇ°Õ°ÖáÓ³Éä
+		lookAheadPara.scale[i] = m_dAxisResolution[m_nCrdAxis[nCrd][0]];//Âö³åµ±Á¿
 	}
-	nResult = GT_SetupLookAheadCrd(m_nCardID, nCrd+1, machineMode);//åŠ è½½å‰ç»ï¼Œè®¾ç½®æœºåºŠæ¨¡å‹
+	nResult = GT_SetupLookAheadCrd(m_nCardID, nCrd+1, machineMode);//¼ÓÔØÇ°Õ°£¬ÉèÖÃ»ú´²Ä£ĞÍ
 	if (bOn)
 	{
-		nResult = GT_InitLookAheadEx(m_nCardID, nCrd+1, &lookAheadPara, 0, 1, pPreStartPos);//åˆå§‹åŒ–å‰ç»
+		nResult = GT_InitLookAheadEx(m_nCardID, nCrd+1, &lookAheadPara, 0, 1, pPreStartPos);//³õÊ¼»¯Ç°Õ°
 	}
 	else
 	{
-		nResult = GT_InitLookAheadEx(m_nCardID, nCrd+1, &lookAheadPara, 0, 0);//åˆå§‹åŒ–å‰ç»
+		nResult = GT_InitLookAheadEx(m_nCardID, nCrd+1, &lookAheadPara, 0, 0);//³õÊ¼»¯Ç°Õ°
 	}
 	if (nResult != 0)
 	{
-		m_sErrorMsg = GetErrorCodeText(nResult, _T("é…ç½®è¯„ä¼°è¿åŠ¨æ—¶é—´:"));
+		m_sErrorMsg = GetErrorCodeText(nResult, _T("ÅäÖÃÆÀ¹ÀÔË¶¯Ê±¼ä:"));
 		if (ShowMessage)
 		{
 			ShowMessage(m_sErrorMsg, TRUE, 5);
@@ -1425,7 +1425,7 @@ BOOL CGgMotion::ConfigForAssessTime(BYTE nCrd, BYTE bOn, TPreStartPos* pPreStart
 		}
 		return FALSE;
 	}
-	GT_CrdClear(m_nCardID, nCrd+1, 0);// æ¸…é™¤fifoæ•°æ®
+	GT_CrdClear(m_nCardID, nCrd+1, 0);// Çå³ıfifoÊı¾İ
 	GT_CrdClear(m_nCardID, nCrd+1, 1);
 	for (int i = 0; i < m_nCrdPrm[nCrd].dimension; i++)
 	{
@@ -1461,7 +1461,7 @@ BOOL CGgMotion::GetAssessTime(BYTE nCrd, double& dCostTime, USHORT nSegment)
 	}
 	if (nResult != 0)
 	{
-		m_sErrorMsg = GetErrorCodeText(nResult, _T("è·å–é¢„ä¼°æ—¶é—´æŒ‡ä»¤:"));
+		m_sErrorMsg = GetErrorCodeText(nResult, _T("»ñÈ¡Ô¤¹ÀÊ±¼äÖ¸Áî:"));
 		if (ShowMessage)
 		{
 			ShowMessage(m_sErrorMsg, TRUE, 5);
@@ -1475,7 +1475,7 @@ BOOL CGgMotion::AddInpTo(BYTE nCrd, const TrackPoint& tPoint, BOOL bNotEnd)
 {
 	if (!m_bInit)
 	{
-		m_sErrorMsg = _T("æœªåˆå§‹åŒ–");
+		m_sErrorMsg = _T("Î´³õÊ¼»¯");
 		if (ShowMessage)
 		{
 			ShowMessage(m_sErrorMsg, TRUE, 5);
@@ -1523,9 +1523,9 @@ BOOL CGgMotion::AddInpTo(BYTE nCrd, const TrackPoint& tPoint, BOOL bNotEnd)
 	{
 		GT_CrdSpace(m_nCardID, nCrd + 1,&lSpace);
 		if (lSpace == 0)
-			m_sErrorMsg.Format(_T("%då·æ§åˆ¶å™¨è¿åŠ¨ç¼“å†²åŒºä¸è¶³,é”™è¯¯ç %d"), m_nCardID,nResult);
+			m_sErrorMsg.Format(_T("%dºÅ¿ØÖÆÆ÷ÔË¶¯»º³åÇø²»×ã,´íÎóÂë%d"), m_nCardID,nResult);
 		else 
-			m_sErrorMsg = GetErrorCodeText(nResult,_T("æ·»åŠ ä¸‰ç»´ç›´çº¿:"));
+			m_sErrorMsg = GetErrorCodeText(nResult,_T("Ìí¼ÓÈıÎ¬Ö±Ïß:"));
 		TRACE1("---->After Space:%d\n", lSpace);
 		return FALSE;
 	}
@@ -1538,7 +1538,7 @@ BOOL CGgMotion::AddInpTo2D(BYTE nCrd, const TrackPoint& tPoint, BOOL bNotEnd)
 {
 	if (!m_bInit)
 	{
-		m_sErrorMsg = _T("æœªåˆå§‹åŒ–");
+		m_sErrorMsg = _T("Î´³õÊ¼»¯");
 		if (ShowMessage)
 		{
 			ShowMessage(m_sErrorMsg, TRUE, 5);
@@ -1578,9 +1578,9 @@ BOOL CGgMotion::AddInpTo2D(BYTE nCrd, const TrackPoint& tPoint, BOOL bNotEnd)
 	{
 		GT_CrdSpace(m_nCardID, nCrd + 1, &lSpace);
 		if (lSpace == 0)
-			m_sErrorMsg.Format(_T("%då·æ§åˆ¶å™¨è¿åŠ¨ç¼“å†²åŒºä¸è¶³"), m_nCardID);
+			m_sErrorMsg.Format(_T("%dºÅ¿ØÖÆÆ÷ÔË¶¯»º³åÇø²»×ã"), m_nCardID);
 		else
-			m_sErrorMsg = GetErrorCodeText(nResult, _T("æ·»åŠ äºŒç»´ç›´çº¿:"));
+			m_sErrorMsg = GetErrorCodeText(nResult, _T("Ìí¼Ó¶şÎ¬Ö±Ïß:"));
 		if (ShowMessage)
 		{
 			ShowMessage(m_sErrorMsg, TRUE, 5);
@@ -1596,7 +1596,7 @@ BOOL CGgMotion::AddInpTo4D(BYTE nCrd, const TrackPoint& tPoint, BOOL bNotEnd)
 {
 	if (!m_bInit)
 	{
-		m_sErrorMsg = _T("æœªåˆå§‹åŒ–");
+		m_sErrorMsg = _T("Î´³õÊ¼»¯");
 		if (ShowMessage)
 		{
 			ShowMessage(m_sErrorMsg, TRUE, 5);
@@ -1643,9 +1643,9 @@ BOOL CGgMotion::AddInpTo4D(BYTE nCrd, const TrackPoint& tPoint, BOOL bNotEnd)
 	{
 		GT_CrdSpace(m_nCardID, nCrd + 1, &lSpace);
 		if (lSpace == 0)
-			m_sErrorMsg.Format(_T("%då·æ§åˆ¶å™¨è¿åŠ¨ç¼“å†²åŒºä¸è¶³"), m_nCardID);
+			m_sErrorMsg.Format(_T("%dºÅ¿ØÖÆÆ÷ÔË¶¯»º³åÇø²»×ã"), m_nCardID);
 		else
-			m_sErrorMsg = GetErrorCodeText(nResult, _T("æ·»åŠ å››ç»´ç›´çº¿:"));
+			m_sErrorMsg = GetErrorCodeText(nResult, _T("Ìí¼ÓËÄÎ¬Ö±Ïß:"));
 		if (ShowMessage)
 		{
 			ShowMessage(m_sErrorMsg, TRUE, 5);
@@ -1661,7 +1661,7 @@ BOOL CGgMotion::AddArcInpTo(BYTE nCrd, const TrackPoint& tPoint, double dRad)
 {
 	if (!m_bInit)
 	{
-		m_sErrorMsg = _T("æœªåˆå§‹åŒ–");
+		m_sErrorMsg = _T("Î´³õÊ¼»¯");
 		return FALSE;
 	}
 	int nResult(0);
@@ -1693,9 +1693,9 @@ BOOL CGgMotion::AddArcInpTo(BYTE nCrd, const TrackPoint& tPoint, double dRad)
 		GT_CrdSpace(m_nCardID, nCrd + 1,&lSpace);
 		TRACE1("---->Space:%d", lSpace);
 		if (lSpace==0)
-			m_sErrorMsg.Format(_T("%då·å¡è¿åŠ¨ç¼“å†²åŒºä¸è¶³"),m_nCardID);
+			m_sErrorMsg.Format(_T("%dºÅ¿¨ÔË¶¯»º³åÇø²»×ã"),m_nCardID);
 		else
-			m_sErrorMsg = GetErrorCodeText(nResult, _T("æ·»åŠ äºŒç»´åœ†å¼§:"));
+			m_sErrorMsg = GetErrorCodeText(nResult, _T("Ìí¼Ó¶şÎ¬Ô²»¡:"));
 		return FALSE;
 	}
 	return TRUE;
@@ -1705,7 +1705,7 @@ BOOL CGgMotion::AddArcInpTo(BYTE nCrd, const TrackPoint& tPoint)
 {
 	if (!m_bInit)
 	{
-		m_sErrorMsg = _T("æœªåˆå§‹åŒ–");
+		m_sErrorMsg = _T("Î´³õÊ¼»¯");
 		return FALSE;
 	}
 	int nResult(0);
@@ -1718,21 +1718,21 @@ BOOL CGgMotion::AddArcInpTo(BYTE nCrd, const TrackPoint& tPoint)
 	{
 		switch (i)
 		{
-		case 0://xyå¹³é¢
+		case 0://xyÆ½Ãæ
 			Pos0 = UnitToCrd(m_nCrdAxis[nCrd][0], tPoint.EndPoint[0]);
 			Pos1 = UnitToCrd(m_nCrdAxis[nCrd][1], tPoint.EndPoint[1]);
 			CPos0 = UnitToCrd(m_nCrdAxis[nCrd][0], tPoint.CenterPt[0]);
 			CPos1 = UnitToCrd(m_nCrdAxis[nCrd][1], tPoint.CenterPt[1]);
 			nResult = GT_ArcXYC(m_nCardID, nCrd + 1, Pos0, Pos1, CPos0, CPos1, tPoint.nDir & 0x01, Vel, Acc);
 			break;
-		case 1://zxå¹³é¢
+		case 1://zxÆ½Ãæ
 			Pos0 = UnitToCrd(m_nCrdAxis[nCrd][2], tPoint.EndPoint[2]);
 			Pos1 = UnitToCrd(m_nCrdAxis[nCrd][0], tPoint.EndPoint[0]);
 			CPos0 = UnitToCrd(m_nCrdAxis[nCrd][2], tPoint.CenterPt[2]);
 			CPos1 = UnitToCrd(m_nCrdAxis[nCrd][0], tPoint.CenterPt[0]);
 			nResult = GT_ArcZXC(m_nCardID, nCrd + 1, Pos0, Pos1, CPos0, CPos1, tPoint.nDir & 0x01, Vel, Acc);
 			break;
-		case 2://yzå¹³é¢
+		case 2://yzÆ½Ãæ
 			Pos0 = UnitToCrd(m_nCrdAxis[nCrd][1], tPoint.EndPoint[1]);
 			Pos1 = UnitToCrd(m_nCrdAxis[nCrd][2], tPoint.EndPoint[2]);
 			CPos0 = UnitToCrd(m_nCrdAxis[nCrd][1], tPoint.CenterPt[1]);
@@ -1748,21 +1748,21 @@ BOOL CGgMotion::AddArcInpTo(BYTE nCrd, const TrackPoint& tPoint)
 
 		switch (i)
 		{
-		case 0://xyå¹³é¢
+		case 0://xyÆ½Ãæ
 			Pos0 = UnitToPulse(m_nCrdAxis[nCrd][0], tPoint.EndPoint[0]);
 			Pos1 = UnitToPulse(m_nCrdAxis[nCrd][1], tPoint.EndPoint[1]);
 			CPos0 = UnitToPulse(m_nCrdAxis[nCrd][0], tPoint.CenterPt[0]);
 			CPos1 = UnitToPulse(m_nCrdAxis[nCrd][1], tPoint.CenterPt[1]);
 			nResult = GT_ArcXYC(m_nCardID, nCrd + 1, Pos0, Pos1, CPos0, CPos1, tPoint.nDir & 0x01, Vel, Acc);
 			break;
-		case 1://zxå¹³é¢
+		case 1://zxÆ½Ãæ
 			Pos0 = UnitToPulse(m_nCrdAxis[nCrd][2], tPoint.EndPoint[2]);
 			Pos1 = UnitToPulse(m_nCrdAxis[nCrd][0], tPoint.EndPoint[0]);
 			CPos0 = UnitToPulse(m_nCrdAxis[nCrd][2], tPoint.CenterPt[2]);
 			CPos1 = UnitToPulse(m_nCrdAxis[nCrd][0], tPoint.CenterPt[0]);
 			nResult = GT_ArcZXC(m_nCardID, nCrd + 1, Pos0, Pos1, CPos0, CPos1, tPoint.nDir & 0x01, Vel, Acc);
 			break;
-		case 2://yzå¹³é¢
+		case 2://yzÆ½Ãæ
 			Pos0 = UnitToPulse(m_nCrdAxis[nCrd][1], tPoint.EndPoint[1]);
 			Pos1 = UnitToPulse(m_nCrdAxis[nCrd][2], tPoint.EndPoint[2]);
 			CPos0 = UnitToPulse(m_nCrdAxis[nCrd][1], tPoint.CenterPt[1]);
@@ -1775,9 +1775,9 @@ BOOL CGgMotion::AddArcInpTo(BYTE nCrd, const TrackPoint& tPoint)
 	{
 		GT_CrdSpace(m_nCardID, nCrd + 1,&lSpace);
 		if (lSpace==0)
-			m_sErrorMsg.Format(_T("%då·å¡è¿åŠ¨ç¼“å†²åŒºä¸è¶³"),m_nCardID);
+			m_sErrorMsg.Format(_T("%dºÅ¿¨ÔË¶¯»º³åÇø²»×ã"),m_nCardID);
 		else
-			m_sErrorMsg = GetErrorCodeText(nResult, _T("æ·»åŠ äºŒç»´åœ†å¼§:"));
+			m_sErrorMsg = GetErrorCodeText(nResult, _T("Ìí¼Ó¶şÎ¬Ô²»¡:"));
 		TRACE1("---->Space:%d\n", lSpace);
 		return FALSE;
 	}
@@ -1788,7 +1788,7 @@ BOOL CGgMotion::RuninMove( BYTE nCrd,BOOL bStart/* =TRUE */)
 {
 	if (!m_bInit)
 	{
-		m_sErrorMsg = _T("æœªåˆå§‹åŒ–");
+		m_sErrorMsg = _T("Î´³õÊ¼»¯");
 		if (ShowMessage)
 		{
 			ShowMessage(m_sErrorMsg, TRUE, 5);
@@ -1807,7 +1807,7 @@ BOOL CGgMotion::RuninMove( BYTE nCrd,BOOL bStart/* =TRUE */)
 		nResult = GT_CrdDataEx(m_nCardID, nCrd+1, NULL);
 	else
 		nResult = GT_CrdData(m_nCardID, nCrd+1, NULL);
-	// å¯åŠ¨è¿åŠ¨
+	// Æô¶¯ÔË¶¯
 	if (bStart)
 	{
 		nResult = nResult ? nResult : GT_CrdStart(m_nCardID, nCrd+1, 0);
@@ -1815,7 +1815,7 @@ BOOL CGgMotion::RuninMove( BYTE nCrd,BOOL bStart/* =TRUE */)
 	}
 	if (nResult != 0)
 	{
-		m_sErrorMsg = GetErrorCodeText(nResult, _T("å¯åŠ¨æ’è¡¥æŒ‡ä»¤:"));
+		m_sErrorMsg = GetErrorCodeText(nResult, _T("Æô¶¯²å²¹Ö¸Áî:"));
 		if (ShowMessage)
 		{
 			ShowMessage(m_sErrorMsg, TRUE, 5);
@@ -1836,7 +1836,7 @@ BOOL CGgMotion::GetRuninMoveDone(BYTE nCrd, USHORT nBuffer/*=0*/)
 {
 	if (!m_bInit)
 	{
-		m_sErrorMsg = _T("æœªåˆå§‹åŒ–");
+		m_sErrorMsg = _T("Î´³õÊ¼»¯");
 		if (ShowMessage)
 		{
 			ShowMessage(m_sErrorMsg, TRUE, 5);
@@ -1846,7 +1846,7 @@ BOOL CGgMotion::GetRuninMoveDone(BYTE nCrd, USHORT nBuffer/*=0*/)
 	}
 	long lSegment(0);
 	short sRun(0);		
-	GT_CrdStatus (m_nCardID,nCrd+1, &sRun, &lSegment, nBuffer);// æŸ¥è¯¢åæ ‡ç³»çš„FIFOçš„æ’è¡¥è¿åŠ¨çŠ¶æ€  
+	GT_CrdStatus (m_nCardID,nCrd+1, &sRun, &lSegment, nBuffer);// ²éÑ¯×ø±êÏµµÄFIFOµÄ²å²¹ÔË¶¯×´Ì¬  
 
 	std::unique_lock<std::mutex> _lock(*(crd_mutex[nCrd]));
 	if (!(m_bCrdDone[nCrd]^sRun))
@@ -1884,7 +1884,7 @@ BOOL CGgMotion::Buf_SetOutput(BYTE nCrd, UINT nIndex, BOOL bOnoff)
 		nResult = GT_BufIO(m_nCardID, nCrd+1, MC_GPO, uMask, bOnoff);
 	if (nResult != 0)
 	{
-		m_sErrorMsg = GetErrorCodeText(nResult, _T("æ’å…¥IOè¾“å‡ºæŒ‡ä»¤:"));
+		m_sErrorMsg = GetErrorCodeText(nResult, _T("²åÈëIOÊä³öÖ¸Áî:"));
 		if (ShowMessage)
 		{
 			ShowMessage(m_sErrorMsg, TRUE, 5);
@@ -1898,7 +1898,7 @@ BOOL CGgMotion::Buf_SetDelay(BYTE nCrd, USHORT nTime, BYTE bComfirm /*= TRUE*/)
 {
 	if (!m_bInit)
 	{
-		m_sErrorMsg = _T("æœªåˆå§‹åŒ–");
+		m_sErrorMsg = _T("Î´³õÊ¼»¯");
 		if (ShowMessage)
 		{
 			ShowMessage(m_sErrorMsg, TRUE, 5);
@@ -1916,7 +1916,7 @@ BOOL CGgMotion::Buf_SetDelay(BYTE nCrd, USHORT nTime, BYTE bComfirm /*= TRUE*/)
 		nResult = GT_BufDelay(m_nCardID, nCrd+1, nTime);
 	if (nResult != 0)
 	{
-		m_sErrorMsg = GetErrorCodeText(nResult, _T("æ’å…¥å»¶æ—¶æŒ‡ä»¤:"));
+		m_sErrorMsg = GetErrorCodeText(nResult, _T("²åÈëÑÓÊ±Ö¸Áî:"));
 		if (ShowMessage)
 		{
 			ShowMessage(m_sErrorMsg, TRUE, 5);
@@ -1930,7 +1930,7 @@ BOOL CGgMotion::Buf_SetDA(BYTE nCrd, BYTE nIndex, double dVol)
 {
 	if (!m_bInit)
 	{
-		m_sErrorMsg = _T("æœªåˆå§‹åŒ–");
+		m_sErrorMsg = _T("Î´³õÊ¼»¯");
 		if (ShowMessage)
 		{
 			ShowMessage(m_sErrorMsg, TRUE, 5);
@@ -1947,7 +1947,7 @@ BOOL CGgMotion::Buf_SetDA(BYTE nCrd, BYTE nIndex, double dVol)
 		nResult = GT_BufDA(m_nCardID, nCrd+1, 9 + nIndex, sSetValue);
 	if (nResult != 0)
 	{
-		m_sErrorMsg = GetErrorCodeText(nResult, _T("æ’å…¥ç¼“å­˜æ¨¡æ‹Ÿè¾“å‡ºæŒ‡ä»¤:"));
+		m_sErrorMsg = GetErrorCodeText(nResult, _T("²åÈë»º´æÄ£ÄâÊä³öÖ¸Áî:"));
 		if (ShowMessage)
 		{
 			ShowMessage(m_sErrorMsg, TRUE, 5);
@@ -1973,7 +1973,7 @@ BOOL CGgMotion::GearConfig(USHORT masterIndex, USHORT slaveIndex, BYTE nFactor)
 	GT_SetGearRatio(m_nCardID, slaveIndex, 4, nFactor, 2);
 	if (nResult != 0)
 	{
-		m_sErrorMsg = GetErrorCodeText(nResult, _T("é…ç½®ç”µå­é½¿è½®å¤±è´¥"));
+		m_sErrorMsg = GetErrorCodeText(nResult, _T("ÅäÖÃµç×Ó³İÂÖÊ§°Ü"));
 		if (ShowMessage)
 		{
 			ShowMessage(m_sErrorMsg, TRUE, 5);
@@ -1994,7 +1994,7 @@ BOOL CGgMotion::GearMove(USHORT slaveIndex, BYTE nFactor)
 	nResult = GT_GearStart(m_nCardID, 1<<(slaveIndex-1));
 	if (nResult != 0)
 	{
-		m_sErrorMsg = GetErrorCodeText(nResult, _T("å¯åŠ¨ä»è½´å¤±è´¥"));
+		m_sErrorMsg = GetErrorCodeText(nResult, _T("Æô¶¯´ÓÖáÊ§°Ü"));
 		if (ShowMessage)
 		{
 			ShowMessage(m_sErrorMsg, TRUE, 5);
@@ -2008,7 +2008,7 @@ int CGgMotion::AxisComplexHome(USHORT AxisNum, USHORT nDireFlag, BYTE nMode)
 {
 	if (!m_bInit)
 	{
-		m_sErrorMsg = _T("æœªåˆå§‹åŒ–");
+		m_sErrorMsg = _T("Î´³õÊ¼»¯");
 		return -1;
 	}
 	UINT nFind(0), nSucces(0);
@@ -2030,7 +2030,7 @@ int CGgMotion::AxisComplexHome(USHORT AxisNum, USHORT nDireFlag, BYTE nMode)
 			GT_ClrSts(m_nCardID,i);
 			if (m_bEStop||m_nAlarm&j)
 			{
-				m_sErrorMsg.Format(_T("%då·æ§åˆ¶å™¨%dè½´æŠ¥è­¦çŠ¶æ€"), m_nCardID, i);
+				m_sErrorMsg.Format(_T("%dºÅ¿ØÖÆÆ÷%dÖá±¨¾¯×´Ì¬"), m_nCardID, i);
 				AxStop(0,TRUE);
 				return -1;
 			}
@@ -2044,10 +2044,10 @@ int CGgMotion::AxisComplexHome(USHORT AxisNum, USHORT nDireFlag, BYTE nMode)
 			nResult = AxVelMove(i, m_dHomeVel[i - 1], m_dHomeAcc[i - 1], nDireFlag & j);
 			if (!nResult)
 			{
-				m_sErrorMsg.Format(_T("%då·æ§åˆ¶å™¨%dè½´å¤ä½è¿åŠ¨å¯åŠ¨å¤±è´¥"),m_nCardID,i);
+				m_sErrorMsg.Format(_T("%dºÅ¿ØÖÆÆ÷%dÖá¸´Î»ÔË¶¯Æô¶¯Ê§°Ü"),m_nCardID,i);
 				return -1;
 			}
-			nNumber++;//åŒæ—¶è¿åŠ¨è½´æ•°;
+			nNumber++;//Í¬Ê±ÔË¶¯ÖáÊı;
 		}
 	}
 
@@ -2079,9 +2079,9 @@ int CGgMotion::AxisComplexHome(USHORT AxisNum, USHORT nDireFlag, BYTE nMode)
 				
 				long Axstatus(0);
 				GT_GetSts(m_nCardID,i,&Axstatus);
-				if (Axstatus&0x400)//è¿åŠ¨ä¸­
+				if (Axstatus&0x400)//ÔË¶¯ÖĞ
 				{
-					if (bHomeSensor||(bPosLimit&&(nDir&j))||(bNegLimit && !(nDir&j)))//æ–¹å‘ä¸å¯¹ï¼Œåœæ­¢
+					if (bHomeSensor||(bPosLimit&&(nDir&j))||(bNegLimit && !(nDir&j)))//·½Ïò²»¶Ô£¬Í£Ö¹
 						AxStop(i);
 				}else
 				{
@@ -2123,7 +2123,7 @@ int CGgMotion::AxisComplexHome(USHORT AxisNum, USHORT nDireFlag, BYTE nMode)
 			GT_ClrSts(m_nCardID,i);
 			GT_AxisOn(m_nCardID,i);
 			::WaitForSingleObject(m_hShutDown, 10);
-			nResult = AxVelMove(i,m_dHomeVel[i-1]/2,m_dHomeAcc[i-1]/2,~nDireFlag & j);//åå‘
+			nResult = AxVelMove(i,m_dHomeVel[i-1]/2,m_dHomeAcc[i-1]/2,~nDireFlag & j);//·´Ïò
 			if (!nResult)
 			{
 				AxStop(0,TRUE);
@@ -2184,7 +2184,7 @@ int CGgMotion::AxisComplexHome(USHORT AxisNum, USHORT nDireFlag, BYTE nMode)
 				long Axstatus(0);
 				::WaitForSingleObject(m_hShutDown, 100);
 				GT_HomeSts(m_nCardID,i,&uHomeSts);
-				if (uHomeSts)//è¿åŠ¨æ‰§è¡Œå®Œ
+				if (uHomeSts)//ÔË¶¯Ö´ĞĞÍê
 				{
 					if (uHomeSts==2)
 					{
@@ -2217,7 +2217,7 @@ int CGgMotion::AxisComplexHomeByLimit(USHORT AxisNum, USHORT nDireFlag)
 {
 	if (!m_bInit)
 	{
-		m_sErrorMsg = _T("æœªåˆå§‹åŒ–");
+		m_sErrorMsg = _T("Î´³õÊ¼»¯");
 		return -1;
 	}
 	USHORT i(1), j(0);
@@ -2236,7 +2236,7 @@ int CGgMotion::AxisComplexHomeByLimit(USHORT AxisNum, USHORT nDireFlag)
 		{
 			if (m_bEStop || m_nAlarm & j)
 			{
-				m_sErrorMsg.Format(_T("%då·æ§åˆ¶å™¨%dè½´æŠ¥è­¦çŠ¶æ€"), m_nCardID, i);
+				m_sErrorMsg.Format(_T("%dºÅ¿ØÖÆÆ÷%dÖá±¨¾¯×´Ì¬"), m_nCardID, i);
 				AxStop(0, TRUE);
 				return -2;
 			}
@@ -2252,7 +2252,7 @@ int CGgMotion::AxisComplexHomeByLimit(USHORT AxisNum, USHORT nDireFlag)
 			}
 
 			::WaitForSingleObject(m_hShutDown, 5);
-			nResult = AxVelMove(i, m_dHomeVel[i - 1] / 2, m_dHomeAcc[i - 1] / 2, (~nDireFlag) & j);//åå‘
+			nResult = AxVelMove(i, m_dHomeVel[i - 1] / 2, m_dHomeAcc[i - 1] / 2, (~nDireFlag) & j);//·´Ïò
 			if (!nResult)
 			{
 				AxStop(0, TRUE);
@@ -2304,7 +2304,7 @@ int CGgMotion::AxisHomeMid(USHORT AxisNum, USHORT nDireFlag, BYTE nNextOrgMode)
 	if (m_bEStop || m_nAlarm&j)
 	{
 		AxStop(0, TRUE);
-		m_sErrorMsg.Format(_T("%då·æ§åˆ¶å™¨%sè½´å¤„äºç´§æ€¥çŠ¶æ€"), m_nCardID, m_strAxName.GetAt(AxisNum - 1));
+		m_sErrorMsg.Format(_T("%dºÅ¿ØÖÆÆ÷%sÖá´¦ÓÚ½ô¼±×´Ì¬"), m_nCardID, m_strAxName.GetAt(AxisNum - 1));
 		goto End;
 	}
 	GT_GetDi(m_nCardID, MC_HOME, &lGpiValue);
@@ -2321,7 +2321,7 @@ int CGgMotion::AxisHomeMid(USHORT AxisNum, USHORT nDireFlag, BYTE nNextOrgMode)
 			nResult = AxMoveEx(AxisNum, m_dHomeVel[AxisNum - 1] *2, m_dHomeAcc[AxisNum - 1] *5, dPos[0], 0);
 			if (!nResult)
 			{
-				m_sErrorMsg.Format(_T("%då·æ§åˆ¶å™¨%sè½´è„±ç¦»åŸç‚¹ä¿¡å·è¿åŠ¨å¯åŠ¨å¤±è´¥"), m_nCardID, m_strAxName.GetAt(AxisNum - 1));
+				m_sErrorMsg.Format(_T("%dºÅ¿ØÖÆÆ÷%sÖáÍÑÀëÔ­µãĞÅºÅÔË¶¯Æô¶¯Ê§°Ü"), m_nCardID, m_strAxName.GetAt(AxisNum - 1));
 				goto End;
 			}
 			do 
@@ -2334,7 +2334,7 @@ int CGgMotion::AxisHomeMid(USHORT AxisNum, USHORT nDireFlag, BYTE nNextOrgMode)
 		} while ((lGpiValue & j)&&((++nNumber)<2));
 		if (nNumber>1)
 		{
-			m_sErrorMsg.Format(_T("%då·æ§åˆ¶å™¨%sè½´è„±ç¦»åŸç‚¹ä¿¡å·å¤±è´¥"), m_nCardID, m_strAxName.GetAt(AxisNum - 1));
+			m_sErrorMsg.Format(_T("%dºÅ¿ØÖÆÆ÷%sÖáÍÑÀëÔ­µãĞÅºÅÊ§°Ü"), m_nCardID, m_strAxName.GetAt(AxisNum - 1));
 			goto End;
 		}
 	}
@@ -2365,14 +2365,14 @@ int CGgMotion::AxisHomeMid(USHORT AxisNum, USHORT nDireFlag, BYTE nNextOrgMode)
 
 	nResult = GT_GoHome(m_nCardID, AxisNum, &tHomePrm);
 
-	//å¯åŠ¨Smart Home å›åŸç‚¹
+	//Æô¶¯Smart Home »ØÔ­µã
 	if (nResult != SUCCESS)
 	{
-		m_sErrorMsg.Format(_T("%då·æ§åˆ¶å™¨%sè½´å¯åŠ¨å›é›¶å¤±è´¥"), m_nCardID, m_strAxName.GetAt(AxisNum - 1));
+		m_sErrorMsg.Format(_T("%dºÅ¿ØÖÆÆ÷%sÖáÆô¶¯»ØÁãÊ§°Ü"), m_nCardID, m_strAxName.GetAt(AxisNum - 1));
 		goto End;
 	}
 	do {
-		nResult = GT_GetHomeStatus(m_nCardID, AxisNum, &tHomeSts);    //è·å–å›åŸç‚¹çŠ¶æ€
+		nResult = GT_GetHomeStatus(m_nCardID, AxisNum, &tHomeSts);    //»ñÈ¡»ØÔ­µã×´Ì¬
 		/*
 		switch (tHomeSts.stage)
 		{
@@ -2421,20 +2421,20 @@ int CGgMotion::AxisHomeMid(USHORT AxisNum, USHORT nDireFlag, BYTE nNextOrgMode)
 	if (tHomeSts.error != HOME_ERROR_NONE) goto End;
 	::WaitForSingleObject(m_hShutDown, 550);
 	dPos[0] = tHomeSts.capturePos;
-	m_sErrorMsg.Format(_T("å›é›¶è¿‡ç¨‹æ•°æ®1ï¼š%d"), tHomeSts.capturePos);
+	m_sErrorMsg.Format(_T("»ØÁã¹ı³ÌÊı¾İ1£º%d"), tHomeSts.capturePos);
 	if (ShowMessage)
 	{
 		ShowMessage(m_sErrorMsg, TRUE, 5);
 		m_sErrorMsg = _T("");
 	}
-	//  å¯åŠ¨Homeæ•è· 
+	//  Æô¶¯Home²¶»ñ 
 	GT_ClearCaptureStatus(m_nCardID, AxisNum);
 	GT_SetCaptureSense(m_nCardID, AxisNum, CAPTURE_HOME, nFind^0x01);
 	nResult = GT_SetCaptureMode(m_nCardID, AxisNum, CAPTURE_HOME);
 	nResult = AxMoveEx(AxisNum, m_dHomeVel[AxisNum - 1], m_dHomeAcc[AxisNum - 1], dPos[1], 0);
 	if (!nResult)
 	{
-		m_sErrorMsg.Format(_T("%då·æ§åˆ¶å™¨%sè½´æ•è·åŸç‚¹ä¿¡å·è¿åŠ¨å¯åŠ¨å¤±è´¥"), m_nCardID, m_strAxName.GetAt(AxisNum - 1));
+		m_sErrorMsg.Format(_T("%dºÅ¿ØÖÆÆ÷%sÖá²¶»ñÔ­µãĞÅºÅÔË¶¯Æô¶¯Ê§°Ü"), m_nCardID, m_strAxName.GetAt(AxisNum - 1));
 		goto End;
 	}
 	if (m_pWnd != NULL)
@@ -2447,11 +2447,11 @@ int CGgMotion::AxisHomeMid(USHORT AxisNum, USHORT nDireFlag, BYTE nNextOrgMode)
 		GT_GetSts(m_nCardID, AxisNum, &Axstatus);
 	} while ((Axstatus & 0x400));
 	::WaitForSingleObject(m_hShutDown, 550);
-	//  æŸ¥è¯¢æ•è·çŠ¶æ€
+	//  ²éÑ¯²¶»ñ×´Ì¬
 	nResult = GT_GetCaptureStatus(m_nCardID, AxisNum, &status, &tHomeSts.capturePos);
 	if( 0 == status )
 	{
-		m_sErrorMsg.Format(_T("%då·æ§åˆ¶å™¨%sè½´æ•è·åŸç‚¹ä¿¡å·å¤±è´¥"), m_nCardID, m_strAxName.GetAt(AxisNum - 1));
+		m_sErrorMsg.Format(_T("%dºÅ¿ØÖÆÆ÷%sÖá²¶»ñÔ­µãĞÅºÅÊ§°Ü"), m_nCardID, m_strAxName.GetAt(AxisNum - 1));
 		goto End;
 	}
 	if (nNextOrgMode)
@@ -2464,7 +2464,7 @@ int CGgMotion::AxisHomeMid(USHORT AxisNum, USHORT nDireFlag, BYTE nNextOrgMode)
 		nResult = GT_GetPrfPos(m_nCardID, AxisNum, &dPos[1]);
 		for (; dPos[0] < dPos[1];)
 			dPos[0] += AxisResolution;
-		m_sErrorMsg.Format(_T("å›é›¶è¿‡ç¨‹æ•°æ®2ï¼š%d,%.0f->åŸç‚¹ï¼š%.0f"), tHomeSts.capturePos, dPos[1], dPos[0]);
+		m_sErrorMsg.Format(_T("»ØÁã¹ı³ÌÊı¾İ2£º%d,%.0f->Ô­µã£º%.0f"), tHomeSts.capturePos, dPos[1], dPos[0]);
 		if (ShowMessage)
 		{
 			ShowMessage(m_sErrorMsg, TRUE, 5);
@@ -2474,7 +2474,7 @@ int CGgMotion::AxisHomeMid(USHORT AxisNum, USHORT nDireFlag, BYTE nNextOrgMode)
 		nResult = AxMoveP(AxisNum, AxisResolution * 0.01, AxisResolution * 0.01, dPos[0]);
 		if (!nResult)
 		{
-			m_sErrorMsg.Format(_T("%då·æ§åˆ¶å™¨%sè½´ç§»åŠ¨è‡³ä¸‹ä¸€åŸç‚¹ä½ç½®è¿åŠ¨å¯åŠ¨å¤±è´¥"), m_nCardID, m_strAxName.GetAt(AxisNum - 1));
+			m_sErrorMsg.Format(_T("%dºÅ¿ØÖÆÆ÷%sÖáÒÆ¶¯ÖÁÏÂÒ»Ô­µãÎ»ÖÃÔË¶¯Æô¶¯Ê§°Ü"), m_nCardID, m_strAxName.GetAt(AxisNum - 1));
 			goto End;
 		}
 		if (m_pWnd != NULL)
@@ -2489,7 +2489,7 @@ int CGgMotion::AxisHomeMid(USHORT AxisNum, USHORT nDireFlag, BYTE nNextOrgMode)
 		GT_GetDi(m_nCardID, MC_HOME, &lGpiValue);
 		if (0 == (lGpiValue & j))
 		{
-			m_sErrorMsg = _T("åŸç‚¹ä½ç½®æ— åŸç‚¹ä¿¡å·");
+			m_sErrorMsg = _T("Ô­µãÎ»ÖÃÎŞÔ­µãĞÅºÅ");
 			nSucces = -1;
 		}
 		else {
@@ -2518,34 +2518,34 @@ End:
 	switch (tHomeSts.error)
 	{
 	case HOME_ERROR_NOT_TRAP_MODE:
-		m_sErrorMsg.Format(_T("%då·æ§åˆ¶å™¨%sè½´å¯åŠ¨å›é›¶å¤±è´¥:è½´ä¸æ˜¯å¤„äºç‚¹ä½è¿åŠ¨æ¨¡å¼ "), m_nCardID, m_strAxName.GetAt(AxisNum - 1));
+		m_sErrorMsg.Format(_T("%dºÅ¿ØÖÆÆ÷%sÖáÆô¶¯»ØÁãÊ§°Ü:Öá²»ÊÇ´¦ÓÚµãÎ»ÔË¶¯Ä£Ê½ "), m_nCardID, m_strAxName.GetAt(AxisNum - 1));
 		break;
 	case HOME_ERROR_DISABLE:
-		m_sErrorMsg.Format(_T("%då·æ§åˆ¶å™¨%sè½´å¯åŠ¨å›é›¶å¤±è´¥:æ‰§è¡ŒSmart Homeå›åŸç‚¹çš„è½´æœªä½¿èƒ½ "), m_nCardID, m_strAxName.GetAt(AxisNum - 1));
+		m_sErrorMsg.Format(_T("%dºÅ¿ØÖÆÆ÷%sÖáÆô¶¯»ØÁãÊ§°Ü:Ö´ĞĞSmart Home»ØÔ­µãµÄÖáÎ´Ê¹ÄÜ "), m_nCardID, m_strAxName.GetAt(AxisNum - 1));
 		break;
 	case HOME_ERROR_ALARM:
-		m_sErrorMsg.Format(_T("%då·æ§åˆ¶å™¨%sè½´å¯åŠ¨å›é›¶å¤±è´¥:æ‰§è¡ŒSmart Homeå›åŸç‚¹çš„è½´é©±åŠ¨æŠ¥è­¦"), m_nCardID, m_strAxName.GetAt(AxisNum - 1));
+		m_sErrorMsg.Format(_T("%dºÅ¿ØÖÆÆ÷%sÖáÆô¶¯»ØÁãÊ§°Ü:Ö´ĞĞSmart Home»ØÔ­µãµÄÖáÇı¶¯±¨¾¯"), m_nCardID, m_strAxName.GetAt(AxisNum - 1));
 		break;
 	case HOME_ERROR_STOP:
-		m_sErrorMsg.Format(_T("%då·æ§åˆ¶å™¨%sè½´å¯åŠ¨å›é›¶å¤±è´¥:æœªå®Œæˆå›åŸç‚¹ï¼Œè½´åœæ­¢è¿åŠ¨"), m_nCardID, m_strAxName.GetAt(AxisNum - 1));
+		m_sErrorMsg.Format(_T("%dºÅ¿ØÖÆÆ÷%sÖáÆô¶¯»ØÁãÊ§°Ü:Î´Íê³É»ØÔ­µã£¬ÖáÍ£Ö¹ÔË¶¯"), m_nCardID, m_strAxName.GetAt(AxisNum - 1));
 		break;
 	case HOME_ERROR_STAGE:
-		m_sErrorMsg.Format(_T("%då·æ§åˆ¶å™¨%sè½´å¯åŠ¨å›é›¶å¤±è´¥:å›åŸç‚¹é˜¶æ®µé”™è¯¯"), m_nCardID, m_strAxName.GetAt(AxisNum - 1));
+		m_sErrorMsg.Format(_T("%dºÅ¿ØÖÆÆ÷%sÖáÆô¶¯»ØÁãÊ§°Ü:»ØÔ­µã½×¶Î´íÎó"), m_nCardID, m_strAxName.GetAt(AxisNum - 1));
 		break;
 	case HOME_ERROR_HOME_MODE:
-		m_sErrorMsg.Format(_T("%då·æ§åˆ¶å™¨%sè½´å¯åŠ¨å›é›¶å¤±è´¥:æ¨¡å¼é”™è¯¯ï¼ˆä¾‹ï¼Œè½´å·²ç»å¯åŠ¨Smart Homeï¼Œå†é‡å¤è°ƒç”¨å›åŸç‚¹æŒ‡ä»¤ï¼Œåˆ™æŠ¥é”™ï¼‰"), m_nCardID, m_strAxName.GetAt(AxisNum - 1));
+		m_sErrorMsg.Format(_T("%dºÅ¿ØÖÆÆ÷%sÖáÆô¶¯»ØÁãÊ§°Ü:Ä£Ê½´íÎó£¨Àı£¬ÖáÒÑ¾­Æô¶¯Smart Home£¬ÔÙÖØ¸´µ÷ÓÃ»ØÔ­µãÖ¸Áî£¬Ôò±¨´í£©"), m_nCardID, m_strAxName.GetAt(AxisNum - 1));
 		break;
 	case HOME_ERROR_SET_CAPTURE_HOME:
-		m_sErrorMsg.Format(_T("%då·æ§åˆ¶å™¨%sè½´å¯åŠ¨å›é›¶å¤±è´¥:è®¾ç½®Homeæ•è·æ¨¡å¼å¤±è´¥"), m_nCardID, m_strAxName.GetAt(AxisNum - 1));
+		m_sErrorMsg.Format(_T("%dºÅ¿ØÖÆÆ÷%sÖáÆô¶¯»ØÁãÊ§°Ü:ÉèÖÃHome²¶»ñÄ£Ê½Ê§°Ü"), m_nCardID, m_strAxName.GetAt(AxisNum - 1));
 		break;
 	case HOME_ERROR_NO_HOME:
-		m_sErrorMsg.Format(_T("%då·æ§åˆ¶å™¨%sè½´å¯åŠ¨å›é›¶å¤±è´¥:æœªæ‰¾åˆ°Home"), m_nCardID, m_strAxName.GetAt(AxisNum - 1));
+		m_sErrorMsg.Format(_T("%dºÅ¿ØÖÆÆ÷%sÖáÆô¶¯»ØÁãÊ§°Ü:Î´ÕÒµ½Home"), m_nCardID, m_strAxName.GetAt(AxisNum - 1));
 		break;
 	case HOME_ERROR_SET_CAPTURE_INDEX:
-		m_sErrorMsg.Format(_T("%då·æ§åˆ¶å™¨%sè½´å¯åŠ¨å›é›¶å¤±è´¥:è®¾ç½®Indexæ•è·æ¨¡å¼å¤±è´¥"), m_nCardID, m_strAxName.GetAt(AxisNum - 1));
+		m_sErrorMsg.Format(_T("%dºÅ¿ØÖÆÆ÷%sÖáÆô¶¯»ØÁãÊ§°Ü:ÉèÖÃIndex²¶»ñÄ£Ê½Ê§°Ü"), m_nCardID, m_strAxName.GetAt(AxisNum - 1));
 		break;
 	case HOME_ERROR_NO_INDEX:
-		m_sErrorMsg.Format(_T("%då·æ§åˆ¶å™¨%sè½´å¯åŠ¨å›é›¶å¤±è´¥:æœªæ‰¾åˆ°Index"), m_nCardID, m_strAxName.GetAt(AxisNum - 1));
+		m_sErrorMsg.Format(_T("%dºÅ¿ØÖÆÆ÷%sÖáÆô¶¯»ØÁãÊ§°Ü:Î´ÕÒµ½Index"), m_nCardID, m_strAxName.GetAt(AxisNum - 1));
 		break;
 	}
 	if (m_pWnd != NULL)
@@ -2560,7 +2560,7 @@ int CGgMotion::AxisHome(USHORT AxisNum, USHORT nDireFlag, BYTE bedge, BYTE nMode
 {
 	if (!m_bInit)
 	{
-		m_sErrorMsg = _T("æœªåˆå§‹åŒ–");
+		m_sErrorMsg = _T("Î´³õÊ¼»¯");
 		return -1;
 	}
 	UINT nFind(bedge), nSucces(0xff);
@@ -2583,7 +2583,7 @@ int CGgMotion::AxisHome(USHORT AxisNum, USHORT nDireFlag, BYTE bedge, BYTE nMode
 			if (m_bEStop || m_nAlarm&j)
 			{
 				AxStop();
-				m_sErrorMsg.Format(_T("%då·æ§åˆ¶å™¨%sè½´å¤„äºç´§æ€¥çŠ¶æ€"), m_nCardID, m_strAxName.GetAt(i));
+				m_sErrorMsg.Format(_T("%dºÅ¿ØÖÆÆ÷%sÖá´¦ÓÚ½ô¼±×´Ì¬"), m_nCardID, m_strAxName.GetAt(i));
 				goto End;
 			}
 			long AxisResolution = m_dAxisResolution[i] + ZERO_FL;
@@ -2626,13 +2626,13 @@ int CGgMotion::AxisHome(USHORT AxisNum, USHORT nDireFlag, BYTE bedge, BYTE nMode
 
 			nResult = GT_GoHome(m_nCardID, i+1, &tHomePrm);
 
-			//å¯åŠ¨Smart Home å›åŸç‚¹
+			//Æô¶¯Smart Home »ØÔ­µã
 			if (nResult != SUCCESS)
 			{
-				m_sErrorMsg.Format(_T("%då·æ§åˆ¶å™¨%sè½´å¯åŠ¨å›é›¶å¤±è´¥"), m_nCardID, m_strAxName.GetAt(i));
+				m_sErrorMsg.Format(_T("%dºÅ¿ØÖÆÆ÷%sÖáÆô¶¯»ØÁãÊ§°Ü"), m_nCardID, m_strAxName.GetAt(i));
 				goto End;
 			}
-			vNumber.push_back(i+1);//åŒæ—¶è¿åŠ¨è½´æ•°;
+			vNumber.push_back(i+1);//Í¬Ê±ÔË¶¯ÖáÊı;
 		}
 	}
 	nSucces = vNumber.size();
@@ -2641,7 +2641,7 @@ int CGgMotion::AxisHome(USHORT AxisNum, USHORT nDireFlag, BYTE bedge, BYTE nMode
 		j = vNumber.at(i);
 		do {
 			nResult = GT_GetHomeStatus(m_nCardID, j, &tHomeSts);
-			//è·å–å›åŸç‚¹çŠ¶æ€
+			//»ñÈ¡»ØÔ­µã×´Ì¬
 			if (status^tHomeSts.stage)
 			{
 				if (m_pWnd != NULL)
@@ -2653,34 +2653,34 @@ int CGgMotion::AxisHome(USHORT AxisNum, USHORT nDireFlag, BYTE bedge, BYTE nMode
 		switch (tHomeSts.error)
 		{
 		case HOME_ERROR_NOT_TRAP_MODE:
-			m_sErrorMsg.Format(_T("%då·æ§åˆ¶å™¨%sè½´å¯åŠ¨å›é›¶å¤±è´¥:è½´ä¸æ˜¯å¤„äºç‚¹ä½è¿åŠ¨æ¨¡å¼ "), m_nCardID, m_strAxName.GetAt(j - 1));
+			m_sErrorMsg.Format(_T("%dºÅ¿ØÖÆÆ÷%sÖáÆô¶¯»ØÁãÊ§°Ü:Öá²»ÊÇ´¦ÓÚµãÎ»ÔË¶¯Ä£Ê½ "), m_nCardID, m_strAxName.GetAt(j - 1));
 			break;
 		case HOME_ERROR_DISABLE:
-			m_sErrorMsg.Format(_T("%då·æ§åˆ¶å™¨%sè½´å¯åŠ¨å›é›¶å¤±è´¥:æ‰§è¡ŒSmart Homeå›åŸç‚¹çš„è½´æœªä½¿èƒ½ "), m_nCardID, m_strAxName.GetAt(j - 1));
+			m_sErrorMsg.Format(_T("%dºÅ¿ØÖÆÆ÷%sÖáÆô¶¯»ØÁãÊ§°Ü:Ö´ĞĞSmart Home»ØÔ­µãµÄÖáÎ´Ê¹ÄÜ "), m_nCardID, m_strAxName.GetAt(j - 1));
 			break;
 		case HOME_ERROR_ALARM:
-			m_sErrorMsg.Format(_T("%då·æ§åˆ¶å™¨%sè½´å¯åŠ¨å›é›¶å¤±è´¥:æ‰§è¡ŒSmart Homeå›åŸç‚¹çš„è½´é©±åŠ¨æŠ¥è­¦"), m_nCardID, m_strAxName.GetAt(j - 1));
+			m_sErrorMsg.Format(_T("%dºÅ¿ØÖÆÆ÷%sÖáÆô¶¯»ØÁãÊ§°Ü:Ö´ĞĞSmart Home»ØÔ­µãµÄÖáÇı¶¯±¨¾¯"), m_nCardID, m_strAxName.GetAt(j - 1));
 			break;
 		case HOME_ERROR_STOP:
-			m_sErrorMsg.Format(_T("%då·æ§åˆ¶å™¨%sè½´å¯åŠ¨å›é›¶å¤±è´¥:æœªå®Œæˆå›åŸç‚¹ï¼Œè½´åœæ­¢è¿åŠ¨"), m_nCardID, m_strAxName.GetAt(j - 1));
+			m_sErrorMsg.Format(_T("%dºÅ¿ØÖÆÆ÷%sÖáÆô¶¯»ØÁãÊ§°Ü:Î´Íê³É»ØÔ­µã£¬ÖáÍ£Ö¹ÔË¶¯"), m_nCardID, m_strAxName.GetAt(j - 1));
 			break;
 		case HOME_ERROR_STAGE:
-			m_sErrorMsg.Format(_T("%då·æ§åˆ¶å™¨%sè½´å¯åŠ¨å›é›¶å¤±è´¥:å›åŸç‚¹é˜¶æ®µé”™è¯¯"), m_nCardID, m_strAxName.GetAt(j - 1));
+			m_sErrorMsg.Format(_T("%dºÅ¿ØÖÆÆ÷%sÖáÆô¶¯»ØÁãÊ§°Ü:»ØÔ­µã½×¶Î´íÎó"), m_nCardID, m_strAxName.GetAt(j - 1));
 			break;
 		case HOME_ERROR_HOME_MODE:
-			m_sErrorMsg.Format(_T("%då·æ§åˆ¶å™¨%sè½´å¯åŠ¨å›é›¶å¤±è´¥:æ¨¡å¼é”™è¯¯ï¼ˆä¾‹ï¼Œè½´å·²ç»å¯åŠ¨Smart Homeï¼Œå†é‡å¤è°ƒç”¨å›åŸç‚¹æŒ‡ä»¤ï¼Œåˆ™æŠ¥é”™ï¼‰"), m_nCardID, m_strAxName.GetAt(j - 1));
+			m_sErrorMsg.Format(_T("%dºÅ¿ØÖÆÆ÷%sÖáÆô¶¯»ØÁãÊ§°Ü:Ä£Ê½´íÎó£¨Àı£¬ÖáÒÑ¾­Æô¶¯Smart Home£¬ÔÙÖØ¸´µ÷ÓÃ»ØÔ­µãÖ¸Áî£¬Ôò±¨´í£©"), m_nCardID, m_strAxName.GetAt(j - 1));
 			break;
 		case HOME_ERROR_SET_CAPTURE_HOME:
-			m_sErrorMsg.Format(_T("%då·æ§åˆ¶å™¨%sè½´å¯åŠ¨å›é›¶å¤±è´¥:è®¾ç½®Homeæ•è·æ¨¡å¼å¤±è´¥"), m_nCardID, m_strAxName.GetAt(j - 1));
+			m_sErrorMsg.Format(_T("%dºÅ¿ØÖÆÆ÷%sÖáÆô¶¯»ØÁãÊ§°Ü:ÉèÖÃHome²¶»ñÄ£Ê½Ê§°Ü"), m_nCardID, m_strAxName.GetAt(j - 1));
 			break;
 		case HOME_ERROR_NO_HOME:
-			m_sErrorMsg.Format(_T("%då·æ§åˆ¶å™¨%sè½´å¯åŠ¨å›é›¶å¤±è´¥:æœªæ‰¾åˆ°Home"), m_nCardID, m_strAxName.GetAt(j - 1));
+			m_sErrorMsg.Format(_T("%dºÅ¿ØÖÆÆ÷%sÖáÆô¶¯»ØÁãÊ§°Ü:Î´ÕÒµ½Home"), m_nCardID, m_strAxName.GetAt(j - 1));
 			break;
 		case HOME_ERROR_SET_CAPTURE_INDEX:
-			m_sErrorMsg.Format(_T("%då·æ§åˆ¶å™¨%sè½´å¯åŠ¨å›é›¶å¤±è´¥:è®¾ç½®Indexæ•è·æ¨¡å¼å¤±è´¥"), m_nCardID, m_strAxName.GetAt(j - 1));
+			m_sErrorMsg.Format(_T("%dºÅ¿ØÖÆÆ÷%sÖáÆô¶¯»ØÁãÊ§°Ü:ÉèÖÃIndex²¶»ñÄ£Ê½Ê§°Ü"), m_nCardID, m_strAxName.GetAt(j - 1));
 			break;
 		case HOME_ERROR_NO_INDEX:
-			m_sErrorMsg.Format(_T("%då·æ§åˆ¶å™¨%sè½´å¯åŠ¨å›é›¶å¤±è´¥:æœªæ‰¾åˆ°Index"), m_nCardID, m_strAxName.GetAt(j - 1));
+			m_sErrorMsg.Format(_T("%dºÅ¿ØÖÆÆ÷%sÖáÆô¶¯»ØÁãÊ§°Ü:Î´ÕÒµ½Index"), m_nCardID, m_strAxName.GetAt(j - 1));
 			break;
 		}
 		if (m_pWnd != NULL)
@@ -2723,18 +2723,18 @@ BOOL CGgMotion::GetInput(UINT nIndex,LONG &uValue,int nType)
 	m_CriticalCard.Lock();
 	switch (nType)
 	{
-	case MC_LIMIT_POSITIVE://æ­£æé™
-	case MC_LIMIT_NEGATIVE://è´Ÿæé™
-	case MC_ALARM://æŠ¥è­¦
+	case MC_LIMIT_POSITIVE://Õı¼«ÏŞ
+	case MC_LIMIT_NEGATIVE://¸º¼«ÏŞ
+	case MC_ALARM://±¨¾¯
 	case MC_HOME://Home
-	case MC_GPI://é€šç”¨è¾“å…¥
-	case MC_ARRIVE://ç”µæœºåˆ°ä½
+	case MC_GPI://Í¨ÓÃÊäÈë
+	case MC_ARRIVE://µç»úµ½Î»
 	case MC_MPG:
 		nResult = !GT_GetDi(m_nCardID,nType,&lGpiValue);
 		break;
-	case MC_ENABLE://ä¼ºæœè¾“å‡º
-	case MC_CLEAR://æŠ¥è­¦æ¸…é™¤
-	case MC_GPO://é€šç”¨è¾“å‡º
+	case MC_ENABLE://ËÅ·şÊä³ö
+	case MC_CLEAR://±¨¾¯Çå³ı
+	case MC_GPO://Í¨ÓÃÊä³ö
 		nResult = !GT_GetDo(m_nCardID,nType,&lGpiValue);
 		break;
 	default:
@@ -2746,7 +2746,7 @@ BOOL CGgMotion::GetInput(UINT nIndex,LONG &uValue,int nType)
 	return nResult;
 }
 
-BOOL CGgMotion::SetOutput(UINT nIndex,BOOL bOnoff,int nType)//èµ·å§‹ä½ä¸º1
+BOOL CGgMotion::SetOutput(UINT nIndex,BOOL bOnoff,int nType)//ÆğÊ¼Î»Îª1
 {
 	short nResult(FALSE);
 	LONG lValue(0);
@@ -2755,11 +2755,11 @@ BOOL CGgMotion::SetOutput(UINT nIndex,BOOL bOnoff,int nType)//èµ·å§‹ä½ä¸º1
 		return nResult;
 	switch (nType)
 	{
-	case MC_ENABLE://ä¼ºæœè¾“å‡º
+	case MC_ENABLE://ËÅ·şÊä³ö
 		i -= 8;
-	case MC_CLEAR://æŠ¥è­¦æ¸…é™¤
+	case MC_CLEAR://±¨¾¯Çå³ı
 		i -= 8;
-	case MC_GPO://é€šç”¨è¾“å‡º
+	case MC_GPO://Í¨ÓÃÊä³ö
 		i -= 16-nIndex;
 		lValue = !bOnoff ? (nType<MC_GPO ? (1<<m_ulAxisCount)-1:0xffff):0;
 		break;
@@ -2792,13 +2792,13 @@ BOOL CGgMotion::SetOutput(USHORT nIndex, BOOL bOnoff, USHORT nHoldTime, int nTyp
 	USHORT nMax = MAX_OUTPUT_PORT;
 	switch (nType)
 	{
-	case MC_ENABLE://ä¼ºæœè¾“å‡º
+	case MC_ENABLE://ËÅ·şÊä³ö
 		i -= 8;
-	case MC_CLEAR://æŠ¥è­¦æ¸…é™¤
+	case MC_CLEAR://±¨¾¯Çå³ı
 		i -= 24;
 		nMax = m_ulAxisCount;
 		break;
-	case MC_GPO://é€šç”¨è¾“å‡º
+	case MC_GPO://Í¨ÓÃÊä³ö
 		i = 16;
 		break;
 	default:
@@ -2823,7 +2823,7 @@ BOOL CGgMotion::SetOutput(USHORT nIndex, BOOL bOnoff, USHORT nHoldTime, int nTyp
 	return nResult;
 }
 
-BOOL  CGgMotion::GetDAC(UINT nIndex,short &dValue)//èµ·å§‹ä½ä¸º1
+BOOL  CGgMotion::GetDAC(UINT nIndex,short &dValue)//ÆğÊ¼Î»Îª1
 {
 	short nResult(0);
 	if (!nIndex||!m_bInit)
@@ -2834,14 +2834,14 @@ BOOL  CGgMotion::GetDAC(UINT nIndex,short &dValue)//èµ·å§‹ä½ä¸º1
 	return nResult ? FALSE:TRUE;
 }
 
-BOOL  CGgMotion::GetAD(UINT nIndex, double &dValue, BOOL bInOut)//èµ·å§‹ä½ä¸º1
+BOOL  CGgMotion::GetAD(UINT nIndex, double &dValue, BOOL bInOut)//ÆğÊ¼Î»Îª1
 {
 	short nResult(0);
 	short sGetValue;
 	if (!nIndex || !m_bInit)
 		return FALSE;
 	m_CriticalCard.Lock();
-	if (!bInOut)//0-è¯»å–è¾“å‡ºï¼›1-è¯»å–è¾“å…¥
+	if (!bInOut)//0-¶ÁÈ¡Êä³ö£»1-¶ÁÈ¡ÊäÈë
 	{
 		nResult = GT_GetDac(m_nCardID, nIndex, &sGetValue);
 		dValue = sGetValue;
@@ -2852,7 +2852,7 @@ BOOL  CGgMotion::GetAD(UINT nIndex, double &dValue, BOOL bInOut)//èµ·å§‹ä½ä¸º1
 	return nResult ? FALSE : TRUE;
 }
 
-BOOL  CGgMotion::GetAD(UINT nIndex, short& sGetValue)//èµ·å§‹ä½ä¸º1
+BOOL  CGgMotion::GetAD(UINT nIndex, short& sGetValue)//ÆğÊ¼Î»Îª1
 {
 	short nResult(0);
 	if (!nIndex || !m_bInit)
@@ -2876,7 +2876,7 @@ BOOL CGgMotion::GetAD(BYTE iStart, short * sGetValue, BYTE nCount)
 	return nResult ? FALSE : TRUE;
 }
 
-BOOL  CGgMotion::GetDA(UINT nIndex, double& dValue)//èµ·å§‹ä½ä¸º1
+BOOL  CGgMotion::GetDA(UINT nIndex, double& dValue)//ÆğÊ¼Î»Îª1
 {
 	short nResult(0);
 	short sSetValue(0);
@@ -2888,7 +2888,7 @@ BOOL  CGgMotion::GetDA(UINT nIndex, double& dValue)//èµ·å§‹ä½ä¸º1
 	return nResult ? FALSE : TRUE;
 }
 
-BOOL CGgMotion::SetDA(UINT nIndex,double dVol)//èµ·å§‹ä½ä¸º1
+BOOL CGgMotion::SetDA(UINT nIndex,double dVol)//ÆğÊ¼Î»Îª1
 {
 	short nResult(1);
 	short sSetValue; 
@@ -2937,7 +2937,7 @@ BOOL CGgMotion::StartMotionCardMonitor(CWnd * pWnd)
 {
 	if (!m_bInit)
 	{
-		m_sErrorMsg = _T("æœªåˆå§‹åŒ–");
+		m_sErrorMsg = _T("Î´³õÊ¼»¯");
 		if (ShowMessage)
 		{
 			ShowMessage(m_sErrorMsg, TRUE, 5);
@@ -2960,14 +2960,14 @@ BOOL CGgMotion::StopThread()
 {
 	if (!m_bInit)
 	{
-		m_sErrorMsg = _T("æœªåˆå§‹åŒ–");
+		m_sErrorMsg = _T("Î´³õÊ¼»¯");
 		return FALSE;
 	}
 	do
 	{
 		SetEvent(m_hShutDown);
 	} while (m_bThreadAlive);
-	TRACE("------------->Motion Monitoring Thread over â€¦â€¦â€¦â€¦\n");
+	TRACE("------------->Motion Monitoring Thread over ¡­¡­¡­¡­\n");
 	return TRUE;	
 }
 
@@ -3026,7 +3026,7 @@ UINT CGgMotion::MotionThread(LPVOID pParam)
 					bChangeIO = 0;
 					dlast = dCur;
 				}
-				//è¯»å–è¿åŠ¨å¡çŠ¶æ€
+				//¶ÁÈ¡ÔË¶¯¿¨×´Ì¬
 				ULONG lChange(0);
 				pGM->GetMotionStatus(lChange);
 				bChangeSts |= lChange;
@@ -3113,7 +3113,7 @@ BOOL CGgMotion::WaitInputSignal(int nPortNum, int nFlag, DWORD dwMilliseconds, B
 	default:
 		if (bTips)
 		{
-			m_sErrorMsg.Format(_T("%då·æ§åˆ¶å™¨ç­‰å¾…ç¬¬%dç«¯å£å·ä¿¡å·è¶…æ—¶ï¼"), m_nCardID, nPortNum);
+			m_sErrorMsg.Format(_T("%dºÅ¿ØÖÆÆ÷µÈ´ıµÚ%d¶Ë¿ÚºÅĞÅºÅ³¬Ê±£¡"), m_nCardID, nPortNum);
 			if (ShowMessage)
 			{
 				ShowMessage(m_sErrorMsg, TRUE, 5);
@@ -3140,12 +3140,12 @@ BOOL CGgMotion::EnableInputCounter(UINT nIndex, BYTE nCount, int nType /*= 4*/)
 		nCount = MAX_AXIS_NUM;
 	switch (nType)
 	{
-	case MC_LIMIT_POSITIVE://æ­£æé™
-	case MC_LIMIT_NEGATIVE://è´Ÿæé™
-	case MC_ALARM://æŠ¥è­¦
+	case MC_LIMIT_POSITIVE://Õı¼«ÏŞ
+	case MC_LIMIT_NEGATIVE://¸º¼«ÏŞ
+	case MC_ALARM://±¨¾¯
 	case MC_HOME://Home
-	case MC_ARRIVE://ç”µæœºåˆ°ä½
-	case MC_GPI://é€šç”¨è¾“å…¥
+	case MC_ARRIVE://µç»úµ½Î»
+	case MC_GPI://Í¨ÓÃÊäÈë
 		nResult = !GT_SetDiReverseCount(m_nCardID, nType, nIndex, uInitValue,nCount);
 		break;
 	default:
@@ -3162,12 +3162,12 @@ BOOL CGgMotion::GetInputCounter(UINT nIndex, ULONG &uValue, int nType /*= 4*/)
 		return nResult;
 	switch (nType)
 	{
-	case MC_LIMIT_POSITIVE://æ­£æé™
-	case MC_LIMIT_NEGATIVE://è´Ÿæé™
-	case MC_ALARM://æŠ¥è­¦
+	case MC_LIMIT_POSITIVE://Õı¼«ÏŞ
+	case MC_LIMIT_NEGATIVE://¸º¼«ÏŞ
+	case MC_ALARM://±¨¾¯
 	case MC_HOME://Home
-	case MC_ARRIVE://ç”µæœºåˆ°ä½
-	case MC_GPI://é€šç”¨è¾“å…¥
+	case MC_ARRIVE://µç»úµ½Î»
+	case MC_GPI://Í¨ÓÃÊäÈë
 
 //		m_CriticalCard.Lock();
 		nResult = !GT_GetDiReverseCount(m_nCardID, nType, nIndex, &uValue);
@@ -3205,18 +3205,18 @@ BOOL CGgMotion::CheckInput(UINT nIndex, int nType)
 // 	m_CriticalCard.Lock();
 	switch (nType)
 	{
-	case MC_LIMIT_POSITIVE://æ­£æé™
-	case MC_LIMIT_NEGATIVE://è´Ÿæé™
-	case MC_ALARM://æŠ¥è­¦
+	case MC_LIMIT_POSITIVE://Õı¼«ÏŞ
+	case MC_LIMIT_NEGATIVE://¸º¼«ÏŞ
+	case MC_ALARM://±¨¾¯
 	case MC_HOME://Home
-	case MC_GPI://é€šç”¨è¾“å…¥
-	case MC_ARRIVE://ç”µæœºåˆ°ä½
+	case MC_GPI://Í¨ÓÃÊäÈë
+	case MC_ARRIVE://µç»úµ½Î»
 	case MC_MPG:
 		nResult = !GT_GetDi(m_nCardID, nType, &lGpiValue);
 		break;
-	case MC_ENABLE://ä¼ºæœè¾“å‡º
-	case MC_CLEAR://æŠ¥è­¦æ¸…é™¤
-	case MC_GPO://é€šç”¨è¾“å‡º
+	case MC_ENABLE://ËÅ·şÊä³ö
+	case MC_CLEAR://±¨¾¯Çå³ı
+	case MC_GPO://Í¨ÓÃÊä³ö
 		nResult = !GT_GetDo(m_nCardID, nType, &lGpiValue);
 		break;
 	default:
@@ -3240,15 +3240,15 @@ BOOL CGgMotion::SetDirectLaserFreqOut(UINT nIndex, BOOL bOnoff, double dPower)
 	short nResult(0);
 	if (bOnoff)
 	{
-		GT_LaserPowerMode(m_nCardID, LASER_CTRL_FREQUENCY, 24, 0, nIndex, 0); // è®¾ç½®æ¿€å…‰èƒ½é‡æ§åˆ¶æ–¹å¼ä¸ºé¢‘ç‡è¾“å‡º,é«˜åˆ†è¾¨æ¨¡å¼
-		// æœ€é«˜ 96kHzï¼Œæœ€å° 0kHz
-		GT_SetPulseWidth(m_nCardID, 35, nIndex); // è®¾ç½®è„‰å®½ä¸ºï¼š6Î¼s
-		GT_LaserPrfCmd(m_nCardID, dPower, nIndex); // è®¾ç½®è¾“å‡ºé¢‘ç‡ä¸º 20KHz
+		GT_LaserPowerMode(m_nCardID, LASER_CTRL_FREQUENCY, 24, 0, nIndex, 0); // ÉèÖÃ¼¤¹âÄÜÁ¿¿ØÖÆ·½Ê½ÎªÆµÂÊÊä³ö,¸ß·Ö±æÄ£Ê½
+		// ×î¸ß 96kHz£¬×îĞ¡ 0kHz
+		GT_SetPulseWidth(m_nCardID, 35, nIndex); // ÉèÖÃÂö¿íÎª£º6¦Ìs
+		GT_LaserPrfCmd(m_nCardID, dPower, nIndex); // ÉèÖÃÊä³öÆµÂÊÎª 20KHz
 	}
 	nResult = GT_SetHSIOOpt(m_nCardID, bOnoff, nIndex);
 	if (nResult != 0)
 	{
-		m_sErrorMsg = GetErrorCodeText(nResult, _T("ç›´æ¥è¾“å‡ºé¢‘ç‡æŒ‡ä»¤:"));
+		m_sErrorMsg = GetErrorCodeText(nResult, _T("Ö±½ÓÊä³öÆµÂÊÖ¸Áî:"));
 		if (ShowMessage)
 		{
 			ShowMessage(m_sErrorMsg, TRUE, 5);
@@ -3263,16 +3263,16 @@ BOOL CGgMotion::SetBufLaserFreqMode(BYTE nCrd, UINT nIndex, double dRatio)
 	short nResult(0);
 	if (USING_NEWLOOKAHEAD)
 	{
-		GT_BufLaserFollowModeEx(m_nCardID, nCrd+1, 1, 0, nIndex); //è®¾ç½®èƒ½é‡è·Ÿéšç¼–ç å™¨å®é™…é€Ÿåº¦
-		nResult = GT_BufLaserFollowRatioEx(m_nCardID, nCrd+1, dRatio, 0, 24, 0, nIndex); // è®¾ç½®è·Ÿéšçš„æ¯”ç‡
+		GT_BufLaserFollowModeEx(m_nCardID, nCrd+1, 1, 0, nIndex); //ÉèÖÃÄÜÁ¿¸úËæ±àÂëÆ÷Êµ¼ÊËÙ¶È
+		nResult = GT_BufLaserFollowRatioEx(m_nCardID, nCrd+1, dRatio, 0, 24, 0, nIndex); // ÉèÖÃ¸úËæµÄ±ÈÂÊ
 	}
 	else{
-		GT_BufLaserFollowMode(m_nCardID, nCrd+1, 1, 0, nIndex); //è®¾ç½®èƒ½é‡è·Ÿéšç¼–ç å™¨å®é™…é€Ÿåº¦
-		nResult = GT_BufLaserFollowRatio(m_nCardID, nCrd+1, dRatio, 0, 24, 0, nIndex); // è®¾ç½®è·Ÿéšçš„æ¯”ç‡
+		GT_BufLaserFollowMode(m_nCardID, nCrd+1, 1, 0, nIndex); //ÉèÖÃÄÜÁ¿¸úËæ±àÂëÆ÷Êµ¼ÊËÙ¶È
+		nResult = GT_BufLaserFollowRatio(m_nCardID, nCrd+1, dRatio, 0, 24, 0, nIndex); // ÉèÖÃ¸úËæµÄ±ÈÂÊ
 	}
 	if (nResult != 0)
 	{
-		m_sErrorMsg = GetErrorCodeText(nResult, _T("è®¾ç½®ç¼“å†²é¢‘ç‡è¾“å‡ºæ¨¡å¼æŒ‡ä»¤:"));
+		m_sErrorMsg = GetErrorCodeText(nResult, _T("ÉèÖÃ»º³åÆµÂÊÊä³öÄ£Ê½Ö¸Áî:"));
 		if (ShowMessage)
 		{
 			ShowMessage(m_sErrorMsg, TRUE, 5);
@@ -3287,14 +3287,14 @@ BOOL CGgMotion::SetDirectLaserDAOut(UINT nIndex, BOOL bOnoff, double dPower)
 	short nResult(0);
 	if (bOnoff)
 	{
-		GT_LaserPowerMode(m_nCardID, 2, 10, 0, nIndex, 0); // è®¾ç½®æ¿€å…‰èƒ½é‡æ§åˆ¶æ–¹å¼ä¸ºæ¨¡æ‹Ÿé‡è¾“å‡º
-		GT_LaserPrfCmd(m_nCardID, dPower, nIndex); // è®¾ç½®è¾“å‡ºç”µå‹
+		GT_LaserPowerMode(m_nCardID, 2, 10, 0, nIndex, 0); // ÉèÖÃ¼¤¹âÄÜÁ¿¿ØÖÆ·½Ê½ÎªÄ£ÄâÁ¿Êä³ö
+		GT_LaserPrfCmd(m_nCardID, dPower, nIndex); // ÉèÖÃÊä³öµçÑ¹
 	}else
-		GT_LaserPrfCmd(m_nCardID, 0, nIndex); // è®¾ç½®è¾“å‡ºç”µå‹
+		GT_LaserPrfCmd(m_nCardID, 0, nIndex); // ÉèÖÃÊä³öµçÑ¹
 	nResult = GT_SetHSIOOpt(m_nCardID, bOnoff, nIndex);
 	if (nResult != 0)
 	{
-		m_sErrorMsg = GetErrorCodeText(nResult, _T("ç›´æ¥æ¨¡æ‹Ÿé‡è¾“å‡ºæŒ‡ä»¤:"));
+		m_sErrorMsg = GetErrorCodeText(nResult, _T("Ö±½ÓÄ£ÄâÁ¿Êä³öÖ¸Áî:"));
 		if (ShowMessage)
 		{
 			ShowMessage(m_sErrorMsg, TRUE, 5);
@@ -3314,16 +3314,16 @@ BOOL CGgMotion::SetBufLaserFollowMode(BYTE nCrd, BYTE bOn,UINT nIndex, double dR
 	}
 	if (USING_NEWLOOKAHEAD)
 	{
-		GT_BufLaserFollowModeEx(m_nCardID, nCrd+1, 1, 0, nIndex); //è®¾ç½®èƒ½é‡è·Ÿéšç¼–ç å™¨å®é™…é€Ÿåº¦
-		nResult = GT_BufLaserFollowRatioEx(m_nCardID, nCrd+1, dRatio, dValmin, dValmax, 0, nIndex); // è®¾ç½®è·Ÿéšçš„æ¯”ç‡
+		GT_BufLaserFollowModeEx(m_nCardID, nCrd+1, 1, 0, nIndex); //ÉèÖÃÄÜÁ¿¸úËæ±àÂëÆ÷Êµ¼ÊËÙ¶È
+		nResult = GT_BufLaserFollowRatioEx(m_nCardID, nCrd+1, dRatio, dValmin, dValmax, 0, nIndex); // ÉèÖÃ¸úËæµÄ±ÈÂÊ
 	}
 	else{
-		GT_BufLaserFollowMode(m_nCardID, nCrd+1, 1, 0, nIndex); //è®¾ç½®èƒ½é‡è·Ÿéšç¼–ç å™¨å®é™…é€Ÿåº¦
-		nResult = GT_BufLaserFollowRatio(m_nCardID, nCrd+1, dRatio, dValmin, dValmax, 0, nIndex); // è®¾ç½®è·Ÿéšçš„æ¯”ç‡
+		GT_BufLaserFollowMode(m_nCardID, nCrd+1, 1, 0, nIndex); //ÉèÖÃÄÜÁ¿¸úËæ±àÂëÆ÷Êµ¼ÊËÙ¶È
+		nResult = GT_BufLaserFollowRatio(m_nCardID, nCrd+1, dRatio, dValmin, dValmax, 0, nIndex); // ÉèÖÃ¸úËæµÄ±ÈÂÊ
 	}
 	if (nResult != 0)
 	{
-		m_sErrorMsg = GetErrorCodeText(nResult, _T("è®¾ç½®ç¼“å†²æ¿€å…‰è·Ÿéšè¾“å‡ºæ¨¡å¼æŒ‡ä»¤:"));
+		m_sErrorMsg = GetErrorCodeText(nResult, _T("ÉèÖÃ»º³å¼¤¹â¸úËæÊä³öÄ£Ê½Ö¸Áî:"));
 		if (ShowMessage)
 		{
 			ShowMessage(m_sErrorMsg, TRUE, 5);
@@ -3336,10 +3336,10 @@ BOOL CGgMotion::SetBufLaserFollowMode(BYTE nCrd, BYTE bOn,UINT nIndex, double dR
 BOOL CGgMotion::SetLaserMode(short laserPowerMode, double maxValue, double	minValue, short channel, short delaymode)
 {
 	short nResult(0);
-	nResult = GT_LaserPowerMode(m_nCardID, laserPowerMode, maxValue, minValue, channel, delaymode); // è®¾ç½®æ¿€å…‰èƒ½é‡æ§åˆ¶æ–¹å¼ä¸ºæ¨¡æ‹Ÿé‡è¾“å‡º
+	nResult = GT_LaserPowerMode(m_nCardID, laserPowerMode, maxValue, minValue, channel, delaymode); // ÉèÖÃ¼¤¹âÄÜÁ¿¿ØÖÆ·½Ê½ÎªÄ£ÄâÁ¿Êä³ö
 	if (nResult != 0)
 	{
-		m_sErrorMsg = GetErrorCodeText(nResult, _T("è®¾ç½®æ¿€å…‰èƒ½é‡æ§åˆ¶æ–¹å¼:"));
+		m_sErrorMsg = GetErrorCodeText(nResult, _T("ÉèÖÃ¼¤¹âÄÜÁ¿¿ØÖÆ·½Ê½:"));
 		if (ShowMessage)
 		{
 			ShowMessage(m_sErrorMsg, TRUE, 5);
@@ -3375,7 +3375,7 @@ BOOL CGgMotion::Buf_LaserOut(BYTE nCrd, UINT nIndex, BOOL bOnoff, BYTE bMode, do
 	}
 	if (nResult != 0)
 	{
-		m_sErrorMsg = GetErrorCodeText(nResult, _T("æ’å…¥ç¼“å†²æ¿€å…‰å¼€å…³æŒ‡ä»¤:"));
+		m_sErrorMsg = GetErrorCodeText(nResult, _T("²åÈë»º³å¼¤¹â¿ª¹ØÖ¸Áî:"));
 		if (ShowMessage)
 		{
 			ShowMessage(m_sErrorMsg, TRUE, 5);
@@ -3393,26 +3393,26 @@ CString CGgMotion::GetErrorCodeText(int error, CString info)
 	switch (error)
 	{
 	case 0: return errorMsg; break;
-	case 1:           errorMsg = _T("æŒ‡ä»¤æ‰§è¡Œé”™è¯¯-æ£€æŸ¥å½“å‰æŒ‡ä»¤çš„æ‰§è¡Œæ¡ä»¶æ˜¯å¦æ»¡è¶³ "); break;
-	case 2:          errorMsg = _T("ä¸æ”¯æŒçš„åŠŸèƒ½ ");                 break;
-	case 7:          errorMsg = _T("æŒ‡ä»¤å‚æ•°é”™è¯¯-æ£€æŸ¥å½“å‰æŒ‡ä»¤è¾“å…¥å‚æ•°çš„å–å€¼ ");   break;
-	case 8:          errorMsg = _T("ä¸æ”¯æŒè¯¥æŒ‡ä»¤-DSPå›ºä»¶ä¸æ”¯æŒè¯¥æŒ‡ä»¤å¯¹åº”çš„åŠŸèƒ½ ");   break;
-	case 102:          errorMsg = _T("æŒ‡ä»¤å‹å…¥çš„åæ ‡ç³»å‰3ä¸ªè½´çš„ä½ç½®ç‚¹æ•°æ®ä¸å‰ä¸€æ¡æŒ‡ä»¤çš„å¯¹åº”ä½ç½®ç‚¹å®Œå…¨ä¸€æ · ");   break;
-	case 103:          errorMsg = _T("å‰ç»åæ ‡ç³»æœªå»ºç«‹ ");   break;
-	case 104:          errorMsg = _T("åˆå§‹åŒ–å‰ç»å‡½æ•°æ²¡è¢«è°ƒç”¨æˆ–è€…è°ƒç”¨å¤±è´¥æ—¶ ");   break;
-	case 107:          errorMsg = _T("å‰ç»åæ ‡ç³»å·ä¸åœ¨èŒƒå›´å†…æˆ–åœ†å¼§å‚æ•°ä¸åˆç† ");   break;
-	case 110:          errorMsg = _T("å¹³å°æ ¡éªŒå‡ºé”™ ");   break; 
+	case 1:           errorMsg = _T("Ö¸ÁîÖ´ĞĞ´íÎó-¼ì²éµ±Ç°Ö¸ÁîµÄÖ´ĞĞÌõ¼şÊÇ·ñÂú×ã "); break;
+	case 2:          errorMsg = _T("²»Ö§³ÖµÄ¹¦ÄÜ ");                 break;
+	case 7:          errorMsg = _T("Ö¸Áî²ÎÊı´íÎó-¼ì²éµ±Ç°Ö¸ÁîÊäÈë²ÎÊıµÄÈ¡Öµ ");   break;
+	case 8:          errorMsg = _T("²»Ö§³Ö¸ÃÖ¸Áî-DSP¹Ì¼ş²»Ö§³Ö¸ÃÖ¸Áî¶ÔÓ¦µÄ¹¦ÄÜ ");   break;
+	case 102:          errorMsg = _T("Ö¸ÁîÑ¹ÈëµÄ×ø±êÏµÇ°3¸öÖáµÄÎ»ÖÃµãÊı¾İÓëÇ°Ò»ÌõÖ¸ÁîµÄ¶ÔÓ¦Î»ÖÃµãÍêÈ«Ò»Ñù ");   break;
+	case 103:          errorMsg = _T("Ç°Õ°×ø±êÏµÎ´½¨Á¢ ");   break;
+	case 104:          errorMsg = _T("³õÊ¼»¯Ç°Õ°º¯ÊıÃ»±»µ÷ÓÃ»òÕßµ÷ÓÃÊ§°ÜÊ± ");   break;
+	case 107:          errorMsg = _T("Ç°Õ°×ø±êÏµºÅ²»ÔÚ·¶Î§ÄÚ»òÔ²»¡²ÎÊı²»ºÏÀí ");   break;
+	case 110:          errorMsg = _T("Æ½Ì¨Ğ£Ñé³ö´í ");   break; 
 	case -1:
 	case -2:
 	case -3:
 	case -4:
 	case -5:
-		errorMsg = _T("æŒ‡ä»¤æ‰§è¡Œé”™è¯¯-æ£€æŸ¥å½“å‰æŒ‡ä»¤çš„æ‰§è¡Œæ¡ä»¶æ˜¯å¦æ»¡è¶³ "); 
+		errorMsg = _T("Ö¸ÁîÖ´ĞĞ´íÎó-¼ì²éµ±Ç°Ö¸ÁîµÄÖ´ĞĞÌõ¼şÊÇ·ñÂú×ã "); 
 		break;
-	case -6:          errorMsg = _T("æ‰“å¼€æ§åˆ¶å™¨å¤±è´¥ "); break;
-	case -7:          errorMsg = _T("è¿åŠ¨æ§åˆ¶å™¨æ²¡æœ‰å“åº”-æ›´æ¢è¿åŠ¨æ§åˆ¶å™¨ "); break;
-	case -8:          errorMsg = _T("å¤šçº¿ç¨‹èµ„æºå¿™-æŒ‡ä»¤åœ¨çº¿ç¨‹é‡Œæ‰§è¡Œè¶…æ—¶æ‰è¿”å›ï¼Œæœ‰å¯èƒ½æ˜¯PCIé€šä¿¡å¼‚å¸¸ï¼Œå¯¼è‡´æŒ‡ä»¤æ— æ³•åŠæ—¶è¿”å› "); break;
-	default:					errorMsg.Format(_T("å…¶ä»–çš„é”™è¯¯:%d "), error); break;
+	case -6:          errorMsg = _T("´ò¿ª¿ØÖÆÆ÷Ê§°Ü "); break;
+	case -7:          errorMsg = _T("ÔË¶¯¿ØÖÆÆ÷Ã»ÓĞÏìÓ¦-¸ü»»ÔË¶¯¿ØÖÆÆ÷ "); break;
+	case -8:          errorMsg = _T("¶àÏß³Ì×ÊÔ´Ã¦-Ö¸ÁîÔÚÏß³ÌÀïÖ´ĞĞ³¬Ê±²Å·µ»Ø£¬ÓĞ¿ÉÄÜÊÇPCIÍ¨ĞÅÒì³££¬µ¼ÖÂÖ¸ÁîÎŞ·¨¼°Ê±·µ»Ø "); break;
+	default:					errorMsg.Format(_T("ÆäËûµÄ´íÎó:%d "), error); break;
 
 	}
 

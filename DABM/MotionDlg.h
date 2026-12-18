@@ -1,10 +1,10 @@
-ï»¿#pragma once
+#pragma once
 #include "Label.h"
 #include "ListCtrlEx.h"
 // #include "AdjustableViewEx.h"
 
 #define CAdjustableViewEx CFormView
-// CMotionDlg å¯¹è¯æ¡†
+// CMotionDlg ¶Ô»°¿ò
 
 class CMotionDlg : public CAdjustableViewEx
 {
@@ -12,12 +12,12 @@ class CMotionDlg : public CAdjustableViewEx
 	FIX_LAYOUT_DATA
 
 public:
-	CMotionDlg(CWnd* pParent = NULL);   // æ ‡å‡†æ„é€ å‡½æ•°
+	CMotionDlg(CWnd* pParent = NULL);   // ±ê×¼¹¹Ôìº¯Êı
 	virtual ~CMotionDlg();
 	UINT						m_nCurrentAxis;
 	BOOL						m_bInching;
 	float						m_fPace;
-// å¯¹è¯æ¡†æ•°æ®
+// ¶Ô»°¿òÊı¾İ
 	enum { IDD = IDD_DIALOG_MOTION_H };
 	enum MENU_ID {
 		MENU_BEGINID = 3300, MOVE_TO, UPDATE_POS, VIEW_OFFSET, MENU_ENDID
@@ -31,7 +31,7 @@ public:
 	int							m_nCurrentPosType=-1;
 	BYTE						bMove;
 protected:
-	virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV æ”¯æŒ
+	virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV Ö§³Ö
 
 	DECLARE_MESSAGE_MAP()
 	virtual void OnInitialUpdate();

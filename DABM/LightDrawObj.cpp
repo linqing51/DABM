@@ -1,4 +1,4 @@
-Ôªø#include "stdafx.h"
+#include "stdafx.h"
 #include "VTypeDef.h"
 #include "LightDrawObj.h"
 #include "RotatedRect.h"
@@ -32,7 +32,7 @@ void CLightDrawObj::Draw(CDC* pDC)
 	if (pOldFont != NULL)
 		pOldFont->GetLogFont(&lf);
 	else
-		_tcsncpy_s(lf.lfFaceName, _countof(lf.lfFaceName), _T("ÂæÆËΩØÈõÖÈªë"), _TRUNCATE);
+		_tcsncpy_s(lf.lfFaceName, _countof(lf.lfFaceName), _T("Œ¢»Ì—≈∫⁄"), _TRUNCATE);
 	UINT nMode = pDC->SetBkMode(TRANSPARENT);
 	COLORREF cl = pDC->GetTextColor();
 	pOldBrush = (CBrush*)pDC->SelectStockObject(NULL_BRUSH);
@@ -119,7 +119,7 @@ void CLightDrawObj::Draw(CDC* pDC)
 			pt.x = (c.second.obj.line.start.x + c.second.obj.line.end.x - text_size1.cx) *0.5;
 			pt.y = max(c.second.obj.line.start.y, c.second.obj.line.end.y) + 1;
 			break;
-		case 2://Áü©ÂΩ¢
+		case 2://æÿ–Œ
 			if (c.second.GetFlag(FlagUpdate))
 			{
 				c.second.rcBox = CRotatedRectT<double>(c.second.obj.rect).copy_stRotatedRect();
@@ -130,7 +130,7 @@ void CLightDrawObj::Draw(CDC* pDC)
 			pt.y = c.second.rcBox.rc_center.y;
 			pt.Offset(-text_size1.cx *0.5, c.second.rcBox.rc_size.cy *0.5 + 1);
 			break;
-		case 3://Ê§≠ÂúÜ
+		case 3://Õ÷‘≤
 			if (c.second.GetFlag(FlagUpdate))
 			{
 				c.second.rcBox = CRotatedRectT<double>(c.second.obj.rect).copy_stRotatedRect();
@@ -141,7 +141,7 @@ void CLightDrawObj::Draw(CDC* pDC)
 			pt.y = c.second.rcBox.rc_center.y;
 			pt.Offset(-text_size1.cx *0.5, c.second.rcBox.rc_size.cy *0.5 + 1);
 			break;
-		case 4://ÂúÜÂºß
+		case 4://‘≤ª°
 			if (c.second.GetFlag(FlagUpdate))
 			{
 				c.second.rcBox.rc_center.x = (c.second.obj.arc.boundingBox.left + c.second.obj.arc.boundingBox.right)*0.5;
@@ -155,7 +155,7 @@ void CLightDrawObj::Draw(CDC* pDC)
 			pt.y = (c.second.obj.arc.ptStart.y + c.second.obj.arc.ptEnd.y)*0.5;
 			pt.Offset(-text_size1.cx *0.5, max(c.second.obj.arc.ptStart.y ,c.second.obj.arc.ptEnd.y)+1);
 			break;
-		case 5://ÂêåÂøÉÂúÜ
+		case 5://Õ¨–ƒ‘≤
 			sept[0].x = c.second.obj.annulus.ptStart[0].x;
 			sept[0].y = c.second.obj.annulus.ptStart[0].y;
 			sept[1].x = c.second.obj.annulus.ptEnd[0].x;
@@ -186,8 +186,8 @@ void CLightDrawObj::Draw(CDC* pDC)
 			pt = rc.CenterPoint();
 			pt.Offset(-text_size1.cx *0.5, c.second.obj.annulus.outerRadius + 1);
 			break;
-		case 6://Â∞ÅÈó≠Êõ≤Á∫ø
-		case 7://ÂºÄÊîæ
+		case 6://∑‚±’«˙œﬂ
+		case 7://ø™∑≈
 			if (c.second.vContour.size() == 0)
 				continue;
 			if (c.second.GetFlag(FlagUpdate))
@@ -212,8 +212,8 @@ void CLightDrawObj::Draw(CDC* pDC)
 			pt.y = c.second.rcBox.rc_center.y;
 			pt.Offset(-text_size1.cx *0.50, c.second.rcBox.rc_size.cy*0.50 + 1);
 		break;
-		case 8://ÊóãËΩ¨Áü©ÂΩ¢
-		case 9://Â§ßÂçÅÂ≠ó
+		case 8://–˝◊™æÿ–Œ
+		case 9://¥Û Æ◊÷
 		{
 			vector<POINT> t;
 			CRotatedRectT<float> rorc;

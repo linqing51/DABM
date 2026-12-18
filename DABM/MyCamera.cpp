@@ -1,4 +1,4 @@
-ï»¿#include "stdafx.h"
+#include "stdafx.h"
 #include "MyCamera.h"
 #include "StopWatch.h"
 
@@ -15,8 +15,8 @@ CMyCamera::CMyCamera()
 	m_bStartRecord = FALSE;
 	m_bWriteLog = TRUE;
 	m_nEnableShow = FALSE;
-	m_bOpenDevice = FALSE;                        // ch:æ˜¯å¦æ‰“å¼€è®¾å¤‡ | en:Whether to open device
-	m_bStartGrabbing = FALSE;                     // ch:æ˜¯å¦å¼€å§‹æŠ“å›¾ | en:Whether to start grabbing
+	m_bOpenDevice = FALSE;                        // ch:ÊÇ·ñ´ò¿ªÉè±¸ | en:Whether to open device
+	m_bStartGrabbing = FALSE;                     // ch:ÊÇ·ñ¿ªÊ¼×¥Í¼ | en:Whether to start grabbing
 	m_bCameraLive = FALSE;
 
 	fnShowMessage = NULL;
@@ -64,7 +64,7 @@ int CMyCamera::EnumDevices(CameraList& stDevList)
 	int nRet = MV_CC_EnumDevices(MV_GIGE_DEVICE | MV_USB_DEVICE, &m_stDevList);
     if (MV_OK != nRet)
     {
-		g_Logger.info(TIME_LOC, _T("æšä¸¾ç›¸æœºè®¾å¤‡") + GetErrorCodeText(nRet));
+		g_Logger.info(TIME_LOC, _T("Ã¶¾ÙÏà»úÉè±¸") + GetErrorCodeText(nRet));
         return FALSE;
     }
 	stDevList.resize(m_stDevList.nDeviceNum);
@@ -90,7 +90,7 @@ int CMyCamera::EnumDevices(CameraList& stDevList)
 			stDevList.at(i).strManufacturerName.Format(_T("%S"), m_stDevList.pDeviceInfo[i]->SpecialInfo.stGigEInfo.chManufacturerName);
 			break;
 		default:
-			stDevList.at(i).strUserDefinedName = _T("æœªçŸ¥ç±»å‹ç›¸æœº");
+			stDevList.at(i).strUserDefinedName = _T("Î´ÖªÀàĞÍÏà»ú");
 			stDevList.at(i).strSerialNumber = _T("");
 			stDevList.at(i).strManufacturerName = _T("");
 			break;
@@ -99,10 +99,10 @@ int CMyCamera::EnumDevices(CameraList& stDevList)
     return TRUE;
 }
 
-// ch:æ‰“å¼€è®¾å¤‡ | en:Open Device
+// ch:´ò¿ªÉè±¸ | en:Open Device
 int	CMyCamera::OpenDevice(MV_CC_DEVICE_INFO* pstDeviceInfo)
 {
-	CString str(_T("æ‰“å¼€"));
+	CString str(_T("´ò¿ª"));
 	if (NULL == pstDeviceInfo&&NULL == m_hDevHandle)
 	{
 		DisplayCameraError(MV_E_PARAMETER, str);
@@ -112,7 +112,7 @@ int	CMyCamera::OpenDevice(MV_CC_DEVICE_INFO* pstDeviceInfo)
 	int nRet = MV_OK;
 	if (m_hDevHandle == NULL)
 	{
-		str.Format(_T("æ‰“å¼€%06X%06X"), pstDeviceInfo->nMacAddrHigh, pstDeviceInfo->nMacAddrLow);
+		str.Format(_T("´ò¿ª%06X%06X"), pstDeviceInfo->nMacAddrHigh, pstDeviceInfo->nMacAddrLow);
 		nRet = MV_CC_CreateHandle(&m_hDevHandle, pstDeviceInfo);
 		if (MV_OK != nRet)
 		{
@@ -171,7 +171,7 @@ int	CMyCamera::OpenDevice(MV_CC_DEVICE_INFO* pstDeviceInfo)
 	switch (m_stDevInfo.nTLayerType)
 	{
 	case MV_GIGE_DEVICE:
-	// ch:æ¢æµ‹ç½‘ç»œæœ€ä½³åŒ…å¤§å°(åªå¯¹GigEç›¸æœºæœ‰æ•ˆ) | en:Detection network optimal package size(It only works for the GigE camera)
+	// ch:Ì½²âÍøÂç×î¼Ñ°ü´óĞ¡(Ö»¶ÔGigEÏà»úÓĞĞ§) | en:Detection network optimal package size(It only works for the GigE camera)
 		nValue=Camera_GetOptimalPacketSize();
 		if (nValue > 0)
 			SetIntValue("GevSCPSPacketSize", nValue);
@@ -238,7 +238,7 @@ int CMyCamera::Camera_Open(UINT nIndex)
 	m_nDeviceID = nIndex;
 	if (nIndex<m_stDevList.nDeviceNum)
 		return OpenDevice(m_stDevList.pDeviceInfo[nIndex]);
-	DisplayCameraError(-1, _T("æ¬²æ‰“å¼€çš„ç›¸æœºåºå·è¶…å‡ºå®é™…å¯ç”¨èŒƒå›´"));
+	DisplayCameraError(-1, _T("Óû´ò¿ªµÄÏà»úĞòºÅ³¬³öÊµ¼Ê¿ÉÓÃ·¶Î§"));
 	return FALSE;
 }
 
@@ -268,11 +268,11 @@ int CMyCamera::Camera_Open(CString szCam)
 			return OpenDevice(m_stDevList.pDeviceInfo[i]);
 		}
 	}
-	DisplayCameraError(-1, _T("æ¬²æ‰“å¼€çš„ç›¸æœºåç§°ä¸å­˜åœ¨ï¼Œæˆ–ä¸æ”¯æŒ"));
+	DisplayCameraError(-1, _T("Óû´ò¿ªµÄÏà»úÃû³Æ²»´æÔÚ£¬»ò²»Ö§³Ö"));
 	return FALSE;
 }
 
-// ch:å…³é—­è®¾å¤‡ | en:Close Device
+// ch:¹Ø±ÕÉè±¸ | en:Close Device
 int	CMyCamera::Camera_Close()
 {
 	int nRet = MV_OK;
@@ -281,7 +281,7 @@ int	CMyCamera::Camera_Close()
 		return TRUE;
 	m_bOpenDevice = FALSE;
 	nRet = MV_CC_CloseDevice(m_hDevHandle);
-	DisplayCameraError(-1, _T("å…³é—­ç›¸æœº"));
+	DisplayCameraError(-1, _T("¹Ø±ÕÏà»ú"));
 	return !nRet;
 }
 
@@ -314,11 +314,11 @@ BOOL CMyCamera::Camera_Live(BOOL bLive /*= TRUE*/, USHORT bMode /*= 0*/)
 			bSuccess=Camera_StopGrabbing();
 	}
 	else if (bLive)
-		DisplayCameraError(-1,_T("ç›¸æœºæœªè¿æ¥"));
+		DisplayCameraError(-1,_T("Ïà»úÎ´Á¬½Ó"));
 	return bSuccess;
 }
 
-// ch:å¼€å¯æŠ“å›¾ | en:Start Grabbing
+// ch:¿ªÆô×¥Í¼ | en:Start Grabbing
 int	CMyCamera::Camera_StartGrabbing()
 {
 	int nRet = MV_OK;
@@ -346,11 +346,11 @@ int	CMyCamera::Camera_StartGrabbing()
 	}
 	else
 		nRet = MV_E_CALLORDER;
-	DisplayCameraError(nRet, _T("å¯åŠ¨é‡‡é›†"));
+	DisplayCameraError(nRet, _T("Æô¶¯²É¼¯"));
 	return FALSE;
 }
 
-// ch:åœæ­¢æŠ“å›¾ | en:Stop Grabbing
+// ch:Í£Ö¹×¥Í¼ | en:Stop Grabbing
 int	CMyCamera::Camera_StopGrabbing()
 {
 	int nRet = MV_OK;
@@ -365,7 +365,7 @@ int	CMyCamera::Camera_StopGrabbing()
 		m_bStartGrabbing = 0;
 		return TRUE;
 	}
-	DisplayCameraError(nRet, _T("åœæ­¢é‡‡é›†"));
+	DisplayCameraError(nRet, _T("Í£Ö¹²É¼¯"));
 	return nRet;
 }
 
@@ -373,7 +373,7 @@ int	CMyCamera::Camera_GetOneFrameTimeout(unsigned char* pData, UINT nDataSize, M
 {
 	if (NULL == pData||nDataSize==0)
 	{
-		DisplayCameraError(MV_E_PARAMETER, _T("è·å–ä¸€å¸§å›¾åƒ"));
+		DisplayCameraError(MV_E_PARAMETER, _T("»ñÈ¡Ò»Ö¡Í¼Ïñ"));
 		return FALSE;
 	}
 
@@ -382,27 +382,27 @@ int	CMyCamera::Camera_GetOneFrameTimeout(unsigned char* pData, UINT nDataSize, M
 	nRet = MV_CC_GetOneFrameTimeout(m_hDevHandle, pData, nDataSize, pFrameInfo, nMsec);
 	if (MV_OK != nRet)
 	{
-		DisplayCameraError(nRet, _T("MV_CC_è·å–ä¸€å¸§å›¾åƒ"));
+		DisplayCameraError(nRet, _T("MV_CC_»ñÈ¡Ò»Ö¡Í¼Ïñ"));
 		return FALSE;
 	}
 
 	if ((pFrameInfo->enPixelType&MV_GVSP_PIX_COLOR) && (pFrameInfo->enPixelType != PixelType_Gvsp_BGR8_Packed))
 	{
-		//åƒç´ æ ¼å¼è½¬æ¢è¾“å…¥è¾“å‡ºå‚æ•°            
+		//ÏñËØ¸ñÊ½×ª»»ÊäÈëÊä³ö²ÎÊı            
 		MV_CC_PIXEL_CONVERT_PARAM stParam;
 		ZeroMemory(&stParam, sizeof(MV_CC_PIXEL_CONVERT_PARAM));
 
-		//æºæ•°æ®                 
-		stParam.pSrcData = pData;              //åŸå§‹å›¾åƒæ•°æ®
-		stParam.nSrcDataLen = pFrameInfo->nFrameLen;         //åŸå§‹å›¾åƒæ•°æ®é•¿åº¦
-		stParam.enSrcPixelType = pFrameInfo->enPixelType;       //åŸå§‹å›¾åƒæ•°æ®çš„åƒç´ æ ¼å¼
-		stParam.nWidth = pFrameInfo->nWidth;            //å›¾åƒå®½
-		stParam.nHeight = pFrameInfo->nHeight;           //å›¾åƒé«˜     
+		//Ô´Êı¾İ                 
+		stParam.pSrcData = pData;              //Ô­Ê¼Í¼ÏñÊı¾İ
+		stParam.nSrcDataLen = pFrameInfo->nFrameLen;         //Ô­Ê¼Í¼ÏñÊı¾İ³¤¶È
+		stParam.enSrcPixelType = pFrameInfo->enPixelType;       //Ô­Ê¼Í¼ÏñÊı¾İµÄÏñËØ¸ñÊ½
+		stParam.nWidth = pFrameInfo->nWidth;            //Í¼Ïñ¿í
+		stParam.nHeight = pFrameInfo->nHeight;           //Í¼Ïñ¸ß     
 
-		//ç›®æ ‡æ•°æ®
-		stParam.enDstPixelType = PixelType_Gvsp_BGR8_Packed;     //éœ€è¦ä¿å­˜çš„åƒç´ æ ¼å¼ç±»å‹ï¼Œè½¬æ¢æˆæ ¼å¼
-		stParam.nDstBufferSize = nDataSize;             //å­˜å‚¨èŠ‚ç‚¹çš„å¤§å°
-		stParam.pDstBuffer = pData;                   //è¾“å‡ºæ•°æ®ç¼“å†²åŒºï¼Œå­˜æ”¾è½¬æ¢ä¹‹åçš„æ•°æ®           
+		//Ä¿±êÊı¾İ
+		stParam.enDstPixelType = PixelType_Gvsp_BGR8_Packed;     //ĞèÒª±£´æµÄÏñËØ¸ñÊ½ÀàĞÍ£¬×ª»»³É¸ñÊ½
+		stParam.nDstBufferSize = nDataSize;             //´æ´¢½ÚµãµÄ´óĞ¡
+		stParam.pDstBuffer = pData;                   //Êä³öÊı¾İ»º³åÇø£¬´æ·Å×ª»»Ö®ºóµÄÊı¾İ           
 
 		nRet = MV_CC_ConvertPixelType(m_hDevHandle, &stParam);
 		if (nRet == MV_OK)
@@ -410,12 +410,12 @@ int	CMyCamera::Camera_GetOneFrameTimeout(unsigned char* pData, UINT nDataSize, M
 			pFrameInfo->enPixelType = PixelType_Gvsp_BGR8_Packed;
 			pFrameInfo->nFrameLen = stParam.nDstLen;
 		}
-		DisplayCameraError(nRet, _T("è½¬æ¢å½©è‰²åƒç´ æ ¼å¼"));
+		DisplayCameraError(nRet, _T("×ª»»²ÊÉ«ÏñËØ¸ñÊ½"));
 	}
 	return !nRet;
 }
 
-// ch:è®¾ç½®æ˜¾ç¤ºçª—å£å¥æŸ„ | en:Set Display Window Handle
+// ch:ÉèÖÃÏÔÊ¾´°¿Ú¾ä±ú | en:Set Display Window Handle
 void CMyCamera::Camera_SetDirectDisplayWnd(void* hWnd)
 {
 	m_hwndDisplay = (HWND)hWnd;
@@ -426,7 +426,7 @@ BOOL CMyCamera::DisplayImage(MV_DISPLAY_FRAME_INFO* pDisplayInfo)
 	int nRet = MV_E_PARAMETER;
 	if (m_hDevHandle&&pDisplayInfo)
 		nRet = MV_CC_DisplayOneFrame(m_hDevHandle, pDisplayInfo);
-	DisplayCameraError(nRet, _T("æ˜¾ç¤ºå›¾åƒ"));
+	DisplayCameraError(nRet, _T("ÏÔÊ¾Í¼Ïñ"));
 	return !nRet;
 }
 
@@ -435,7 +435,7 @@ int	CMyCamera::CreateImageFileData(MV_SAVE_IMAGE_PARAM_EX* pstParam)
 	int nRet = MV_E_PARAMETER;
 	if (m_hDevHandle&&pstParam)
 		nRet = MV_CC_SaveImageEx2(m_hDevHandle, pstParam);
-	DisplayCameraError(nRet, _T("ç”Ÿäº§å›¾ç‰‡æ–‡ä»¶å†…å­˜æ•°æ®"));
+	DisplayCameraError(nRet, _T("Éú²úÍ¼Æ¬ÎÄ¼şÄÚ´æÊı¾İ"));
 	return !nRet;
 }
 
@@ -444,39 +444,39 @@ int CMyCamera::SaveImage(MV_SAVE_IMG_TO_FILE_PARAM &pstParam)
 	int nRet = MV_E_PARAMETER;
 	if (m_hDevHandle)
 		nRet = MV_CC_SaveImageToFile(m_hDevHandle, &pstParam);
-	DisplayCameraError(nRet, _T("ä¿å­˜å›¾ç‰‡æ–‡ä»¶"));
+	DisplayCameraError(nRet, _T("±£´æÍ¼Æ¬ÎÄ¼ş"));
 	return !nRet;
 
 }
 
-// ch:æ³¨å†Œå›¾åƒæ•°æ®å›è°ƒ | en:Register Image Data CallBack
+// ch:×¢²áÍ¼ÏñÊı¾İ»Øµ÷ | en:Register Image Data CallBack
 int CMyCamera::SetImageCallBack(void(__stdcall* cbOutput)(unsigned char * pData, MV_FRAME_OUT_INFO_EX* pFrameInfo,
 	void* pUser), void* pUser)
 {
 	int nRet = MV_E_HANDLE;
 	if (IsOpen())
 		nRet = MV_CC_RegisterImageCallBackEx(m_hDevHandle, cbOutput, pUser);
-	DisplayCameraError(nRet, _T("æ³¨å†Œå›¾åƒé‡‡é›†å›è°ƒ"));
+	DisplayCameraError(nRet, _T("×¢²áÍ¼Ïñ²É¼¯»Øµ÷"));
 	return !nRet;
 }
 
-// ch:æ³¨å†Œæ¶ˆæ¯å¼‚å¸¸å›è°ƒ | en:Register Message Exception CallBack
+// ch:×¢²áÏûÏ¢Òì³£»Øµ÷ | en:Register Message Exception CallBack
 int	CMyCamera::SetExceptionCallBack(void(__stdcall* cbException)(UINT nMsgType, void* pUser), void* pUser)
 {
 	int nRet = MV_E_HANDLE;
 	if (IsOpen())
 		nRet = MV_CC_RegisterExceptionCallBack(m_hDevHandle, cbException, pUser);
-	DisplayCameraError(nRet, _T("æ³¨å†Œå¼‚å¸¸å›è°ƒ"));
+	DisplayCameraError(nRet, _T("×¢²áÒì³£»Øµ÷"));
 	return !nRet;
 }
 
-// ch:æ³¨å†Œå›¾åƒæ•°æ®å›è°ƒ | en:Register Image Data CallBack
+// ch:×¢²áÍ¼ÏñÊı¾İ»Øµ÷ | en:Register Image Data CallBack
 void CMyCamera::Camera_RegisterImageCallBack(void(__stdcall* cbOutput)(unsigned char * pData, MV_FRAME_OUT_INFO_EX* pFrameInfo, void* pUser))
 {
 	fnImageCallBack = cbOutput;
 }
 
-// ch:æ³¨å†Œæ¶ˆæ¯å¼‚å¸¸å›è°ƒ | en:Register Message Exception CallBack
+// ch:×¢²áÏûÏ¢Òì³£»Øµ÷ | en:Register Message Exception CallBack
 void	CMyCamera::Camera_RegisterExceptionCallBack(void(__stdcall* cbException)(UINT nMsgType, void* pUser))
 {
 	fnExceptionCallBack = cbException;
@@ -486,7 +486,7 @@ int CMyCamera::SetEventCallBack(CString strEventName, void(__stdcall*cbEvent)(MV
 	int nRet = MV_E_HANDLE;
 	if (IsOpen())
 		nRet = MV_CC_RegisterEventCallBackEx(m_hDevHandle, CW2A(strEventName), cbEvent, pUser);
-	DisplayCameraError(nRet, _T("æ³¨å†Œäº‹ä»¶å›è°ƒ"));
+	DisplayCameraError(nRet, _T("×¢²áÊÂ¼ş»Øµ÷"));
 	return !nRet;
 }
 
@@ -494,7 +494,7 @@ int CMyCamera::Camera_SetAutoExposure(BYTE nMode)
 {
 	if (!SetEnumValue("ExposureAuto", MV_CAM_EXPOSURE_AUTO_MODE(nMode)))
 	{
-		DisplayCameraError(-1, _T("è®¾ç½®è‡ªåŠ¨æ›å…‰æ¨¡å¼å¤±è´¥"));
+		DisplayCameraError(-1, _T("ÉèÖÃ×Ô¶¯ÆØ¹âÄ£Ê½Ê§°Ü"));
 		return FALSE;
 	}
 	return TRUE;
@@ -510,7 +510,7 @@ int CMyCamera::Camera_GetAutoExposure()
 
 int CMyCamera::Camera_SetExposureTime(UINT nexp)
 {
-	// ch:è°ƒèŠ‚è¿™ä¸¤ä¸ªæ›å…‰æ¨¡å¼ï¼Œæ‰èƒ½è®©æ›å…‰æ—¶é—´ç”Ÿæ•ˆ
+	// ch:µ÷½ÚÕâÁ½¸öÆØ¹âÄ£Ê½£¬²ÅÄÜÈÃÆØ¹âÊ±¼äÉúĞ§
 	// en:Adjust these two exposure mode to allow exposure time effective
 	int nRet = Camera_GetAutoExposure();
 	if (nRet>>1)
@@ -521,7 +521,7 @@ int CMyCamera::Camera_SetExposureTime(UINT nexp)
 	float f = nexp;
 	nRet = SetFloatValue(m_nDeviceVendor ^ BASLER ? "ExposureTime" : "ExposureTimeAbs", f);
 	if (!nRet)
-		DisplayCameraError(-1, _T("è®¾ç½®å›ºå®šæ›å…‰æ—¶é—´å¤±è´¥"));
+		DisplayCameraError(-1, _T("ÉèÖÃ¹Ì¶¨ÆØ¹âÊ±¼äÊ§°Ü"));
 	return nRet;
 }
 
@@ -532,7 +532,7 @@ int CMyCamera::Camera_GetExposureTime(UINT &nexp)
 	if (nRet)
 		nexp = fFloatValue;
 	else
-		DisplayCameraError(-1, _T("è·å–æ›å…‰æ—¶é—´å¤±è´¥"));
+		DisplayCameraError(-1, _T("»ñÈ¡ÆØ¹âÊ±¼äÊ§°Ü"));
 	return nRet;
 }
 
@@ -543,7 +543,7 @@ int CMyCamera::Camera_SetGain(UINT nexp)
 	if (nRet)
 		nRet = SetFloatValue("Gain", f);
 	if (!nRet)
-		DisplayCameraError(-1, _T("è®¾ç½®å›ºå®šå¢ç›Šå¤±è´¥"));
+		DisplayCameraError(-1, _T("ÉèÖÃ¹Ì¶¨ÔöÒæÊ§°Ü"));
 	return nRet;
 }
 
@@ -554,11 +554,11 @@ int CMyCamera::Camera_GetGain(UINT &nexp)
 	if (nRet)
 		nexp = fFloatValue;
 	else
-		DisplayCameraError(-1, _T("è·å–å¢ç›Šå¤±è´¥"));
+		DisplayCameraError(-1, _T("»ñÈ¡ÔöÒæÊ§°Ü"));
 	return nRet;
 }
 
-// ch:è·å–Intå‹å‚æ•°ï¼Œå¦‚ Widthå’ŒHeightï¼Œè¯¦ç»†å†…å®¹å‚è€ƒSDKå®‰è£…ç›®å½•ä¸‹çš„ MvCameraNode.xlsx æ–‡ä»¶
+// ch:»ñÈ¡IntĞÍ²ÎÊı£¬Èç WidthºÍHeight£¬ÏêÏ¸ÄÚÈİ²Î¿¼SDK°²×°Ä¿Â¼ÏÂµÄ MvCameraNode.xlsx ÎÄ¼ş
 // en:Get Int type parameters, such as Width and Height, for details please refer to MvCameraNode.xlsx file under SDK installation directory
 int	CMyCamera::GetIntValue(IN const char* strKey, OUT UINT *pnValue)
 {
@@ -571,23 +571,23 @@ int	CMyCamera::GetIntValue(IN const char* strKey, OUT UINT *pnValue)
 		if (MV_OK == nRet)
 			*pnValue = stParam.nCurValue;
 	}
-	DisplayCameraError(nRet, _T("è·å–å±æ€§å€¼(æ•´å‹)"));
+	DisplayCameraError(nRet, _T("»ñÈ¡ÊôĞÔÖµ(ÕûĞÍ)"));
 	return !nRet;
 }
 
-// ch:è®¾ç½®Intå‹å‚æ•°ï¼Œå¦‚ Widthå’ŒHeightï¼Œè¯¦ç»†å†…å®¹å‚è€ƒSDKå®‰è£…ç›®å½•ä¸‹çš„ MvCameraNode.xlsx æ–‡ä»¶
+// ch:ÉèÖÃIntĞÍ²ÎÊı£¬Èç WidthºÍHeight£¬ÏêÏ¸ÄÚÈİ²Î¿¼SDK°²×°Ä¿Â¼ÏÂµÄ MvCameraNode.xlsx ÎÄ¼ş
 // en:Set Int type parameters, such as Width and Height, for details please refer to MvCameraNode.xlsx file under SDK installation directory
 int	CMyCamera::SetIntValue(IN const char* strKey, IN UINT nValue)
 {
 	int nRet = MV_E_PARAMETER;
 	if (NULL != strKey)
 		nRet = MV_CC_SetIntValue(m_hDevHandle, strKey, nValue);
-	DisplayCameraError(nRet, _T("è®¾ç½®å±æ€§å€¼(æ•´å‹)"));
+	DisplayCameraError(nRet, _T("ÉèÖÃÊôĞÔÖµ(ÕûĞÍ)"));
 	return !nRet;
 }
 
 
-// ch:è·å–Floatå‹å‚æ•°ï¼Œå¦‚ ExposureTimeå’ŒGainï¼Œè¯¦ç»†å†…å®¹å‚è€ƒSDKå®‰è£…ç›®å½•ä¸‹çš„ MvCameraNode.xlsx æ–‡ä»¶
+// ch:»ñÈ¡FloatĞÍ²ÎÊı£¬Èç ExposureTimeºÍGain£¬ÏêÏ¸ÄÚÈİ²Î¿¼SDK°²×°Ä¿Â¼ÏÂµÄ MvCameraNode.xlsx ÎÄ¼ş
 // en:Get Float type parameters, such as ExposureTime and Gain, for details please refer to MvCameraNode.xlsx file under SDK installation directory
 int	CMyCamera::GetFloatValue(IN const char* strKey, OUT float *pfValue)
 {
@@ -600,41 +600,41 @@ int	CMyCamera::GetFloatValue(IN const char* strKey, OUT float *pfValue)
 		if (MV_OK == nRet)
 			*pfValue = stParam.fCurValue;
 	}
-	DisplayCameraError(nRet, _T("è·å–å±æ€§å€¼(æµ®ç‚¹)"));
+	DisplayCameraError(nRet, _T("»ñÈ¡ÊôĞÔÖµ(¸¡µã)"));
 	return !nRet;
 }
 
 
-// ch:è®¾ç½®Floatå‹å‚æ•°ï¼Œå¦‚ ExposureTimeå’ŒGainï¼Œè¯¦ç»†å†…å®¹å‚è€ƒSDKå®‰è£…ç›®å½•ä¸‹çš„ MvCameraNode.xlsx æ–‡ä»¶
+// ch:ÉèÖÃFloatĞÍ²ÎÊı£¬Èç ExposureTimeºÍGain£¬ÏêÏ¸ÄÚÈİ²Î¿¼SDK°²×°Ä¿Â¼ÏÂµÄ MvCameraNode.xlsx ÎÄ¼ş
 // en:Set Float type parameters, such as ExposureTime and Gain, for details please refer to MvCameraNode.xlsx file under SDK installation directory
 int	CMyCamera::SetFloatValue(IN const char* strKey, IN float fValue)
 {
 	int nRet = MV_E_PARAMETER;
 	if (NULL != strKey)
 		nRet = MV_CC_SetFloatValue(m_hDevHandle, strKey, fValue);
-	DisplayCameraError(nRet, _T("è®¾ç½®å±æ€§å€¼(æµ®ç‚¹)"));
+	DisplayCameraError(nRet, _T("ÉèÖÃÊôĞÔÖµ(¸¡µã)"));
 	return !nRet;
 }
 
-// ch:è·å–Enumå‹å‚æ•°ï¼Œå¦‚ PixelFormatï¼Œè¯¦ç»†å†…å®¹å‚è€ƒSDKå®‰è£…ç›®å½•ä¸‹çš„ MvCameraNode.xlsx æ–‡ä»¶
+// ch:»ñÈ¡EnumĞÍ²ÎÊı£¬Èç PixelFormat£¬ÏêÏ¸ÄÚÈİ²Î¿¼SDK°²×°Ä¿Â¼ÏÂµÄ MvCameraNode.xlsx ÎÄ¼ş
 // en:Get Enum type parameters, such as PixelFormat, for details please refer to MvCameraNode.xlsx file under SDK installation directory
 int	CMyCamera::GetEnumValue(IN const char* strKey, OUT MVCC_ENUMVALUE *stValue)
 {
 	int nRet = MV_E_PARAMETER;
 	if (strKey &&stValue)
 		nRet =MV_CC_GetEnumValue(m_hDevHandle, strKey, stValue);
-	DisplayCameraError(nRet, _T("è·å–å±æ€§å€¼(æšä¸¾)"));
+	DisplayCameraError(nRet, _T("»ñÈ¡ÊôĞÔÖµ(Ã¶¾Ù)"));
 	return !nRet;
 }
 
-// ch:è®¾ç½®Enumå‹å‚æ•°ï¼Œå¦‚ PixelFormatï¼Œè¯¦ç»†å†…å®¹å‚è€ƒSDKå®‰è£…ç›®å½•ä¸‹çš„ MvCameraNode.xlsx æ–‡ä»¶
+// ch:ÉèÖÃEnumĞÍ²ÎÊı£¬Èç PixelFormat£¬ÏêÏ¸ÄÚÈİ²Î¿¼SDK°²×°Ä¿Â¼ÏÂµÄ MvCameraNode.xlsx ÎÄ¼ş
 // en:Set Enum type parameters, such as PixelFormat, for details please refer to MvCameraNode.xlsx file under SDK installation directory
 int CMyCamera::SetEnumValue(IN const char* strKey, IN UINT nValue)
 {
 	int nRet = MV_E_PARAMETER;
 	if (strKey)
 		nRet = MV_CC_SetEnumValue(m_hDevHandle, strKey, nValue);
-	DisplayCameraError(nRet, _T("è®¾ç½®å±æ€§å€¼(æšä¸¾æ•°å€¼)"));
+	DisplayCameraError(nRet, _T("ÉèÖÃÊôĞÔÖµ(Ã¶¾ÙÊıÖµ)"));
 	return !nRet;
 }
 
@@ -643,36 +643,36 @@ int CMyCamera::SetEnumValue(IN const char * strKey, IN const char * strValue)
 	int nRet = MV_E_PARAMETER;
 	if (strKey)
 		nRet = MV_CC_SetEnumValueByString(m_hDevHandle, strKey, strValue);
-	DisplayCameraError(nRet, _T("è®¾ç½®å±æ€§å€¼(æšä¸¾å­—ç¬¦)"));
+	DisplayCameraError(nRet, _T("ÉèÖÃÊôĞÔÖµ(Ã¶¾Ù×Ö·û)"));
 	return !nRet;
 }
 
 
-// ch:è·å–Boolå‹å‚æ•°ï¼Œå¦‚ ReverseXï¼Œè¯¦ç»†å†…å®¹å‚è€ƒSDKå®‰è£…ç›®å½•ä¸‹çš„ MvCameraNode.xlsx æ–‡ä»¶
+// ch:»ñÈ¡BoolĞÍ²ÎÊı£¬Èç ReverseX£¬ÏêÏ¸ÄÚÈİ²Î¿¼SDK°²×°Ä¿Â¼ÏÂµÄ MvCameraNode.xlsx ÎÄ¼ş
 // en:Get Bool type parameters, such as ReverseX, for details please refer to MvCameraNode.xlsx file under SDK installation directory
 int CMyCamera::GetBoolValue(IN const char* strKey, OUT bool *pbValue)
 {
 	int nRet = MV_E_PARAMETER;
 	if (strKey &&pbValue)
 		nRet = MV_CC_GetBoolValue(m_hDevHandle, strKey, pbValue);
-	DisplayCameraError(nRet, _T("è·å–å±æ€§å€¼(å¼€å…³)"));
+	DisplayCameraError(nRet, _T("»ñÈ¡ÊôĞÔÖµ(¿ª¹Ø)"));
 	return !nRet;
 }
 
 
-// ch:è®¾ç½®Boolå‹å‚æ•°ï¼Œå¦‚ ReverseXï¼Œè¯¦ç»†å†…å®¹å‚è€ƒSDKå®‰è£…ç›®å½•ä¸‹çš„ MvCameraNode.xlsx æ–‡ä»¶
+// ch:ÉèÖÃBoolĞÍ²ÎÊı£¬Èç ReverseX£¬ÏêÏ¸ÄÚÈİ²Î¿¼SDK°²×°Ä¿Â¼ÏÂµÄ MvCameraNode.xlsx ÎÄ¼ş
 // en:Set Bool type parameters, such as ReverseX, for details please refer to MvCameraNode.xlsx file under SDK installation directory
 int CMyCamera::SetBoolValue(IN const char* strKey, IN bool bValue)
 {
 	int nRet = MV_E_PARAMETER;
 	if (strKey)
 		nRet = MV_CC_SetBoolValue(m_hDevHandle, strKey, bValue);
-	DisplayCameraError(nRet, _T("è®¾ç½®å±æ€§å€¼(å¼€å…³)"));
+	DisplayCameraError(nRet, _T("ÉèÖÃÊôĞÔÖµ(¿ª¹Ø)"));
 	return !nRet;
 }
 
 
-// ch:è·å–Stringå‹å‚æ•°ï¼Œå¦‚ DeviceUserIDï¼Œè¯¦ç»†å†…å®¹å‚è€ƒSDKå®‰è£…ç›®å½•ä¸‹çš„ MvCameraNode.xlsx æ–‡ä»¶UserSetSave
+// ch:»ñÈ¡StringĞÍ²ÎÊı£¬Èç DeviceUserID£¬ÏêÏ¸ÄÚÈİ²Î¿¼SDK°²×°Ä¿Â¼ÏÂµÄ MvCameraNode.xlsx ÎÄ¼şUserSetSave
 // en:Get String type parameters, such as DeviceUserID, for details please refer to MvCameraNode.xlsx file under SDK installation directory
 int CMyCamera::GetStringValue(IN const char* strKey, IN OUT char* strValue, IN UINT nSize)
 {
@@ -685,31 +685,31 @@ int CMyCamera::GetStringValue(IN const char* strKey, IN OUT char* strValue, IN U
 		if (MV_OK == nRet)
 			strcpy_s(strValue, nSize, stParam.chCurValue);
 	}
-	DisplayCameraError(nRet, _T("è·å–å±æ€§å€¼(å­—ç¬¦ä¸²)"));
+	DisplayCameraError(nRet, _T("»ñÈ¡ÊôĞÔÖµ(×Ö·û´®)"));
 	return !nRet;
 }
 
 
-// ch:è®¾ç½®Stringå‹å‚æ•°ï¼Œå¦‚ DeviceUserIDï¼Œè¯¦ç»†å†…å®¹å‚è€ƒSDKå®‰è£…ç›®å½•ä¸‹çš„ MvCameraNode.xlsx æ–‡ä»¶UserSetSave
+// ch:ÉèÖÃStringĞÍ²ÎÊı£¬Èç DeviceUserID£¬ÏêÏ¸ÄÚÈİ²Î¿¼SDK°²×°Ä¿Â¼ÏÂµÄ MvCameraNode.xlsx ÎÄ¼şUserSetSave
 // en:Set String type parameters, such as DeviceUserID, for details please refer to MvCameraNode.xlsx file under SDK installation directory
 int CMyCamera::SetStringValue(IN const char* strKey, IN const char* strValue)
 {
 	int nRet = MV_E_PARAMETER;
 	if (strKey&&strValue)
 		nRet = MV_CC_SetStringValue(m_hDevHandle, strKey, strValue);
-	DisplayCameraError(nRet, _T("è®¾ç½®å±æ€§å€¼(å­—ç¬¦ä¸²)"));
+	DisplayCameraError(nRet, _T("ÉèÖÃÊôĞÔÖµ(×Ö·û´®)"));
 	return !nRet;
 }
 
 
-// ch:æ‰§è¡Œä¸€æ¬¡Commandå‹å‘½ä»¤ï¼Œå¦‚ UserSetSaveï¼Œè¯¦ç»†å†…å®¹å‚è€ƒSDKå®‰è£…ç›®å½•ä¸‹çš„ MvCameraNode.xlsx æ–‡ä»¶
+// ch:Ö´ĞĞÒ»´ÎCommandĞÍÃüÁî£¬Èç UserSetSave£¬ÏêÏ¸ÄÚÈİ²Î¿¼SDK°²×°Ä¿Â¼ÏÂµÄ MvCameraNode.xlsx ÎÄ¼ş
 // en:Execute Command once, such as UserSetSave, for details please refer to MvCameraNode.xlsx file under SDK installation directory
 int CMyCamera::CommandExecute(IN const char* strKey)
 {
 	int nRet = MV_E_PARAMETER;
 	if (strKey)
 		nRet = MV_CC_SetCommandValue(m_hDevHandle, strKey);
-	DisplayCameraError(nRet, _T("æ‰§è¡ŒCommandå‹å‘½ä»¤"));
+	DisplayCameraError(nRet, _T("Ö´ĞĞCommandĞÍÃüÁî"));
 	return !nRet;
 }
 
@@ -717,7 +717,7 @@ int CMyCamera::Camera_ReadMemory(void *pBuffer, int64_t nAddress, int64_t nLengt
 {
 	int nRet = MV_E_PARAMETER;
 	nRet = MV_CC_ReadMemory(m_hDevHandle, pBuffer, nAddress, nLength);
-	DisplayCameraError(nRet, _T("æ‰§è¡Œè¯»å†…å­˜"));
+	DisplayCameraError(nRet, _T("Ö´ĞĞ¶ÁÄÚ´æ"));
 	return !nRet;
 }
 
@@ -726,7 +726,7 @@ int CMyCamera::Camera_WriteMemory(void *pBuffer, int64_t nAddress, int64_t nLeng
 	int nRet = MV_E_PARAMETER;
 
 	nRet = MV_CC_WriteMemory(m_hDevHandle, pBuffer,  nAddress,  nLength);
-	DisplayCameraError(nRet, _T("æ‰§è¡Œå†™å†…å­˜"));
+	DisplayCameraError(nRet, _T("Ö´ĞĞĞ´ÄÚ´æ"));
 	return !nRet;
 }
 
@@ -744,7 +744,7 @@ int CMyCamera::GetAllMatchInfo(OUT UINT *nLostFrame, OUT UINT *nFrameCount)
 		MV_MATCH_INFO_NET_DETECT stMatchInfoNetDetect;
 		struMatchInfo.pInfo = &stMatchInfoNetDetect;
 
-		struMatchInfo.nType = MV_MATCH_TYPE_NET_DETECT; // ch:ç½‘ç»œæµé‡å’Œä¸¢åŒ…ä¿¡æ¯ | en:Net flow and lsot packet information
+		struMatchInfo.nType = MV_MATCH_TYPE_NET_DETECT; // ch:ÍøÂçÁ÷Á¿ºÍ¶ª°üĞÅÏ¢ | en:Net flow and lsot packet information
 		memset(struMatchInfo.pInfo, 0, sizeof(MV_MATCH_INFO_NET_DETECT));
 		struMatchInfo.nInfoSize = sizeof(MV_MATCH_INFO_NET_DETECT);
 
@@ -762,7 +762,7 @@ int CMyCamera::GetAllMatchInfo(OUT UINT *nLostFrame, OUT UINT *nFrameCount)
 		MV_MATCH_INFO_USB_DETECT stMatchInfoNetDetect;
 		struMatchInfo.pInfo = &stMatchInfoNetDetect;
 
-		struMatchInfo.nType = MV_MATCH_TYPE_USB_DETECT; // ch:hostæ¥æ”¶åˆ°æ¥è‡ªU3Vè®¾å¤‡çš„å­—èŠ‚æ€»æ•° 
+		struMatchInfo.nType = MV_MATCH_TYPE_USB_DETECT; // ch:host½ÓÊÕµ½À´×ÔU3VÉè±¸µÄ×Ö½Ú×ÜÊı 
 		memset(struMatchInfo.pInfo, 0, sizeof(MV_MATCH_INFO_USB_DETECT));
 		struMatchInfo.nInfoSize = sizeof(MV_MATCH_INFO_USB_DETECT);
 
@@ -775,7 +775,7 @@ int CMyCamera::GetAllMatchInfo(OUT UINT *nLostFrame, OUT UINT *nFrameCount)
 		}
 
 	}
-	DisplayCameraError(nRet, _T("è·å–ä¼ è¾“ä¿¡æ¯"));
+	DisplayCameraError(nRet, _T("»ñÈ¡´«ÊäĞÅÏ¢"));
 	return !nRet;
 }
 
@@ -845,7 +845,7 @@ int CMyCamera::Camera_GetTriggerMode()
 int CMyCamera::Camera_SetTriggerSoftware()
 {
 	int nRet=	MV_CC_SetCommandValue(m_hDevHandle, "TriggerSoftware");
-	DisplayCameraError(nRet, _T("æ‰§è¡Œè½¯è§¦å‘"));
+	DisplayCameraError(nRet, _T("Ö´ĞĞÈí´¥·¢"));
 	return !nRet;
 }
 
@@ -918,7 +918,7 @@ float CMyCamera::Camera_GetFrameRate()
 {
 	float stFloatValue(0.0);
 	if(!GetFloatValue(m_nDeviceVendor^BASLER ? "ResultingFrameRate" :"ResultingFrameRateAbs", &stFloatValue))
-		DisplayCameraError(-1, _T("è·å–é‡‡é›†å¸§ç‡å¤±è´¥"));
+		DisplayCameraError(-1, _T("»ñÈ¡²É¼¯Ö¡ÂÊÊ§°Ü"));
 	return stFloatValue;
 }
 
@@ -944,7 +944,7 @@ BOOL CMyCamera::Camera_StartRecord(BOOL bLive /*= TRUE*/)
 		nRet = MV_CC_StopRecord(m_hDevHandle);
 		m_bStartRecord = FALSE;
 	}
-	DisplayCameraError(nRet, _T("è®¾ç½®å½•åˆ¶"));
+	DisplayCameraError(nRet, _T("ÉèÖÃÂ¼ÖÆ"));
 	return !nRet;
 }
 
@@ -953,7 +953,7 @@ BOOL CMyCamera::Camera_AddedRecord(MV_CC_INPUT_FRAME_INFO* image)
 	int nRet(MV_E_PARAMETER);
 	if (image)
 		nRet = MV_CC_InputOneFrame(m_hDevHandle, image);
-	DisplayCameraError(nRet, _T("æ·»åŠ å½•åˆ¶å¸§"));
+	DisplayCameraError(nRet, _T("Ìí¼ÓÂ¼ÖÆÖ¡"));
 	return !nRet;
 }
 
@@ -987,12 +987,12 @@ BOOL CMyCamera::Camera_SetRecordRate(float fFrameRate)
 
 int CMyCamera::Camera_SetHeartBeatTime(USHORT heartBeatTime)
 {
-	//å¿ƒè·³æ—¶é—´æœ€å°ä¸º500
+	//ĞÄÌøÊ±¼ä×îĞ¡Îª500
 	int nRet;
 	if (heartBeatTime<500)
 		heartBeatTime=500;
 	nRet = MV_CC_SetIntValue(m_hDevHandle, "GevHeartbeatTimeout", heartBeatTime);
-	DisplayCameraError(nRet, _T("è®¾ç½®å¿ƒè·³æ£€æµ‹æ—¶é—´"));
+	DisplayCameraError(nRet, _T("ÉèÖÃĞÄÌø¼ì²âÊ±¼ä"));
 	return !nRet;
 }
 
@@ -1003,7 +1003,7 @@ int CMyCamera::SetImageNodeNum(UINT nNum)
 		nNum = 1;
 	m_nBufferCount = nNum;
 	nRet = MV_CC_SetImageNodeNum(m_hDevHandle, nNum);
-	DisplayCameraError(nRet, _T("è®¾ç½®å†…éƒ¨å›¾åƒç¼“å­˜æ•°"));
+	DisplayCameraError(nRet, _T("ÉèÖÃÄÚ²¿Í¼Ïñ»º´æÊı"));
 	return !nRet;
 }
 
@@ -1026,7 +1026,7 @@ int CMyCamera::Camera_GetImageBuffer(MV_FRAME_OUT* pFrame, int nMsec)
 {
 	int nRet;
 	nRet = MV_CC_GetImageBuffer(m_hDevHandle, pFrame,nMsec);
-	DisplayCameraError(nRet, _T("è·å–å†…éƒ¨å›¾åƒç¼“å­˜"));
+	DisplayCameraError(nRet, _T("»ñÈ¡ÄÚ²¿Í¼Ïñ»º´æ"));
 	return !nRet;
 }
 
@@ -1034,7 +1034,7 @@ int CMyCamera::Camera_FreeImageBuffer(MV_FRAME_OUT* pFrame)
 {
 	int nRet;
 	nRet = MV_CC_FreeImageBuffer(m_hDevHandle, pFrame);
-	DisplayCameraError(nRet, _T("é‡Šæ”¾å†…éƒ¨å›¾åƒç¼“å­˜"));
+	DisplayCameraError(nRet, _T("ÊÍ·ÅÄÚ²¿Í¼Ïñ»º´æ"));
 	return !nRet;
 }
 
@@ -1042,7 +1042,7 @@ int CMyCamera::Camera_ClearImageBuffer()
 {
 	int nRet;
 	nRet = MV_CC_ClearImageBuffer(m_hDevHandle);
-	DisplayCameraError(nRet, _T("æ¸…é™¤å…¨éƒ¨å†…éƒ¨å›¾åƒç¼“å­˜"));
+	DisplayCameraError(nRet, _T("Çå³ıÈ«²¿ÄÚ²¿Í¼Ïñ»º´æ"));
 	return !nRet;
 }
 
@@ -1051,7 +1051,7 @@ int CMyCamera::Camera_SetAcqStrategy(USHORT nBuffer)
 	int nRet = MV_OK;
 	switch (nBuffer)
 	{
-	case 0://ä¸‹ä¸€å¸§
+	case 0://ÏÂÒ»Ö¡
 		if (MV_USB_DEVICE != m_stDevInfo.nTLayerType)
 		{
 			if (m_nAcqStrategy != MV_GrabStrategy_UpcomingImage)
@@ -1076,7 +1076,7 @@ int CMyCamera::Camera_SetAcqStrategy(USHORT nBuffer)
 			nRet = MV_CC_SetOutputQueueSize(m_hDevHandle, nBuffer);
 		break;
 	}
-	DisplayCameraError(nRet, _T("è®¾ç½®é‡‡é›†ç­–ç•¥"));
+	DisplayCameraError(nRet, _T("ÉèÖÃ²É¼¯²ßÂÔ"));
 	return !nRet;
 }
 
@@ -1095,7 +1095,7 @@ int CMyCamera::ConvertPixelType(MV_CC_PIXEL_CONVERT_PARAM* stConvertParam)
 	int nRet = MV_OK;
 	// Convert pixel format 
 	nRet = MV_CC_ConvertPixelType(m_hDevHandle, stConvertParam);
-	DisplayCameraError(nRet, _T("è½¬æ¢åƒç´ "));
+	DisplayCameraError(nRet, _T("×ª»»ÏñËØ"));
 	return !nRet;
 }
 
@@ -1141,21 +1141,21 @@ HBITMAP CMyCamera::CreateBitmap(int nWidth, int nHeight, int nBitCount, BYTE * p
 BOOL CMyCamera::ConvertImage(int nWidth, int nHeight, int nBitCount, unsigned char * pData, CImage& dst)
 {
 	int nSuccess(0);
-	//é”€æ¯åŸæœ‰å›¾åƒ  
+	//Ïú»ÙÔ­ÓĞÍ¼Ïñ  
 	if (!dst.IsNull())
 		dst.Destroy();
 	if (pData == NULL)
 		return nSuccess;
-	//æºå›¾åƒå‚æ•°  
+	//Ô´Í¼Ïñ²ÎÊı  
 	BYTE *srcPtr(NULL);
-	//åˆ›å»ºæ–°å›¾åƒ  
+	//´´½¨ĞÂÍ¼Ïñ  
 	int srcHeight=nHeight;
 	if (nBitCount == 0)
 		nBitCount = m_nPixelSize;
 
 	dst.Create(nWidth, -srcHeight, nBitCount, nBitCount == 32);
-	//åŠ è½½è°ƒè‰²æ¿/*  */
-	if (dst.IsIndexed())//éœ€è¦è°ƒè‰²æ¿
+	//¼ÓÔØµ÷É«°å/*  */
+	if (dst.IsIndexed())//ĞèÒªµ÷É«°å
 	{
 		RGBQUAD* palette=new RGBQUAD[256];
 		ZeroMemory(palette,256*sizeof(RGBQUAD));
@@ -1166,15 +1166,15 @@ BOOL CMyCamera::ConvertImage(int nWidth, int nHeight, int nBitCount, unsigned ch
 			palette[i].rgbReserved = 0;
 		}
 
-		dst.SetColorTable(0, 256, palette);//å¤åˆ¶è°ƒè‰²æ¿ç¨‹åº  
+		dst.SetColorTable(0, 256, palette);//¸´ÖÆµ÷É«°å³ÌĞò  
 		delete[] palette;
 	}
-	//ç›®æ ‡å›¾åƒå‚æ•°  
+	//Ä¿±êÍ¼Ïñ²ÎÊı  
 	BYTE *destPtr = (BYTE*)dst.GetBits();
 	int destPitch = dst.GetPitch();
 	int DataSizePerLine = (nWidth* nBitCount + 31) / 32 * 4;
 
-	//å¤åˆ¶å›¾åƒæ•°æ®
+	//¸´ÖÆÍ¼ÏñÊı¾İ
 	for (int i = 0; i < nHeight; ++i)
 		memcpy(destPtr + destPitch*i, pData + DataSizePerLine*(i), DataSizePerLine);
 	return TRUE;
@@ -1193,7 +1193,7 @@ void CMyCamera::DisplayCameraError(int error, CString info /*= _T("")*/)
 	if (error == -1)
 		errorMsg = info;
 	else
-		errorMsg.Format(_T("%sç›¸æœº%sé”™è¯¯ç =0x%X:"), info, Camera_GetName(), error);
+		errorMsg.Format(_T("%sÏà»ú%s´íÎóÂë=0x%X:"), info, Camera_GetName(), error);
 	errorMsg += GetErrorCodeText(error);
 
 	if (fnShowMessage)
@@ -1209,48 +1209,48 @@ CString CMyCamera::GetErrorCodeText(int error)
 	{
 	case -1: break;
 	case MV_OK: break;
-	case MV_E_HANDLE:           errorMsg = _T("é”™è¯¯æˆ–å¥æŸ„ä¸å¯ç”¨ ");                                         break;
-	case MV_E_SUPPORT:          errorMsg = _T("ä¸æ”¯æŒçš„åŠŸèƒ½ ");                                          break;
-	case MV_E_BUFOVER:          errorMsg = _T("ç¼“å†²åŒºå·²æ»¡ ");                                                   break;
-	case MV_E_CALLORDER:        errorMsg = _T("åŠŸèƒ½è°ƒç”¨é¡ºåºé”™è¯¯ ");										break;
-	case MV_E_PARAMETER:        errorMsg = _T("ä¸æ­£ç¡®çš„å‚æ•° ");                                             break;
-	case MV_E_RESOURCE:         errorMsg = _T("åº”ç”¨èµ„æºå¤±è´¥ ");											break;
-	case MV_E_NODATA:           errorMsg = _T("æ²¡æœ‰æ•°æ® ");                                                         break;
-	case MV_E_PRECONDITION:     errorMsg = _T("å‰ææ¡ä»¶é”™è¯¯æˆ–è¿è¡Œç¯å¢ƒå·²æ›´æ”¹ ");								break;
-	case MV_E_VERSION:          errorMsg = _T("ç‰ˆæœ¬ä¸åŒ¹é… ");                                              break;
-	case MV_E_NOENOUGH_BUF:     errorMsg = _T("å†…å­˜ä¸è¶³ ");												break;
-	case MV_E_ABNORMAL_IMAGE:   errorMsg = _T("å›¾åƒå¼‚å¸¸ï¼Œå¯èƒ½å› ä¸¢åŒ…è€Œå¯¼è‡´å›¾åƒä¸å®Œæ•´ ");						break;
-	case MV_E_NOOUTBUF:			errorMsg = _T("æ²¡æœ‰å¯è¾“å‡ºçš„ç¼“å­˜ ");										break;
-	case MV_E_LOAD_LIBRARY:		errorMsg = _T("åŠ¨æ€å¯¼å…¥DLLå¤±è´¥ ");										break;
-	case MV_E_UNKNOW:           errorMsg = _T("æœªçŸ¥é”™è¯¯ ");                                                   break;
+	case MV_E_HANDLE:           errorMsg = _T("´íÎó»ò¾ä±ú²»¿ÉÓÃ ");                                         break;
+	case MV_E_SUPPORT:          errorMsg = _T("²»Ö§³ÖµÄ¹¦ÄÜ ");                                          break;
+	case MV_E_BUFOVER:          errorMsg = _T("»º³åÇøÒÑÂú ");                                                   break;
+	case MV_E_CALLORDER:        errorMsg = _T("¹¦ÄÜµ÷ÓÃË³Ğò´íÎó ");										break;
+	case MV_E_PARAMETER:        errorMsg = _T("²»ÕıÈ·µÄ²ÎÊı ");                                             break;
+	case MV_E_RESOURCE:         errorMsg = _T("Ó¦ÓÃ×ÊÔ´Ê§°Ü ");											break;
+	case MV_E_NODATA:           errorMsg = _T("Ã»ÓĞÊı¾İ ");                                                         break;
+	case MV_E_PRECONDITION:     errorMsg = _T("Ç°ÌáÌõ¼ş´íÎó»òÔËĞĞ»·¾³ÒÑ¸ü¸Ä ");								break;
+	case MV_E_VERSION:          errorMsg = _T("°æ±¾²»Æ¥Åä ");                                              break;
+	case MV_E_NOENOUGH_BUF:     errorMsg = _T("ÄÚ´æ²»×ã ");												break;
+	case MV_E_ABNORMAL_IMAGE:   errorMsg = _T("Í¼ÏñÒì³££¬¿ÉÄÜÒò¶ª°ü¶øµ¼ÖÂÍ¼Ïñ²»ÍêÕû ");						break;
+	case MV_E_NOOUTBUF:			errorMsg = _T("Ã»ÓĞ¿ÉÊä³öµÄ»º´æ ");										break;
+	case MV_E_LOAD_LIBRARY:		errorMsg = _T("¶¯Ì¬µ¼ÈëDLLÊ§°Ü ");										break;
+	case MV_E_UNKNOW:           errorMsg = _T("Î´Öª´íÎó ");                                                   break;
 		//GenICam
-	case MV_E_GC_GENERIC:       errorMsg = _T("ä¸€èˆ¬é”™è¯¯ ");                                                   break;
-	case MV_E_GC_ARGUMENT:        errorMsg = _T("å‚æ•°éæ³• ");											break;
-	case MV_E_GC_RANGE:			errorMsg = _T("å€¼è¶…å‡ºèŒƒå›´ ");												break;
-	case MV_E_GC_PROPERTY:        errorMsg = _T("å±æ€§é”™è¯¯ ");											break;
-	case MV_E_GC_RUNTIME:        errorMsg = _T("è¿è¡Œç¯å¢ƒæœ‰é—®é¢˜ ");										break;
-	case MV_E_GC_ACCESS:        errorMsg = _T("èŠ‚ç‚¹è®¿é—®æ¡ä»¶é”™è¯¯ ");										break;
-	case MV_E_GC_TIMEOUT:        errorMsg = _T("è¶…æ—¶ ");												break;
-	case MV_E_GC_DYNAMICCAST:        errorMsg = _T("è½¬æ¢å¼‚å¸¸ ");										break;
-	case MV_E_GC_UNKNOW:        errorMsg = _T("GenICamæœªçŸ¥é”™è¯¯ ");										break;
+	case MV_E_GC_GENERIC:       errorMsg = _T("Ò»°ã´íÎó ");                                                   break;
+	case MV_E_GC_ARGUMENT:        errorMsg = _T("²ÎÊı·Ç·¨ ");											break;
+	case MV_E_GC_RANGE:			errorMsg = _T("Öµ³¬³ö·¶Î§ ");												break;
+	case MV_E_GC_PROPERTY:        errorMsg = _T("ÊôĞÔ´íÎó ");											break;
+	case MV_E_GC_RUNTIME:        errorMsg = _T("ÔËĞĞ»·¾³ÓĞÎÊÌâ ");										break;
+	case MV_E_GC_ACCESS:        errorMsg = _T("½Úµã·ÃÎÊÌõ¼ş´íÎó ");										break;
+	case MV_E_GC_TIMEOUT:        errorMsg = _T("³¬Ê± ");												break;
+	case MV_E_GC_DYNAMICCAST:        errorMsg = _T("×ª»»Òì³£ ");										break;
+	case MV_E_GC_UNKNOW:        errorMsg = _T("GenICamÎ´Öª´íÎó ");										break;
 		//GigE_STATUS
-	case MV_E_NOT_IMPLEMENTED:	errorMsg = _T("å‘½ä»¤ä¸è¢«è®¾å¤‡æ”¯æŒ ");                                                   break;
-	case MV_E_INVALID_ADDRESS:	errorMsg = _T("è®¿é—®çš„ç›®æ ‡åœ°å€ä¸å­˜åœ¨ ");                                                   break;
-	case MV_E_WRITE_PROTECT:	errorMsg = _T("ç›®æ ‡åœ°å€ä¸å¯å†™ ");                                                   break;
-	case MV_E_ACCESS_DENIED:	errorMsg = _T("è®¾å¤‡æ— è®¿é—®æƒé™ ");                                                   break;
-	case MV_E_IP_CONFLICT:		errorMsg = _T("è®¾å¤‡IPå†²çª ");                                                   break;
-	case MV_E_PACKET:			errorMsg = _T("ç½‘ç»œåŒ…æ•°æ®é”™è¯¯ ");                                                   break;
-	case MV_E_BUSY:             errorMsg = _T("è®¾å¤‡æ­£å¿™ï¼Œæˆ–ç½‘ç»œæ–­å¼€è¿æ¥ ");									break;
-	case MV_E_NETER:            errorMsg = _T("ç½‘ç»œé”™è¯¯ ");                                                   break;
+	case MV_E_NOT_IMPLEMENTED:	errorMsg = _T("ÃüÁî²»±»Éè±¸Ö§³Ö ");                                                   break;
+	case MV_E_INVALID_ADDRESS:	errorMsg = _T("·ÃÎÊµÄÄ¿±êµØÖ·²»´æÔÚ ");                                                   break;
+	case MV_E_WRITE_PROTECT:	errorMsg = _T("Ä¿±êµØÖ·²»¿ÉĞ´ ");                                                   break;
+	case MV_E_ACCESS_DENIED:	errorMsg = _T("Éè±¸ÎŞ·ÃÎÊÈ¨ÏŞ ");                                                   break;
+	case MV_E_IP_CONFLICT:		errorMsg = _T("Éè±¸IP³åÍ» ");                                                   break;
+	case MV_E_PACKET:			errorMsg = _T("ÍøÂç°üÊı¾İ´íÎó ");                                                   break;
+	case MV_E_BUSY:             errorMsg = _T("Éè±¸ÕıÃ¦£¬»òÍøÂç¶Ï¿ªÁ¬½Ó ");									break;
+	case MV_E_NETER:            errorMsg = _T("ÍøÂç´íÎó ");                                                   break;
 		//	USB_STATUS
-	case MV_E_USB_READ:			errorMsg = _T("è¯»usbå‡ºé”™ ");                                                   break;
-	case MV_E_USB_WRITE:		errorMsg = _T("å†™usbå‡ºé”™ ");                                                   break;
-	case MV_E_USB_DEVICE:		errorMsg = _T("è®¾å¤‡å¼‚å¸¸ ");                                                   break;
-	case MV_E_USB_GENICAM:		errorMsg = _T("GenICamç›¸å…³é”™è¯¯ ");                                                   break;
-	case MV_E_USB_BANDWIDTH:			errorMsg = _T("å¸¦å®½ä¸è¶³ ");                                                   break;
-	case MV_E_USB_DRIVER:             errorMsg = _T("é©±åŠ¨ä¸åŒ¹é…æˆ–è€…æœªè£…é©±åŠ¨ ");									break;
-	case MV_E_USB_UNKNOW:            errorMsg = _T("USBæœªçŸ¥çš„é”™è¯¯ ");                                                   break;
-	default:					errorMsg = _T("å…¶ä»–çš„é”™è¯¯ ");                                                   break;
+	case MV_E_USB_READ:			errorMsg = _T("¶Áusb³ö´í ");                                                   break;
+	case MV_E_USB_WRITE:		errorMsg = _T("Ğ´usb³ö´í ");                                                   break;
+	case MV_E_USB_DEVICE:		errorMsg = _T("Éè±¸Òì³£ ");                                                   break;
+	case MV_E_USB_GENICAM:		errorMsg = _T("GenICamÏà¹Ø´íÎó ");                                                   break;
+	case MV_E_USB_BANDWIDTH:			errorMsg = _T("´ø¿í²»×ã ");                                                   break;
+	case MV_E_USB_DRIVER:             errorMsg = _T("Çı¶¯²»Æ¥Åä»òÕßÎ´×°Çı¶¯ ");									break;
+	case MV_E_USB_UNKNOW:            errorMsg = _T("USBÎ´ÖªµÄ´íÎó ");                                                   break;
+	default:					errorMsg = _T("ÆäËûµÄ´íÎó ");                                                   break;
 
 	}
 	return errorMsg;
@@ -1300,7 +1300,7 @@ void __stdcall CMyCamera::ReconnectDevice(UINT nMsgType, void* pUser)
 			default:
 				break;
 			}
-			str+=_T("ç›¸æœºé‡è¿å¤±è´¥");
+			str+=_T("Ïà»úÖØÁ¬Ê§°Ü");
 			pCam->DisplayCameraError(0,str);
 		}
 	}
@@ -1389,21 +1389,21 @@ void CMyCamera::FillImageInfo(BYTE * pData, MV_FRAME_OUT_INFO_EX* pFrameInfo)
 			m_nBufSizeForDriver = nConvertDataSize;
 			m_pBufForDriver = new BYTE[m_nBufSizeForDriver+200];
 		}
-		//åƒç´ æ ¼å¼è½¬æ¢è¾“å…¥è¾“å‡ºå‚æ•°            
+		//ÏñËØ¸ñÊ½×ª»»ÊäÈëÊä³ö²ÎÊı            
 		MV_CC_PIXEL_CONVERT_PARAM stParam;
 		ZeroMemory(&stParam, sizeof(MV_CC_PIXEL_CONVERT_PARAM));
 
-		//æºæ•°æ®                 
-		stParam.pSrcData = pData;              //åŸå§‹å›¾åƒæ•°æ®
-		stParam.nSrcDataLen = pFrameInfo->nFrameLen;         //åŸå§‹å›¾åƒæ•°æ®é•¿åº¦
-		stParam.enSrcPixelType = pFrameInfo->enPixelType;       //åŸå§‹å›¾åƒæ•°æ®çš„åƒç´ æ ¼å¼
-		stParam.nWidth = pFrameInfo->nWidth;            //å›¾åƒå®½
-		stParam.nHeight = pFrameInfo->nHeight;           //å›¾åƒé«˜     
+		//Ô´Êı¾İ                 
+		stParam.pSrcData = pData;              //Ô­Ê¼Í¼ÏñÊı¾İ
+		stParam.nSrcDataLen = pFrameInfo->nFrameLen;         //Ô­Ê¼Í¼ÏñÊı¾İ³¤¶È
+		stParam.enSrcPixelType = pFrameInfo->enPixelType;       //Ô­Ê¼Í¼ÏñÊı¾İµÄÏñËØ¸ñÊ½
+		stParam.nWidth = pFrameInfo->nWidth;            //Í¼Ïñ¿í
+		stParam.nHeight = pFrameInfo->nHeight;           //Í¼Ïñ¸ß     
 
-		//ç›®æ ‡æ•°æ®
-		stParam.enDstPixelType = PixelType_Gvsp_BGR8_Packed;     //éœ€è¦ä¿å­˜çš„åƒç´ æ ¼å¼ç±»å‹ï¼Œè½¬æ¢æˆMONO8æ ¼å¼
-		stParam.nDstBufferSize = m_nBufSizeForDriver;             //å­˜å‚¨èŠ‚ç‚¹çš„å¤§å°
-		stParam.pDstBuffer = m_pBufForDriver;                   //è¾“å‡ºæ•°æ®ç¼“å†²åŒºï¼Œå­˜æ”¾è½¬æ¢ä¹‹åçš„æ•°æ®           
+		//Ä¿±êÊı¾İ
+		stParam.enDstPixelType = PixelType_Gvsp_BGR8_Packed;     //ĞèÒª±£´æµÄÏñËØ¸ñÊ½ÀàĞÍ£¬×ª»»³ÉMONO8¸ñÊ½
+		stParam.nDstBufferSize = m_nBufSizeForDriver;             //´æ´¢½ÚµãµÄ´óĞ¡
+		stParam.pDstBuffer = m_pBufForDriver;                   //Êä³öÊı¾İ»º³åÇø£¬´æ·Å×ª»»Ö®ºóµÄÊı¾İ           
 
 		if (ConvertPixelType(&stParam))
 		{
@@ -1516,7 +1516,7 @@ UINT CMyCamera::GrabThreadFuncInternal(BYTE nMode)
 				Camera_AddedRecord(&stInputFrameInfo);
 			}
 			displayFPS += _StopWatch.GetTimeSpan()*0.001;
-			//é™åˆ¶æ˜¾ç¤ºå¸§ç‡(æ—¶é—´)
+			//ÏŞÖÆÏÔÊ¾Ö¡ÂÊ(Ê±¼ä)
 			if ((displayFPS > m_fDisplayFpsLimit) || (displayFPS + 0.5 * m_fDisplayFps) > m_fDisplayFpsLimit)
 			{
 				m_fDisplayFps = displayFPS;

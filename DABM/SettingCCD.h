@@ -1,22 +1,22 @@
-ï»¿#pragma once
+#pragma once
 
 
-// CSettingCCD å¯¹è¯æ¡†
+// CSettingCCD ¶Ô»°¿ò
 
 class CSettingCCD : public CDialogEx
 {
 	DECLARE_DYNAMIC(CSettingCCD)
 //	Camera_Cfg m_cfg;
 public:
-	CSettingCCD(CWnd* pParent = NULL);   // æ ‡å‡†æ„é€ å‡½æ•°
+	CSettingCCD(CWnd* pParent = NULL);   // ±ê×¼¹¹Ôìº¯Êı
 	virtual ~CSettingCCD();
 
-// å¯¹è¯æ¡†æ•°æ®
+// ¶Ô»°¿òÊı¾İ
 	enum { IDD = IDD_DIALOG_CCDSET };
 	CSliderCtrl m_SldExpose;
 
 protected:
-	virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV æ”¯æŒ
+	virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV Ö§³Ö
 
 	DECLARE_MESSAGE_MAP()
 public:

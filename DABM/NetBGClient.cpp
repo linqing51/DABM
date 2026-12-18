@@ -1,4 +1,4 @@
-ï»¿#include "stdafx.h"
+#include "stdafx.h"
 #include "DABM.h"
 #include "NetBGClient.h"
 
@@ -43,7 +43,7 @@ BOOL CNetBGClient::Init(LPCTSTR lpszRemoteAddress, USHORT usPort, UINT nDevId , 
 	if (!m_Client->Start(lpszRemoteAddress, usPort))
 	{
 		CString str;
-		str.Format(_T("åˆå§‹åŒ–é“¾æ¥:%s,ç«¯å£ï¼š%då¤±è´¥"), lpszRemoteAddress, usPort);
+		str.Format(_T("³õÊ¼»¯Á´½Ó:%s,¶Ë¿Ú£º%dÊ§°Ü"), lpszRemoteAddress, usPort);
 		if (fnShowMessage)
 			fnShowMessage(str, TRUE, 2);
 	}
@@ -109,7 +109,7 @@ EnHandleResult CNetBGClient::OnSend(ITcpClient* pSender, CONNID dwConnID, const 
 	p.push_back(0);
 	CString Cmd_str;
 	Cmd_str = CA2T((LPCSTR)p.data());
-	str.Format(_T("å‘é€è‡³æœåŠ¡ç¼–å·:%ld,é•¿åº¦ï¼š%ld,å†…å®¹: %s"), dwConnID, iLength, Cmd_str);
+	str.Format(_T("·¢ËÍÖÁ·şÎñ±àºÅ:%ld,³¤¶È£º%ld,ÄÚÈİ: %s"), dwConnID, iLength, Cmd_str);
 	if (fnShowMessage)
 		fnShowMessage(str, TRUE, 3);
 	return HR_OK;
@@ -132,7 +132,7 @@ EnHandleResult CNetBGClient::OnReceive(ITcpClient* pSender, CONNID dwConnID, con
 			continue;
 		}
 		Cmd_str = CA2T((LPCSTR)((LPCSTR)buffer.data()));
-		str.Format(_T("æ¥æ”¶è‡ªæœåŠ¡ç¼–å·:%llu,é•¿åº¦ï¼š%ld,å†…å®¹%d: %s"), dwConnID, Cmd_str.GetLength(), iLength++,Cmd_str);
+		str.Format(_T("½ÓÊÕ×Ô·şÎñ±àºÅ:%llu,³¤¶È£º%ld,ÄÚÈİ%d: %s"), dwConnID, Cmd_str.GetLength(), iLength++,Cmd_str);
 		if (fnShowMessage)
 			fnShowMessage(str, TRUE, 3);
 		DealPacket(pSender, dwConnID, Cmd_str);
@@ -165,7 +165,7 @@ EnHandleResult CNetBGClient::OnReceive(ITcpClient* pSender, CONNID dwConnID, int
 				continue;
 			}
 			strRec = CA2T((LPCSTR)((LPCSTR)buffer.data()));
-			str.Format(_T("æ¥æ”¶è‡ªæœåŠ¡ç¼–å·:%llu,é•¿åº¦ï¼š%ld,å†…å®¹%d: %s"), dwConnID, strRec.GetLength(), nSeg++, strRec);
+			str.Format(_T("½ÓÊÕ×Ô·şÎñ±àºÅ:%llu,³¤¶È£º%ld,ÄÚÈİ%d: %s"), dwConnID, strRec.GetLength(), nSeg++, strRec);
 			if (fnShowMessage)
 				fnShowMessage(str, TRUE, 3);
 			if (!m_EndChar.IsEmpty())
@@ -196,30 +196,30 @@ EnHandleResult CNetBGClient::OnClose(ITcpClient* pSender, CONNID dwConnID, EnSoc
 	switch (enOperation)
 	{
 	case SO_UNKNOWN:
-		str2 = _T("æœªçŸ¥");
+		str2 = _T("Î´Öª");
 		break;
 	case SO_ACCEPT:
-		str2 = _T("æ¥å—è¿æ¥");
+		str2 = _T("½ÓÊÜÁ¬½Ó");
 		break;
 	case SO_CONNECT:
-		str2 = _T("è¿æ¥");
+		str2 = _T("Á¬½Ó");
 		break;
 	case SO_SEND:
-		str2 = _T("å‘é€");
+		str2 = _T("·¢ËÍ");
 		break;
 	case SO_RECEIVE:
-		str2 = _T("æ¥æ”¶");
+		str2 = _T("½ÓÊÕ");
 		break;
 	case SO_CLOSE:
-		str2 = _T("å…³é—­");
+		str2 = _T("¹Ø±Õ");
 		break;
 	}
 	str3 = pSender->GetLastErrorDesc();
 
 	if (iErrorCode != SE_OK)
-		str.Format(_T("<è¿æ¥æ ‡è¯†æœåŠ¡ç¼–å·:%lluå¼‚å¸¸æ–­å¼€,æ“ä½œ:%s%så¼‚å¸¸ç ï¼š%d>"), dwConnID, str2, str3,iErrorCode);
+		str.Format(_T("<Á¬½Ó±êÊ¶·şÎñ±àºÅ:%lluÒì³£¶Ï¿ª,²Ù×÷:%s%sÒì³£Âë£º%d>"), dwConnID, str2, str3,iErrorCode);
 	else
-		str.Format(_T("<è¿æ¥æ ‡è¯†æœåŠ¡ç¼–å·:%lluæ–­å¼€>"), dwConnID);
+		str.Format(_T("<Á¬½Ó±êÊ¶·şÎñ±àºÅ:%llu¶Ï¿ª>"), dwConnID);
 	if (fnShowMessage)
 		fnShowMessage(str, TRUE, 5);
 	if (fnUpdateNetsts)
@@ -234,7 +234,7 @@ EnHandleResult CNetBGClient::OnConnect(ITcpClient* pSender, CONNID dwConnID)
 	int iAddressLen = sizeof(szAddress) / sizeof(TCHAR);
 	USHORT usPort;
 	pSender->GetRemoteHost(szAddress, iAddressLen, usPort);
-	str.Format(_T("å·²è¿æ¥æœåŠ¡ç«¯:%lluï¼š%s"), dwConnID, szAddress);
+	str.Format(_T("ÒÑÁ¬½Ó·şÎñ¶Ë:%llu£º%s"), dwConnID, szAddress);
 	if (fnShowMessage)
 		fnShowMessage(str, TRUE, 3);
 	if (fnUpdateNetsts) 
@@ -292,13 +292,13 @@ BOOL CNetBGClient::DealPacket(ITcpClient* pSender, CONNID dwConnID, LPCTSTR lpsz
 	}
 	else	if (Cmd_str.Left(10) == _T("Missing ID"))
 	{
-		str = _T("è®¾å¤‡å·æœªè¡¨æ˜");
+		str = _T("Éè±¸ºÅÎ´±íÃ÷");
 		if (fnShowMessage)
 			fnShowMessage(str, TRUE, 1);
 	}
 	else	if (Cmd_str.Left(13) == _T("Duplicated ID"))
 	{
-		str.Format(_T("è®¾å¤‡å·:%då·²å ç”¨"), m_NetCmd.nId);
+		str.Format(_T("Éè±¸ºÅ:%dÒÑÕ¼ÓÃ"), m_NetCmd.nId);
 		if (fnShowMessage)
 			fnShowMessage(str, TRUE, 2);
 	}

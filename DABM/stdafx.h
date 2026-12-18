@@ -1,38 +1,38 @@
-ï»¿
-// stdafx.h : æ ‡å‡†ç³»ç»ŸåŒ…å«æ–‡ä»¶çš„åŒ…å«æ–‡ä»¶ï¼Œ
-// æˆ–æ˜¯ç»å¸¸ä½¿ç”¨ä½†ä¸å¸¸æ›´æ”¹çš„
-// ç‰¹å®šäºé¡¹ç›®çš„åŒ…å«æ–‡ä»¶
+
+// stdafx.h : ±ê×¼ÏµÍ³°üº¬ÎÄ¼şµÄ°üº¬ÎÄ¼ş£¬
+// »òÊÇ¾­³£Ê¹ÓÃµ«²»³£¸ü¸ÄµÄ
+// ÌØ¶¨ÓÚÏîÄ¿µÄ°üº¬ÎÄ¼ş
 
 #pragma once
 
 #ifndef VC_EXTRALEAN
-#define VC_EXTRALEAN            // ä» Windows å¤´ä¸­æ’é™¤æå°‘ä½¿ç”¨çš„èµ„æ–™
+#define VC_EXTRALEAN            // ´Ó Windows Í·ÖĞÅÅ³ı¼«ÉÙÊ¹ÓÃµÄ×ÊÁÏ
 #endif
 
 #include "targetver.h"
 //#include <vld.h>
 
-#define _ATL_CSTRING_EXPLICIT_CONSTRUCTORS      // æŸäº› CString æ„é€ å‡½æ•°å°†æ˜¯æ˜¾å¼çš„
+#define _ATL_CSTRING_EXPLICIT_CONSTRUCTORS      // Ä³Ğ© CString ¹¹Ôìº¯Êı½«ÊÇÏÔÊ½µÄ
 
-// å…³é—­ MFC å¯¹æŸäº›å¸¸è§ä½†ç»å¸¸å¯æ”¾å¿ƒå¿½ç•¥çš„è­¦å‘Šæ¶ˆæ¯çš„éšè—
+// ¹Ø±Õ MFC ¶ÔÄ³Ğ©³£¼ûµ«¾­³£¿É·ÅĞÄºöÂÔµÄ¾¯¸æÏûÏ¢µÄÒş²Ø
 #define _AFX_ALL_WARNINGS
 
-#include <afxwin.h>         // MFC æ ¸å¿ƒç»„ä»¶å’Œæ ‡å‡†ç»„ä»¶
-#include <afxext.h>         // MFC æ‰©å±•
+#include <afxwin.h>         // MFC ºËĞÄ×é¼şºÍ±ê×¼×é¼ş
+#include <afxext.h>         // MFC À©Õ¹
 
 
-#include <afxdisp.h>        // MFC è‡ªåŠ¨åŒ–ç±»
+#include <afxdisp.h>        // MFC ×Ô¶¯»¯Àà
 
 
 
 #ifndef _AFX_NO_OLE_SUPPORT
-#include <afxdtctl.h>           // MFC å¯¹ Internet Explorer 4 å…¬å…±æ§ä»¶çš„æ”¯æŒ
+#include <afxdtctl.h>           // MFC ¶Ô Internet Explorer 4 ¹«¹²¿Ø¼şµÄÖ§³Ö
 #endif
 #ifndef _AFX_NO_AFXCMN_SUPPORT
-#include <afxcmn.h>             // MFC å¯¹ Windows å…¬å…±æ§ä»¶çš„æ”¯æŒ
+#include <afxcmn.h>             // MFC ¶Ô Windows ¹«¹²¿Ø¼şµÄÖ§³Ö
 #endif // _AFX_NO_AFXCMN_SUPPORT
 
-#include <afxcontrolbars.h>     // åŠŸèƒ½åŒºå’Œæ§ä»¶æ¡çš„ MFC æ”¯æŒ
+#include <afxcontrolbars.h>     // ¹¦ÄÜÇøºÍ¿Ø¼şÌõµÄ MFC Ö§³Ö
 
 #include <memory>
 #include <VersionHelpers.h>
@@ -51,7 +51,7 @@
 #include "json/json.h"
 #include "HPSocket/HPSocket.h"
 #include "BufferPtr.h"
-#include <tlhelp32.h>//å£°æ˜å¿«ç…§å‡½æ•°å¤´æ–‡ä»¶
+#include <tlhelp32.h>//ÉùÃ÷¿ìÕÕº¯ÊıÍ·ÎÄ¼ş
 #include "Flags.h"
 #include "VTypeDef.h"
 #include "blockingconcurrentqueue.h"
@@ -62,7 +62,7 @@ extern CLogger& g_Logger;
 
 typedef struct _MYSCALE_Struct :public tagPOINT
 {
-	double nIndex;//åˆ»åº¦
+	double nIndex;//¿Ì¶È
 }MySacle, *pMySacle;
 #define TODO( x )  message( x )
 
@@ -143,8 +143,8 @@ inline int GetCenter(double(&pt)[3][2], double(&cp)[2])
 inline POINT GetCenter(POINT* points, UINT numPoints)
 {
 	POINT pt;
-	double area = 0.0;//å¤šè¾¹å½¢é¢ç§¯
-	double Gx = 0.0, Gy = 0.0;// é‡å¿ƒçš„xã€y
+	double area = 0.0;//¶à±ßĞÎÃæ»ı
+	double Gx = 0.0, Gy = 0.0;// ÖØĞÄµÄx¡¢y
 	for (UINT i = 1; i <= numPoints; i++) {
 		double dx = points[i%numPoints].x;
 		double dy = points[i%numPoints].y;
@@ -183,7 +183,7 @@ inline uint32_t sqrt2box(uint32_t n) {
 }
 
 typedef struct _UI_IMGWND_ZOOM {
-	BYTE nZoomType;//0-è‡ªç”±;1-è‡ªåŠ¨;2-å›ºå®š;
+	BYTE nZoomType;//0-×ÔÓÉ;1-×Ô¶¯;2-¹Ì¶¨;
 	CSize			offset;
 	float			fZoom;
 	float			fZoomlimit[2];
@@ -191,45 +191,45 @@ typedef struct _UI_IMGWND_ZOOM {
 
 typedef struct COMMUNI_CFG
 {
-	CString strAddres;//åœ°å€ IP
-	CString strEnd;//ç»“æŸç¬¦
-	UINT nType;//é€šè®¯ç±»å‹ï¼›0ï¼šä¸²å£ï¼›1:packç½‘å£æœåŠ¡ç«¯2:å¸¸è§„ç½‘å£æœåŠ¡ç«¯ï¼›3:packç½‘å£å®¢æˆ·ç«¯;4:å¸¸è§„ç½‘å£å®¢æˆ·ç«¯
-	UINT  nPortnr;	// portnumberç«¯å£å·
-	UINT  nID;	// è®¾å¤‡æ ‡è¯†å·
+	CString strAddres;//µØÖ· IP
+	CString strEnd;//½áÊø·û
+	UINT nType;//Í¨Ñ¶ÀàĞÍ£»0£º´®¿Ú£»1:packÍø¿Ú·şÎñ¶Ë2:³£¹æÍø¿Ú·şÎñ¶Ë£»3:packÍø¿Ú¿Í»§¶Ë;4:³£¹æÍø¿Ú¿Í»§¶Ë
+	UINT  nPortnr;	// portnumber¶Ë¿ÚºÅ
+	UINT  nID;	// Éè±¸±êÊ¶ºÅ
 	UINT nStopbits;// stopbits
 	UINT  nBaud;			// baudrate
 	UINT nParity;		// parity
 	UINT  nDatabits;		// databits
-	UINT nCheckOut;//æ ¡éªŒèµ·å§‹ä½ï¼›0~N:ç¬¬Nä½èµ·
-	UINT nCheckOutType;//æ ¡éªŒç±»å‹ï¼›0ï¼šä¸æ ¡éªŒï¼›1~N:
-	UINT nHandShakeType;//ç±»å‹ï¼›0ï¼šç›´è¿ï¼›1:èº«ä»½åè®®ï¼›2~N:
-	UINT HeadChar;//ç±»å‹ï¼›#$:
+	UINT nCheckOut;//Ğ£ÑéÆğÊ¼Î»£»0~N:µÚNÎ»Æğ
+	UINT nCheckOutType;//Ğ£ÑéÀàĞÍ£»0£º²»Ğ£Ñé£»1~N:
+	UINT nHandShakeType;//ÀàĞÍ£»0£ºÖ±Á¬£»1:Éí·İĞ­Òé£»2~N:
+	UINT HeadChar;//ÀàĞÍ£»#$:
 }Comuni_Cfg;
 typedef std::map<CString, Comuni_Cfg> Use_CommDev;
 
 typedef struct CAMERA_CFG
 {
 	//	CString name_str;
-	BYTE nIndex;//ç¡¬ä»¶åˆ—è¡¨åºå·
-	BYTE nCameraID;//è¿æ¥åºå·
-	BYTE bAcqMode;//bit 0ï¼šè¿ç»­/è§¦å‘é‡‡é›†ï¼Œbit 5:æ‰‹åŠ¨å–å›¾/å›è°ƒå–å›¾
+	BYTE nIndex;//Ó²¼şÁĞ±íĞòºÅ
+	BYTE nCameraID;//Á¬½ÓĞòºÅ
+	BYTE bAcqMode;//bit 0£ºÁ¬Ğø/´¥·¢²É¼¯£¬bit 5:ÊÖ¶¯È¡Í¼/»Øµ÷È¡Í¼
 	BYTE bAutoExp;
 	BYTE nFps;
 	UINT nExposure;
 	UINT nMirror;
-	UINT nBufferCounter;//ç›¸æœºç¼“å­˜å›¾åƒå¸§æ•°0:ä¸ç¼“å­˜ï¼Œå–ä¸‹ä¸€å¸§ï¼›1~n:æœ€è¿‘nå¸§
-	float upxu;//ç³»ç»Ÿxåƒç´ ç²¾åº¦um
-	float upyu;//ç³»ç»Ÿyåƒç´ ç²¾åº¦um
-	float fAngle;//ç›¸ä½è§’
-	std::vector<double>			CalibMatrix;//æ ¡æ­£çŸ©é˜µ
+	UINT nBufferCounter;//Ïà»ú»º´æÍ¼ÏñÖ¡Êı0:²»»º´æ£¬È¡ÏÂÒ»Ö¡£»1~n:×î½ünÖ¡
+	float upxu;//ÏµÍ³xÏñËØ¾«¶Èum
+	float upyu;//ÏµÍ³yÏñËØ¾«¶Èum
+	float fAngle;//ÏàÎ»½Ç
+	std::vector<double>			CalibMatrix;//Ğ£Õı¾ØÕó
 }Camera_Cfg;
 typedef std::map<CString, Camera_Cfg> Use_Camera;
 
 typedef struct IVA_Results4ExchangeStruct
 {
-	UINT        nExchangeIndex;  // å…±äº«åŒºåºå·
-	UINT		nResultIndex;   // ç»“æœåºå·
-	UINT		nDataIndex;   // æ•°æ®åºå·
+	UINT        nExchangeIndex;  // ¹²ÏíÇøĞòºÅ
+	UINT		nResultIndex;   // ½á¹ûĞòºÅ
+	UINT		nDataIndex;   // Êı¾İĞòºÅ
 } IVA_Results4Exchange;
 
 typedef union IVA_ResultValue_Struct    // A result in Vision Assistant can be of type double, BOOL or string.
@@ -255,42 +255,42 @@ typedef std::vector<MyParamData>	vMyParamMapData;
 
 typedef struct _VAR_MANAGE_Struct
 {
-	BYTE bType;//ç±»å‹ï¼š0ï¼šèµ‹å€¼ï¼›1ï¼šæ¯”è¾ƒï¼›2:è¿ç®—
+	BYTE bType;//ÀàĞÍ£º0£º¸³Öµ£»1£º±È½Ï£»2:ÔËËã
 	BYTE nDir;//== != >< >= <=;+-*/
 	vMyParamMapData		m_Data;
 }VarManage, *pVarManage;
 
 typedef struct _MOTION_MANAGE_Struct
 {
-	BYTE bType;//ç±»å‹ï¼š0ï¼šæŒ¯é•œï¼›1ï¼šæ‰©å±•è½´;2:å¹³å°
-	BYTE nDir;//åœæ­¢ï¼›ç»å¯¹ï¼›ç›¸å¯¹
+	BYTE bType;//ÀàĞÍ£º0£ºÕñ¾µ£»1£ºÀ©Õ¹Öá;2:Æ½Ì¨
+	BYTE nDir;//Í£Ö¹£»¾ø¶Ô£»Ïà¶Ô
 	BYTE bWaitDone;
 	UINT nWaitTime;
 	double dSpeed;
-	vMyParamMapData		m_Data;//ä½ç½®åæ ‡
+	vMyParamMapData		m_Data;//Î»ÖÃ×ø±ê
 }MotionParam, *pMotionParam;
 
 typedef struct _MARK_OBJ_Struct
 {
-	BYTE bMark;//å¯ç”¨
-//	CString	strObjName;//å¯¹è±¡
-	vMyParamMapData		vContent;//å†…å®¹
-	vMyParamMapData		vPos;//ä½ç½®
+	BYTE bMark;//ÆôÓÃ
+//	CString	strObjName;//¶ÔÏó
+	vMyParamMapData		vContent;//ÄÚÈİ
+	vMyParamMapData		vPos;//Î»ÖÃ
 }MarkObj, *pMarkObj;
 
 typedef struct _MARK_LAYER_Struct
 {
-	BYTE nLayer;//å›¾å±‚å·
-	BYTE bNotAll;//å¼ƒç”¨ 0ï¼šå…¨éƒ¨åŒæ­¥ï¼›1:éƒ¨åˆ†å•ç‹¬ï¼›
-	MarkObj	layerMark;//å›¾å±‚æ•´ä½“åŠ å·¥
-	std::map<CString,MarkObj> vMarkOrder;//å›¾å±‚å†…å„å¯¹è±¡åŠ å·¥é…ç½®
+	BYTE nLayer;//Í¼²ãºÅ
+	BYTE bNotAll;//ÆúÓÃ 0£ºÈ«²¿Í¬²½£»1:²¿·Öµ¥¶À£»
+	MarkObj	layerMark;//Í¼²ãÕûÌå¼Ó¹¤
+	std::map<CString,MarkObj> vMarkOrder;//Í¼²ãÄÚ¸÷¶ÔÏó¼Ó¹¤ÅäÖÃ
 }MarkLayer, *pMarkLayer;
 
 typedef struct _MARK_MANAGE_Struct
 {
-	BYTE bType;//ç±»å‹ï¼š0ï¼šçº¢å…‰ï¼›1ï¼šæ¿€å…‰;2:çº¢å…‰-å¤šç›®æ ‡;3:æ¿€å…‰-å¤šç›®æ ‡;
-	MyParamData		sFilepath;//æ–‡ä»¶è·¯å¾„
-	std::vector<MarkLayer> vMarkTask;//å„å›¾å±‚éœ€åŠ å·¥é…ç½®
+	BYTE bType;//ÀàĞÍ£º0£ººì¹â£»1£º¼¤¹â;2:ºì¹â-¶àÄ¿±ê;3:¼¤¹â-¶àÄ¿±ê;
+	MyParamData		sFilepath;//ÎÄ¼şÂ·¾¶
+	std::vector<MarkLayer> vMarkTask;//¸÷Í¼²ãĞè¼Ó¹¤ÅäÖÃ
 }MarkParam, *pMarkParam;
 
 struct GearData
@@ -323,7 +323,7 @@ struct SendBody:public NetBody
 // 
 typedef struct _RESULT_NODE_Struct
 {
-	BYTE  nType;//ç±»å‹:åƒç´ ;ç°å®;
+	BYTE  nType;//ÀàĞÍ:ÏñËØ;ÏÖÊµ;
 	BYTE  nResultFrom;//
 	BYTE  nResultIndex;//
 	BYTE  nSubIndex;//
@@ -331,7 +331,7 @@ typedef struct _RESULT_NODE_Struct
 // 
 typedef struct _COORDBUILDER_Struct
 {
-	USHORT	 nType;//ç±»å‹:XYåæ ‡Rè§’åº¦;XYåæ ‡;è§’åº¦
+	USHORT	 nType;//ÀàĞÍ:XY×ø±êR½Ç¶È;XY×ø±ê;½Ç¶È
 	USHORT  nPointFrom;//
 	USHORT  nResultIndex4Point;//
 	USHORT  nPointIndex;//
@@ -344,66 +344,66 @@ typedef struct _MYLABEL_Struct
 {
 	long x;//
 	long y;//
-	UINT nOrder;//ç‚¹åº
-	BYTE nMark;//è‡ªå®šç¾©æ¨™è¨˜
+	UINT nOrder;//µãĞò
+	BYTE nMark;//×Ô¶¨Áx˜ËÓ›
 }MyLabel, *pMyLabel;
 
 typedef struct _MYNODE_Struct
 {
-	int nRoot;//æ ¹ç‚¹å·
-	int nIndex;//èŠ‚ç‚¹å·
-	int nMark;//è‡ªå®šç¾©æ¨™è¨˜:bit0:disable;1:NG;2:OK;3:NG Pass
-	BYTE nDir;//æ–¹å‘(ä¿ç•™)
+	int nRoot;//¸ùµãºÅ
+	int nIndex;//½ÚµãºÅ
+	int nMark;//×Ô¶¨Áx˜ËÓ›:bit0:disable;1:NG;2:OK;3:NG Pass
+	BYTE nDir;//·½Ïò(±£Áô)
 }MyNode, *pMyNode;
 
 typedef struct _IMG_HOLDER_Struct
 {
-	BYTE bType;//å­˜å‚¨ç¼“å­˜ï¼›ç¡¬ç›˜-è‡ªåŠ¨æ—¶é—´ï¼›ç¡¬ç›˜-å›ºå®šè·¯å¾„ï¼›
-	BYTE nIndex;//æŒ‡å®šæ ¡æ­£æ–‡ä»¶ç¼–å·ï¼š0-å¿½ç•¥
-	USHORT 	nTime;//ä¿å­˜(æ—¶é—´)
+	BYTE bType;//´æ´¢»º´æ£»Ó²ÅÌ-×Ô¶¯Ê±¼ä£»Ó²ÅÌ-¹Ì¶¨Â·¾¶£»
+	BYTE nIndex;//Ö¸¶¨Ğ£ÕıÎÄ¼ş±àºÅ£º0-ºöÂÔ
+	USHORT 	nTime;//±£´æ(Ê±¼ä)
 	TCHAR ImgFilepath[256];
 }ImagePack, *pImagePack;
 
 typedef struct _Vision_TaskNode_Struct :public MyNode
 {
-	//nMarkä½¿èƒ½
-	BYTE uVisionType;//å¤„ç†ç±»å‹åˆ†ç±»
-	BYTE uSubType;//å¤„ç†ç±»å‹å­åˆ†ç±»
-	BYTE uImageIndex;//å›¾åƒä»ç›¸æœº;æ­¥éª¤;ç¼“å­˜ç´¢å¼•
-	BYTE uCoordType;//åº§æ ‡ç³»ï¼š0-ç»å¯¹ï¼›1~Nç›¸å¯¹å˜æ¢
-	USHORT uHeight;//ç•Œé¢ï¼šè¡Œé«˜
-	TCHAR stepName[256];//æ­¥éª¤å
-	TCHAR stepInfo[256];//æ­¥éª¤ç®€ä»‹
+	//nMarkÊ¹ÄÜ
+	BYTE uVisionType;//´¦ÀíÀàĞÍ·ÖÀà
+	BYTE uSubType;//´¦ÀíÀàĞÍ×Ó·ÖÀà
+	BYTE uImageIndex;//Í¼Ïñ´ÓÏà»ú;²½Öè;»º´æË÷Òı
+	BYTE uCoordType;//×ù±êÏµ£º0-¾ø¶Ô£»1~NÏà¶Ô±ä»»
+	USHORT uHeight;//½çÃæ£ºĞĞ¸ß
+	TCHAR stepName[256];//²½ÖèÃû
+	TCHAR stepInfo[256];//²½Öè¼ò½é
 }VisionTaskNode, *pVisionTaskNode;
 
 typedef struct _MYCHAIN_Struct :public MyNode
 {
 	std::vector<pMyNode> OrderMyNode;
-	double dCenterX;//æ—‹è½¬å‚è€ƒç‚¹
-	double dCenterY;//æ—‹è½¬å‚è€ƒç‚¹
+	double dCenterX;//Ğı×ª²Î¿¼µã
+	double dCenterY;//Ğı×ª²Î¿¼µã
 }MyChain, *pMyChain;
 
 typedef struct _MYBOARD_Struct
 {
-	UINT nIndex;//boardå·
-	BYTE nDir;//æµè¿›æµå‡º
-	UINT nMark;//è‡ªå®šç¾©æ¨™è¨˜
+	UINT nIndex;//boardºÅ
+	BYTE nDir;//Á÷½øÁ÷³ö
+	UINT nMark;//×Ô¶¨Áx˜ËÓ›
 	std::vector<MyChain> OrderByArea;
 }MyBoard, *pMyBoard;
 
 typedef struct _MASKBOARD_Struct
 {
-	UINT nIndex;//boardå·
-	BYTE nDir;//0:(æ¥æ–™)æµè¿›1:ï¼ˆåŠ å·¥ï¼‰æµå‡º2:å…¨éƒ¨
-	UINT nMark;//è‡ªå®šç¾©æ¨™è¨˜
+	UINT nIndex;//boardºÅ
+	BYTE nDir;//0:(À´ÁÏ)Á÷½ø1:£¨¼Ó¹¤£©Á÷³ö2:È«²¿
+	UINT nMark;//×Ô¶¨Áx˜ËÓ›
 	std::vector<BYTE> MaskData;
 }MaskBoard, *pMaskBoard;
 
 typedef struct _RUNSTATUS_Struct
 {
-	UINT nBoardIn;//æ¥æ–™boardå·
-	UINT nBoardOut;//åŠ å·¥boardå·
-	UINT nIndex;//èµ·å§‹å­ç 
+	UINT nBoardIn;//À´ÁÏboardºÅ
+	UINT nBoardOut;//¼Ó¹¤boardºÅ
+	UINT nIndex;//ÆğÊ¼×ÓÂë
 }CurrentProcess, *pCurrentProcess;
 
 typedef struct TransformCoordinate_struct {
@@ -415,8 +415,8 @@ typedef struct TransformCoordinate_struct {
 
 typedef struct _IMAGEPIXDATA
 {
-	POINT  imge_xy; //åƒç´ ;
-	stPointT<double>  wd_xy;// ç°å®;
+	POINT  imge_xy; //ÏñËØ;
+	stPointT<double>  wd_xy;// ÏÖÊµ;
 }ImagePixData, *pImagePixData;
 
 typedef struct _ImageProcessBinder_Struct
@@ -430,25 +430,25 @@ typedef struct _MotionPoint_Struct{
 }MotionPoint, *lpMoPoint;
 
 typedef struct _VISION_GROUP_Struct {
-	USHORT			 nIndex;		  //å‰ç½®åŸºå‡†æ•°æ®æºç»„å·-0ï¼šæ— 
-	USHORT			 nVisionStatus;		  //è§†è§‰çŠ¶æ€
-	int			 nExtStatus;		  //é™„åŠ è§†è§‰çŠ¶æ€
-	TransformCoordinate      VisionData;          //è§†è§‰æ•°æ®
-	double           angle;           //åŸºå‡†è§’
+	USHORT			 nIndex;		  //Ç°ÖÃ»ù×¼Êı¾İÔ´×éºÅ-0£ºÎŞ
+	USHORT			 nVisionStatus;		  //ÊÓ¾õ×´Ì¬
+	int			 nExtStatus;		  //¸½¼ÓÊÓ¾õ×´Ì¬
+	TransformCoordinate      VisionData;          //ÊÓ¾õÊı¾İ
+	double           angle;           //»ù×¼½Ç
 }VisionGrp, *lpVisionGrp;
 
 typedef struct _CFG_NODE_Struct {
 	UINT nIndex;//
-	UINT  RefMark;//å…³è”çš„å®šä½ç»„æˆ–åºå·
-	BYTE  bOn;//bit0-æ˜¯å¦ç‚¹é”¡;bit1-æ˜¯å¦æ¿€å…‰;
-	BYTE  ChnT_No;//ç‚¹é”¡é€šé“å·
-	BYTE  ChnL_No;//æ¿€å…‰é€šé“å·
-	BYTE  nReseve;//ä¿ç•™
+	UINT  RefMark;//¹ØÁªµÄ¶¨Î»×é»òĞòºÅ
+	BYTE  bOn;//bit0-ÊÇ·ñµãÎı;bit1-ÊÇ·ñ¼¤¹â;
+	BYTE  ChnT_No;//µãÎıÍ¨µÀºÅ
+	BYTE  ChnL_No;//¼¤¹âÍ¨µÀºÅ
+	BYTE  nReseve;//±£Áô
 }CfgNode, *lpCfgNode;
 
 typedef struct _CFGEX_NODE_Struct :public CfgNode {
-	PointDouble      origin;          //åŸºå‡†ç‚¹
-	double           angle;           //åŸºå‡†è§’
+	PointDouble      origin;          //»ù×¼µã
+	double           angle;           //»ù×¼½Ç
 }CfgExNode, *lpCfgExNode;
 
 typedef struct _PRODUCT_POINT_Struct :public MotionPoint
@@ -458,23 +458,23 @@ typedef struct _PRODUCT_POINT_Struct :public MotionPoint
 
 typedef struct _PRODUCT_CELL_Struct {
 	CfgExNode       cCfg;
-	std::vector <ProductPoint>		vRelPos;//ç„Šç‚¹ç›¸å¯¹ä½ç½®
+	std::vector <ProductPoint>		vRelPos;//º¸µãÏà¶ÔÎ»ÖÃ
 }ProductCell, *lpProductCell;
 
 typedef struct _PRODUCT_GROUP_Struct {
 	CfgExNode       cCfg;
-	std::vector <ProductCell>		vLaRelPos;//äº§å“ç›¸å¯¹æ²»å…·ä½ç½®
-	std::vector <VisionGrp>		vTiGrpVision;//è§†è§‰
+	std::vector <ProductCell>		vLaRelPos;//²úÆ·Ïà¶ÔÖÎ¾ßÎ»ÖÃ
+	std::vector <VisionGrp>		vTiGrpVision;//ÊÓ¾õ
 }ProductsGrp, *lpProductsGrp;
 
 typedef struct _PenParameter_Struct 
 {
-	BYTE Laser_Mode;//æ³¢å½¢\è·Ÿéš\æ¸©æ§ï¼›
-	BYTE PtWaveNum;//åŠŸç‡æ³¢å½¢æ–¹æ¡ˆå·
-	BYTE PFollowNum;//åŠŸç‡è·Ÿéšå·
-	BYTE TCWaveNum;//æ’æ¸©æ–¹æ¡ˆå·
-	USHORT DelayOnTime;//å¼€å…‰å»¶æ—¶
-	USHORT DelayOffTime;//å…³å…‰å»¶æ—¶
+	BYTE Laser_Mode;//²¨ĞÎ\¸úËæ\ÎÂ¿Ø£»
+	BYTE PtWaveNum;//¹¦ÂÊ²¨ĞÎ·½°¸ºÅ
+	BYTE PFollowNum;//¹¦ÂÊ¸úËæºÅ
+	BYTE TCWaveNum;//ºãÎÂ·½°¸ºÅ
+	USHORT DelayOnTime;//¿ª¹âÑÓÊ±
+	USHORT DelayOffTime;//¹Ø¹âÑÓÊ±
 	double Vel;
 	double ACC;
 	UINT  color;
@@ -482,35 +482,35 @@ typedef struct _PenParameter_Struct
 
 typedef struct _TC_Parameter_Struct
 {
-	UINT TC_TIME[16];//æ¸©æ§åŠ å·¥æ€»æ—¶é—´
-	UINT P_TIME[16];//åŠŸç‡æ³¢å½¢åŠ å·¥æ€»æ—¶é—´
-	USHORT PEAK_POWER[16];//æ¸©æ§åŠŸç‡é™åˆ¶1~100%
-	USHORT TC_SEGMENT[16];//æ¸©æ§æ—¶é—´æ®µæ•°1~16
+	UINT TC_TIME[16];//ÎÂ¿Ø¼Ó¹¤×ÜÊ±¼ä
+	UINT P_TIME[16];//¹¦ÂÊ²¨ĞÎ¼Ó¹¤×ÜÊ±¼ä
+	USHORT PEAK_POWER[16];//ÎÂ¿Ø¹¦ÂÊÏŞÖÆ1~100%
+	USHORT TC_SEGMENT[16];//ÎÂ¿ØÊ±¼ä¶ÎÊı1~16
 	USHORT PWAVE_TIME[16][16];
-	USHORT PWAVE_POWER[16][16];//åŠŸç‡1~1000
+	USHORT PWAVE_POWER[16][16];//¹¦ÂÊ1~1000
 	USHORT TCWAVE_TIME[16][16];
-	USHORT TCWAVE_TEMPER[16][16];//æ¸©åº¦0~600
-	USHORT PEAK_LIMIT[16];//è·ŸéšåŠŸç‡é™åˆ¶1~100%
+	USHORT TCWAVE_TEMPER[16][16];//ÎÂ¶È0~600
+	USHORT PEAK_LIMIT[16];//¸úËæ¹¦ÂÊÏŞÖÆ1~100%
 	float PEAK_RATIO[16];
 }TC_Parameters;
 
 typedef struct _TC_Seg_Parm_Struct
 {
-	USHORT TCWAVE_TEMPER;//æ¸©åº¦100~600
+	USHORT TCWAVE_TEMPER;//ÎÂ¶È100~600
 	USHORT TCWAVE_TIME[2];
-	USHORT TCWAVE_MODE;//æ¨¡å¼
+	USHORT TCWAVE_MODE;//Ä£Ê½
 }TCSeg_Parm;
 
 typedef struct _LASER_Parm_Struct
 {
 	USHORT PWAVE_TIME[16];
-	USHORT PWAVE_POWER[16];//åŠŸç‡1~1000
+	USHORT PWAVE_POWER[16];//¹¦ÂÊ1~1000
 }LASER_Parameters;
 
 typedef struct _TrackPoint_Struct :public MotionPoint
 {
 	BYTE  bOn;
-	BYTE uType;//0ç‚¹1çº¿2å¼§
+	BYTE uType;//0µã1Ïß2»¡
 	BYTE nDir;
 	double CenterPt[3];
 	double Vel;
@@ -520,7 +520,7 @@ typedef struct _TrackPoint_Struct :public MotionPoint
 
 struct _CALIBRACTION_NODE
 {
-	BYTE uActionType;//0-å¼€å§‹SCï¼›1-è§¦å‘Cï¼Œï¼Œï¼Œï¼›2-ç»“æŸECï¼›
+	BYTE uActionType;//0-¿ªÊ¼SC£»1-´¥·¢C£¬£¬£¬£»2-½áÊøEC£»
 	USHORT  nDelayTime;
 };
 
@@ -531,7 +531,7 @@ struct CALIBRACTION_NODE :public _CALIBRACTION_NODE
 
 struct _CLEANACTION_NODE
 {
-	SHORT uActionType;//0-æ¸…æ´—æ¿€å…‰ï¼›1-åˆ¤å®šçŠ¶æ€ï¼›2-é€çƒï¼›3-å»¶æ—¶ï¼›4-æµ‹è¯•æ‰“çƒ
+	SHORT uActionType;//0-ÇåÏ´¼¤¹â£»1-ÅĞ¶¨×´Ì¬£»2-ËÍÇò£»3-ÑÓÊ±£»4-²âÊÔ´òÇò
 	SHORT  nActValue;
 };
 
@@ -540,7 +540,7 @@ typedef	std::vector<_CLEANACTION_NODE> CCleanAction;
 struct _ProcessAction_NODE
 {
 	BYTE  bOn;//
-	BYTE uActionType;//0-IOï¼›1-DAï¼›2-ç›¸å¯¹è¿åŠ¨ï¼›3-å»¶æ—¶ï¼›4-é”¡çƒç„Šï¼›5-åŠ å·¥å·¥è‰ºåŒ…;6-å…‰æºæ“ä½œ;7-è§†è§‰æ“ä½œ;8-è§†è§‰å·¥è‰ºåŒ…;
+	BYTE uActionType;//0-IO£»1-DA£»2-Ïà¶ÔÔË¶¯£»3-ÑÓÊ±£»4-ÎıÇòº¸£»5-¼Ó¹¤¹¤ÒÕ°ü;6-¹âÔ´²Ù×÷;7-ÊÓ¾õ²Ù×÷;8-ÊÓ¾õ¹¤ÒÕ°ü;
 	USHORT  nPort;
 	USHORT  nRunsts;
 	SHORT  nActValue;
@@ -568,11 +568,11 @@ typedef struct _LaserPoint :public TrackPoint
 
 struct CTrackLine
 {
-	BYTE  bOn;//bit0-æ˜¯å¦ç‚¹é”¡;bit1-æ˜¯å¦æ¿€å…‰;
-	BYTE  ChnT_No;//ç‚¹é”¡é€šé“å·
-	BYTE  ChnL_No;//æ¿€å…‰é€šé“å·
+	BYTE  bOn;//bit0-ÊÇ·ñµãÎı;bit1-ÊÇ·ñ¼¤¹â;
+	BYTE  ChnT_No;//µãÎıÍ¨µÀºÅ
+	BYTE  ChnL_No;//¼¤¹âÍ¨µÀºÅ
 	UINT nCount;
-	UINT  RefMark;//å…³è”çš„å®šä½ç»„æˆ–åºå·
+	UINT  RefMark;//¹ØÁªµÄ¶¨Î»×é»òĞòºÅ
 	std::vector<TrackPoint> Tlline;
 };
 
@@ -584,24 +584,24 @@ struct CContourTrack
 
 struct _TaskNode :public TrackPoint
 {
-	BYTE  bTaskType;//0-è§†è§‰æ‹ç…§;1-é”¡çƒåŠ å·¥ï¼›2-ç¿»é¢è§†è§‰æ‹ç…§;3-ç¿»é¢é”¡çƒåŠ å·¥ï¼›
-	BYTE  ChnB_No;//æ‰“é”¡çƒé€šé“å·
-	BYTE  ChnT_No;//è§†è§‰ç±»å‹
-	BYTE  ChnL_No;//æ¿€å…‰é€šé“å·
-	USHORT  nRefMarkIn;//å…³è”è·å–çš„å®šä½ç»„æˆ–åºå·
-	USHORT  nRefMarkOut;//å…³è”è®¾ç½®çš„å®šä½ç»„æˆ–åºå·
+	BYTE  bTaskType;//0-ÊÓ¾õÅÄÕÕ;1-ÎıÇò¼Ó¹¤£»2-·­ÃæÊÓ¾õÅÄÕÕ;3-·­ÃæÎıÇò¼Ó¹¤£»
+	BYTE  ChnB_No;//´òÎıÇòÍ¨µÀºÅ
+	BYTE  ChnT_No;//ÊÓ¾õÀàĞÍ
+	BYTE  ChnL_No;//¼¤¹âÍ¨µÀºÅ
+	USHORT  nRefMarkIn;//¹ØÁª»ñÈ¡µÄ¶¨Î»×é»òĞòºÅ
+	USHORT  nRefMarkOut;//¹ØÁªÉèÖÃµÄ¶¨Î»×é»òĞòºÅ
 	int     nRunSts;
-	TCHAR stepName[256];//æ­¥éª¤å
-	TCHAR stepInfo[256];//æ­¥éª¤ç®€ä»‹
+	TCHAR stepName[256];//²½ÖèÃû
+	TCHAR stepInfo[256];//²½Öè¼ò½é
 };
 
 struct TaskNode :public _TaskNode
 {
-	CProcessAction cAction;//åŠ å·¥åŠ¨ä½œ
-	CProcessAction cPreAction;//å‰ç½®åŠ¨ä½œï¼Œä¸»è¦ç›®çš„é€‚é…å…‰æºç­‰æ“ä½œ
+	CProcessAction cAction;//¼Ó¹¤¶¯×÷
+	CProcessAction cPreAction;//Ç°ÖÃ¶¯×÷£¬Ö÷ÒªÄ¿µÄÊÊÅä¹âÔ´µÈ²Ù×÷
 };
 
-//ä»»åŠ¡ç‚¹
+//ÈÎÎñµã
 struct CTaskPoint
 {
 	UINT nCount;
@@ -610,13 +610,13 @@ struct CTaskPoint
 
 struct ProcessPackage_BASE
 {
-	TCHAR stepName[256];//å·¥è‰ºå
-	TCHAR stepInfo[512];//å·¥è‰ºæè¿°
+	TCHAR stepName[256];//¹¤ÒÕÃû
+	TCHAR stepInfo[512];//¹¤ÒÕÃèÊö
 };
 
 struct ProcessPackage:public ProcessPackage_BASE
 {
-	CProcessAction cAction;//åŠ å·¥åŠ¨ä½œ
+	CProcessAction cAction;//¼Ó¹¤¶¯×÷
 };
 
 
@@ -639,22 +639,22 @@ typedef struct _LuckyBag_Struct
 typedef struct _LASER_PACKAGE_Struct
 {
 	BYTE nIndex;
-	BYTE nLaser_Mode;//æ³¢å½¢\è·Ÿéš\æ¸©æ§ï¼›
-	BYTE nLaserEmiting;//å‡ºå…‰çŠ¶æ€
+	BYTE nLaser_Mode;//²¨ĞÎ\¸úËæ\ÎÂ¿Ø£»
+	BYTE nLaserEmiting;//³ö¹â×´Ì¬
 	BYTE nError[10];
-	USHORT nWaveNum;//æ–¹æ¡ˆå·
+	USHORT nWaveNum;//·½°¸ºÅ
 	USHORT nCurrentTemper;
-	float nCurrentPower;//åŠŸç‡
-	float nCurrentPower2;//ç”µæµ
+	float nCurrentPower;//¹¦ÂÊ
+	float nCurrentPower2;//µçÁ÷
 }LaserDataPackage, *pLaserDataPackage;
 #else
 typedef struct _LASER_PACKAGE_Struct
 {
 	BYTE nEnable;
-	BYTE nStatus;//çŠ¶æ€ï¼›
-	BYTE nVersion;//ç‰ˆæœ¬
+	BYTE nStatus;//×´Ì¬£»
+	BYTE nVersion;//°æ±¾
 	BYTE nLaser;//
-	BYTE nRedLight;//çº¢å…‰
+	BYTE nRedLight;//ºì¹â
 	USHORT nPower[3];//0~4095:0~10V
 	USHORT nTime[3];//0~32767:0~3246.7ms
 }LaserDataPackage, *pLaserDataPackage;
@@ -664,28 +664,28 @@ typedef struct _SPRAYBALL_PACKAGE_Struct_V1
 {
 	BYTE nIndex;
 	//	BYTE nStatus;//
-	USHORT nPressureVolt;//ä¾›æ°”å‹æ¨¡æ‹Ÿé‡ï¼›
-	short nPressure[2];//å µçƒæ°”å‹ï¼›æ‰“çƒæ°”å‹//26214
+	USHORT nPressureVolt;//¹©ÆøÑ¹Ä£ÄâÁ¿£»
+	short nPressure[2];//¶ÂÇòÆøÑ¹£»´òÇòÆøÑ¹//26214
 	USHORT nPower[3];//0~4095:0~10V
 	USHORT nTime[3];//0~32767:0~3246.7ms
 }SprayBallDataPackage_V1, *pSprayDataPackage_V1;
 
 typedef struct _SPRAYBALL_PACKAGE_Struct:public SprayBallDataPackage_V1
 {
-	short nPressureExt;//æœ‰çƒæ°”å‹//26214
+	short nPressureExt;//ÓĞÇòÆøÑ¹//26214
 	short nReserve[3];
 }SprayBallDataPackage, *pSprayDataPackage;
 
 typedef struct _SPRAYTIN_PACKAGE_Struct
 {
 	BYTE nIndex;
-	BYTE nMode;//0-å•ç‚¹ï¼›1-ç”»çº¿ï¼›
-	BYTE nEmiting;//å‡ºèƒ¶çŠ¶æ€
-	USHORT nPressure;//æ°”å‹
+	BYTE nMode;//0-µ¥µã£»1-»­Ïß£»
+	BYTE nEmiting;//³ö½º×´Ì¬
+	USHORT nPressure;//ÆøÑ¹
 	USHORT nCW;
 	USHORT nCCW;
-	USHORT nVel;//æ­£è½¬é€Ÿ
-	USHORT nVel_R;//åè½¬é€Ÿ
+	USHORT nVel;//Õı×ªËÙ
+	USHORT nVel_R;//·´×ªËÙ
 }SprayTinDataPackage, *pSprayTinDataPackage;
 
 typedef struct VC_Result_Struct :public TransformCoordinate
@@ -698,29 +698,29 @@ typedef struct VC_Result_Struct :public TransformCoordinate
 
 typedef struct _FLOWJUMP_Struct
 {
-	BYTE bType;//ç±»å‹ï¼š0ï¼šä»»ä¸€æˆç«‹ï¼›1ï¼šå…¨éƒ¨æˆç«‹ï¼›2ï¼šä»»ä¸€ä¸æˆç«‹ï¼›3ï¼šå…¨éƒ¨ä¸æˆç«‹ï¼›4ï¼šæ— æ¡ä»¶ï¼›
-	UINT nStep;//ç›®æ ‡æ­¥éª¤
-	std::vector<UINT> vContext;//æ¡ä»¶
+	BYTE bType;//ÀàĞÍ£º0£ºÈÎÒ»³ÉÁ¢£»1£ºÈ«²¿³ÉÁ¢£»2£ºÈÎÒ»²»³ÉÁ¢£»3£ºÈ«²¿²»³ÉÁ¢£»4£ºÎŞÌõ¼ş£»
+	UINT nStep;//Ä¿±ê²½Öè
+	std::vector<UINT> vContext;//Ìõ¼ş
 }JumpParam, *pJumpParam;
 
 typedef struct _TaskMessage_Struct
 {
-	BYTE bType;//æ¶ˆæ¯ç±»å‹ï¼šå†…éƒ¨äº‹ä»¶ï¼›é€šè®¯æ¶ˆæ¯ï¼›IOï¼ˆä¿ç•™ï¼‰ï¼›
-	BYTE nDir;//ä¼ å…¥ï¼›ä¼ å‡º
-	BYTE bStatus;//æ¶ˆæ¯çŠ¶æ€ï¼›OFF-ON-PULSE
-	BYTE nEvent;//äº‹ä»¶ID
-	int  nPort;//ioç«¯å£
-	UINT nTime;//ä¿¡å·æ—¶é—´
+	BYTE bType;//ÏûÏ¢ÀàĞÍ£ºÄÚ²¿ÊÂ¼ş£»Í¨Ñ¶ÏûÏ¢£»IO£¨±£Áô£©£»
+	BYTE nDir;//´«Èë£»´«³ö
+	BYTE bStatus;//ÏûÏ¢×´Ì¬£»OFF-ON-PULSE
+	BYTE nEvent;//ÊÂ¼şID
+	int  nPort;//io¶Ë¿Ú
+	UINT nTime;//ĞÅºÅÊ±¼ä
 	CString msg;
 }TaskMessage, *pTaskMessage;
 
 typedef struct _Light_Data_Struct
 {
-	UINT nDevID;//è®¾å¤‡ç¼–å·
-	UINT bAction;//ç±»å‹:0-æ‰“å¼€ï¼›1:å…³é—­ï¼›2-è®¾ç½®ï¼›3:è¯»å–
-	UINT nChn;//é€šé“
-	UINT nValue;//äº®åº¦
-	UINT nReserve;//ä¿ç•™
+	UINT nDevID;//Éè±¸±àºÅ
+	UINT bAction;//ÀàĞÍ:0-´ò¿ª£»1:¹Ø±Õ£»2-ÉèÖÃ£»3:¶ÁÈ¡
+	UINT nChn;//Í¨µÀ
+	UINT nValue;//ÁÁ¶È
+	UINT nReserve;//±£Áô
 }LightData;
 
 typedef enum IVA_ResultType_Enum { IVA_NUMERIC, IVA_BOOLEAN, IVA_STRING } IVA_ResultType;
@@ -753,8 +753,8 @@ typedef std::map<UINT, VisionGrp > VisionDataMap;
 typedef std::map<CStringA, CStringA> param_xml_path;
 typedef std::map<UINT, ProcessPackage> PpMap;
 
-#define WM_USER_USBLMC_REMOVE					(WM_USER + 0x011)       //è¡¨ç¤ºæœ‰ä¸€ä¸ªè®¾å¤‡æ‰äº†
-#define WM_USER_USBLMC_ARRIVE					(WM_USER + 0x012)      // è¡¨ç¤ºæœ‰æ‰¾åˆ°ä¸€ä¸ªæ–°è®¾å¤‡
+#define WM_USER_USBLMC_REMOVE					(WM_USER + 0x011)       //±íÊ¾ÓĞÒ»¸öÉè±¸µôÁË
+#define WM_USER_USBLMC_ARRIVE					(WM_USER + 0x012)      // ±íÊ¾ÓĞÕÒµ½Ò»¸öĞÂÉè±¸
 #define WM_USER_SHOWTRACKER						WM_USER + 0x100
 #define WM_USER_INVALIDATE						WM_USER + 0x101
 #define WM_USER_SHOWIMAGE						WM_USER + 0x102
@@ -771,10 +771,10 @@ typedef std::map<UINT, ProcessPackage> PpMap;
 #define WM_USER_SHOWPROCESS 					WM_USER + 0x10D
 #define WM_USER_CLOSEWND						WM_USER + 0x10E
 #define AFTER_ITEM_CHECK_CHANGE					(WM_USER + 0x10F)
-#define WM_USER_USBLMC2_REMOVE					(WM_USER + 0x1F4)       //è¡¨ç¤ºæœ‰ä¸€ä¸ªè®¾å¤‡æ‰äº†
-#define WM_USER_USBLMC2_ARRIVE					(WM_USER + 0x1F5)      // è¡¨ç¤ºæœ‰æ‰¾åˆ°ä¸€ä¸ªæ–°è®¾å¤‡
+#define WM_USER_USBLMC2_REMOVE					(WM_USER + 0x1F4)       //±íÊ¾ÓĞÒ»¸öÉè±¸µôÁË
+#define WM_USER_USBLMC2_ARRIVE					(WM_USER + 0x1F5)      // ±íÊ¾ÓĞÕÒµ½Ò»¸öĞÂÉè±¸
 
-#define NETWORK_EVENT							(WM_USER + 0x200)//å®šä¹‰ç½‘ç»œäº‹ä»¶
+#define NETWORK_EVENT							(WM_USER + 0x200)//¶¨ÒåÍøÂçÊÂ¼ş
 
 
 

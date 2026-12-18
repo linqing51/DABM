@@ -1,4 +1,4 @@
-ï»¿// MainCtrlDlg.cpp : å®ç°æ–‡ä»¶
+// MainCtrlDlg.cpp : ÊµÏÖÎÄ¼ş
 //
 
 #include "stdafx.h"
@@ -10,7 +10,7 @@
 #include "ArrayDlg.h"
 #include "MyMessageBox.h"
 
-// CMainCtrlDlg å¯¹è¯æ¡†
+// CMainCtrlDlg ¶Ô»°¿ò
 CBitmap CMainCtrlDlg::m_OnBitmap;
 CBitmap CMainCtrlDlg::m_OffBitmap;
 CBitmap CMainCtrlDlg::m_UnknowBitmap;
@@ -91,7 +91,7 @@ BEGIN_MESSAGE_MAP(CMainCtrlDlg, CFormView)
 END_MESSAGE_MAP()
 
 
-// CMainCtrlDlg æ¶ˆæ¯å¤„ç†ç¨‹åº
+// CMainCtrlDlg ÏûÏ¢´¦Àí³ÌĞò
 
 void CMainCtrlDlg::OnInitialUpdate()
 {
@@ -99,7 +99,7 @@ void CMainCtrlDlg::OnInitialUpdate()
 	((CButton*)GetDlgItem(IDC_CHECK_AUTOCLEAN))->SetCheck(theApp.m_cParam.m_PrjCfg.bAutoClean);
 	int nsts = theApp.m_cParam.nEnableSafetyDev & theApp.m_bSaftyDevice & 0x01;
 	((CButton*)GetDlgItem(IDC_CHECK_LCERRORMOD))->SetCheck(theApp.m_cParam.m_PrjCfg.nLocErrorMode);
-	((CButton*)GetDlgItem(IDC_CHECK_LCERRORMOD))->SetWindowTextW(theApp.m_cParam.m_PrjCfg.nLocErrorMode == 2 ? _T("è§†è§‰å¤±è´¥é€€æ–™") : _T("è§†è§‰å¤±è´¥ä»‹å…¥"));
+	((CButton*)GetDlgItem(IDC_CHECK_LCERRORMOD))->SetWindowTextW(theApp.m_cParam.m_PrjCfg.nLocErrorMode == 2 ? _T("ÊÓ¾õÊ§°ÜÍËÁÏ") : _T("ÊÓ¾õÊ§°Ü½éÈë"));
 	((CButton*)GetDlgItem(IDC_CHECK_DISABLESAFE))->SetCheck(!nsts);
 	m_btnSwitch.ShowWindow(theApp.m_cParam.nEnableCylinder ? SW_SHOW : SW_HIDE);
 	m_lStatus.SetBkColor(GreenYellow);
@@ -125,7 +125,7 @@ void CMainCtrlDlg::OnInitialUpdate()
 
 LRESULT CMainCtrlDlg::OnUpdateDlg(WPARAM wParam /*= 0*/, LPARAM lParam /*= 0*/)
 {
-	// TODO:  åœ¨æ­¤æ·»åŠ é¢å¤–çš„
+	// TODO:  ÔÚ´ËÌí¼Ó¶îÍâµÄ
 	CMainFrame* pFrame = (CMainFrame*)AfxGetMainWnd();
 	CString str;
 	UINT i(0), j(0);
@@ -168,16 +168,16 @@ LRESULT CMainCtrlDlg::OnUpdateDlg(WPARAM wParam /*= 0*/, LPARAM lParam /*= 0*/)
 
 		break;
 	case 3:
-		str.Format(_T("äº§é‡ï¼š%d"), theApp.m_cParam.nlQuantity[1].load());
+		str.Format(_T("²úÁ¿£º%d"), theApp.m_cParam.nlQuantity[1].load());
 		m_lStatus.SetText(str);
 		if (m_nCurWP ^ lParam)
 			break;
-		str.Format(_T("å·¥ç¨‹ï¼š   ä¸Šæ¬¡åŠ å·¥-%.3f s å¹³å‡-%.3f s"), theApp.m_dCostTime[m_nCurWP][0], theApp.m_dCostTime[m_nCurWP][1]);
+		str.Format(_T("¹¤³Ì£º   ÉÏ´Î¼Ó¹¤-%.3f s Æ½¾ù-%.3f s"), theApp.m_dCostTime[m_nCurWP][0], theApp.m_dCostTime[m_nCurWP][1]);
 		SetDlgItemText(IDC_STATIC_PRODUCT, str);
 		break;
 	case 4:
 	case 5:
-		//æ›´æ–°æŒ‡ç¤ºå™¨çŠ¶æ€
+		//¸üĞÂÖ¸Ê¾Æ÷×´Ì¬
 		OnUpdateSts(nIndex & 0x01, lParam);
 		break;
 	case 6:
@@ -220,7 +220,7 @@ LRESULT CMainCtrlDlg::OnUpdateDlg(WPARAM wParam /*= 0*/, LPARAM lParam /*= 0*/)
 			old = m_btnSwitch2.SetBitmap(m_OffCBitmap);
 			break;
 			// 		case 3:
-			// 			str = _T("å·²å¤¹æŒ");
+			// 			str = _T("ÒÑ¼Ğ³Ö");
 			// 			old=m_btnSwitch2.SetBitmap(m_OnCBitmap);
 			// 			break;
 		}
@@ -280,11 +280,11 @@ void CMainCtrlDlg::OnBnChangeWP(UINT idCtl)
 
 void CMainCtrlDlg::OnBnClickedButtonPushBall(UINT idCtl)
 {
-	// TODO:  åœ¨æ­¤æ·»åŠ æ§ä»¶é€šçŸ¥å¤„ç†ç¨‹åºä»£ç 
+	// TODO:  ÔÚ´ËÌí¼Ó¿Ø¼şÍ¨Öª´¦Àí³ÌĞò´úÂë
 	CString sz;
 	if (theApp.m_nSemiBallRun ^ CMainApp::STANDBY)
 	{
-		sz.Format(_T("ä»»åŠ¡è¿›è¡Œä¸­...è¯·ç¨åå†è¯•"));
+		sz.Format(_T("ÈÎÎñ½øĞĞÖĞ...ÇëÉÔºóÔÙÊÔ"));
 		theApp.AddedProcessMsg(LOG_WARN, sz);
 		return;
 	}
@@ -311,20 +311,20 @@ void CMainCtrlDlg::OnBnClickedButtonPushBall(UINT idCtl)
 	case IDC_BUTTON_SHOT:
 		GetDlgItem(idCtl)->EnableWindow(TRUE);
 		GetDlgItemText(IDC_BUTTON_REDLIGHT, sz);
-		if (sz == _T("å…³çº¢å…‰"))
+		if (sz == _T("¹Øºì¹â"))
 		{
-			SetDlgItemText(IDC_BUTTON_REDLIGHT, _T("å¼€çº¢å…‰"));
+			SetDlgItemText(IDC_BUTTON_REDLIGHT, _T("¿ªºì¹â"));
 		}
 		theApp.m_GgMotion.SetOutput(theApp.m_cParam.Ou_LaserRed + 1, 0);
 		if (!(theApp.m_nIsHomeEnd & 0x01))
 		{
-			CMyMessageBox dlg(_T("è¯·ç¡®è®¤å–·å˜´ä¸‹æ–¹å®‰å…¨ï¼ˆæ— ç›¸æœºï¼‰ï¼Œæ˜¯å¦ç»§ç»­æ‰§è¡ŒåŠ¨ä½œï¼Ÿ"), _T("é‡è¦æç¤º"), MB_YESNO, theApp.m_cParam.nAutoCloseBox);
+			CMyMessageBox dlg(_T("ÇëÈ·ÈÏÅç×ìÏÂ·½°²È«£¨ÎŞÏà»ú£©£¬ÊÇ·ñ¼ÌĞøÖ´ĞĞ¶¯×÷£¿"), _T("ÖØÒªÌáÊ¾"), MB_YESNO, theApp.m_cParam.nAutoCloseBox);
 			if (dlg.DoModal() == IDNO)
 				return;
 		}
 		if (!theApp.IsCamSafe())
 		{
-			sz.Format(_T("å–·å˜´åœ¨ç›¸æœºä¸Šæ–¹åŒºåŸŸ...è¯·ç§»å¼€åå†è¯•"));
+			sz.Format(_T("Åç×ìÔÚÏà»úÉÏ·½ÇøÓò...ÇëÒÆ¿ªºóÔÙÊÔ"));
 			theApp.AddedProcessMsg(LOG_WARN, sz);
 			return;
 		}
@@ -359,17 +359,17 @@ void CMainCtrlDlg::OnBnClickedButtonNozzlePos(UINT idCtl)
 
 void CMainCtrlDlg::OnClickedButtonRedlight()
 {
-	// TODO:  åœ¨æ­¤æ·»åŠ æ§ä»¶é€šçŸ¥å¤„ç†ç¨‹åºä»£ç 
+	// TODO:  ÔÚ´ËÌí¼Ó¿Ø¼şÍ¨Öª´¦Àí³ÌĞò´úÂë
 	CString str;
 	GetDlgItemText(IDC_BUTTON_REDLIGHT, str);
-	if (str == _T("å¼€çº¢å…‰"))
+	if (str == _T("¿ªºì¹â"))
 	{
 		theApp.m_GgMotion.SetOutput(theApp.m_cParam.Ou_LaserRed + 1, 1);
-		SetDlgItemText(IDC_BUTTON_REDLIGHT, _T("å…³çº¢å…‰"));
+		SetDlgItemText(IDC_BUTTON_REDLIGHT, _T("¹Øºì¹â"));
 	}
 	else
 	{
-		SetDlgItemText(IDC_BUTTON_REDLIGHT, _T("å¼€çº¢å…‰"));
+		SetDlgItemText(IDC_BUTTON_REDLIGHT, _T("¿ªºì¹â"));
 		theApp.m_GgMotion.SetOutput(theApp.m_cParam.Ou_LaserRed + 1, 0);
 	}
 
@@ -377,7 +377,7 @@ void CMainCtrlDlg::OnClickedButtonRedlight()
 
 void CMainCtrlDlg::OnTimer(UINT_PTR nIDEvent)
 {
-	// TODO:  åœ¨æ­¤æ·»åŠ æ¶ˆæ¯å¤„ç†ç¨‹åºä»£ç å’Œ/æˆ–è°ƒç”¨é»˜è®¤å€¼
+	// TODO:  ÔÚ´ËÌí¼ÓÏûÏ¢´¦Àí³ÌĞò´úÂëºÍ/»òµ÷ÓÃÄ¬ÈÏÖµ
 	CMainFrame* pFrame = (CMainFrame*)AfxGetMainWnd();
 	static int num(4);
 	int sts(0);
@@ -414,7 +414,7 @@ void CMainCtrlDlg::OnTimer(UINT_PTR nIDEvent)
 
 BOOL CMainCtrlDlg::PreTranslateMessage(MSG* pMsg)
 {
-	// TODO:  åœ¨æ­¤æ·»åŠ ä¸“ç”¨ä»£ç å’Œ/æˆ–è°ƒç”¨åŸºç±»
+	// TODO:  ÔÚ´ËÌí¼Ó×¨ÓÃ´úÂëºÍ/»òµ÷ÓÃ»ùÀà
 	CMainFrame* pFrame = (CMainFrame*)AfxGetMainWnd();
 	int buID;
 	if (pMsg->message == WM_LBUTTONDBLCLK)//
@@ -437,18 +437,18 @@ void CMainCtrlDlg::SelchangeProduct(UINT idCtl, BOOL breset)
 	{
 		if ((theApp.m_nCurrentRunMode == CMainApp::AUTORUN) && (theApp.m_nSemiRun[0] | theApp.m_nSemiRun[1]))
 		{
-			theApp.AddedProcessMsg(LOG_INFO, _T("è®¾å¤‡éç©ºé—²çŠ¶æ€ä¸‹ä¸èƒ½é‡ç½®äº§é‡"));
+			theApp.AddedProcessMsg(LOG_INFO, _T("Éè±¸·Ç¿ÕÏĞ×´Ì¬ÏÂ²»ÄÜÖØÖÃ²úÁ¿"));
 			return;
 		}
 		theApp.m_cParam.nlQuantity[1] = 0;
-		theApp.WriteProfileInt(_T("settings"), _T("äº§é‡"), 0); //å†™å…¥
+		theApp.WriteProfileInt(_T("settings"), _T("²úÁ¿"), 0); //Ğ´Èë
 		PostMessage(WM_USER_UPDATEUI, 3, 1 >> m_nCurWP);
 	}
 }
 
 void CMainCtrlDlg::OnCancel()
 {
-	// TODO:  åœ¨æ­¤æ·»åŠ ä¸“ç”¨ä»£ç å’Œ/æˆ–è°ƒç”¨åŸºç±»
+	// TODO:  ÔÚ´ËÌí¼Ó×¨ÓÃ´úÂëºÍ/»òµ÷ÓÃ»ùÀà
 
 // 	CFormView::OnCancel();
 }
@@ -456,34 +456,34 @@ void CMainCtrlDlg::OnCancel()
 
 void CMainCtrlDlg::OnOK()
 {
-	// TODO:  åœ¨æ­¤æ·»åŠ ä¸“ç”¨ä»£ç å’Œ/æˆ–è°ƒç”¨åŸºç±»
+	// TODO:  ÔÚ´ËÌí¼Ó×¨ÓÃ´úÂëºÍ/»òµ÷ÓÃ»ùÀà
 
 // 	CFormView::OnOK();
 }
 
 void CMainCtrlDlg::OnBnClickedButtonStop()
 {
-	// TODO: åœ¨æ­¤æ·»åŠ æ§ä»¶é€šçŸ¥å¤„ç†ç¨‹åºä»£ç 
-	theApp.AddedProcessMsg(LOG_DEBUG, _T("åœæ­¢æŒ‰é’®è¢«ç‚¹å‡»"));
+	// TODO: ÔÚ´ËÌí¼Ó¿Ø¼şÍ¨Öª´¦Àí³ÌĞò´úÂë
+	theApp.AddedProcessMsg(LOG_DEBUG, _T("Í£Ö¹°´Å¥±»µã»÷"));
 
 	theApp.StartAuto(FALSE);
 }
 /*
-+å…±Nç‚¹
--+ç‚¹1:ç©ºè·‘/è§†è§‰/é”¡çƒ
---+è§†è§‰é€šé“
---+åŠ å·¥é€šé“
---+åæ ‡(x,y,z)
---+åŠ¨ä½œ:Mä¸ª
++¹²Nµã
+-+µã1:¿ÕÅÜ/ÊÓ¾õ/ÎıÇò
+--+ÊÓ¾õÍ¨µÀ
+--+¼Ó¹¤Í¨µÀ
+--+×ø±ê(x,y,z)
+--+¶¯×÷:M¸ö
 ---+1:
 ---+2:
 ---+3:
 ---+M:
--+ç‚¹N:ç©ºè·‘/è§†è§‰/é”¡çƒ
---+è§†è§‰é€šé“
---+åŠ å·¥é€šé“
---+åæ ‡(x,y,z)
---+åŠ¨ä½œ:Mä¸ª
+-+µãN:¿ÕÅÜ/ÊÓ¾õ/ÎıÇò
+--+ÊÓ¾õÍ¨µÀ
+--+¼Ó¹¤Í¨µÀ
+--+×ø±ê(x,y,z)
+--+¶¯×÷:M¸ö
 ---+1:
 ---+2:
 ---+3:
@@ -497,13 +497,13 @@ void CMainCtrlDlg::UpdateTreeData()
 	m_selTreeItem = NULL;
 	m_obj.DeleteAllItems();
 	nCount = theApp.m_cParam.vTaskPoint[m_nCurWP].vTaskList.size();
-	str.Format(_T("å…±%dç‚¹,åˆ†%dåˆ—æ’å¸ƒ"), nCount, theApp.m_cParam.m_PrjCfg.uGridCol);
+	str.Format(_T("¹²%dµã,·Ö%dÁĞÅÅ²¼"), nCount, theApp.m_cParam.m_PrjCfg.uGridCol);
 	hItem = m_obj.InsertItem(str, TVI_ROOT, TVI_LAST, nCount);
 	nCount = 1;
 	for (auto a : theApp.m_cParam.vTaskPoint[m_nCurWP].vTaskList)
 	{
 		UINT nIndex(1);
-		CString strOn = a.bOn ? _T("(å¯ç”¨ä»»åŠ¡)") : _T("(ç¦ç”¨ä»»åŠ¡)");
+		CString strOn = a.bOn ? _T("(ÆôÓÃÈÎÎñ)") : _T("(½ûÓÃÈÎÎñ)");
 		switch (a.bTaskType)
 		{
 		case 3:
@@ -514,15 +514,15 @@ void CMainCtrlDlg::UpdateTreeData()
 				continue;
 			}
 			if (a.bTaskType == 3)
-				str.Format(_T("ç‚¹%d:ç¿»é¢åŠ å·¥%s%s"), nCount, strOn, a.stepName);
+				str.Format(_T("µã%d:·­Ãæ¼Ó¹¤%s%s"), nCount, strOn, a.stepName);
 			else
-				str.Format(_T("ç‚¹%d:é”¡çƒåŠ å·¥%s%s"), nCount, strOn, a.stepName);
+				str.Format(_T("µã%d:ÎıÇò¼Ó¹¤%s%s"), nCount, strOn, a.stepName);
 			hMainItem = m_obj.InsertItem(str, hItem);
 
 			if (a.nRefMarkIn)
-				str.Format(_T("è§†è§‰è¾“å…¥ç»„å·:%d"), a.nRefMarkIn);
+				str.Format(_T("ÊÓ¾õÊäÈë×éºÅ:%d"), a.nRefMarkIn);
 			else
-				str = _T("è§†è§‰è¾“å…¥ç»„å·:æ— ");
+				str = _T("ÊÓ¾õÊäÈë×éºÅ:ÎŞ");
 			m_obj.InsertItem(str, hMainItem);
 			break;
 		case 2:
@@ -534,15 +534,15 @@ void CMainCtrlDlg::UpdateTreeData()
 			}
 
 			if (a.bTaskType == 2)
-				str.Format(_T("ç‚¹%d:ç¿»é¢æ‹ç…§%s%s"), nCount, strOn, a.stepName);
+				str.Format(_T("µã%d:·­ÃæÅÄÕÕ%s%s"), nCount, strOn, a.stepName);
 			else
-				str.Format(_T("ç‚¹%d:è§†è§‰æ‹ç…§%s%s"), nCount, strOn, a.stepName);
+				str.Format(_T("µã%d:ÊÓ¾õÅÄÕÕ%s%s"), nCount, strOn, a.stepName);
 			hMainItem = m_obj.InsertItem(str, hItem);
 
 			if (a.nRefMarkIn)
-				str.Format(_T("è§†è§‰è¾“å…¥ç»„å·:%d"), a.nRefMarkIn);
+				str.Format(_T("ÊÓ¾õÊäÈë×éºÅ:%d"), a.nRefMarkIn);
 			else
-				str = _T("è§†è§‰è¾“å…¥ç»„å·:æ— ");
+				str = _T("ÊÓ¾õÊäÈë×éºÅ:ÎŞ");
 			m_obj.InsertItem(str, hMainItem);
 			if (a.nRefMarkOut)
 			{
@@ -555,27 +555,27 @@ void CMainCtrlDlg::UpdateTreeData()
 				if (pMapVD->end() != iVD)
 				{
 					if (iVD->second.nIndex)
-						str.Format(_T("è§†è§‰è¾“å‡ºç»„å·:%d-åŒæ­¥åŸºå‡†è‡ª%då·è§†è§‰ç»„"), a.nRefMarkOut, iVD->second.nIndex);
+						str.Format(_T("ÊÓ¾õÊä³ö×éºÅ:%d-Í¬²½»ù×¼×Ô%dºÅÊÓ¾õ×é"), a.nRefMarkOut, iVD->second.nIndex);
 					else
-						str.Format(_T("è§†è§‰è¾“å‡ºç»„å·:%d-ç‹¬ç«‹åŸºå‡†X=%.3f Y=%.3f R=%.3f"), a.nRefMarkOut, iVD->second.VisionData.origin.x, iVD->second.VisionData.origin.y, iVD->second.angle);
+						str.Format(_T("ÊÓ¾õÊä³ö×éºÅ:%d-¶ÀÁ¢»ù×¼X=%.3f Y=%.3f R=%.3f"), a.nRefMarkOut, iVD->second.VisionData.origin.x, iVD->second.VisionData.origin.y, iVD->second.angle);
 				}
 				else
-					str.Format(_T("è§†è§‰è¾“å‡ºç»„å·:%d-åŸºå‡†é»˜è®¤0å¾…è®¾å®š"), a.nRefMarkOut);
+					str.Format(_T("ÊÓ¾õÊä³ö×éºÅ:%d-»ù×¼Ä¬ÈÏ0´ıÉè¶¨"), a.nRefMarkOut);
 
 			}
 			else
-				str = _T("è§†è§‰è¾“å‡ºç»„å·:æ— ");
+				str = _T("ÊÓ¾õÊä³ö×éºÅ:ÎŞ");
 			m_obj.InsertItem(str, hMainItem);
 			break;
 		default:continue;
 			break;
 		}
 
-		str.Format(_T("åæ ‡ X:%.3f Y:%.3f Z:%.3f"), a.EndPoint[0], a.EndPoint[1], a.EndPoint[2]);
+		str.Format(_T("×ø±ê X:%.3f Y:%.3f Z:%.3f"), a.EndPoint[0], a.EndPoint[1], a.EndPoint[2]);
 		m_obj.InsertItem(str, hMainItem);
 		if (0 == (a.bTaskType & 0x01))
 		{
-			str.Format(_T("é¢„å¤‡åŠ¨ä½œ:%dä¸ª"), a.cPreAction.vAction.size());
+			str.Format(_T("Ô¤±¸¶¯×÷:%d¸ö"), a.cPreAction.vAction.size());
 			hSubItem = m_obj.InsertItem(str, hMainItem);
 			if (nCount == (m_nCurrentTask + 1))
 				m_selTreeItem = hMainItem;
@@ -584,46 +584,46 @@ void CMainCtrlDlg::UpdateTreeData()
 				switch (b.uActionType)
 				{
 				case 0:
-					str.Format(_T("%d:IOç«¯å£-%d%s-%s"), nIndex, b.nPort, theApp.m_cParam.mapOutputName.GetAt(b.nPort), b.nActValue ? _T("ON") : _T("OFF"));
+					str.Format(_T("%d:IO¶Ë¿Ú-%d%s-%s"), nIndex, b.nPort, theApp.m_cParam.mapOutputName.GetAt(b.nPort), b.nActValue ? _T("ON") : _T("OFF"));
 					hSubActItem = m_obj.InsertItem(str, hSubItem);
 					break;
 				case 1:
-					str.Format(_T("%d:æ¨¡æ‹Ÿé‡ç«¯å£-%d-%.1fV"), nIndex, b.nPort + 1, b.nActValue * 0.1);
+					str.Format(_T("%d:Ä£ÄâÁ¿¶Ë¿Ú-%d-%.1fV"), nIndex, b.nPort + 1, b.nActValue * 0.1);
 					hSubActItem = m_obj.InsertItem(str, hSubItem);
 					break;
 				case 2:
-					str.Format(_T("%d:ç›¸å¯¹è¿åŠ¨%dä¸ªç‚¹"), nIndex, b.vActionPoint.size());
+					str.Format(_T("%d:Ïà¶ÔÔË¶¯%d¸öµã"), nIndex, b.vActionPoint.size());
 					hSubActItem = m_obj.InsertItem(str, hSubItem);
 					for (size_t i = 0; i < b.vActionPoint.size(); i++)
 					{
-						str.Format(_T("ä½ç§»%d:æ­¥è· X:%.3f Y:%.3f Z:%.3f"), i + 1, b.vActionPoint.at(i).EndPoint[0], b.vActionPoint.at(i).EndPoint[1], b.vActionPoint.at(i).EndPoint[2]);
+						str.Format(_T("Î»ÒÆ%d:²½¾à X:%.3f Y:%.3f Z:%.3f"), i + 1, b.vActionPoint.at(i).EndPoint[0], b.vActionPoint.at(i).EndPoint[1], b.vActionPoint.at(i).EndPoint[2]);
 						m_obj.InsertItem(str, hSubActItem);
 					}
 					break;
 				case 4:
-					str.Format(_T("%d:é”¡çƒåŠ å·¥-é€šé“%d"), nIndex, b.nPort + 1);
+					str.Format(_T("%d:ÎıÇò¼Ó¹¤-Í¨µÀ%d"), nIndex, b.nPort + 1);
 					hSubActItem = m_obj.InsertItem(str, hSubItem);
 					for (size_t i = 0; i < b.vActionPoint.size(); i++)
 					{
-						str.Format(_T("ä½ç§»%d:æ­¥è· X:%.3f Y:%.3f Z:%.3f"), i + 1, b.vActionPoint.at(i).EndPoint[0], b.vActionPoint.at(i).EndPoint[1], b.vActionPoint.at(i).EndPoint[2]);
+						str.Format(_T("Î»ÒÆ%d:²½¾à X:%.3f Y:%.3f Z:%.3f"), i + 1, b.vActionPoint.at(i).EndPoint[0], b.vActionPoint.at(i).EndPoint[1], b.vActionPoint.at(i).EndPoint[2]);
 						m_obj.InsertItem(str, hSubActItem);
 					}
 					break;
 				case 5:
-					str.Format(_T("%d:è°ƒç”¨å·¥è‰ºåŒ…%03d"), nIndex, (USHORT)b.nPort + 1);
+					str.Format(_T("%d:µ÷ÓÃ¹¤ÒÕ°ü%03d"), nIndex, (USHORT)b.nPort + 1);
 					hSubActItem = m_obj.InsertItem(str, hSubItem);
 					break;
 				case 6:
-					str.Format(_T("%d:å…‰æº-%däº®åº¦-%d"), nIndex, b.nPort, b.nActValue);
+					str.Format(_T("%d:¹âÔ´-%dÁÁ¶È-%d"), nIndex, b.nPort, b.nActValue);
 					hSubActItem = m_obj.InsertItem(str, hSubItem);
 					break;
 				case 7:
-					str.Format(_T("%d:è§†è§‰è¾“å…¥-%dè¾“å‡º-%d"), nIndex, b.nPort, b.nActValue);
+					str.Format(_T("%d:ÊÓ¾õÊäÈë-%dÊä³ö-%d"), nIndex, b.nPort, b.nActValue);
 					hSubActItem = m_obj.InsertItem(str, hSubItem);
 					break;
 				default:
 				case 3:
-					str.Format(_T("%d:å»¶æ—¶%dms"), nIndex, b.nDelayTime);
+					str.Format(_T("%d:ÑÓÊ±%dms"), nIndex, b.nDelayTime);
 					hSubActItem = m_obj.InsertItem(str, hSubItem);
 					break;
 				}
@@ -640,7 +640,7 @@ void CMainCtrlDlg::UpdateTreeData()
 				nIndex++;
 			}
 		}
-		str.Format(_T("åŠ¨ä½œ:%dä¸ª"), a.cAction.vAction.size());
+		str.Format(_T("¶¯×÷:%d¸ö"), a.cAction.vAction.size());
 		hSubItem = m_obj.InsertItem(str, hMainItem);
 		if (nCount == (m_nCurrentTask + 1))
 			m_selTreeItem = hMainItem;
@@ -650,46 +650,46 @@ void CMainCtrlDlg::UpdateTreeData()
 			switch (b.uActionType)
 			{
 			case 0:
-				str.Format(_T("%d:IOç«¯å£-%d%s-%s"), nIndex, b.nPort, theApp.m_cParam.mapOutputName.GetAt(b.nPort), b.nActValue ? _T("ON") : _T("OFF"));
+				str.Format(_T("%d:IO¶Ë¿Ú-%d%s-%s"), nIndex, b.nPort, theApp.m_cParam.mapOutputName.GetAt(b.nPort), b.nActValue ? _T("ON") : _T("OFF"));
 				hSubActItem = m_obj.InsertItem(str, hSubItem);
 				break;
 			case 1:
-				str.Format(_T("%d:æ¨¡æ‹Ÿé‡ç«¯å£-%d-%.1fV"), nIndex, b.nPort + 1, b.nActValue * 0.1);
+				str.Format(_T("%d:Ä£ÄâÁ¿¶Ë¿Ú-%d-%.1fV"), nIndex, b.nPort + 1, b.nActValue * 0.1);
 				hSubActItem = m_obj.InsertItem(str, hSubItem);
 				break;
 			case 2:
-				str.Format(_T("%d:ç›¸å¯¹è¿åŠ¨%dä¸ªç‚¹"), nIndex, b.vActionPoint.size());
+				str.Format(_T("%d:Ïà¶ÔÔË¶¯%d¸öµã"), nIndex, b.vActionPoint.size());
 				hSubActItem = m_obj.InsertItem(str, hSubItem);
 				for (size_t i = 0; i < b.vActionPoint.size(); i++)
 				{
-					str.Format(_T("ä½ç§»%d:æ­¥è· X:%.3f Y:%.3f Z:%.3f"), i + 1, b.vActionPoint.at(i).EndPoint[0], b.vActionPoint.at(i).EndPoint[1], b.vActionPoint.at(i).EndPoint[2]);
+					str.Format(_T("Î»ÒÆ%d:²½¾à X:%.3f Y:%.3f Z:%.3f"), i + 1, b.vActionPoint.at(i).EndPoint[0], b.vActionPoint.at(i).EndPoint[1], b.vActionPoint.at(i).EndPoint[2]);
 					m_obj.InsertItem(str, hSubActItem);
 				}
 				break;
 			case 4:
-				str.Format(_T("%d:é”¡çƒåŠ å·¥-é€šé“%d"), nIndex, b.nPort + 1);
+				str.Format(_T("%d:ÎıÇò¼Ó¹¤-Í¨µÀ%d"), nIndex, b.nPort + 1);
 				hSubActItem = m_obj.InsertItem(str, hSubItem);
 				for (size_t i = 0; i < b.vActionPoint.size(); i++)
 				{
-					str.Format(_T("ä½ç§»%d:æ­¥è· X:%.3f Y:%.3f Z:%.3f"), i + 1, b.vActionPoint.at(i).EndPoint[0], b.vActionPoint.at(i).EndPoint[1], b.vActionPoint.at(i).EndPoint[2]);
+					str.Format(_T("Î»ÒÆ%d:²½¾à X:%.3f Y:%.3f Z:%.3f"), i + 1, b.vActionPoint.at(i).EndPoint[0], b.vActionPoint.at(i).EndPoint[1], b.vActionPoint.at(i).EndPoint[2]);
 					m_obj.InsertItem(str, hSubActItem);
 				}
 				break;
 			case 5:
-				str.Format(_T("%d:è°ƒç”¨å·¥è‰ºåŒ…%03d"), nIndex, (USHORT)b.nPort + 1);
+				str.Format(_T("%d:µ÷ÓÃ¹¤ÒÕ°ü%03d"), nIndex, (USHORT)b.nPort + 1);
 				hSubActItem = m_obj.InsertItem(str, hSubItem);
 				break;
 			case 6:
-				str.Format(_T("%d:å…‰æº-%däº®åº¦-%d"), nIndex, b.nPort, b.nActValue);
+				str.Format(_T("%d:¹âÔ´-%dÁÁ¶È-%d"), nIndex, b.nPort, b.nActValue);
 				hSubActItem = m_obj.InsertItem(str, hSubItem);
 				break;
 			case 7:
-				str.Format(_T("%d:è§†è§‰è¾“å…¥-%dè¾“å‡º-%d"), nIndex, b.nPort, b.nActValue);
+				str.Format(_T("%d:ÊÓ¾õÊäÈë-%dÊä³ö-%d"), nIndex, b.nPort, b.nActValue);
 				hSubActItem = m_obj.InsertItem(str, hSubItem);
 				break;
 			default:
 			case 3:
-				str.Format(_T("%d:å»¶æ—¶%dms"), nIndex, b.nDelayTime);
+				str.Format(_T("%d:ÑÓÊ±%dms"), nIndex, b.nDelayTime);
 				hSubActItem = m_obj.InsertItem(str, hSubItem);
 				break;
 			}
@@ -724,7 +724,7 @@ void CMainCtrlDlg::UpdateTreeData(short nMainIndex, BYTE Modifycode/*=0*/)
 	nCount = m_obj.GetItemData(hRootItem);
 	nTotal = theApp.m_cParam.vTaskPoint[m_nCurWP].vTaskList.size();
 	nSize = abs(nCount - nTotal);
-	str.Format(_T("å…±%dç‚¹"), nTotal);
+	str.Format(_T("¹²%dµã"), nTotal);
 	m_obj.SetItemText(hRootItem, str);
 	m_obj.SetItemData(hRootItem, nTotal);
 	hMainItem = m_obj.GetChildItem(hRootItem);
@@ -742,35 +742,35 @@ void CMainCtrlDlg::UpdateTreeData(short nMainIndex, BYTE Modifycode/*=0*/)
 			{
 				UINT nIndex(1);
 				const auto& a = theApp.m_cParam.vTaskPoint[m_nCurWP].vTaskList[i];
-				CString strOn = a.bOn ? _T("(å¯ç”¨ä»»åŠ¡)") : _T("(ç¦ç”¨ä»»åŠ¡)");
+				CString strOn = a.bOn ? _T("(ÆôÓÃÈÎÎñ)") : _T("(½ûÓÃÈÎÎñ)");
 				switch (a.bTaskType)
 				{
 				case 3:
 				case 1:
 					if (a.bTaskType == 3)
-						str.Format(_T("ç‚¹%d:ç¿»é¢åŠ å·¥%s%s"), i + 1, strOn, a.stepName);
+						str.Format(_T("µã%d:·­Ãæ¼Ó¹¤%s%s"), i + 1, strOn, a.stepName);
 					else
-						str.Format(_T("ç‚¹%d:é”¡çƒåŠ å·¥%s%s"), i + 1, strOn, a.stepName);
+						str.Format(_T("µã%d:ÎıÇò¼Ó¹¤%s%s"), i + 1, strOn, a.stepName);
 					m_obj.SetItemText(hMainItem, str);
 					hSubItem = m_obj.GetChildItem(hMainItem);
 					if (a.nRefMarkIn)
-						str.Format(_T("è§†è§‰è¾“å…¥ç»„å·:%d"), a.nRefMarkIn);
+						str.Format(_T("ÊÓ¾õÊäÈë×éºÅ:%d"), a.nRefMarkIn);
 					else
-						str = _T("è§†è§‰è¾“å…¥ç»„å·:æ— ");
+						str = _T("ÊÓ¾õÊäÈë×éºÅ:ÎŞ");
 
 					break;
 				case 0:
 				case 2:
 					if (a.bTaskType == 2)
-						str.Format(_T("ç‚¹%d:ç¿»é¢æ‹ç…§%s%s"), i + 1, strOn, a.stepName);
+						str.Format(_T("µã%d:·­ÃæÅÄÕÕ%s%s"), i + 1, strOn, a.stepName);
 					else
-						str.Format(_T("ç‚¹%d:è§†è§‰æ‹ç…§%s%s"), i + 1, strOn, a.stepName);
+						str.Format(_T("µã%d:ÊÓ¾õÅÄÕÕ%s%s"), i + 1, strOn, a.stepName);
 					m_obj.SetItemText(hMainItem, str);
 					hSubItem = m_obj.GetChildItem(hMainItem);
 					if (a.nRefMarkIn)
-						str.Format(_T("è§†è§‰è¾“å…¥ç»„å·:%d"), a.nRefMarkIn);
+						str.Format(_T("ÊÓ¾õÊäÈë×éºÅ:%d"), a.nRefMarkIn);
 					else
-						str = _T("è§†è§‰è¾“å…¥ç»„å·:æ— ");
+						str = _T("ÊÓ¾õÊäÈë×éºÅ:ÎŞ");
 					m_obj.SetItemText(hSubItem, str);
 					hSubItem = m_obj.GetNextSiblingItem(hSubItem);
 					if (a.nRefMarkOut)
@@ -784,29 +784,29 @@ void CMainCtrlDlg::UpdateTreeData(short nMainIndex, BYTE Modifycode/*=0*/)
 						if (pMapVD->end() != iVD)
 						{
 							if (iVD->second.nIndex)
-								str.Format(_T("è§†è§‰è¾“å‡ºç»„å·:%d-åŒæ­¥åŸºå‡†è‡ª%då·è§†è§‰ç»„"), a.nRefMarkOut, iVD->second.nIndex);
+								str.Format(_T("ÊÓ¾õÊä³ö×éºÅ:%d-Í¬²½»ù×¼×Ô%dºÅÊÓ¾õ×é"), a.nRefMarkOut, iVD->second.nIndex);
 							else
-								str.Format(_T("è§†è§‰è¾“å‡ºç»„å·:%d-ç‹¬ç«‹åŸºå‡†X=%.3f Y=%.3f R=%.3f"), a.nRefMarkOut, iVD->second.VisionData.origin.x, iVD->second.VisionData.origin.y, iVD->second.angle);
+								str.Format(_T("ÊÓ¾õÊä³ö×éºÅ:%d-¶ÀÁ¢»ù×¼X=%.3f Y=%.3f R=%.3f"), a.nRefMarkOut, iVD->second.VisionData.origin.x, iVD->second.VisionData.origin.y, iVD->second.angle);
 						}
 						else
-							str.Format(_T("è§†è§‰è¾“å‡ºç»„å·:%d-åŸºå‡†é»˜è®¤0å¾…è®¾å®š"), a.nRefMarkOut);
+							str.Format(_T("ÊÓ¾õÊä³ö×éºÅ:%d-»ù×¼Ä¬ÈÏ0´ıÉè¶¨"), a.nRefMarkOut);
 
 					}
 					else
-						str = _T("è§†è§‰è¾“å‡ºç»„å·:æ— ");
+						str = _T("ÊÓ¾õÊä³ö×éºÅ:ÎŞ");
 					break;
 				default:continue;
 					break;
 				}
 				m_obj.SetItemText(hSubItem, str);
 				hTSubItem = m_obj.GetNextSiblingItem(hSubItem);
-				str.Format(_T("åæ ‡ X:%.3f Y:%.3f Z:%.3f"), a.EndPoint[0], a.EndPoint[1], a.EndPoint[2]);
+				str.Format(_T("×ø±ê X:%.3f Y:%.3f Z:%.3f"), a.EndPoint[0], a.EndPoint[1], a.EndPoint[2]);
 				m_obj.SetItemText(hTSubItem, str);
 				hSubItem = m_obj.GetNextSiblingItem(hTSubItem);
 				if ((a.bTaskType & 0x01) == 0) {
 					m_obj.DeleteItem(hSubItem);
 
-					str.Format(_T("é¢„å¤‡åŠ¨ä½œ:%dä¸ª"), a.cPreAction.vAction.size());
+					str.Format(_T("Ô¤±¸¶¯×÷:%d¸ö"), a.cPreAction.vAction.size());
 					hSubItem = m_obj.InsertItem(str, hMainItem, hTSubItem);
 
 					nIndex = 1;
@@ -815,46 +815,46 @@ void CMainCtrlDlg::UpdateTreeData(short nMainIndex, BYTE Modifycode/*=0*/)
 						switch (b.uActionType)
 						{
 						case 0:
-							str.Format(_T("%d:IOç«¯å£-%d%s-%s"), nIndex, b.nPort, theApp.m_cParam.mapOutputName.GetAt(b.nPort), b.nActValue ? _T("ON") : _T("OFF"));
+							str.Format(_T("%d:IO¶Ë¿Ú-%d%s-%s"), nIndex, b.nPort, theApp.m_cParam.mapOutputName.GetAt(b.nPort), b.nActValue ? _T("ON") : _T("OFF"));
 							hSubActItem = m_obj.InsertItem(str, hSubItem);
 							break;
 						case 1:
-							str.Format(_T("%d:æ¨¡æ‹Ÿé‡ç«¯å£-%d-%.1fV"), nIndex, b.nPort + 1, b.nActValue * 0.1);
+							str.Format(_T("%d:Ä£ÄâÁ¿¶Ë¿Ú-%d-%.1fV"), nIndex, b.nPort + 1, b.nActValue * 0.1);
 							hSubActItem = m_obj.InsertItem(str, hSubItem);
 							break;
 						case 2:
-							str.Format(_T("%d:ç›¸å¯¹è¿åŠ¨%dä¸ªç‚¹"), nIndex, b.vActionPoint.size());
+							str.Format(_T("%d:Ïà¶ÔÔË¶¯%d¸öµã"), nIndex, b.vActionPoint.size());
 							hSubActItem = m_obj.InsertItem(str, hSubItem);
 							for (size_t i = 0; i < b.vActionPoint.size(); i++)
 							{
-								str.Format(_T("ä½ç§»%d:æ­¥è· X:%.3f Y:%.3f Z:%.3f"), i + 1, b.vActionPoint.at(i).EndPoint[0], b.vActionPoint.at(i).EndPoint[1], b.vActionPoint.at(i).EndPoint[2]);
+								str.Format(_T("Î»ÒÆ%d:²½¾à X:%.3f Y:%.3f Z:%.3f"), i + 1, b.vActionPoint.at(i).EndPoint[0], b.vActionPoint.at(i).EndPoint[1], b.vActionPoint.at(i).EndPoint[2]);
 								m_obj.InsertItem(str, hSubActItem);
 							}
 							break;
 						case 4:
-							str.Format(_T("%d:é”¡çƒåŠ å·¥-é€šé“%d"), nIndex, b.nPort + 1);
+							str.Format(_T("%d:ÎıÇò¼Ó¹¤-Í¨µÀ%d"), nIndex, b.nPort + 1);
 							hSubActItem = m_obj.InsertItem(str, hSubItem);
 							for (size_t i = 0; i < b.vActionPoint.size(); i++)
 							{
-								str.Format(_T("ä½ç§»%d:æ­¥è· X:%.3f Y:%.3f Z:%.3f"), i + 1, b.vActionPoint.at(i).EndPoint[0], b.vActionPoint.at(i).EndPoint[1], b.vActionPoint.at(i).EndPoint[2]);
+								str.Format(_T("Î»ÒÆ%d:²½¾à X:%.3f Y:%.3f Z:%.3f"), i + 1, b.vActionPoint.at(i).EndPoint[0], b.vActionPoint.at(i).EndPoint[1], b.vActionPoint.at(i).EndPoint[2]);
 								m_obj.InsertItem(str, hSubActItem);
 							}
 							break;
 						case 5:
-							str.Format(_T("%d:è°ƒç”¨å·¥è‰ºåŒ…-%03d"), nIndex, (USHORT)b.nPort + 1);
+							str.Format(_T("%d:µ÷ÓÃ¹¤ÒÕ°ü-%03d"), nIndex, (USHORT)b.nPort + 1);
 							hSubActItem = m_obj.InsertItem(str, hSubItem);
 							break;
 						case 6:
-							str.Format(_T("%d:å…‰æº-%däº®åº¦-%d"), nIndex, b.nPort, b.nActValue);
+							str.Format(_T("%d:¹âÔ´-%dÁÁ¶È-%d"), nIndex, b.nPort, b.nActValue);
 							hSubActItem = m_obj.InsertItem(str, hSubItem);
 							break;
 						case 7:
-							str.Format(_T("%d:è§†è§‰è¾“å…¥-%dè¾“å‡º-%d"), nIndex, b.nPort, b.nActValue);
+							str.Format(_T("%d:ÊÓ¾õÊäÈë-%dÊä³ö-%d"), nIndex, b.nPort, b.nActValue);
 							hSubActItem = m_obj.InsertItem(str, hSubItem);
 							break;
 						default:
 						case 3:
-							str.Format(_T("%d:å»¶æ—¶%dms"), nIndex, b.nDelayTime);
+							str.Format(_T("%d:ÑÓÊ±%dms"), nIndex, b.nDelayTime);
 							hSubActItem = m_obj.InsertItem(str, hSubItem);
 							break;
 						}
@@ -865,7 +865,7 @@ void CMainCtrlDlg::UpdateTreeData(short nMainIndex, BYTE Modifycode/*=0*/)
 					hSubItem = m_obj.GetNextSiblingItem(hSubItem);
 				}
 				m_obj.DeleteItem(hSubItem);
-				str.Format(_T("åŠ¨ä½œ:%dä¸ª"), a.cAction.vAction.size());
+				str.Format(_T("¶¯×÷:%d¸ö"), a.cAction.vAction.size());
 				hSubItem = m_obj.InsertItem(str, hMainItem);
 
 				nIndex = 1;
@@ -874,46 +874,46 @@ void CMainCtrlDlg::UpdateTreeData(short nMainIndex, BYTE Modifycode/*=0*/)
 					switch (b.uActionType)
 					{
 					case 0:
-						str.Format(_T("%d:IOç«¯å£-%d%s-%s"), nIndex, b.nPort, theApp.m_cParam.mapOutputName.GetAt(b.nPort), b.nActValue ? _T("ON") : _T("OFF"));
+						str.Format(_T("%d:IO¶Ë¿Ú-%d%s-%s"), nIndex, b.nPort, theApp.m_cParam.mapOutputName.GetAt(b.nPort), b.nActValue ? _T("ON") : _T("OFF"));
 						hSubActItem = m_obj.InsertItem(str, hSubItem);
 						break;
 					case 1:
-						str.Format(_T("%d:æ¨¡æ‹Ÿé‡ç«¯å£-%d-%.1fV"), nIndex, b.nPort + 1, b.nActValue * 0.1);
+						str.Format(_T("%d:Ä£ÄâÁ¿¶Ë¿Ú-%d-%.1fV"), nIndex, b.nPort + 1, b.nActValue * 0.1);
 						hSubActItem = m_obj.InsertItem(str, hSubItem);
 						break;
 					case 2:
-						str.Format(_T("%d:ç›¸å¯¹è¿åŠ¨%dä¸ªç‚¹"), nIndex, b.vActionPoint.size());
+						str.Format(_T("%d:Ïà¶ÔÔË¶¯%d¸öµã"), nIndex, b.vActionPoint.size());
 						hSubActItem = m_obj.InsertItem(str, hSubItem);
 						for (size_t i = 0; i < b.vActionPoint.size(); i++)
 						{
-							str.Format(_T("ä½ç§»%d:æ­¥è· X:%.3f Y:%.3f Z:%.3f"), i + 1, b.vActionPoint.at(i).EndPoint[0], b.vActionPoint.at(i).EndPoint[1], b.vActionPoint.at(i).EndPoint[2]);
+							str.Format(_T("Î»ÒÆ%d:²½¾à X:%.3f Y:%.3f Z:%.3f"), i + 1, b.vActionPoint.at(i).EndPoint[0], b.vActionPoint.at(i).EndPoint[1], b.vActionPoint.at(i).EndPoint[2]);
 							m_obj.InsertItem(str, hSubActItem);
 						}
 						break;
 					case 4:
-						str.Format(_T("%d:é”¡çƒåŠ å·¥-é€šé“%d"), nIndex, b.nPort + 1);
+						str.Format(_T("%d:ÎıÇò¼Ó¹¤-Í¨µÀ%d"), nIndex, b.nPort + 1);
 						hSubActItem = m_obj.InsertItem(str, hSubItem);
 						for (size_t i = 0; i < b.vActionPoint.size(); i++)
 						{
-							str.Format(_T("ä½ç§»%d:æ­¥è· X:%.3f Y:%.3f Z:%.3f"), i + 1, b.vActionPoint.at(i).EndPoint[0], b.vActionPoint.at(i).EndPoint[1], b.vActionPoint.at(i).EndPoint[2]);
+							str.Format(_T("Î»ÒÆ%d:²½¾à X:%.3f Y:%.3f Z:%.3f"), i + 1, b.vActionPoint.at(i).EndPoint[0], b.vActionPoint.at(i).EndPoint[1], b.vActionPoint.at(i).EndPoint[2]);
 							m_obj.InsertItem(str, hSubActItem);
 						}
 						break;
 					case 5:
-						str.Format(_T("%d:è°ƒç”¨å·¥è‰ºåŒ…-%03d"), nIndex, (USHORT)b.nPort + 1);
+						str.Format(_T("%d:µ÷ÓÃ¹¤ÒÕ°ü-%03d"), nIndex, (USHORT)b.nPort + 1);
 						hSubActItem = m_obj.InsertItem(str, hSubItem);
 						break;
 					case 6:
-						str.Format(_T("%d:å…‰æº-%däº®åº¦-%d"), nIndex, b.nPort, b.nActValue);
+						str.Format(_T("%d:¹âÔ´-%dÁÁ¶È-%d"), nIndex, b.nPort, b.nActValue);
 						hSubActItem = m_obj.InsertItem(str, hSubItem);
 						break;
 					case 7:
-						str.Format(_T("%d:è§†è§‰è¾“å…¥-%dè¾“å‡º-%d"), nIndex, b.nPort, b.nActValue);
+						str.Format(_T("%d:ÊÓ¾õÊäÈë-%dÊä³ö-%d"), nIndex, b.nPort, b.nActValue);
 						hSubActItem = m_obj.InsertItem(str, hSubItem);
 						break;
 					default:
 					case 3:
-						str.Format(_T("%d:å»¶æ—¶%dms"), nIndex, b.nDelayTime);
+						str.Format(_T("%d:ÑÓÊ±%dms"), nIndex, b.nDelayTime);
 						hSubActItem = m_obj.InsertItem(str, hSubItem);
 						break;
 					}
@@ -956,35 +956,35 @@ void CMainCtrlDlg::UpdateTreeData(short nMainIndex, BYTE Modifycode/*=0*/)
 				{
 					UINT nIndex(1);
 					const auto& a = theApp.m_cParam.vTaskPoint[m_nCurWP].vTaskList[i];
-					CString strOn = a.bOn ? _T("(å¯ç”¨ä»»åŠ¡)") : _T("(ç¦ç”¨ä»»åŠ¡)");
+					CString strOn = a.bOn ? _T("(ÆôÓÃÈÎÎñ)") : _T("(½ûÓÃÈÎÎñ)");
 					switch (a.bTaskType)
 					{
 					case 1:
 					case 3:
 						if (a.bTaskType == 3)
-							str.Format(_T("ç‚¹%d:ç¿»é¢åŠ å·¥%s%s"), i + 1, strOn, a.stepName);
+							str.Format(_T("µã%d:·­Ãæ¼Ó¹¤%s%s"), i + 1, strOn, a.stepName);
 						else
-							str.Format(_T("ç‚¹%d:é”¡çƒåŠ å·¥%s%s"), i + 1, strOn, a.stepName);
+							str.Format(_T("µã%d:ÎıÇò¼Ó¹¤%s%s"), i + 1, strOn, a.stepName);
 						hMainItem = m_obj.InsertItem(str, hRootItem, hMainItem);
 
 						if (a.nRefMarkIn)
-							str.Format(_T("è§†è§‰è¾“å…¥ç»„å·:%d"), a.nRefMarkIn);
+							str.Format(_T("ÊÓ¾õÊäÈë×éºÅ:%d"), a.nRefMarkIn);
 						else
-							str = _T("è§†è§‰è¾“å…¥ç»„å·:æ— ");
+							str = _T("ÊÓ¾õÊäÈë×éºÅ:ÎŞ");
 						m_obj.InsertItem(str, hMainItem);
 						break;
 					case 0:
 					case 2:
 						if (a.bTaskType == 2)
-							str.Format(_T("ç‚¹%d:ç¿»é¢æ‹ç…§%s%s"), i + 1, strOn, a.stepName);
+							str.Format(_T("µã%d:·­ÃæÅÄÕÕ%s%s"), i + 1, strOn, a.stepName);
 						else
-							str.Format(_T("ç‚¹%d:è§†è§‰æ‹ç…§%s%s"), i + 1, strOn, a.stepName);
+							str.Format(_T("µã%d:ÊÓ¾õÅÄÕÕ%s%s"), i + 1, strOn, a.stepName);
 						hMainItem = m_obj.InsertItem(str, hRootItem, hMainItem);
 
 						if (a.nRefMarkIn)
-							str.Format(_T("è§†è§‰è¾“å…¥ç»„å·:%d"), a.nRefMarkIn);
+							str.Format(_T("ÊÓ¾õÊäÈë×éºÅ:%d"), a.nRefMarkIn);
 						else
-							str = _T("è§†è§‰è¾“å…¥ç»„å·:æ— ");
+							str = _T("ÊÓ¾õÊäÈë×éºÅ:ÎŞ");
 						m_obj.InsertItem(str, hMainItem);
 						if (a.nRefMarkOut)
 						{
@@ -997,26 +997,26 @@ void CMainCtrlDlg::UpdateTreeData(short nMainIndex, BYTE Modifycode/*=0*/)
 							if (pMapVD->end() != iVD)
 							{
 								if (iVD->second.nIndex)
-									str.Format(_T("è§†è§‰è¾“å‡ºç»„å·:%d-åŒæ­¥åŸºå‡†è‡ª%då·è§†è§‰ç»„"), a.nRefMarkOut, iVD->second.nIndex);
+									str.Format(_T("ÊÓ¾õÊä³ö×éºÅ:%d-Í¬²½»ù×¼×Ô%dºÅÊÓ¾õ×é"), a.nRefMarkOut, iVD->second.nIndex);
 								else
-									str.Format(_T("è§†è§‰è¾“å‡ºç»„å·:%d-ç‹¬ç«‹åŸºå‡†X=%.3f Y=%.3f R=%.3f"), a.nRefMarkOut, iVD->second.VisionData.origin.x, iVD->second.VisionData.origin.y, iVD->second.angle);
+									str.Format(_T("ÊÓ¾õÊä³ö×éºÅ:%d-¶ÀÁ¢»ù×¼X=%.3f Y=%.3f R=%.3f"), a.nRefMarkOut, iVD->second.VisionData.origin.x, iVD->second.VisionData.origin.y, iVD->second.angle);
 							}
 							else
-								str.Format(_T("è§†è§‰è¾“å‡ºç»„å·:%d-åŸºå‡†é»˜è®¤0å¾…è®¾å®š"), a.nRefMarkOut);
+								str.Format(_T("ÊÓ¾õÊä³ö×éºÅ:%d-»ù×¼Ä¬ÈÏ0´ıÉè¶¨"), a.nRefMarkOut);
 
 						}
 						else
-							str = _T("è§†è§‰è¾“å‡ºç»„å·:æ— ");
+							str = _T("ÊÓ¾õÊä³ö×éºÅ:ÎŞ");
 						m_obj.InsertItem(str, hMainItem);
 						break;
 					default:
 						continue; break;
 					}
 
-					str.Format(_T("åæ ‡ X:%.3f Y:%.3f Z:%.3f"), a.EndPoint[0], a.EndPoint[1], a.EndPoint[2]);
+					str.Format(_T("×ø±ê X:%.3f Y:%.3f Z:%.3f"), a.EndPoint[0], a.EndPoint[1], a.EndPoint[2]);
 					m_obj.InsertItem(str, hMainItem);
 					if ((a.bTaskType & 0x01) == 0) {
-						str.Format(_T("é¢„å¤‡åŠ¨ä½œ:%dä¸ª"), a.cPreAction.vAction.size());
+						str.Format(_T("Ô¤±¸¶¯×÷:%d¸ö"), a.cPreAction.vAction.size());
 						hSubItem = m_obj.InsertItem(str, hMainItem);
 
 						nIndex = 1;
@@ -1025,46 +1025,46 @@ void CMainCtrlDlg::UpdateTreeData(short nMainIndex, BYTE Modifycode/*=0*/)
 							switch (b.uActionType)
 							{
 							case 0:
-								str.Format(_T("%d:IOç«¯å£-%d%s-%s"), nIndex, b.nPort, theApp.m_cParam.mapOutputName.GetAt(b.nPort), b.nActValue ? _T("ON") : _T("OFF"));
+								str.Format(_T("%d:IO¶Ë¿Ú-%d%s-%s"), nIndex, b.nPort, theApp.m_cParam.mapOutputName.GetAt(b.nPort), b.nActValue ? _T("ON") : _T("OFF"));
 								hSubActItem = m_obj.InsertItem(str, hSubItem);
 								break;
 							case 1:
-								str.Format(_T("%d:æ¨¡æ‹Ÿé‡ç«¯å£-%d-%.1fV"), nIndex, b.nPort + 1, b.nActValue * 0.1);
+								str.Format(_T("%d:Ä£ÄâÁ¿¶Ë¿Ú-%d-%.1fV"), nIndex, b.nPort + 1, b.nActValue * 0.1);
 								hSubActItem = m_obj.InsertItem(str, hSubItem);
 								break;
 							case 2:
-								str.Format(_T("%d:ç›¸å¯¹è¿åŠ¨%dä¸ªç‚¹"), nIndex, b.vActionPoint.size());
+								str.Format(_T("%d:Ïà¶ÔÔË¶¯%d¸öµã"), nIndex, b.vActionPoint.size());
 								hSubActItem = m_obj.InsertItem(str, hSubItem);
 								for (size_t i = 0; i < b.vActionPoint.size(); i++)
 								{
-									str.Format(_T("ä½ç§»%d:æ­¥è· X:%.3f Y:%.3f Z:%.3f"), i + 1, b.vActionPoint.at(i).EndPoint[0], b.vActionPoint.at(i).EndPoint[1], b.vActionPoint.at(i).EndPoint[2]);
+									str.Format(_T("Î»ÒÆ%d:²½¾à X:%.3f Y:%.3f Z:%.3f"), i + 1, b.vActionPoint.at(i).EndPoint[0], b.vActionPoint.at(i).EndPoint[1], b.vActionPoint.at(i).EndPoint[2]);
 									m_obj.InsertItem(str, hSubActItem);
 								}
 								break;
 							case 4:
-								str.Format(_T("%d:é”¡çƒåŠ å·¥-é€šé“%d"), nIndex, b.nPort + 1);
+								str.Format(_T("%d:ÎıÇò¼Ó¹¤-Í¨µÀ%d"), nIndex, b.nPort + 1);
 								hSubActItem = m_obj.InsertItem(str, hSubItem);
 								for (size_t i = 0; i < b.vActionPoint.size(); i++)
 								{
-									str.Format(_T("ä½ç§»%d:æ­¥è· X:%.3f Y:%.3f Z:%.3f"), i + 1, b.vActionPoint.at(i).EndPoint[0], b.vActionPoint.at(i).EndPoint[1], b.vActionPoint.at(i).EndPoint[2]);
+									str.Format(_T("Î»ÒÆ%d:²½¾à X:%.3f Y:%.3f Z:%.3f"), i + 1, b.vActionPoint.at(i).EndPoint[0], b.vActionPoint.at(i).EndPoint[1], b.vActionPoint.at(i).EndPoint[2]);
 									m_obj.InsertItem(str, hSubActItem);
 								}
 								break;
 							case 5:
-								str.Format(_T("%d:è°ƒç”¨å·¥è‰ºåŒ…-%03d"), nIndex, (USHORT)b.nPort + 1);
+								str.Format(_T("%d:µ÷ÓÃ¹¤ÒÕ°ü-%03d"), nIndex, (USHORT)b.nPort + 1);
 								hSubActItem = m_obj.InsertItem(str, hSubItem);
 								break;
 							case 6:
-								str.Format(_T("%d:å…‰æº-%däº®åº¦-%d"), nIndex, b.nPort, b.nActValue);
+								str.Format(_T("%d:¹âÔ´-%dÁÁ¶È-%d"), nIndex, b.nPort, b.nActValue);
 								hSubActItem = m_obj.InsertItem(str, hSubItem);
 								break;
 							case 7:
-								str.Format(_T("%d:è§†è§‰è¾“å…¥-%dè¾“å‡º-%d"), nIndex, b.nPort, b.nActValue);
+								str.Format(_T("%d:ÊÓ¾õÊäÈë-%dÊä³ö-%d"), nIndex, b.nPort, b.nActValue);
 								hSubActItem = m_obj.InsertItem(str, hSubItem);
 								break;
 							default:
 							case 3:
-								str.Format(_T("%d:å»¶æ—¶%dms"), nIndex, b.nDelayTime);
+								str.Format(_T("%d:ÑÓÊ±%dms"), nIndex, b.nDelayTime);
 								hSubActItem = m_obj.InsertItem(str, hSubItem);
 								break;
 							}
@@ -1072,7 +1072,7 @@ void CMainCtrlDlg::UpdateTreeData(short nMainIndex, BYTE Modifycode/*=0*/)
 							nIndex++;
 						}
 					}
-					str.Format(_T("åŠ¨ä½œ:%dä¸ª"), a.cAction.vAction.size());
+					str.Format(_T("¶¯×÷:%d¸ö"), a.cAction.vAction.size());
 					hSubItem = m_obj.InsertItem(str, hMainItem);
 
 					nIndex = 1;
@@ -1081,46 +1081,46 @@ void CMainCtrlDlg::UpdateTreeData(short nMainIndex, BYTE Modifycode/*=0*/)
 						switch (b.uActionType)
 						{
 						case 0:
-							str.Format(_T("%d:IOç«¯å£-%d%s-%s"), nIndex, b.nPort, theApp.m_cParam.mapOutputName.GetAt(b.nPort), b.nActValue ? _T("ON") : _T("OFF"));
+							str.Format(_T("%d:IO¶Ë¿Ú-%d%s-%s"), nIndex, b.nPort, theApp.m_cParam.mapOutputName.GetAt(b.nPort), b.nActValue ? _T("ON") : _T("OFF"));
 							hSubActItem = m_obj.InsertItem(str, hSubItem);
 							break;
 						case 1:
-							str.Format(_T("%d:æ¨¡æ‹Ÿé‡ç«¯å£-%d-%.1fV"), nIndex, b.nPort + 1, b.nActValue * 0.1);
+							str.Format(_T("%d:Ä£ÄâÁ¿¶Ë¿Ú-%d-%.1fV"), nIndex, b.nPort + 1, b.nActValue * 0.1);
 							hSubActItem = m_obj.InsertItem(str, hSubItem);
 							break;
 						case 2:
-							str.Format(_T("%d:ç›¸å¯¹è¿åŠ¨%dä¸ªç‚¹"), nIndex, b.vActionPoint.size());
+							str.Format(_T("%d:Ïà¶ÔÔË¶¯%d¸öµã"), nIndex, b.vActionPoint.size());
 							hSubActItem = m_obj.InsertItem(str, hSubItem);
 							for (size_t i = 0; i < b.vActionPoint.size(); i++)
 							{
-								str.Format(_T("ä½ç§»%d:æ­¥è· X:%.3f Y:%.3f Z:%.3f"), i + 1, b.vActionPoint.at(i).EndPoint[0], b.vActionPoint.at(i).EndPoint[1], b.vActionPoint.at(i).EndPoint[2]);
+								str.Format(_T("Î»ÒÆ%d:²½¾à X:%.3f Y:%.3f Z:%.3f"), i + 1, b.vActionPoint.at(i).EndPoint[0], b.vActionPoint.at(i).EndPoint[1], b.vActionPoint.at(i).EndPoint[2]);
 								m_obj.InsertItem(str, hSubActItem);
 							}
 							break;
 						case 4:
-							str.Format(_T("%d:é”¡çƒåŠ å·¥-é€šé“%d"), nIndex, b.nPort + 1);
+							str.Format(_T("%d:ÎıÇò¼Ó¹¤-Í¨µÀ%d"), nIndex, b.nPort + 1);
 							hSubActItem = m_obj.InsertItem(str, hSubItem);
 							for (size_t i = 0; i < b.vActionPoint.size(); i++)
 							{
-								str.Format(_T("ä½ç§»%d:æ­¥è· X:%.3f Y:%.3f Z:%.3f"), i + 1, b.vActionPoint.at(i).EndPoint[0], b.vActionPoint.at(i).EndPoint[1], b.vActionPoint.at(i).EndPoint[2]);
+								str.Format(_T("Î»ÒÆ%d:²½¾à X:%.3f Y:%.3f Z:%.3f"), i + 1, b.vActionPoint.at(i).EndPoint[0], b.vActionPoint.at(i).EndPoint[1], b.vActionPoint.at(i).EndPoint[2]);
 								m_obj.InsertItem(str, hSubActItem);
 							}
 							break;
 						case 5:
-							str.Format(_T("%d:è°ƒç”¨å·¥è‰ºåŒ…-%03d"), nIndex, (USHORT)b.nPort + 1);
+							str.Format(_T("%d:µ÷ÓÃ¹¤ÒÕ°ü-%03d"), nIndex, (USHORT)b.nPort + 1);
 							hSubActItem = m_obj.InsertItem(str, hSubItem);
 							break;
 						case 6:
-							str.Format(_T("%d:å…‰æº-%däº®åº¦-%d"), nIndex, b.nPort, b.nActValue);
+							str.Format(_T("%d:¹âÔ´-%dÁÁ¶È-%d"), nIndex, b.nPort, b.nActValue);
 							hSubActItem = m_obj.InsertItem(str, hSubItem);
 							break;
 						case 7:
-							str.Format(_T("%d:è§†è§‰è¾“å…¥-%dè¾“å‡º-%d"), nIndex, b.nPort, b.nActValue);
+							str.Format(_T("%d:ÊÓ¾õÊäÈë-%dÊä³ö-%d"), nIndex, b.nPort, b.nActValue);
 							hSubActItem = m_obj.InsertItem(str, hSubItem);
 							break;
 						default:
 						case 3:
-							str.Format(_T("%d:å»¶æ—¶%dms"), nIndex, b.nDelayTime);
+							str.Format(_T("%d:ÑÓÊ±%dms"), nIndex, b.nDelayTime);
 							hSubActItem = m_obj.InsertItem(str, hSubItem);
 							break;
 						}
@@ -1135,24 +1135,24 @@ void CMainCtrlDlg::UpdateTreeData(short nMainIndex, BYTE Modifycode/*=0*/)
 				while (hMainItem)
 				{
 					const auto& a = theApp.m_cParam.vTaskPoint[m_nCurWP].vTaskList[i];
-					CString strOn = a.bOn ? _T("(å¯ç”¨ä»»åŠ¡)") : _T("(ç¦ç”¨ä»»åŠ¡)");
+					CString strOn = a.bOn ? _T("(ÆôÓÃÈÎÎñ)") : _T("(½ûÓÃÈÎÎñ)");
 					switch (a.bTaskType)
 					{
 					case 1:
 					case 3:
 						if (a.bTaskType == 3)
-							str.Format(_T("ç‚¹%d:ç¿»é¢åŠ å·¥%s%s"), i + 1, strOn, a.stepName);
+							str.Format(_T("µã%d:·­Ãæ¼Ó¹¤%s%s"), i + 1, strOn, a.stepName);
 						else
-							str.Format(_T("ç‚¹%d:é”¡çƒåŠ å·¥%s%s"), i + 1, strOn, a.stepName);
+							str.Format(_T("µã%d:ÎıÇò¼Ó¹¤%s%s"), i + 1, strOn, a.stepName);
 						break;
 					case 0:
 					case 2:
 						if (a.bTaskType == 2)
-							str.Format(_T("ç‚¹%d:ç¿»é¢æ‹ç…§%s%s"), i + 1, strOn, a.stepName);
+							str.Format(_T("µã%d:·­ÃæÅÄÕÕ%s%s"), i + 1, strOn, a.stepName);
 						else
-							str.Format(_T("ç‚¹%d:è§†è§‰æ‹ç…§%s%s"), i + 1, strOn, a.stepName);
+							str.Format(_T("µã%d:ÊÓ¾õÅÄÕÕ%s%s"), i + 1, strOn, a.stepName);
 						break;
-					default:str = _T("æœªçŸ¥"); break;
+					default:str = _T("Î´Öª"); break;
 					}
 					m_obj.SetItemText(hMainItem, str);
 					i++;
@@ -1201,7 +1201,7 @@ int CMainCtrlDlg::GetCurrentTask(HTREEITEM hItem)
 				if (hParent == m_obj.GetRootItem())
 				{
 					cl_str = m_obj.GetItemText(hItem);
-					if (cl_str.Left(1) == _T("ç‚¹"))
+					if (cl_str.Left(1) == _T("µã"))
 					{
 						nIndex = 0;
 						cl_str = cl_str.Tokenize(_T(":"), nIndex);
@@ -1232,7 +1232,7 @@ int CMainCtrlDlg::GetTaskIndex(int nItem)
 		{
 			CString cl_str;
 			cl_str = m_obj.GetItemText(hChild);
-			if (cl_str.Left(1) == _T("ç‚¹"))
+			if (cl_str.Left(1) == _T("µã"))
 			{
 				ncur = 0;
 				cl_str = cl_str.Tokenize(_T(":"), ncur);
@@ -1254,9 +1254,9 @@ int CMainCtrlDlg::GetCurrentAct(HTREEITEM hItem)
 	{
 		CString cl_str;
 		cl_str = m_obj.GetItemText(hItem);
-		if (cl_str.Left(1) == _T("åŠ¨"))
+		if (cl_str.Left(1) == _T("¶¯"))
 			m_nCurrentActType = 0;
-		else if (cl_str.Left(1) == _T("é¢„"))
+		else if (cl_str.Left(1) == _T("Ô¤"))
 			m_nCurrentActType = 1;
 		do
 		{
@@ -1264,7 +1264,7 @@ int CMainCtrlDlg::GetCurrentAct(HTREEITEM hItem)
 			if (hParent)//
 			{
 				cl_str = m_obj.GetItemText(hParent);
-				if (cl_str.Left(1) == _T("åŠ¨"))
+				if (cl_str.Left(1) == _T("¶¯"))
 				{
 					nIndex = 0;
 					cl_str = m_obj.GetItemText(hItem);
@@ -1273,7 +1273,7 @@ int CMainCtrlDlg::GetCurrentAct(HTREEITEM hItem)
 					m_nCurrentActType = 0;
 					break;
 				}
-				else if (cl_str.Left(1) == _T("é¢„"))
+				else if (cl_str.Left(1) == _T("Ô¤"))
 				{
 					nIndex = 0;
 					cl_str = m_obj.GetItemText(hItem);
@@ -1524,7 +1524,7 @@ void CMainCtrlDlg::SetActDetail()
 
 void CMainCtrlDlg::OnNMClickTreeEz(NMHDR* pNMHDR, LRESULT* pResult)
 {
-	// TODO:  åœ¨æ­¤æ·»åŠ æ§ä»¶é€šçŸ¥å¤„ç†ç¨‹åºä»£ç 
+	// TODO:  ÔÚ´ËÌí¼Ó¿Ø¼şÍ¨Öª´¦Àí³ÌĞò´úÂë
 	CPoint pt;
 	UINT flag(0);
 	GetCursorPos(&pt);
@@ -1534,7 +1534,7 @@ void CMainCtrlDlg::OnNMClickTreeEz(NMHDR* pNMHDR, LRESULT* pResult)
 	m_nCurrentAct = GetCurrentAct(m_selTreeItem);
 #ifdef DEBUG
 	CString str;
-	str.Format(_T("é€‰æ‹©çš„å¥æŸ„ï¼š%d/0x%X\n"), m_nCurrentTask + 1, m_selTreeItem);
+	str.Format(_T("Ñ¡ÔñµÄ¾ä±ú£º%d/0x%X\n"), m_nCurrentTask + 1, m_selTreeItem);
 	theApp.AddedProcessMsg(LOG_DEBUG, str);
 #endif // DEBUG
 
@@ -1544,13 +1544,13 @@ void CMainCtrlDlg::OnNMClickTreeEz(NMHDR* pNMHDR, LRESULT* pResult)
 void CMainCtrlDlg::OnTvnItemChangingTreeEz(NMHDR* pNMHDR, LRESULT* pResult)
 {
 	NMTVITEMCHANGE* pNMTVItemChange = reinterpret_cast<NMTVITEMCHANGE*>(pNMHDR);
-	// TODO:  åœ¨æ­¤æ·»åŠ æ§ä»¶é€šçŸ¥å¤„ç†ç¨‹åºä»£ç 
+	// TODO:  ÔÚ´ËÌí¼Ó¿Ø¼şÍ¨Öª´¦Àí³ÌĞò´úÂë
 	*pResult = 0;
 }
 
 void CMainCtrlDlg::SetChildCheck(HTREEITEM hRoot, BOOL bCheck)
 {
-	hRoot = m_obj.GetChildItem(hRoot);  //è·å–å­é¡¹å¥æŸ„
+	hRoot = m_obj.GetChildItem(hRoot);  //»ñÈ¡×ÓÏî¾ä±ú
 	while (NULL != hRoot)
 	{
 		if (bCheck)
@@ -1559,26 +1559,26 @@ void CMainCtrlDlg::SetChildCheck(HTREEITEM hRoot, BOOL bCheck)
 			m_obj.SetItemStateEx(hRoot, 0);
 
 		m_obj.SetCheck(hRoot, bCheck);
-		SetChildCheck(hRoot, bCheck);     //é€’å½’è°ƒç”¨
-		hRoot = m_obj.GetNextSiblingItem(hRoot);    //è·å–å…„å¼Ÿçš„å¥æŸ„
+		SetChildCheck(hRoot, bCheck);     //µİ¹éµ÷ÓÃ
+		hRoot = m_obj.GetNextSiblingItem(hRoot);    //»ñÈ¡ĞÖµÜµÄ¾ä±ú
 	}
 }
 /*
-+å…±Nç‚¹
--+ç‚¹1:ç©ºè·‘/è§†è§‰/é”¡çƒ
---+è§†è§‰é€šé“
---+åŠ å·¥é€šé“
---+åæ ‡(x,y,z)
---+åŠ¨ä½œ:Mä¸ª
++¹²Nµã
+-+µã1:¿ÕÅÜ/ÊÓ¾õ/ÎıÇò
+--+ÊÓ¾õÍ¨µÀ
+--+¼Ó¹¤Í¨µÀ
+--+×ø±ê(x,y,z)
+--+¶¯×÷:M¸ö
 ---+1:
 ---+2:
 ---+3:
 ---+M:
--+ç‚¹N:ç©ºè·‘/è§†è§‰/é”¡çƒ
---+è§†è§‰é€šé“
---+åŠ å·¥é€šé“
---+åæ ‡(x,y,z)
---+åŠ¨ä½œ:Mä¸ª
+-+µãN:¿ÕÅÜ/ÊÓ¾õ/ÎıÇò
+--+ÊÓ¾õÍ¨µÀ
+--+¼Ó¹¤Í¨µÀ
+--+×ø±ê(x,y,z)
+--+¶¯×÷:M¸ö
 ---+1:
 ---+2:
 ---+3:
@@ -1587,7 +1587,7 @@ void CMainCtrlDlg::SetChildCheck(HTREEITEM hRoot, BOOL bCheck)
 
 void CMainCtrlDlg::OnContextMenu(CWnd* pWnd, CPoint point)
 {
-	// TODO:  åœ¨æ­¤å¤„æ·»åŠ æ¶ˆæ¯å¤„ç†ç¨‹åºä»£ç 
+	// TODO:  ÔÚ´Ë´¦Ìí¼ÓÏûÏ¢´¦Àí³ÌĞò´úÂë
 	BOOL 	blowEnable = theApp.GetUserType() && !theApp.m_bAutoThreadAlive;
 	BOOL 	bEnable = (theApp.GetUserType() > 1) && blowEnable;
 	if (!blowEnable)
@@ -1599,7 +1599,7 @@ void CMainCtrlDlg::OnContextMenu(CWnd* pWnd, CPoint point)
 	{
 		if (point != CPoint(-1, -1))
 		{
-			// é€‰æ‹©å·²å•å‡»çš„é¡¹: 
+			// Ñ¡ÔñÒÑµ¥»÷µÄÏî: 
 			m_listobj.ScreenToClient(&ptCtrl);
 			cell = m_listobj.GetCellFromPt(ptCtrl);
 			m_nCurrentTask = m_listobj.GetItemData(cell.row, cell.col) - 1;
@@ -1615,60 +1615,60 @@ void CMainCtrlDlg::OnContextMenu(CWnd* pWnd, CPoint point)
 		if (m_nCurrentTask ^ -1)
 		{
 			TaskNode tn = theApp.m_cParam.vTaskPoint[m_nCurWP].vTaskList.at(m_nCurrentTask);
-			menu.AppendMenuW(MF_STRING, TASK_ENABLE, tn.bOn ? _T("ç¦ç”¨ä»»åŠ¡") : _T("å¯ç”¨ä»»åŠ¡"));
+			menu.AppendMenuW(MF_STRING, TASK_ENABLE, tn.bOn ? _T("½ûÓÃÈÎÎñ") : _T("ÆôÓÃÈÎÎñ"));
 			menu.AppendMenuW(MF_SEPARATOR);
 			if (theApp.m_nIsHomeEnd & 0x01)
 			{
 				menu.AppendMenuW(MF_STRING, MENU_ENDID, _T("***********"));
-				menu.AppendMenuW(MF_STRING, TASK_PROCESS_BOTH, _T("æ‰§è¡Œè¯¥ç‚¹è§†è§‰å¹¶åŠ å·¥"));
+				menu.AppendMenuW(MF_STRING, TASK_PROCESS_BOTH, _T("Ö´ĞĞ¸ÃµãÊÓ¾õ²¢¼Ó¹¤"));
 				menu.AppendMenuW(MF_STRING, MENU_ENDID, _T("***********"));
-				menu.AppendMenuW(MF_STRING, TASK_PROCESS, _T("ä»…æ‰§è¡Œè¯¥ç‚¹"));
+				menu.AppendMenuW(MF_STRING, TASK_PROCESS, _T("½öÖ´ĞĞ¸Ãµã"));
 				menu.AppendMenuW(MF_SEPARATOR);
-				menu.AppendMenuW(MF_STRING, MOVE_TO, _T("ç§»åŠ¨è‡³è®¾å®šä½"));
+				menu.AppendMenuW(MF_STRING, MOVE_TO, _T("ÒÆ¶¯ÖÁÉè¶¨Î»"));
 				if (tn.bTaskType & 0x01)
-					menu.AppendMenuW(MF_STRING, MOVE_TO_VIEW, _T("ç§»åŠ¨è‡³ç›¸æœºè§†è§’"));
+					menu.AppendMenuW(MF_STRING, MOVE_TO_VIEW, _T("ÒÆ¶¯ÖÁÏà»úÊÓ½Ç"));
 				if (tn.nRefMarkIn && m_nCurrentTask)
 				{
-					menu.AppendMenuW(MF_STRING, MOVE_TO_FIX, _T("ç§»åŠ¨è‡³ä¿®æ­£ä½"));
+					menu.AppendMenuW(MF_STRING, MOVE_TO_FIX, _T("ÒÆ¶¯ÖÁĞŞÕıÎ»"));
 					menu.AppendMenuW(MF_SEPARATOR);
-					menu.AppendMenuW(MF_STRING, TASK_VISION4P, _T("ä»…æ‰§è¡Œå‰ç½®è§†è§‰"));
+					menu.AppendMenuW(MF_STRING, TASK_VISION4P, _T("½öÖ´ĞĞÇ°ÖÃÊÓ¾õ"));
 					/*if (bEnable)
 					{
 						menu.AppendMenuW(MF_STRING, MENU_ENDID, _T("***********"));
-						menu.AppendMenuW(MF_STRING, TASK_VISION4P_BASE, _T("æ‰§è¡Œå‰ç½®è§†è§‰:é‡è®¾åŸºå‡†"));
+						menu.AppendMenuW(MF_STRING, TASK_VISION4P_BASE, _T("Ö´ĞĞÇ°ÖÃÊÓ¾õ:ÖØÉè»ù×¼"));
 					}*/
 				}
 				menu.AppendMenuW(MF_SEPARATOR);
 			}
 			//menu.AppendMenuW(MF_STRING, MENU_ENDID, _T("***********"));
 			//if (bEnable)
-			//	menu.AppendMenuW(MF_STRING, TASK_EDIT_ATRRIB, _T("ç¼–è¾‘å±æ€§"));
+			//	menu.AppendMenuW(MF_STRING, TASK_EDIT_ATRRIB, _T("±à¼­ÊôĞÔ"));
 			menu.AppendMenuW(MF_SEPARATOR);
 		}
 		if ((m_nCurrentTask ^ -1) && bEnable/*&&!(theApp.m_cParam.m_PrjCfg.uGridCol^m_listobj.GetColumnCount())*/)
 		{
-			submenu.AppendMenuW(MF_STRING, VIEW_COL_ADD, _T("åˆ—æ•°+"));
+			submenu.AppendMenuW(MF_STRING, VIEW_COL_ADD, _T("ÁĞÊı+"));
 			if (theApp.m_cParam.m_PrjCfg.uGridCol >> 1)
-				submenu.AppendMenuW(MF_STRING, VIEW_COL_SUB, _T("åˆ—æ•°-"));
+				submenu.AppendMenuW(MF_STRING, VIEW_COL_SUB, _T("ÁĞÊı-"));
 			submenu.AppendMenuW(MF_SEPARATOR);
 		}
-		submenu.AppendMenuW(MF_STRING, VIEW_STYLE, _T("åˆ‡æ¢è¯¦ç»†è§†å›¾"));
+		submenu.AppendMenuW(MF_STRING, VIEW_STYLE, _T("ÇĞ»»ÏêÏ¸ÊÓÍ¼"));
 		menu.AppendMenuW(MF_POPUP | MF_STRING,
-			(UINT)submenu.m_hMenu, _T("æ˜¾ç¤ºè®¾ç½®"));
+			(UINT)submenu.m_hMenu, _T("ÏÔÊ¾ÉèÖÃ"));
 
 	}
 	else if (pWnd == &m_obj)
 	{
 		if (point != CPoint(-1, -1))
 		{
-			// é€‰æ‹©å·²å•å‡»çš„é¡¹: 
+			// Ñ¡ÔñÒÑµ¥»÷µÄÏî: 
 			m_obj.ScreenToClient(&ptCtrl);
 
 			UINT flags = 0;
 			HTREEITEM hTreeItem = m_obj.HitTest(ptCtrl, &flags);
 			if (hTreeItem != NULL)
 				m_obj.SelectItem(hTreeItem);
-			m_selTreeItem = hTreeItem;//è®°å½•ä¸‹é€‰ä¸­çš„ITEM
+			m_selTreeItem = hTreeItem;//¼ÇÂ¼ÏÂÑ¡ÖĞµÄITEM
 			m_nCurrentTask = GetCurrentTask(m_selTreeItem);
 			m_nCurrentAct = GetCurrentAct(m_selTreeItem);
 		}
@@ -1682,208 +1682,208 @@ void CMainCtrlDlg::OnContextMenu(CWnd* pWnd, CPoint point)
 		{
 			TaskNode tn = theApp.m_cParam.vTaskPoint[m_nCurWP].vTaskList.at(m_nCurrentTask);
 			CString str_type = str.Left(2);
-			if (str_type.Left(1) == _T("ç‚¹"))
+			if (str_type.Left(1) == _T("µã"))
 			{
 				CMenu submenu3, submenu2;
 				submenu2.CreatePopupMenu();
 				if (bEnable)
 				{
 					submenu3.CreatePopupMenu();
-					submenu3.AppendMenuW(MF_STRING, TASK_SETTOP, _T("ç½®é¡¶"));
-					submenu3.AppendMenuW(MF_STRING, TASK_SETFRONT, _T("å‰ç§»"));
-					submenu3.AppendMenuW(MF_STRING, TASK_SETBACK, _T("åç§»"));
-					submenu3.AppendMenuW(MF_STRING, TASK_SETBOT, _T("ç½®åº•"));
+					submenu3.AppendMenuW(MF_STRING, TASK_SETTOP, _T("ÖÃ¶¥"));
+					submenu3.AppendMenuW(MF_STRING, TASK_SETFRONT, _T("Ç°ÒÆ"));
+					submenu3.AppendMenuW(MF_STRING, TASK_SETBACK, _T("ºóÒÆ"));
+					submenu3.AppendMenuW(MF_STRING, TASK_SETBOT, _T("ÖÃµ×"));
 					menu.AppendMenuW(MF_POPUP | MF_STRING,
-						(UINT)submenu3.m_hMenu, _T("ç‚¹åºè°ƒæ•´"));
+						(UINT)submenu3.m_hMenu, _T("µãĞòµ÷Õû"));
 				}
 				//				menu.AppendMenuW(MF_SEPARATOR);
-				menu.AppendMenuW(MF_STRING, TASK_ENABLE, tn.bOn ? _T("ç¦ç”¨ä»»åŠ¡") : _T("å¯ç”¨ä»»åŠ¡"));
+				menu.AppendMenuW(MF_STRING, TASK_ENABLE, tn.bOn ? _T("½ûÓÃÈÎÎñ") : _T("ÆôÓÃÈÎÎñ"));
 				menu.AppendMenuW(MF_SEPARATOR);
 				if (theApp.m_nIsHomeEnd & 0x01)
 				{
 					menu.AppendMenuW(MF_STRING, MENU_ENDID, _T("***********"));
-					menu.AppendMenuW(MF_STRING, TASK_PROCESS_BOTH, _T("æ‰§è¡Œè¯¥ç‚¹å¹¶åŠ å·¥"));
+					menu.AppendMenuW(MF_STRING, TASK_PROCESS_BOTH, _T("Ö´ĞĞ¸Ãµã²¢¼Ó¹¤"));
 					menu.AppendMenuW(MF_STRING, MENU_ENDID, _T("***********"));
 					menu.AppendMenuW(MF_SEPARATOR);
-					menu.AppendMenuW(MF_STRING, TASK_PROCESS, _T("æ‰§è¡Œè¯¥ç‚¹"));
+					menu.AppendMenuW(MF_STRING, TASK_PROCESS, _T("Ö´ĞĞ¸Ãµã"));
 					menu.AppendMenuW(MF_SEPARATOR);
-					menu.AppendMenuW(MF_STRING, MOVE_TO, _T("ç§»åŠ¨è‡³è®¾å®šä½"));
+					menu.AppendMenuW(MF_STRING, MOVE_TO, _T("ÒÆ¶¯ÖÁÉè¶¨Î»"));
 					if (tn.bTaskType & 0x01)
-						menu.AppendMenuW(MF_STRING, MOVE_TO_VIEW, _T("ç§»åŠ¨è‡³ç›¸æœºè§†è§’"));
+						menu.AppendMenuW(MF_STRING, MOVE_TO_VIEW, _T("ÒÆ¶¯ÖÁÏà»úÊÓ½Ç"));
 					if (tn.nRefMarkIn /*| tn.nRefMarkOut*/)
-						menu.AppendMenuW(MF_STRING, MOVE_TO_FIX, _T("ç§»åŠ¨è‡³ä¿®æ­£ä½"));
+						menu.AppendMenuW(MF_STRING, MOVE_TO_FIX, _T("ÒÆ¶¯ÖÁĞŞÕıÎ»"));
 				}
 				menu.AppendMenuW(MF_SEPARATOR);
 				if (bEnable)
 				{
-					submenu.AppendMenuW(MF_STRING, TASK_ADD_VISION, _T("æ‹ç…§ç‚¹"));
-					submenu.AppendMenuW(MF_STRING, TASK_ADD_PROCESS, _T("åŠ å·¥ç‚¹"));
+					submenu.AppendMenuW(MF_STRING, TASK_ADD_VISION, _T("ÅÄÕÕµã"));
+					submenu.AppendMenuW(MF_STRING, TASK_ADD_PROCESS, _T("¼Ó¹¤µã"));
 					if (theApp.m_cParam.nEnableCylinder)
 					{
-						submenu.AppendMenuW(MF_STRING, TASK_ADD_FLIPVISION, _T("ç¿»è½¬æ‹ç…§ç‚¹"));
-						submenu.AppendMenuW(MF_STRING, TASK_ADD_FLIPPROCESS, _T("ç¿»è½¬åŠ å·¥ç‚¹"));
+						submenu.AppendMenuW(MF_STRING, TASK_ADD_FLIPVISION, _T("·­×ªÅÄÕÕµã"));
+						submenu.AppendMenuW(MF_STRING, TASK_ADD_FLIPPROCESS, _T("·­×ª¼Ó¹¤µã"));
 					}
 					menu.AppendMenuW(MF_POPUP | MF_STRING,
-						(UINT)submenu.m_hMenu, _T("æ·»åŠ ä»»åŠ¡ç‚¹"));
-					submenu2.AppendMenuW(MF_STRING, TASK_DELE, _T("ç§»é™¤-æ‰€é€‰ä»»åŠ¡"));
+						(UINT)submenu.m_hMenu, _T("Ìí¼ÓÈÎÎñµã"));
+					submenu2.AppendMenuW(MF_STRING, TASK_DELE, _T("ÒÆ³ı-ËùÑ¡ÈÎÎñ"));
 					submenu2.AppendMenuW(MF_SEPARATOR);
-					submenu2.AppendMenuW(MF_STRING, TASK_DELE_FRONT, _T("ç§»é™¤-å‰ç½®ä»»åŠ¡"));
+					submenu2.AppendMenuW(MF_STRING, TASK_DELE_FRONT, _T("ÒÆ³ı-Ç°ÖÃÈÎÎñ"));
 					submenu2.AppendMenuW(MF_SEPARATOR);
-					submenu2.AppendMenuW(MF_STRING, TASK_DELE_BACK, _T("ç§»é™¤-åç½®ä»»åŠ¡"));
+					submenu2.AppendMenuW(MF_STRING, TASK_DELE_BACK, _T("ÒÆ³ı-ºóÖÃÈÎÎñ"));
 					menu.AppendMenuW(MF_POPUP | MF_STRING,
-						(UINT)submenu2.m_hMenu, _T("ç§»é™¤ä»»åŠ¡"));
+						(UINT)submenu2.m_hMenu, _T("ÒÆ³ıÈÎÎñ"));
 					menu.AppendMenuW(MF_SEPARATOR);
-					menu.AppendMenuW(MF_STRING, TASK_ARRAY, _T("ä»è¯¥ç‚¹æ·»åŠ é˜µåˆ—"));
+					menu.AppendMenuW(MF_STRING, TASK_ARRAY, _T("´Ó¸ÃµãÌí¼ÓÕóÁĞ"));
 					menu.AppendMenuW(MF_SEPARATOR);
-					menu.AppendMenuW(MF_STRING, TASK_EDIT_ATRRIB, _T("ç¼–è¾‘å±æ€§"));
+					menu.AppendMenuW(MF_STRING, TASK_EDIT_ATRRIB, _T("±à¼­ÊôĞÔ"));
 					menu.AppendMenuW(MF_SEPARATOR);
-					menu.AppendMenuW(MF_STRING, TASK_COPY, _T("å¤åˆ¶ä»»åŠ¡"));
-					menu.AppendMenuW(MF_STRING, TASK_PASTE, _T("ç²˜è´´ä»»åŠ¡"));
+					menu.AppendMenuW(MF_STRING, TASK_COPY, _T("¸´ÖÆÈÎÎñ"));
+					menu.AppendMenuW(MF_STRING, TASK_PASTE, _T("Õ³ÌùÈÎÎñ"));
 					menu.AppendMenuW(MF_SEPARATOR);
-					menu.AppendMenuW(MF_STRING, TASK_CUT, _T("å‰ªåˆ‡ä»»åŠ¡"));
+					menu.AppendMenuW(MF_STRING, TASK_CUT, _T("¼ôÇĞÈÎÎñ"));
 				}
 			}
-			else if (str_type == _T("åæ ‡"))
+			else if (str_type == _T("×ø±ê"))
 			{
-				menu.AppendMenuW(MF_STRING, MOVE_TO, _T("ç§»åŠ¨è‡³è®¾å®šä½"));
+				menu.AppendMenuW(MF_STRING, MOVE_TO, _T("ÒÆ¶¯ÖÁÉè¶¨Î»"));
 				if (tn.bTaskType & 0x01)
-					menu.AppendMenuW(MF_STRING, MOVE_TO_VIEW, _T("ç§»åŠ¨è‡³ç›¸æœºè§†è§’"));
+					menu.AppendMenuW(MF_STRING, MOVE_TO_VIEW, _T("ÒÆ¶¯ÖÁÏà»úÊÓ½Ç"));
 				menu.AppendMenuW(MF_SEPARATOR);
 				if (bEnable)
 				{
-					submenu.AppendMenuW(MF_STRING, UPDATE_POS, _T("ç›´æ¥æ›´æ–°è®¾å®šä½"));
+					submenu.AppendMenuW(MF_STRING, UPDATE_POS, _T("Ö±½Ó¸üĞÂÉè¶¨Î»"));
 					if (tn.bTaskType & 0x01)
 					{
 						submenu.AppendMenuW(MF_SEPARATOR);
-						submenu.AppendMenuW(MF_STRING, UPDATE_POS_FROM_CCD, _T("CCDä¸­å¿ƒæ›´æ–°è®¾å®šä½"));
+						submenu.AppendMenuW(MF_STRING, UPDATE_POS_FROM_CCD, _T("CCDÖĞĞÄ¸üĞÂÉè¶¨Î»"));
 					}
 					menu.AppendMenuW(MF_POPUP | MF_STRING,
-						(UINT)submenu.m_hMenu, _T("æ›´æ–°åæ ‡"));
+						(UINT)submenu.m_hMenu, _T("¸üĞÂ×ø±ê"));
 					menu.AppendMenuW(MF_SEPARATOR);
-					menu.AppendMenuW(MF_STRING, TASK_EDIT_ATRRIB, _T("ç¼–è¾‘å±æ€§"));
+					menu.AppendMenuW(MF_STRING, TASK_EDIT_ATRRIB, _T("±à¼­ÊôĞÔ"));
 				}
 			}
-			else if (str_type.FindOneOf(_T("å¤‡ä½œ")) != -1)
+			else if (str_type.FindOneOf(_T("±¸×÷")) != -1)
 			{
 				if (m_nCurrentActType != 1)
-					menu.AppendMenuW(MF_STRING, TASK_ACTION, _T("æ‰§è¡ŒåŠ¨ä½œ"));
+					menu.AppendMenuW(MF_STRING, TASK_ACTION, _T("Ö´ĞĞ¶¯×÷"));
 				if (bEnable)
 				{
 					if (theApp.m_cParam.vEnableUseIO.size())
 						submenu.AppendMenuW(MF_STRING, ACT_ADD_IO, _T("IO"));
-					// 			submenu.AppendMenuW(MF_STRING, ACT_ADD_DA, _T("æ¨¡æ‹Ÿé‡"));
-					submenu.AppendMenuW(MF_STRING, ACT_ADD_MOVE, _T("ç§»åŠ¨"));
-					submenu.AppendMenuW(MF_STRING, ACT_ADD_DELAY, _T("å»¶æ—¶"));
-					submenu.AppendMenuW(MF_STRING, ACT_ADD_LIGHT, _T("å…‰æº"));
-					submenu.AppendMenuW(MF_STRING, ACT_ADD_PACKAGE, _T("å·¥è‰ºåŒ…"));
+					// 			submenu.AppendMenuW(MF_STRING, ACT_ADD_DA, _T("Ä£ÄâÁ¿"));
+					submenu.AppendMenuW(MF_STRING, ACT_ADD_MOVE, _T("ÒÆ¶¯"));
+					submenu.AppendMenuW(MF_STRING, ACT_ADD_DELAY, _T("ÑÓÊ±"));
+					submenu.AppendMenuW(MF_STRING, ACT_ADD_LIGHT, _T("¹âÔ´"));
+					submenu.AppendMenuW(MF_STRING, ACT_ADD_PACKAGE, _T("¹¤ÒÕ°ü"));
 					if (tn.bTaskType & 0x01)
 					{
-						submenu.AppendMenuW(MF_STRING, ACT_ADD_BALLING, _T("é”¡çƒç„Š"));
+						submenu.AppendMenuW(MF_STRING, ACT_ADD_BALLING, _T("ÎıÇòº¸"));
 					}
 					else if (theApp.m_cParam.nActVision)
-						submenu.AppendMenuW(MF_STRING, ACT_ADD_VISION, _T("è§†è§‰"));
+						submenu.AppendMenuW(MF_STRING, ACT_ADD_VISION, _T("ÊÓ¾õ"));
 
 					menu.AppendMenuW(MF_POPUP | MF_STRING,
-						(UINT)submenu.m_hMenu, _T("æ·»åŠ åŠ¨ä½œ"));
-					menu.AppendMenuW(MF_STRING, TASK_EDIT_ATRRIB, _T("ç¼–è¾‘å±æ€§"));
+						(UINT)submenu.m_hMenu, _T("Ìí¼Ó¶¯×÷"));
+					menu.AppendMenuW(MF_STRING, TASK_EDIT_ATRRIB, _T("±à¼­ÊôĞÔ"));
 					menu.AppendMenuW(MF_SEPARATOR);
-					menu.AppendMenuW(MF_STRING, ACT_DELE_ALL, _T("ç§»é™¤å…¨éƒ¨åŠ¨ä½œ"));
+					menu.AppendMenuW(MF_STRING, ACT_DELE_ALL, _T("ÒÆ³ıÈ«²¿¶¯×÷"));
 					menu.AppendMenuW(MF_SEPARATOR);
-					menu.AppendMenuW(MF_STRING, ACT_COPY, _T("å¤åˆ¶åŠ¨ä½œ"));
-					menu.AppendMenuW(MF_STRING, ACT_PASTE, _T("ç²˜è´´åŠ¨ä½œ"));
+					menu.AppendMenuW(MF_STRING, ACT_COPY, _T("¸´ÖÆ¶¯×÷"));
+					menu.AppendMenuW(MF_STRING, ACT_PASTE, _T("Õ³Ìù¶¯×÷"));
 					menu.AppendMenuW(MF_SEPARATOR);
-					menu.AppendMenuW(MF_STRING, ACT_CUT, _T("å‰ªåˆ‡åŠ¨ä½œ"));
+					menu.AppendMenuW(MF_STRING, ACT_CUT, _T("¼ôÇĞ¶¯×÷"));
 				}
 			}
-			else if (str_type == _T("è§†è§‰"))
+			else if (str_type == _T("ÊÓ¾õ"))
 			{
-				if (str.Mid(2, 2) == _T("è¾“å‡º"))
+				if (str.Mid(2, 2) == _T("Êä³ö"))
 				{
-					menu.AppendMenuW(MF_STRING, TASK_VISION, _T("æ‰§è¡Œè§†è§‰"));
+					menu.AppendMenuW(MF_STRING, TASK_VISION, _T("Ö´ĞĞÊÓ¾õ"));
 					if (bEnable)
 					{
-						submenu.AppendMenuW(MF_STRING, TASK_VISION_BASE, _T("æ‰§è¡Œ"));
+						submenu.AppendMenuW(MF_STRING, TASK_VISION_BASE, _T("Ö´ĞĞ"));
 						menu.AppendMenuW(MF_POPUP | MF_STRING,
-							(UINT)submenu.m_hMenu, _T("è§†è§‰è®¾åŸºå‡†"));
+							(UINT)submenu.m_hMenu, _T("ÊÓ¾õÉè»ù×¼"));
 					}
 				}
-				menu.AppendMenuW(MF_STRING, TASK_EDIT_ATRRIB, _T("ç¼–è¾‘å±æ€§"));
+				menu.AppendMenuW(MF_STRING, TASK_EDIT_ATRRIB, _T("±à¼­ÊôĞÔ"));
 			}
-			else if (str_type == _T("åŠ å·¥"))
+			else if (str_type == _T("¼Ó¹¤"))
 			{
 				if (bEnable)
-					menu.AppendMenuW(MF_STRING, TASK_EDIT_ATRRIB, _T("ç¼–è¾‘å±æ€§"));
+					menu.AppendMenuW(MF_STRING, TASK_EDIT_ATRRIB, _T("±à¼­ÊôĞÔ"));
 			}
-			else if (str_type != _T("ä½ç§»"))
+			else if (str_type != _T("Î»ÒÆ"))
 			{
 				if (m_nCurrentActType != 1)
-					menu.AppendMenuW(MF_STRING, TASK_ACTION_TO, _T("æ‰§è¡ŒåŠ¨ä½œ"));
+					menu.AppendMenuW(MF_STRING, TASK_ACTION_TO, _T("Ö´ĞĞ¶¯×÷"));
 				if (bEnable)
 				{
 					if (theApp.m_cParam.vEnableUseIO.size())
 						submenu.AppendMenuW(MF_STRING, ACT_ADD_IO, _T("IO"));
-					// 			submenu.AppendMenuW(MF_STRING, ACT_ADD_DA, _T("æ¨¡æ‹Ÿé‡"));
-					submenu.AppendMenuW(MF_STRING, ACT_ADD_MOVE, _T("ç§»åŠ¨"));
-					submenu.AppendMenuW(MF_STRING, ACT_ADD_DELAY, _T("å»¶æ—¶"));
-					submenu.AppendMenuW(MF_STRING, ACT_ADD_LIGHT, _T("å…‰æº"));
+					// 			submenu.AppendMenuW(MF_STRING, ACT_ADD_DA, _T("Ä£ÄâÁ¿"));
+					submenu.AppendMenuW(MF_STRING, ACT_ADD_MOVE, _T("ÒÆ¶¯"));
+					submenu.AppendMenuW(MF_STRING, ACT_ADD_DELAY, _T("ÑÓÊ±"));
+					submenu.AppendMenuW(MF_STRING, ACT_ADD_LIGHT, _T("¹âÔ´"));
 					if (tn.bTaskType & 0x01)
 					{
-						submenu.AppendMenuW(MF_STRING, ACT_ADD_BALLING, _T("é”¡çƒç„Š"));
-						submenu.AppendMenuW(MF_STRING, ACT_ADD_PACKAGE, _T("å·¥è‰ºåŒ…"));
+						submenu.AppendMenuW(MF_STRING, ACT_ADD_BALLING, _T("ÎıÇòº¸"));
+						submenu.AppendMenuW(MF_STRING, ACT_ADD_PACKAGE, _T("¹¤ÒÕ°ü"));
 					}
 					else if (theApp.m_cParam.nActVision)
-						submenu.AppendMenuW(MF_STRING, ACT_ADD_VISION, _T("è§†è§‰"));
+						submenu.AppendMenuW(MF_STRING, ACT_ADD_VISION, _T("ÊÓ¾õ"));
 					menu.AppendMenuW(MF_POPUP | MF_STRING,
-						(UINT)submenu.m_hMenu, _T("æ·»åŠ åŠ¨ä½œ"));
+						(UINT)submenu.m_hMenu, _T("Ìí¼Ó¶¯×÷"));
 					if (m_nCurrentAct ^ -1)
 					{
 						CMenu submenu2;
 						submenu2.CreatePopupMenu();
-						submenu2.AppendMenuW(MF_STRING, ACT_DELE, _T("ç§»é™¤-å½“å‰åŠ¨ä½œ"));
+						submenu2.AppendMenuW(MF_STRING, ACT_DELE, _T("ÒÆ³ı-µ±Ç°¶¯×÷"));
 						submenu2.AppendMenuW(MF_SEPARATOR);
-						submenu2.AppendMenuW(MF_STRING, ACT_DELE_FRONT, _T("ç§»é™¤-å‰ç½®åŠ¨ä½œ"));
-						submenu2.AppendMenuW(MF_STRING, ACT_DELE_BACK, _T("ç§»é™¤-åç½®åŠ¨ä½œ"));
+						submenu2.AppendMenuW(MF_STRING, ACT_DELE_FRONT, _T("ÒÆ³ı-Ç°ÖÃ¶¯×÷"));
+						submenu2.AppendMenuW(MF_STRING, ACT_DELE_BACK, _T("ÒÆ³ı-ºóÖÃ¶¯×÷"));
 						if (m_nCurrentActType == 1)
-							menu.AppendMenuW(MF_STRING, ACT_ENABLE, tn.cPreAction.vAction.at(m_nCurrentAct).bOn ? _T("ç¦ç”¨åŠ¨ä½œ") : _T("å¯ç”¨åŠ¨ä½œ"));
+							menu.AppendMenuW(MF_STRING, ACT_ENABLE, tn.cPreAction.vAction.at(m_nCurrentAct).bOn ? _T("½ûÓÃ¶¯×÷") : _T("ÆôÓÃ¶¯×÷"));
 						else
-							menu.AppendMenuW(MF_STRING, ACT_ENABLE, tn.cAction.vAction.at(m_nCurrentAct).bOn ? _T("ç¦ç”¨åŠ¨ä½œ") : _T("å¯ç”¨åŠ¨ä½œ"));
+							menu.AppendMenuW(MF_STRING, ACT_ENABLE, tn.cAction.vAction.at(m_nCurrentAct).bOn ? _T("½ûÓÃ¶¯×÷") : _T("ÆôÓÃ¶¯×÷"));
 						menu.AppendMenuW(MF_POPUP | MF_STRING,
-							(UINT)submenu2.m_hMenu, _T("ç§»é™¤åŠ¨ä½œ"));
-						menu.AppendMenuW(MF_STRING, TASK_EDIT_ACT, _T("ç¼–è¾‘åŠ¨ä½œ"));
+							(UINT)submenu2.m_hMenu, _T("ÒÆ³ı¶¯×÷"));
+						menu.AppendMenuW(MF_STRING, TASK_EDIT_ACT, _T("±à¼­¶¯×÷"));
 						menu.AppendMenuW(MF_SEPARATOR);
-						menu.AppendMenuW(MF_STRING, ACT_CUT, _T("å‰ªåˆ‡åŠ¨ä½œ"));
+						menu.AppendMenuW(MF_STRING, ACT_CUT, _T("¼ôÇĞ¶¯×÷"));
 						menu.AppendMenuW(MF_SEPARATOR);
-						menu.AppendMenuW(MF_STRING, ACT_COPY, _T("å¤åˆ¶åŠ¨ä½œ"));
+						menu.AppendMenuW(MF_STRING, ACT_COPY, _T("¸´ÖÆ¶¯×÷"));
 					}
-					menu.AppendMenuW(MF_STRING, ACT_PASTE, _T("ç²˜è´´åŠ¨ä½œ"));
+					menu.AppendMenuW(MF_STRING, ACT_PASTE, _T("Õ³Ìù¶¯×÷"));
 				}
 			}
 
 		}
 		else if (bEnable)
 		{
-			menu.AppendMenuW(MF_STRING, TASK_PASTE, _T("ç²˜è´´"));
-			//		submenu.AppendMenuW(MF_STRING, TASK_ADD_DEF, _T("ç©ºè·‘ç‚¹"));
-			submenu.AppendMenuW(MF_STRING, TASK_ADD_VISION, _T("æ‹ç…§ç‚¹"));
-			submenu.AppendMenuW(MF_STRING, TASK_ADD_PROCESS, _T("åŠ å·¥ç‚¹"));
+			menu.AppendMenuW(MF_STRING, TASK_PASTE, _T("Õ³Ìù"));
+			//		submenu.AppendMenuW(MF_STRING, TASK_ADD_DEF, _T("¿ÕÅÜµã"));
+			submenu.AppendMenuW(MF_STRING, TASK_ADD_VISION, _T("ÅÄÕÕµã"));
+			submenu.AppendMenuW(MF_STRING, TASK_ADD_PROCESS, _T("¼Ó¹¤µã"));
 			if (theApp.m_cParam.nEnableCylinder)
 			{
-				submenu.AppendMenuW(MF_STRING, TASK_ADD_FLIPVISION, _T("ç¿»è½¬æ‹ç…§ç‚¹"));
-				submenu.AppendMenuW(MF_STRING, TASK_ADD_FLIPPROCESS, _T("ç¿»è½¬åŠ å·¥ç‚¹"));
+				submenu.AppendMenuW(MF_STRING, TASK_ADD_FLIPVISION, _T("·­×ªÅÄÕÕµã"));
+				submenu.AppendMenuW(MF_STRING, TASK_ADD_FLIPPROCESS, _T("·­×ª¼Ó¹¤µã"));
 			}
 			menu.AppendMenuW(MF_POPUP | MF_STRING,
-				(UINT)submenu.m_hMenu, _T("æ·»åŠ ä»»åŠ¡ç‚¹"));
-			menu.AppendMenuW(MF_STRING, TASK_DELE_ALL, _T("æ¸…ç©º"));
+				(UINT)submenu.m_hMenu, _T("Ìí¼ÓÈÎÎñµã"));
+			menu.AppendMenuW(MF_STRING, TASK_DELE_ALL, _T("Çå¿Õ"));
 			menu.AppendMenuW(MF_SEPARATOR);
 			if (theApp.m_cParam.vTaskPoint[m_nCurWP].vTaskList.size())
 			{
-				menu.AppendMenuW(MF_STRING, TASK_ALL_VISION, _T("æ‰§è¡Œè§†è§‰ç‚¹:å…¨éƒ¨"));
-				menu.AppendMenuW(MF_STRING, TASK_ALL_VISION_BASE, _T("æ‰§è¡Œè§†è§‰ç‚¹:å…¨éƒ¨è®¾åŸºå‡†"));
+				menu.AppendMenuW(MF_STRING, TASK_ALL_VISION, _T("Ö´ĞĞÊÓ¾õµã:È«²¿"));
+				menu.AppendMenuW(MF_STRING, TASK_ALL_VISION_BASE, _T("Ö´ĞĞÊÓ¾õµã:È«²¿Éè»ù×¼"));
 				menu.AppendMenuW(MF_SEPARATOR);
 			}
 		}
 		else if (theApp.m_cParam.vTaskPoint[m_nCurWP].vTaskList.size())
-			menu.AppendMenuW(MF_STRING, TASK_ALL_VISION, _T("æ‰§è¡Œè§†è§‰ç‚¹:å…¨éƒ¨"));
+			menu.AppendMenuW(MF_STRING, TASK_ALL_VISION, _T("Ö´ĞĞÊÓ¾õµã:È«²¿"));
 
 		menu.AppendMenuW(MF_SEPARATOR);
 		CMenu  submenu2;
@@ -1891,16 +1891,16 @@ void CMainCtrlDlg::OnContextMenu(CWnd* pWnd, CPoint point)
 		if (m_nViewStyle)
 		{
 			if (m_nViewStyle != 0x03)
-				submenu2.AppendMenuW(MF_STRING, VIEW_TASK_V, _T("ä»…æ˜¾ç¤º-è§†è§‰ä»»åŠ¡ç‚¹"));
+				submenu2.AppendMenuW(MF_STRING, VIEW_TASK_V, _T("½öÏÔÊ¾-ÊÓ¾õÈÎÎñµã"));
 			if (m_nViewStyle != 0x05)
-				submenu2.AppendMenuW(MF_STRING, VIEW_TASK_P, _T("ä»…æ˜¾ç¤º-åŠ å·¥ä»»åŠ¡ç‚¹"));
+				submenu2.AppendMenuW(MF_STRING, VIEW_TASK_P, _T("½öÏÔÊ¾-¼Ó¹¤ÈÎÎñµã"));
 			if (m_nViewStyle != 0x01)
-				submenu2.AppendMenuW(MF_STRING, VIEW_TASK_ALL, _T("æ˜¾ç¤º-å…¨éƒ¨ä»»åŠ¡ç‚¹"));
+				submenu2.AppendMenuW(MF_STRING, VIEW_TASK_ALL, _T("ÏÔÊ¾-È«²¿ÈÎÎñµã"));
 			submenu2.AppendMenuW(MF_SEPARATOR);
 		}
-		submenu2.AppendMenuW(MF_STRING, VIEW_STYLE, _T("åˆ‡æ¢çŠ¶æ€è§†å›¾"));
+		submenu2.AppendMenuW(MF_STRING, VIEW_STYLE, _T("ÇĞ»»×´Ì¬ÊÓÍ¼"));
 		menu.AppendMenuW(MF_POPUP | MF_STRING,
-			(UINT)submenu2.m_hMenu, _T("æ˜¾ç¤ºè®¾ç½®"));
+			(UINT)submenu2.m_hMenu, _T("ÏÔÊ¾ÉèÖÃ"));
 	}
 	else return;
 	if (menu.GetMenuItemCount())
@@ -1929,7 +1929,7 @@ void CMainCtrlDlg::OnCommandMy(UINT nID)
 		case VIEW_COL_ADD:
 		case VIEW_COL_SUB:
 		{
-			CMyMessageBox dlg(_T("è­¦å‘Šï¼šåˆ—æ•°å½±å“æ¢è¡Œåˆ¤å®š\nç¡®å®šä¿®æ”¹å—ï¼Ÿ"), _T("é‡è¦æç¤º"), MB_YESNO, 5);
+			CMyMessageBox dlg(_T("¾¯¸æ£ºÁĞÊıÓ°Ïì»»ĞĞÅĞ¶¨\nÈ·¶¨ĞŞ¸ÄÂğ£¿"), _T("ÖØÒªÌáÊ¾"), MB_YESNO, 5);
 			if (dlg.DoModal() == IDNO)
 				break;
 			if (VIEW_COL_ADD ^ nID)
@@ -1977,18 +1977,18 @@ void CMainCtrlDlg::OnCommandMy(UINT nID)
 			nAx_Z = Z2_AXIS_NO;
 			if (!theApp.IsCamSafe())
 			{
-				sz.Format(_T("å–·å˜´åœ¨ç›¸æœºä¸Šæ–¹åŒºåŸŸ...è¯·ç§»å¼€"));
+				sz.Format(_T("Åç×ìÔÚÏà»úÉÏ·½ÇøÓò...ÇëÒÆ¿ª"));
 				theApp.AddedProcessMsg(LOG_WARN, sz);
 				return;
 			}
 		}
 		if ((theApp.m_GgMotion.m_dAxisCurPos[nAx_X] > theApp.m_cParam.m_PrjCfg.dMidX[tn.bTaskType & 0x01]) ^ (m_nCurWP == theApp.m_cParam.nAxDirType))
 		{
-			CMyMessageBox dlg(_T("è­¦å‘Šï¼šæ— æ•ˆè®¾ç½®ï¼Œè¯·ç¡®è®¤æ‰€å¤„å·¥ä½"), _T("é‡è¦æç¤º"), MB_OK, 2);
+			CMyMessageBox dlg(_T("¾¯¸æ£ºÎŞĞ§ÉèÖÃ£¬ÇëÈ·ÈÏËù´¦¹¤Î»"), _T("ÖØÒªÌáÊ¾"), MB_OK, 2);
 			dlg.DoModal();
 			break;
 		}
-		CMyMessageBox dlg(_T("è­¦å‘Šï¼šç¡®å®šä¿®æ”¹å—ï¼Ÿ"), _T("é‡è¦æç¤º"), MB_YESNO, 5);
+		CMyMessageBox dlg(_T("¾¯¸æ£ºÈ·¶¨ĞŞ¸ÄÂğ£¿"), _T("ÖØÒªÌáÊ¾"), MB_YESNO, 5);
 		if (dlg.DoModal() == IDNO)
 			break;
 		tn.EndPoint[0] = theApp.m_GgMotion.m_dAxisCurPos[nAx_X];
@@ -2004,7 +2004,7 @@ void CMainCtrlDlg::OnCommandMy(UINT nID)
 	{
 		if ((theApp.m_GgMotion.m_dAxisCurPos[nAx_X] > theApp.m_cParam.m_PrjCfg.dMidX[0]) ^ (m_nCurWP == theApp.m_cParam.nAxDirType))
 		{
-			CMyMessageBox dlg(_T("è­¦å‘Šï¼šæ— æ•ˆè®¾ç½®ï¼Œè¯·ç¡®è®¤æ‰€å¤„å·¥ä½"), _T("é‡è¦æç¤º"), MB_OK, 2);
+			CMyMessageBox dlg(_T("¾¯¸æ£ºÎŞĞ§ÉèÖÃ£¬ÇëÈ·ÈÏËù´¦¹¤Î»"), _T("ÖØÒªÌáÊ¾"), MB_OK, 2);
 			dlg.DoModal();
 			break;
 		}
@@ -2038,7 +2038,7 @@ void CMainCtrlDlg::OnCommandMy(UINT nID)
 		break;
 	case TASK_VISION_BASE:
 	{
-		CMyMessageBox dlg(_T("è­¦å‘Šï¼šç¡®å®šæ‰§è¡Œé‡è®¾è§†è§‰åŸºå‡†å—ï¼Ÿ"), _T("é‡è¦æç¤º"), MB_YESNO, 5);
+		CMyMessageBox dlg(_T("¾¯¸æ£ºÈ·¶¨Ö´ĞĞÖØÉèÊÓ¾õ»ù×¼Âğ£¿"), _T("ÖØÒªÌáÊ¾"), MB_YESNO, 5);
 		if (dlg.DoModal() == IDNO)
 			break;
 		theApp.m_nCurTaskObj[m_nCurWP] = m_nCurrentTask;
@@ -2062,7 +2062,7 @@ void CMainCtrlDlg::OnCommandMy(UINT nID)
 		}
 		else
 		{
-			CMyMessageBox dlg(_T("è­¦å‘Šï¼šå¹¶æ— æœ‰æ•ˆå‰ç½®è§†è§‰ä»»åŠ¡ç‚¹"), _T("é‡è¦æç¤º"), MB_OK, 5);
+			CMyMessageBox dlg(_T("¾¯¸æ£º²¢ÎŞÓĞĞ§Ç°ÖÃÊÓ¾õÈÎÎñµã"), _T("ÖØÒªÌáÊ¾"), MB_OK, 5);
 			dlg.DoModal();
 		}
 		break;
@@ -2074,7 +2074,7 @@ void CMainCtrlDlg::OnCommandMy(UINT nID)
 		}
 		if (i >= 0)
 		{
-			CMyMessageBox dlg(_T("è­¦å‘Šï¼šç¡®å®šæ‰§è¡Œé‡è®¾è§†è§‰åŸºå‡†å—ï¼Ÿ"), _T("é‡è¦æç¤º"), MB_YESNO, 5);
+			CMyMessageBox dlg(_T("¾¯¸æ£ºÈ·¶¨Ö´ĞĞÖØÉèÊÓ¾õ»ù×¼Âğ£¿"), _T("ÖØÒªÌáÊ¾"), MB_YESNO, 5);
 			if (dlg.DoModal() == IDNO)
 				break;
 			theApp.m_nCurTaskObj[m_nCurWP] = i;
@@ -2084,14 +2084,14 @@ void CMainCtrlDlg::OnCommandMy(UINT nID)
 		}
 		else
 		{
-			CMyMessageBox dlg(_T("è­¦å‘Šï¼šå¹¶æ— æœ‰æ•ˆå‰ç½®è§†è§‰ä»»åŠ¡ç‚¹"), _T("é‡è¦æç¤º"), MB_OK, 5);
+			CMyMessageBox dlg(_T("¾¯¸æ£º²¢ÎŞÓĞĞ§Ç°ÖÃÊÓ¾õÈÎÎñµã"), _T("ÖØÒªÌáÊ¾"), MB_OK, 5);
 			dlg.DoModal();
 		}
 		break;
 	case TASK_ACTION:
 		if (!theApp.IsCamSafe())
 		{
-			sz.Format(_T("å–·å˜´åœ¨ç›¸æœºä¸Šæ–¹åŒºåŸŸ...è¯·ç§»å¼€åå†è¯•"));
+			sz.Format(_T("Åç×ìÔÚÏà»úÉÏ·½ÇøÓò...ÇëÒÆ¿ªºóÔÙÊÔ"));
 			theApp.AddedProcessMsg(LOG_WARN, sz);
 			return;
 		}
@@ -2103,7 +2103,7 @@ void CMainCtrlDlg::OnCommandMy(UINT nID)
 	case TASK_ACTION_TO:
 		if (!theApp.IsCamSafe())
 		{
-			sz.Format(_T("å–·å˜´åœ¨ç›¸æœºä¸Šæ–¹åŒºåŸŸ...è¯·ç§»å¼€åå†è¯•"));
+			sz.Format(_T("Åç×ìÔÚÏà»úÉÏ·½ÇøÓò...ÇëÒÆ¿ªºóÔÙÊÔ"));
 			theApp.AddedProcessMsg(LOG_WARN, sz);
 			return;
 		}
@@ -2138,7 +2138,7 @@ void CMainCtrlDlg::OnCommandMy(UINT nID)
 		break;
 	case TASK_ALL_VISION_BASE:
 	{
-		CMyMessageBox dlg(_T("è­¦å‘Šï¼šç¡®å®šæ‰§è¡Œå…¨éƒ¨é‡è®¾è§†è§‰åŸºå‡†å—ï¼Ÿ"), _T("é‡è¦æç¤º"), MB_YESNO, 5);
+		CMyMessageBox dlg(_T("¾¯¸æ£ºÈ·¶¨Ö´ĞĞÈ«²¿ÖØÉèÊÓ¾õ»ù×¼Âğ£¿"), _T("ÖØÒªÌáÊ¾"), MB_YESNO, 5);
 		if (dlg.DoModal() == IDNO)
 			break;
 		theApp.StartSlaveThread(theApp.SLAVE_TASK_SEMI, (m_nCurWP << 8) | 7);
@@ -2148,7 +2148,7 @@ void CMainCtrlDlg::OnCommandMy(UINT nID)
 	break;
 	case TASK_DELE:
 	{
-		CMyMessageBox dlg(_T("ç¡®å®šç§»é™¤æ‰€é€‰ä»»åŠ¡ç‚¹ï¼Ÿ"), _T("é‡è¦æç¤º"), MB_YESNO, 5);
+		CMyMessageBox dlg(_T("È·¶¨ÒÆ³ıËùÑ¡ÈÎÎñµã£¿"), _T("ÖØÒªÌáÊ¾"), MB_YESNO, 5);
 		if (dlg.DoModal() == IDYES)
 		{
 			/*
@@ -2177,7 +2177,7 @@ void CMainCtrlDlg::OnCommandMy(UINT nID)
 	break;
 	case TASK_DELE_FRONT:
 		if (m_nCurrentTask) {
-			CMyMessageBox dlg(_T("ç¡®å®šç§»é™¤æ­¤ä»»åŠ¡ç‚¹çš„å‰ç½®ä»»åŠ¡ï¼Ÿ"), _T("é‡è¦æç¤º"), MB_YESNO, 5);
+			CMyMessageBox dlg(_T("È·¶¨ÒÆ³ı´ËÈÎÎñµãµÄÇ°ÖÃÈÎÎñ£¿"), _T("ÖØÒªÌáÊ¾"), MB_YESNO, 5);
 			if (dlg.DoModal() == IDYES)
 			{
 				switch (m_nViewStyle)
@@ -2207,7 +2207,7 @@ void CMainCtrlDlg::OnCommandMy(UINT nID)
 		break;
 	case TASK_DELE_BACK:
 		if ((m_nCurrentTask + 1) < (int)task.size()) {
-			CMyMessageBox dlg(_T("ç¡®å®šç§»é™¤æ­¤ä»»åŠ¡ç‚¹çš„åç½®ä»»åŠ¡ï¼Ÿ"), _T("é‡è¦æç¤º"), MB_YESNO, 5);
+			CMyMessageBox dlg(_T("È·¶¨ÒÆ³ı´ËÈÎÎñµãµÄºóÖÃÈÎÎñ£¿"), _T("ÖØÒªÌáÊ¾"), MB_YESNO, 5);
 			if (dlg.DoModal() == IDYES)
 			{
 				switch (m_nViewStyle)
@@ -2236,7 +2236,7 @@ void CMainCtrlDlg::OnCommandMy(UINT nID)
 		break;
 	case TASK_DELE_ALL:
 	{
-		CMyMessageBox dlg(_T("ç¡®å®šç§»é™¤å…¨éƒ¨ä»»åŠ¡ç‚¹ï¼Ÿ"), _T("é‡è¦æç¤º"), MB_YESNO, 5);
+		CMyMessageBox dlg(_T("È·¶¨ÒÆ³ıÈ«²¿ÈÎÎñµã£¿"), _T("ÖØÒªÌáÊ¾"), MB_YESNO, 5);
 		if (dlg.DoModal() == IDYES)
 		{
 			task.clear();
@@ -2311,7 +2311,7 @@ void CMainCtrlDlg::OnCommandMy(UINT nID)
 		break;
 	case ACT_DELE:
 	{
-		CMyMessageBox dlg(_T("ç¡®å®šç§»é™¤æ­¤åŠ¨ä½œï¼Ÿ"), _T("é‡è¦æç¤º"), MB_YESNO, 5);
+		CMyMessageBox dlg(_T("È·¶¨ÒÆ³ı´Ë¶¯×÷£¿"), _T("ÖØÒªÌáÊ¾"), MB_YESNO, 5);
 		if (dlg.DoModal() == IDYES)
 		{
 			auto& ss = m_nCurrentActType == 1 ? task.at(m_nCurrentTask).cPreAction.vAction : task.at(m_nCurrentTask).cAction.vAction;
@@ -2325,7 +2325,7 @@ void CMainCtrlDlg::OnCommandMy(UINT nID)
 	break;
 	case ACT_DELE_FRONT:
 		if (m_nCurrentAct > 0) {
-			CMyMessageBox dlg(_T("ç¡®å®šç§»é™¤æ­¤åŠ¨ä½œçš„å‰ç½®åŠ¨ä½œï¼Ÿ"), _T("é‡è¦æç¤º"), MB_YESNO, 5);
+			CMyMessageBox dlg(_T("È·¶¨ÒÆ³ı´Ë¶¯×÷µÄÇ°ÖÃ¶¯×÷£¿"), _T("ÖØÒªÌáÊ¾"), MB_YESNO, 5);
 			if (dlg.DoModal() == IDYES)
 			{
 				auto& ss = m_nCurrentActType == 1 ? task.at(m_nCurrentTask).cPreAction.vAction : task.at(m_nCurrentTask).cAction.vAction;
@@ -2341,7 +2341,7 @@ void CMainCtrlDlg::OnCommandMy(UINT nID)
 	{
 		auto& ss = m_nCurrentActType == 1 ? task.at(m_nCurrentTask).cPreAction.vAction : task.at(m_nCurrentTask).cAction.vAction;
 		if ((m_nCurrentAct + 1) < (int)ss.size()) {
-			CMyMessageBox dlg(_T("ç¡®å®šç§»é™¤æ­¤åŠ¨ä½œçš„åç½®åŠ¨ä½œï¼Ÿ"), _T("é‡è¦æç¤º"), MB_YESNO, 5);
+			CMyMessageBox dlg(_T("È·¶¨ÒÆ³ı´Ë¶¯×÷µÄºóÖÃ¶¯×÷£¿"), _T("ÖØÒªÌáÊ¾"), MB_YESNO, 5);
 			if (dlg.DoModal() == IDYES)
 			{
 				ss.resize(m_nCurrentAct + 1);
@@ -2355,7 +2355,7 @@ void CMainCtrlDlg::OnCommandMy(UINT nID)
 	break;
 	case ACT_DELE_ALL:
 	{
-		CMyMessageBox dlg(_T("ç¡®å®šç§»é™¤å…¨éƒ¨åŠ¨ä½œï¼Ÿ"), _T("é‡è¦æç¤º"), MB_YESNO, 5);
+		CMyMessageBox dlg(_T("È·¶¨ÒÆ³ıÈ«²¿¶¯×÷£¿"), _T("ÖØÒªÌáÊ¾"), MB_YESNO, 5);
 		if (dlg.DoModal() == IDYES)
 		{
 			if (m_nCurrentActType == 1)
@@ -2453,7 +2453,7 @@ void CMainCtrlDlg::PasteAct(COleDataObject& dataObject)
 
 BOOL CMainCtrlDlg::TaskCopy()
 {
-	// å¤åˆ¶åˆ°å‰ªè´´æ¿
+	// ¸´ÖÆµ½¼ôÌù°å
 	if (m_nCurrentTask == -1)
 		return FALSE;
 	CSharedFile file;
@@ -2468,7 +2468,7 @@ BOOL CMainCtrlDlg::TaskCopy()
 	{
 #ifdef DEBUG
 		CString str;
-		str.Format(_T("é€‰æ‹©çš„åºå·/æ•°é‡ï¼š%d/%d\n"), i + 1, m_obj.GetSelectedCount());
+		str.Format(_T("Ñ¡ÔñµÄĞòºÅ/ÊıÁ¿£º%d/%d\n"), i + 1, m_obj.GetSelectedCount());
 		theApp.AddedProcessMsg(LOG_DEBUG, str);
 #endif // DEBUG
 		int nIndex(i);
@@ -2536,7 +2536,7 @@ BOOL CMainCtrlDlg::TaskPaste()
 
 BOOL CMainCtrlDlg::ActCopy()
 {
-	// å¤åˆ¶åˆ°å‰ªè´´æ¿
+	// ¸´ÖÆµ½¼ôÌù°å
 	if (m_nCurrentTask == -1)
 		return FALSE;
 	CSharedFile file;
@@ -2559,7 +2559,7 @@ BOOL CMainCtrlDlg::ActCopy()
 		{
 #ifdef DEBUG
 			CString str;
-			str.Format(_T("é€‰æ‹©çš„åºå·/æ•°é‡ï¼š%d/%d\n"), i + 1, m_obj.GetSelectedCount());
+			str.Format(_T("Ñ¡ÔñµÄĞòºÅ/ÊıÁ¿£º%d/%d\n"), i + 1, m_obj.GetSelectedCount());
 			theApp.AddedProcessMsg(LOG_DEBUG, str);
 #endif // DEBUG
 			tp.vAction.push_back(ss.vAction.at(i));
@@ -2629,7 +2629,7 @@ BOOL CMainCtrlDlg::ActPaste()
 
 void CMainCtrlDlg::OnBnClickedCheckAutoclean()
 {
-	// TODO: åœ¨æ­¤æ·»åŠ æ§ä»¶é€šçŸ¥å¤„ç†ç¨‹åºä»£ç 
+	// TODO: ÔÚ´ËÌí¼Ó¿Ø¼şÍ¨Öª´¦Àí³ÌĞò´úÂë
 	UpdateData();
 	theApp.m_cParam.m_PrjCfg.bAutoClean = ((CButton*)GetDlgItem(IDC_CHECK_AUTOCLEAN))->GetCheck();
 	theApp.m_bChangeSet = 1;
@@ -2637,15 +2637,15 @@ void CMainCtrlDlg::OnBnClickedCheckAutoclean()
 
 void CMainCtrlDlg::OnBnClickedCheckLcerrormod()
 {
-	// TODO: åœ¨æ­¤æ·»åŠ æ§ä»¶é€šçŸ¥å¤„ç†ç¨‹åºä»£ç 
+	// TODO: ÔÚ´ËÌí¼Ó¿Ø¼şÍ¨Öª´¦Àí³ÌĞò´úÂë
 	UpdateData();
 	CButton* pBtn = (CButton*)GetDlgItem(IDC_CHECK_LCERRORMOD);
 	theApp.m_cParam.m_PrjCfg.nLocErrorMode = pBtn->GetCheck();
 
 	if (theApp.m_cParam.m_PrjCfg.nLocErrorMode == 2)
-		pBtn->SetWindowTextW(_T("è§†è§‰å¤±è´¥é€€æ–™"));
+		pBtn->SetWindowTextW(_T("ÊÓ¾õÊ§°ÜÍËÁÏ"));
 	else
-		pBtn->SetWindowTextW(_T("è§†è§‰å¤±è´¥ä»‹å…¥"));
+		pBtn->SetWindowTextW(_T("ÊÓ¾õÊ§°Ü½éÈë"));
 
 	theApp.m_bChangeSet = 1;
 }
@@ -2669,7 +2669,7 @@ void CMainCtrlDlg::OnBnClickedCheckDisableSafe()
 
 void CMainCtrlDlg::OnBnDoubleclickedStaticProduct()
 {
-	// TODO: åœ¨æ­¤æ·»åŠ æ§ä»¶é€šçŸ¥å¤„ç†ç¨‹åºä»£ç 
+	// TODO: ÔÚ´ËÌí¼Ó¿Ø¼şÍ¨Öª´¦Àí³ÌĞò´úÂë
 	theApp.m_dCostTime[m_nCurWP][0] = 0;
 	theApp.m_dCostTime[m_nCurWP][1] = 0;
 	PostMessage(WM_USER_UPDATEUI, 3, m_nCurWP);
@@ -2678,7 +2678,7 @@ void CMainCtrlDlg::OnBnDoubleclickedStaticProduct()
 void CMainCtrlDlg::OnTvnGetInfoTipTree(NMHDR* pNMHDR, LRESULT* pResult)
 {
 	LPNMTVGETINFOTIP pGetInfoTip = reinterpret_cast<LPNMTVGETINFOTIP>(pNMHDR);
-	// TODO: åœ¨æ­¤æ·»åŠ æ§ä»¶é€šçŸ¥å¤„ç†ç¨‹åºä»£ç 
+	// TODO: ÔÚ´ËÌí¼Ó¿Ø¼şÍ¨Öª´¦Àí³ÌĞò´úÂë
 	CPoint pt;
 	UINT flag(0);
 	GetCursorPos(&pt);
@@ -2696,7 +2696,7 @@ void CMainCtrlDlg::OnTvnGetInfoTipTree(NMHDR* pNMHDR, LRESULT* pResult)
 			str = ss.at(nCurrentTask).stepInfo;
 			if (!str.IsEmpty())
 			{
-				str = _T("ä»»åŠ¡æè¿°ï¼š\r\n") + str;
+				str = _T("ÈÎÎñÃèÊö£º\r\n") + str;
 				_tcsncpy_s(pGetInfoTip->pszText, pGetInfoTip->cchTextMax, str, _TRUNCATE);
 			}
 		}
@@ -2706,8 +2706,8 @@ void CMainCtrlDlg::OnTvnGetInfoTipTree(NMHDR* pNMHDR, LRESULT* pResult)
 
 void CMainCtrlDlg::OnBnClickedButtonYload()
 {
-	// TODO: åœ¨æ­¤æ·»åŠ æ§ä»¶é€šçŸ¥å¤„ç†ç¨‹åºä»£ç 
-	theApp.AddedProcessMsg(LOG_DEBUG, _T("ä¸Šæ–™ä½æŒ‰é’®è¢«ç‚¹å‡»"));
+	// TODO: ÔÚ´ËÌí¼Ó¿Ø¼şÍ¨Öª´¦Àí³ÌĞò´úÂë
+	theApp.AddedProcessMsg(LOG_DEBUG, _T("ÉÏÁÏÎ»°´Å¥±»µã»÷"));
 
 	theApp.StartSlaveThread(theApp.SLAVE_MOVE_XY, (m_nCurWP << 8) | theApp.LOAD_POS);
 
@@ -2763,7 +2763,7 @@ void CMainCtrlDlg::UpdateVarList()
 			szNo.Format(_T("%03d"), ++nIndex);
 			if (!i.bOn)
 			{
-				szNo = _T("ç¦ç”¨\n") + szNo;
+				szNo = _T("½ûÓÃ\n") + szNo;
 				DWORD dwFlags = m_listobj.GetItemFormat(nR, nC);
 				dwFlags |= DT_WORDBREAK;
 				dwFlags &= ~DT_SINGLELINE;
@@ -2827,7 +2827,7 @@ void CMainCtrlDlg::OnUpdateSts(BYTE nWp, UINT nIndex, BYTE loc)
 				int i = m_listobj.GetColumnCount() * nRow + nCol + 1;
 				szNo.Format(_T("%03d"), i);
 				if (!nSts)
-					szNo = _T("ç¦ç”¨\n") + szNo;
+					szNo = _T("½ûÓÃ\n") + szNo;
 				m_listobj.SetItemText(nRow, nCol, szNo);
 
 			}
@@ -2866,7 +2866,7 @@ void CMainCtrlDlg::OnNMDClickList(NMHDR* pNMHDR, LRESULT* pResult)
 	GetCursorPos(&pt);
 	if (pt != CPoint(-1, -1))
 	{
-		// é€‰æ‹©å·²å•å‡»çš„é¡¹: 
+		// Ñ¡ÔñÒÑµ¥»÷µÄÏî: 
 		m_listobj.ScreenToClient(&pt);
 		CCellID cell;
 		cell = m_listobj.GetCellFromPt(pt);
@@ -2885,12 +2885,12 @@ void CMainCtrlDlg::OnSize(UINT nType, int cx, int cy)
 {
 	CFormView::OnSize(nType, cx, cy);
 	UpdateVarListSize();
-	// TODO: åœ¨æ­¤å¤„æ·»åŠ æ¶ˆæ¯å¤„ç†ç¨‹åºä»£ç 
+	// TODO: ÔÚ´Ë´¦Ìí¼ÓÏûÏ¢´¦Àí³ÌĞò´úÂë
 }
 
 void CMainCtrlDlg::OnStnClickedButtonClamp()
 {
-	// TODO: åœ¨æ­¤æ·»åŠ æ§ä»¶é€šçŸ¥å¤„ç†ç¨‹åºä»£ç 
+	// TODO: ÔÚ´ËÌí¼Ó¿Ø¼şÍ¨Öª´¦Àí³ÌĞò´úÂë
 	static BYTE nSts = 0x03;
 	if (theApp.m_cParam.nEnableCylinder && (nSts == 0x03))
 	{
@@ -2899,7 +2899,7 @@ void CMainCtrlDlg::OnStnClickedButtonClamp()
 		{
 			if (/*theApp.m_cParam.In_ClampCylinder[m_nCurWP][0]&& */theApp.m_cParam.In_Cylinder[m_nCurWP][1])
 			{
-				CMyMessageBox dlg(_T("è¯·ç¡®è®¤å¼ºåˆ¶æ¾å¼€å¤¹æŒï¼Œæ˜¯å¦ç»§ç»­æ‰§è¡ŒåŠ¨ä½œï¼Ÿ"), _T("é‡è¦æç¤º"), MB_YESNO, theApp.m_cParam.nAutoCloseBox);
+				CMyMessageBox dlg(_T("ÇëÈ·ÈÏÇ¿ÖÆËÉ¿ª¼Ğ³Ö£¬ÊÇ·ñ¼ÌĞøÖ´ĞĞ¶¯×÷£¿"), _T("ÖØÒªÌáÊ¾"), MB_YESNO, theApp.m_cParam.nAutoCloseBox);
 				if (dlg.DoModal() == IDNO)
 					return;
 			}
@@ -2916,7 +2916,7 @@ void CMainCtrlDlg::OnStnClickedButtonClamp()
 
 void CMainCtrlDlg::OnStnClickedButtonFlip()
 {
-	// TODO: åœ¨æ­¤æ·»åŠ æ§ä»¶é€šçŸ¥å¤„ç†ç¨‹åºä»£ç 
+	// TODO: ÔÚ´ËÌí¼Ó¿Ø¼şÍ¨Öª´¦Àí³ÌĞò´úÂë
 	static BYTE nSts = 0x03;
 	if (theApp.m_cParam.nEnableCylinder && (nSts == 0x03))
 	{
@@ -2925,7 +2925,7 @@ void CMainCtrlDlg::OnStnClickedButtonFlip()
 		{
 			if (0/*theApp.m_cParam.In_ClampCylinder[m_nCurWP][0] && !theApp.m_cParam.In_ClampCylinder[m_nCurWP][1]*/)
 			{
-				CMyMessageBox dlg(_T("è¯·ç¡®è®¤å¼ºåˆ¶ç¿»è½¬ï¼Œæ˜¯å¦ç»§ç»­æ‰§è¡ŒåŠ¨ä½œï¼Ÿ"), _T("é‡è¦æç¤º"), MB_YESNO, theApp.m_cParam.nAutoCloseBox);
+				CMyMessageBox dlg(_T("ÇëÈ·ÈÏÇ¿ÖÆ·­×ª£¬ÊÇ·ñ¼ÌĞøÖ´ĞĞ¶¯×÷£¿"), _T("ÖØÒªÌáÊ¾"), MB_YESNO, theApp.m_cParam.nAutoCloseBox);
 				if (dlg.DoModal() == IDNO)
 					return;
 			}

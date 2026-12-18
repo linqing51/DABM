@@ -1,4 +1,4 @@
-ï»¿#pragma once
+#pragma once
 template<class T>
 class CRotatedRectT :public stRotatedRect<T>
 {
@@ -25,8 +25,8 @@ public:
 	void GetVertex(vector<stPointT<T2>>& vt);
 	template<class T2>
 	void GetVertex(vector<T2>& vt);
-	CRect BoundingRect() ; //è¿”å›åŒ…å«æ—‹è½¬çŸ©å½¢çš„æœ€å°çŸ©å½¢
-	CRect Transform();    //!è½¬æ¢åˆ°æ—§å¼çš„ç»“æ„
+	CRect BoundingRect() ; //·µ»Ø°üº¬Ğı×ª¾ØĞÎµÄ×îĞ¡¾ØĞÎ
+	CRect Transform();    //!×ª»»µ½¾ÉÊ½µÄ½á¹¹
 
 	// retrieves the width
 	T Width() const { return rc_size.cx; };

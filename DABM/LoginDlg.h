@@ -1,22 +1,22 @@
-ï»¿#pragma once
+#pragma once
 
 
-// CLoginDlg å¯¹è¯æ¡†
+// CLoginDlg ¶Ô»°¿ò
 
 class CLoginDlg : public CDialogEx
 {
 	DECLARE_DYNAMIC(CLoginDlg)
 
 public:
-	CLoginDlg(CWnd* pParent = NULL);   // æ ‡å‡†æ„é€ å‡½æ•°
+	CLoginDlg(CWnd* pParent = NULL);   // ±ê×¼¹¹Ôìº¯Êı
 	virtual ~CLoginDlg();
 	BYTE  nType;
 	BYTE CheckPassword(BOOL bOld=FALSE);
-// å¯¹è¯æ¡†æ•°æ®
+// ¶Ô»°¿òÊı¾İ
 	enum { IDD = IDD_DIALOG_LOGIN };
 
 protected:
-	virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV æ”¯æŒ
+	virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV Ö§³Ö
 
 	DECLARE_MESSAGE_MAP()
 public:

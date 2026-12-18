@@ -1,4 +1,4 @@
-ï»¿// StartUpDlg.cpp : å®ç°æ–‡ä»¶
+// StartUpDlg.cpp : ÊµÏÖÎÄ¼ş
 //
 
 #include "stdafx.h"
@@ -6,7 +6,7 @@
 #include "StartUpDlg.h"
 #include "afxdialogex.h"
 
-// CStartUpDlg å¯¹è¯æ¡†
+// CStartUpDlg ¶Ô»°¿ò
 
 IMPLEMENT_DYNAMIC(CStartUpDlg, CDialogEx)
 
@@ -33,14 +33,14 @@ BEGIN_MESSAGE_MAP(CStartUpDlg, CDialogEx)
 END_MESSAGE_MAP()
 
 
-// CStartUpDlg æ¶ˆæ¯å¤„ç†ç¨‹åº
+// CStartUpDlg ÏûÏ¢´¦Àí³ÌĞò
 
 CList<CString, CString&> CStartUpDlg::m_cListMsg;
 
 BOOL CStartUpDlg::OnInitDialog()
 {
 	CDialogEx::OnInitDialog();
-	// TODO:  åœ¨æ­¤æ·»åŠ é¢å¤–çš„åˆå§‹åŒ–
+	// TODO:  ÔÚ´ËÌí¼Ó¶îÍâµÄ³õÊ¼»¯
 	m_ImgFlash.Create(IDB_BITMAP_FLASH,402,0,0);
 	HRESULT hResult=m_Imgbk.Load(theApp.m_cParam.m_szCurrentFolder + _T("StartUp.bmp"));
 	if (FAILED(hResult)) {
@@ -48,16 +48,16 @@ BOOL CStartUpDlg::OnInitDialog()
 		m_Imgbk.LoadFromResource(hIns,IDB_BITMAP_LOGO);
 	}
 	m_lStatus.SetBkColor(LightGoldenrodYellow);
-	m_lStatus.SetText(_T("è®¾å¤‡æ­£åœ¨åˆå§‹åŒ–..."));
+	m_lStatus.SetText(_T("Éè±¸ÕıÔÚ³õÊ¼»¯..."));
 	SetTimer(2, 200, NULL);
 
 	return TRUE;  // return TRUE unless you set the focus to a control
-	// å¼‚å¸¸:  OCX å±æ€§é¡µåº”è¿”å› FALSE
+	// Òì³£:  OCX ÊôĞÔÒ³Ó¦·µ»Ø FALSE
 }
 
 void CStartUpDlg::OnTimer(UINT_PTR nIDEvent)
 {
-	// TODO:  åœ¨æ­¤æ·»åŠ æ¶ˆæ¯å¤„ç†ç¨‹åºä»£ç å’Œ/æˆ–è°ƒç”¨é»˜è®¤å€¼
+	// TODO:  ÔÚ´ËÌí¼ÓÏûÏ¢´¦Àí³ÌĞò´úÂëºÍ/»òµ÷ÓÃÄ¬ÈÏÖµ
 	CString str;
 	switch (nIDEvent)
 	{
@@ -90,7 +90,7 @@ void CStartUpDlg::AddMsg(CString Info)
 
 void CStartUpDlg::PostNcDestroy()
 {
-	// TODO:  åœ¨æ­¤æ·»åŠ ä¸“ç”¨ä»£ç å’Œ/æˆ–è°ƒç”¨åŸºç±»
+	// TODO:  ÔÚ´ËÌí¼Ó×¨ÓÃ´úÂëºÍ/»òµ÷ÓÃ»ùÀà
 	CDialogEx::PostNcDestroy();
 	delete this;
 }
@@ -99,22 +99,22 @@ void CStartUpDlg::PostNcDestroy()
 void CStartUpDlg::OnPaint()
 {
 	CPaintDC dc(this); // device context for painting
-	// TODO:  åœ¨æ­¤å¤„æ·»åŠ æ¶ˆæ¯å¤„ç†ç¨‹åºä»£ç 
-	// ä¸ä¸ºç»˜å›¾æ¶ˆæ¯è°ƒç”¨ CDialogEx::OnPaint()
+	// TODO:  ÔÚ´Ë´¦Ìí¼ÓÏûÏ¢´¦Àí³ÌĞò´úÂë
+	// ²»Îª»æÍ¼ÏûÏ¢µ÷ÓÃ CDialogEx::OnPaint()
 	static int i=0;
-	//æ·»åŠ ä»£ç å¯¹è¯æ¡†èƒŒæ™¯è´´å›¾
+	//Ìí¼Ó´úÂë¶Ô»°¿ò±³¾°ÌùÍ¼
 	CRect   rect;
-	GetClientRect(&rect);    //è·å–å¯¹è¯æ¡†é•¿å®½      
-	CDC   dcBmp;             //å®šä¹‰å¹¶åˆ›å»ºä¸€ä¸ªå†…å­˜è®¾å¤‡ç¯å¢ƒ
-	dcBmp.CreateCompatibleDC(&dc);             //åˆ›å»ºå…¼å®¹æ€§DC
+	GetClientRect(&rect);    //»ñÈ¡¶Ô»°¿ò³¤¿í      
+	CDC   dcBmp;             //¶¨Òå²¢´´½¨Ò»¸öÄÚ´æÉè±¸»·¾³
+	dcBmp.CreateCompatibleDC(&dc);             //´´½¨¼æÈİĞÔDC
 	CBitmap   bmpBackground;
-	bmpBackground.Attach(m_Imgbk);    //è½½å…¥å›¾ç‰‡
-	BITMAP   m_bitmap;                         //å›¾ç‰‡å˜é‡               
-	bmpBackground.GetBitmap(&m_bitmap);       //å°†å›¾ç‰‡è½½å…¥ä½å›¾ä¸­
-	//å°†ä½å›¾é€‰å…¥ä¸´æ—¶å†…å­˜è®¾å¤‡ç¯å¢ƒ
+	bmpBackground.Attach(m_Imgbk);    //ÔØÈëÍ¼Æ¬
+	BITMAP   m_bitmap;                         //Í¼Æ¬±äÁ¿               
+	bmpBackground.GetBitmap(&m_bitmap);       //½«Í¼Æ¬ÔØÈëÎ»Í¼ÖĞ
+	//½«Î»Í¼Ñ¡ÈëÁÙÊ±ÄÚ´æÉè±¸»·¾³
 	CBitmap  *pbmpOld = dcBmp.SelectObject(&bmpBackground);
 	m_ImgFlash.Draw(&dcBmp, i % 8, { 0, 0 }, ILD_TRANSPARENT);
-	//è°ƒç”¨å‡½æ•°æ˜¾ç¤ºå›¾ç‰‡StretchBltæ˜¾ç¤ºå½¢çŠ¶å¯å˜
+	//µ÷ÓÃº¯ÊıÏÔÊ¾Í¼Æ¬StretchBltÏÔÊ¾ĞÎ×´¿É±ä
 	dc.StretchBlt(0, 0, rect.Width(), rect.Height()-30, &dcBmp, 0, 0, m_bitmap.bmWidth, m_bitmap.bmHeight, SRCCOPY);
 	bmpBackground.Detach();
 	bmpBackground.DeleteObject();

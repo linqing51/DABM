@@ -1,5 +1,5 @@
-ï»¿
-// DABM.cpp : å®šä¹‰åº”ç”¨ç¨‹åºçš„ç±»è¡Œä¸ºã€‚
+
+// DABM.cpp : ¶¨ÒåÓ¦ÓÃ³ÌĞòµÄÀàĞĞÎª¡£
 //
 
 #include "stdafx.h"
@@ -26,7 +26,7 @@ using namespace  bit7z;
 #pragma comment(lib, "bit7z64.lib")
 #endif
 
-// å”¯ä¸€çš„ä¸€ä¸ª CMainApp å¯¹è±¡
+// Î¨Ò»µÄÒ»¸ö CMainApp ¶ÔÏó
 
 CMainApp theApp;
 CLogger& g_Logger = _Singleton<CLogger>::Instance();
@@ -47,22 +47,22 @@ CLIPFORMAT CMainApp::m_cfActObjectFile = (CLIPFORMAT)::RegisterClipboardFormat(_
 
 BEGIN_MESSAGE_MAP(CMainApp, CWinAppEx)
 	ON_COMMAND(ID_APP_ABOUT, &CMainApp::OnAppAbout)
-	// åŸºäºæ–‡ä»¶çš„æ ‡å‡†æ–‡æ¡£å‘½ä»¤
+	// »ùÓÚÎÄ¼şµÄ±ê×¼ÎÄµµÃüÁî
 	ON_COMMAND(ID_FILE_NEW, &CWinAppEx::OnFileNew)
 	ON_COMMAND(ID_FILE_OPEN, &CWinAppEx::OnFileOpen)
 END_MESSAGE_MAP()
 
 
-// CMainApp æ„é€ 
+// CMainApp ¹¹Ôì
 
 CMainApp::CMainApp() :m_GgMotion(0), m_DebugObsData(MAX_DATABUFFER), m_ObsData(MAX_DATABUFFER)
 {
-	// TODO:  å°†ä»¥ä¸‹åº”ç”¨ç¨‹åº ID å­—ç¬¦ä¸²æ›¿æ¢ä¸ºå”¯ä¸€çš„ ID å­—ç¬¦ä¸²ï¼›å»ºè®®çš„å­—ç¬¦ä¸²æ ¼å¼
-	//ä¸º CompanyName.ProductName.SubProduct.VersionInformation
+	// TODO:  ½«ÒÔÏÂÓ¦ÓÃ³ÌĞò ID ×Ö·û´®Ìæ»»ÎªÎ¨Ò»µÄ ID ×Ö·û´®£»½¨ÒéµÄ×Ö·û´®¸ñÊ½
+	//Îª CompanyName.ProductName.SubProduct.VersionInformation
 	SetAppID(_T("DABM.AppID.NoVersion"));
 
-	// TODO:  åœ¨æ­¤å¤„æ·»åŠ æ„é€ ä»£ç ï¼Œ
-	// å°†æ‰€æœ‰é‡è¦çš„åˆå§‹åŒ–æ”¾ç½®åœ¨ InitInstance ä¸­
+	// TODO:  ÔÚ´Ë´¦Ìí¼Ó¹¹Ôì´úÂë£¬
+	// ½«ËùÓĞÖØÒªµÄ³õÊ¼»¯·ÅÖÃÔÚ InitInstance ÖĞ
 	InitialDefine();
 	m_pStartupDlg = NULL;
 	m_pProcessingDlg = NULL;
@@ -75,26 +75,26 @@ CMainApp::CMainApp() :m_GgMotion(0), m_DebugObsData(MAX_DATABUFFER), m_ObsData(M
 
 
 
-// CMainApp åˆå§‹åŒ–
+// CMainApp ³õÊ¼»¯
 
 BOOL CMainApp::InitInstance()
 {
 	HANDLE hMutex = CreateMutexW(NULL, TRUE, m_pszAppName);
-	if (GetLastError() == ERROR_ALREADY_EXISTS) { ::AfxMessageBox(_T("åªå…è®¸è¿è¡Œä¸€ä¸ªç¨‹åº,ä¸å¯é‡å¤å¯åŠ¨")); return FALSE; }
-	// å¦‚æœä¸€ä¸ªè¿è¡Œåœ¨ Windows XP ä¸Šçš„åº”ç”¨ç¨‹åºæ¸…å•æŒ‡å®šè¦
-	// ä½¿ç”¨ ComCtl32.dll ç‰ˆæœ¬ 6 æˆ–æ›´é«˜ç‰ˆæœ¬æ¥å¯ç”¨å¯è§†åŒ–æ–¹å¼ï¼Œ
-	//åˆ™éœ€è¦ InitCommonControlsEx()ã€‚  å¦åˆ™ï¼Œå°†æ— æ³•åˆ›å»ºçª—å£ã€‚
+	if (GetLastError() == ERROR_ALREADY_EXISTS) { ::AfxMessageBox(_T("Ö»ÔÊĞíÔËĞĞÒ»¸ö³ÌĞò,²»¿ÉÖØ¸´Æô¶¯")); return FALSE; }
+	// Èç¹ûÒ»¸öÔËĞĞÔÚ Windows XP ÉÏµÄÓ¦ÓÃ³ÌĞòÇåµ¥Ö¸¶¨Òª
+	// Ê¹ÓÃ ComCtl32.dll °æ±¾ 6 »ò¸ü¸ß°æ±¾À´ÆôÓÃ¿ÉÊÓ»¯·½Ê½£¬
+	//ÔòĞèÒª InitCommonControlsEx()¡£  ·ñÔò£¬½«ÎŞ·¨´´½¨´°¿Ú¡£
 	INITCOMMONCONTROLSEX InitCtrls;
 	InitCtrls.dwSize = sizeof(InitCtrls);
-	// å°†å®ƒè®¾ç½®ä¸ºåŒ…æ‹¬æ‰€æœ‰è¦åœ¨åº”ç”¨ç¨‹åºä¸­ä½¿ç”¨çš„
-	// å…¬å…±æ§ä»¶ç±»ã€‚
+	// ½«ËüÉèÖÃÎª°üÀ¨ËùÓĞÒªÔÚÓ¦ÓÃ³ÌĞòÖĞÊ¹ÓÃµÄ
+	// ¹«¹²¿Ø¼şÀà¡£
 	InitCtrls.dwICC = ICC_WIN95_CLASSES;
 	InitCommonControlsEx(&InitCtrls);
 
 	CWinAppEx::InitInstance();
 
 
-	// åˆå§‹åŒ– OLE åº“
+	// ³õÊ¼»¯ OLE ¿â
 	if (!AfxOleInit())
 	{
 		AfxMessageBox(IDP_OLE_INIT_FAILED);
@@ -105,30 +105,30 @@ BOOL CMainApp::InitInstance()
 
 	EnableTaskbarInteraction(FALSE);
 
-	// ä½¿ç”¨ RichEdit æ§ä»¶éœ€è¦  AfxInitRichEdit2()	
+	// Ê¹ÓÃ RichEdit ¿Ø¼şĞèÒª  AfxInitRichEdit2()	
 	AfxInitRichEdit2();
 
-	// æ ‡å‡†åˆå§‹åŒ–
-	// å¦‚æœæœªä½¿ç”¨è¿™äº›åŠŸèƒ½å¹¶å¸Œæœ›å‡å°
-	// æœ€ç»ˆå¯æ‰§è¡Œæ–‡ä»¶çš„å¤§å°ï¼Œåˆ™åº”ç§»é™¤ä¸‹åˆ—
-	// ä¸éœ€è¦çš„ç‰¹å®šåˆå§‹åŒ–ä¾‹ç¨‹
-	// æ›´æ”¹ç”¨äºå­˜å‚¨è®¾ç½®çš„æ³¨å†Œè¡¨é¡¹
-	// TODO:  åº”é€‚å½“ä¿®æ”¹è¯¥å­—ç¬¦ä¸²ï¼Œ
-	// ä¾‹å¦‚ä¿®æ”¹ä¸ºå…¬å¸æˆ–ç»„ç»‡å
-	SetRegistryKey(_T("åº”ç”¨ç¨‹åºå‘å¯¼ç”Ÿæˆçš„æœ¬åœ°åº”ç”¨ç¨‹åº"));
+	// ±ê×¼³õÊ¼»¯
+	// Èç¹ûÎ´Ê¹ÓÃÕâĞ©¹¦ÄÜ²¢Ï£Íû¼õĞ¡
+	// ×îÖÕ¿ÉÖ´ĞĞÎÄ¼şµÄ´óĞ¡£¬ÔòÓ¦ÒÆ³ıÏÂÁĞ
+	// ²»ĞèÒªµÄÌØ¶¨³õÊ¼»¯Àı³Ì
+	// ¸ü¸ÄÓÃÓÚ´æ´¢ÉèÖÃµÄ×¢²á±íÏî
+	// TODO:  Ó¦ÊÊµ±ĞŞ¸Ä¸Ã×Ö·û´®£¬
+	// ÀıÈçĞŞ¸ÄÎª¹«Ë¾»ò×éÖ¯Ãû
+	SetRegistryKey(_T("Ó¦ÓÃ³ÌĞòÏòµ¼Éú³ÉµÄ±¾µØÓ¦ÓÃ³ÌĞò"));
 	CMFCVisualManager::SetDefaultManager(RUNTIME_CLASS(CMFCVisualManagerWindows));
-	LoadStdProfileSettings(4);  // åŠ è½½æ ‡å‡† INI æ–‡ä»¶é€‰é¡¹(åŒ…æ‹¬ MRU)
-	//é¡¹ç›®æ–‡ä»¶åˆå§‹åŒ–åŠ è½½
+	LoadStdProfileSettings(4);  // ¼ÓÔØ±ê×¼ INI ÎÄ¼şÑ¡Ïî(°üÀ¨ MRU)
+	//ÏîÄ¿ÎÄ¼ş³õÊ¼»¯¼ÓÔØ
 	if (!Init_Check())
 	{
 		return FALSE;
 	}
-	m_cParam.m_BaseCfg.nDurability = CWinApp::GetProfileInt(_T("settings"), _T("å–·å˜´è€ä¹…åº¦"), m_cParam.m_BaseCfg.nDurability);
-	m_nAutoCleanExTimes = CWinApp::GetProfileInt(_T("settings"), _T("è‡ªæ“¦æ‹­"), m_cParam.nAutoCleanExTimes);
-	nlQuantity[0] = CWinApp::GetProfileInt(_T("settings"), _T("æ€»ç©ºç¼ºæ•°"), nlQuantity[0]);
-	nlQuantity[1] = CWinApp::GetProfileInt(_T("settings"), _T("æ€»ç©ºç¼ºäº§å“æ•°"), nlQuantity[1]);
-	nlQuantity[2] = CWinApp::GetProfileInt(_T("settings"), _T("æ€»ç©ºç¼ºNGæ•°"), nlQuantity[2]);
-	m_cParam.nlQuantity[1] = CWinApp::GetProfileInt(_T("settings"), _T("äº§é‡"), m_cParam.nlQuantity[1]);
+	m_cParam.m_BaseCfg.nDurability = CWinApp::GetProfileInt(_T("settings"), _T("Åç×ìÄÍ¾Ã¶È"), m_cParam.m_BaseCfg.nDurability);
+	m_nAutoCleanExTimes = CWinApp::GetProfileInt(_T("settings"), _T("×Ô²ÁÊÃ"), m_cParam.nAutoCleanExTimes);
+	nlQuantity[0] = CWinApp::GetProfileInt(_T("settings"), _T("×Ü¿ÕÈ±Êı"), nlQuantity[0]);
+	nlQuantity[1] = CWinApp::GetProfileInt(_T("settings"), _T("×Ü¿ÕÈ±²úÆ·Êı"), nlQuantity[1]);
+	nlQuantity[2] = CWinApp::GetProfileInt(_T("settings"), _T("×Ü¿ÕÈ±NGÊı"), nlQuantity[2]);
+	m_cParam.nlQuantity[1] = CWinApp::GetProfileInt(_T("settings"), _T("²úÁ¿"), m_cParam.nlQuantity[1]);
 	m_cParam.nlQuantity[0] = 0;
 	m_strCurPrj = m_cParam.DefaultProjectName;
 
@@ -145,13 +145,13 @@ BOOL CMainApp::InitInstance()
 	m_LeftBitmap.LoadBitmapW(IDB_BITMAP1);
 	m_RightBitmap.LoadBitmapW(IDB_BITMAP2);
 
-	// æ³¨å†Œåº”ç”¨ç¨‹åºçš„æ–‡æ¡£æ¨¡æ¿ã€‚  æ–‡æ¡£æ¨¡æ¿
-	// å°†ç”¨ä½œæ–‡æ¡£ã€æ¡†æ¶çª—å£å’Œè§†å›¾ä¹‹é—´çš„è¿æ¥
+	// ×¢²áÓ¦ÓÃ³ÌĞòµÄÎÄµµÄ£°å¡£  ÎÄµµÄ£°å
+	// ½«ÓÃ×÷ÎÄµµ¡¢¿ò¼Ü´°¿ÚºÍÊÓÍ¼Ö®¼äµÄÁ¬½Ó
 	CSingleDocTemplate* pDocTemplate;
 	pDocTemplate = new CSingleDocTemplate(
 		IDR_MAINFRAME,
 		RUNTIME_CLASS(CDABMDoc),
-		RUNTIME_CLASS(CMainFrame),       // ä¸» SDI æ¡†æ¶çª—å£
+		RUNTIME_CLASS(CMainFrame),       // Ö÷ SDI ¿ò¼Ü´°¿Ú
 		RUNTIME_CLASS(CDABMView));
 	if (!pDocTemplate)
 		return FALSE;
@@ -159,7 +159,7 @@ BOOL CMainApp::InitInstance()
 
 
 	m_nCmdShow = SW_HIDE;
-	// åˆ†ææ ‡å‡† shell å‘½ä»¤ã€DDEã€æ‰“å¼€æ–‡ä»¶æ“ä½œçš„å‘½ä»¤è¡Œ
+	// ·ÖÎö±ê×¼ shell ÃüÁî¡¢DDE¡¢´ò¿ªÎÄ¼ş²Ù×÷µÄÃüÁîĞĞ
 	CCommandLineInfo cmdInfo;
 	ParseCommandLine(cmdInfo);
 
@@ -173,8 +173,8 @@ BOOL CMainApp::InitInstance()
 			cmdInfo.m_nShellCommand = CCommandLineInfo::FileNew;
 	}
 	cmdInfo.m_strFileName = m_cParam.DefaultProjectFolder + m_cParam.DefaultProjectName + _T(".mdata");
-	// è°ƒåº¦åœ¨å‘½ä»¤è¡Œä¸­æŒ‡å®šçš„å‘½ä»¤ã€‚  å¦‚æœ
-	// ç”¨ /RegServerã€/Registerã€/Unregserver æˆ– /Unregister å¯åŠ¨åº”ç”¨ç¨‹åºï¼Œåˆ™è¿”å› FALSEã€‚
+	// µ÷¶ÈÔÚÃüÁîĞĞÖĞÖ¸¶¨µÄÃüÁî¡£  Èç¹û
+	// ÓÃ /RegServer¡¢/Register¡¢/Unregserver »ò /Unregister Æô¶¯Ó¦ÓÃ³ÌĞò£¬Ôò·µ»Ø FALSE¡£
 	if (!ProcessShellCommand(cmdInfo))
 	{
 		cmdInfo.m_nShellCommand = CCommandLineInfo::FileNew;
@@ -183,8 +183,8 @@ BOOL CMainApp::InitInstance()
 	}
 	theCrashDumper.Enable(m_pszAppName, false);
 
-	// å”¯ä¸€çš„ä¸€ä¸ªçª—å£å·²åˆå§‹åŒ–ï¼Œå› æ­¤æ˜¾ç¤ºå®ƒå¹¶å¯¹å…¶è¿›è¡Œæ›´æ–°
-	/*å¯åŠ¨åˆå§‹åŒ–*/	
+	// Î¨Ò»µÄÒ»¸ö´°¿ÚÒÑ³õÊ¼»¯£¬Òò´ËÏÔÊ¾Ëü²¢¶ÔÆä½øĞĞ¸üĞÂ
+	/*Æô¶¯³õÊ¼»¯*/	
 	BOOL bSuccess(TRUE);
 	m_pStartupDlg = new CStartUpDlg;
 	if (m_pStartupDlg->GetSafeHwnd() == NULL)
@@ -199,7 +199,7 @@ BOOL CMainApp::InitInstance()
 int CMainApp::ExitInstance()
 {
 	m_GgMotion.CloseDevice();
-	//TODO:  å¤„ç†å¯èƒ½å·²æ·»åŠ çš„é™„åŠ èµ„æº
+	//TODO:  ´¦Àí¿ÉÄÜÒÑÌí¼ÓµÄ¸½¼Ó×ÊÔ´
 
 	m_mapCamera.clear();
 	AfxOleTerm(FALSE);
@@ -218,23 +218,23 @@ int CMainApp::ExitInstance()
 	return CWinAppEx::ExitInstance();
 }
 
-// CMainApp æ¶ˆæ¯å¤„ç†ç¨‹åº
+// CMainApp ÏûÏ¢´¦Àí³ÌĞò
 
 
-// ç”¨äºåº”ç”¨ç¨‹åºâ€œå…³äºâ€èœå•é¡¹çš„ CAboutDlg å¯¹è¯æ¡†
+// ÓÃÓÚÓ¦ÓÃ³ÌĞò¡°¹ØÓÚ¡±²Ëµ¥ÏîµÄ CAboutDlg ¶Ô»°¿ò
 
 class CAboutDlg : public CDialogEx
 {
 public:
 	CAboutDlg();
 
-	// å¯¹è¯æ¡†æ•°æ®
+	// ¶Ô»°¿òÊı¾İ
 	enum { IDD = IDD_ABOUTBOX };
 
 protected:
-	virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV æ”¯æŒ
+	virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV Ö§³Ö
 
-	// å®ç°
+	// ÊµÏÖ
 protected:
 	DECLARE_MESSAGE_MAP()
 };
@@ -251,7 +251,7 @@ void CAboutDlg::DoDataExchange(CDataExchange* pDX)
 BEGIN_MESSAGE_MAP(CAboutDlg, CDialogEx)
 END_MESSAGE_MAP()
 
-// ç”¨äºè¿è¡Œå¯¹è¯æ¡†çš„åº”ç”¨ç¨‹åºå‘½ä»¤
+// ÓÃÓÚÔËĞĞ¶Ô»°¿òµÄÓ¦ÓÃ³ÌĞòÃüÁî
 void CMainApp::OnAppAbout()
 {
 	CAboutDlg aboutDlg;
@@ -378,14 +378,14 @@ void CMainApp::SetUserType(BYTE nId)
 	switch (nId)
 	{
 	case 1:
-		m_szUserName = _T("æŠ€æœ¯å‘˜");
+		m_szUserName = _T("¼¼ÊõÔ±");
 		break;
 	case 2:
-		m_szUserName = _T("å·¥ç¨‹å¸ˆ");
+		m_szUserName = _T("¹¤³ÌÊ¦");
 		break;
 	case 0:
 	default:
-		m_szUserName = _T("æ“ä½œå‘˜");
+		m_szUserName = _T("²Ù×÷Ô±");
 		break;
 	}
 	m_nUserType = nId;
@@ -412,7 +412,7 @@ BOOL CMainApp::InitHardware()
 		{
 			bSucces = FALSE;
 			m_nHwReady = (m_nHwReady >> 1) << 1;
-			ErrMsg = _T("ç›¸æœºåˆå§‹åŒ–å¤±è´¥! ");
+			ErrMsg = _T("Ïà»ú³õÊ¼»¯Ê§°Ü! ");
 		}
 		else
 		{
@@ -439,7 +439,7 @@ BOOL CMainApp::InitHardware()
 	{
 		if (c.second.nType == 0)
 		{
-			if (c.first == _T("é€šç”¨å…‰æºæ§åˆ¶å™¨"))
+			if (c.first == _T("Í¨ÓÃ¹âÔ´¿ØÖÆÆ÷"))
 			{
 				if (!theApp.m_LightCtrol.IsConect())
 				{
@@ -447,7 +447,7 @@ BOOL CMainApp::InitHardware()
 					if (theApp.m_LightCtrol.Init(m_pMainWnd->m_hWnd, c.second.nPortnr, c.second.nBaud, c.second.nParity, c.second.nDatabits, c.second.nStopbits))
 					{
 						theApp.m_LightCtrol.Start();
-						ErrMsg = _T("é€šç”¨å…‰æºæ§åˆ¶å™¨æ‰“å¼€æˆåŠŸ");
+						ErrMsg = _T("Í¨ÓÃ¹âÔ´¿ØÖÆÆ÷´ò¿ª³É¹¦");
 						for (auto& p : m_cParam.vLightValue)
 						{
 							Sleep(500);
@@ -461,12 +461,12 @@ BOOL CMainApp::InitHardware()
 					else
 					{
 						bSucces = FALSE;
-						ErrMsg.Format(_T("é€šç”¨å…‰æºæ§åˆ¶å™¨æ‰“å¼€å¼‚å¸¸,ç«¯å£å·ï¼š%d"), c.second.nPortnr);
+						ErrMsg.Format(_T("Í¨ÓÃ¹âÔ´¿ØÖÆÆ÷´ò¿ªÒì³£,¶Ë¿ÚºÅ£º%d"), c.second.nPortnr);
 					}
 					CStartUpDlg::AddMsg(ErrMsg);
 				}
 			}
-			else if (c.first == _T("æµ·åº·å…‰æºæ§åˆ¶å™¨"))
+			else if (c.first == _T("º£¿µ¹âÔ´¿ØÖÆÆ÷"))
 			{
 				if (!m_hHKLightCtrol)
 				{
@@ -480,23 +480,23 @@ BOOL CMainApp::InitHardware()
 						}
 						continue;
 					}
-					//2.é€šè¿‡æ‰“å¼€ä¸²å£è®¾å¤‡,ä¸²å£å­˜åœ¨ï¼Œæ‰å¯ä»¥æ‰“å¼€
+					//2.Í¨¹ı´ò¿ª´®¿ÚÉè±¸,´®¿Ú´æÔÚ£¬²Å¿ÉÒÔ´ò¿ª
 					MV_IO_SERIAL stSerial;
 					memset(&stSerial, 0, sizeof(MV_IO_SERIAL));
 					CStringA DEVICE_COM;
 					DEVICE_COM.Format("COM%d", c.second.nPortnr);
-					strcpy_s(stSerial.strComName, DEVICE_COM.GetBuffer());//ï¼ˆç”¨æˆ·æ ¹æ®å®é™…æƒ…å†µé…ç½®ï¼‰ä¸€åŠæ˜¯com2
+					strcpy_s(stSerial.strComName, DEVICE_COM.GetBuffer());//£¨ÓÃ»§¸ù¾İÊµ¼ÊÇé¿öÅäÖÃ£©Ò»°ëÊÇcom2
 					DEVICE_COM.ReleaseBuffer();
 					bSucces = MV_IO_Open(m_hHKLightCtrol, &stSerial);
 					if (bSucces != 0)
 					{
 						MV_IO_DestroyHandle(m_hHKLightCtrol);
 						m_hHKLightCtrol = NULL;
-						ErrMsg.Format(_T("æµ·åº·å…‰æºæ§åˆ¶å™¨è¿æ¥å¤±è´¥,ç«¯å£å·ï¼š%d"), c.second.nPortnr);
+						ErrMsg.Format(_T("º£¿µ¹âÔ´¿ØÖÆÆ÷Á¬½ÓÊ§°Ü,¶Ë¿ÚºÅ£º%d"), c.second.nPortnr);
 						CStartUpDlg::AddMsg(ErrMsg);
 						continue;
 					}
-					//3.è·å›ºä»¶ç‰ˆæœ¬å·ï¼ŒIOè®¾å¤‡å­˜åœ¨ï¼Œæ‰å¯ä»¥è·å–æˆåŠŸ
+					//3.»ñ¹Ì¼ş°æ±¾ºÅ£¬IOÉè±¸´æÔÚ£¬²Å¿ÉÒÔ»ñÈ¡³É¹¦
 					MV_IO_VERSION stVersion;
 					memset(&stVersion, 0, sizeof(MV_IO_VERSION));
 					bSucces = MV_IO_GetFirmwareVersion(m_hHKLightCtrol, &stVersion);
@@ -506,20 +506,20 @@ BOOL CMainApp::InitHardware()
 						MV_IO_DestroyHandle(m_hHKLightCtrol);
 						m_hHKLightCtrol = NULL;
 						bSucces = FALSE;
-						ErrMsg.Format(_T("æµ·åº·å…‰æºæ§åˆ¶å™¨æ‰“å¼€å¼‚å¸¸,ç«¯å£å·ï¼š%d"), c.second.nPortnr);
+						ErrMsg.Format(_T("º£¿µ¹âÔ´¿ØÖÆÆ÷´ò¿ªÒì³£,¶Ë¿ÚºÅ£º%d"), c.second.nPortnr);
 					}
 					else
 					{
-						ErrMsg = _T("HKå…‰æºæ§åˆ¶å™¨æ‰“å¼€æˆåŠŸ");
+						ErrMsg = _T("HK¹âÔ´¿ØÖÆÆ÷´ò¿ª³É¹¦");
 						MV_IO_LIGHT_PARAM stParam;
 						memset(&stParam, 0, sizeof(MV_IO_LIGHT_PARAM));
-						stParam.nLightEdge = 1; //1è¡¨ç¤ºä¸Šå‡æ²¿  2è¡¨ç¤ºä¸‹é™æ²¿
-						stParam.nDurationTime = 0; //è¡¨ç¤ºäº®ç¯æŒç»­æ—¶é—´
+						stParam.nLightEdge = 1; //1±íÊ¾ÉÏÉıÑØ  2±íÊ¾ÏÂ½µÑØ
+						stParam.nDurationTime = 0; //±íÊ¾ÁÁµÆ³ÖĞøÊ±¼ä
 						for (auto& p : m_cParam.vLightValue)
 						{
 							stParam.nPortNumber = 1 << (p.first);
-							stParam.nLightValue = p.second & 0xff; //äº®åº¦å€¼ 0 -100
-							stParam.nLightState = (p.second >> 8) ? 1 : 2; //1è¡¨ç¤ºè§¦å‘åäº®(å¸¸ç­) 2è¡¨ç¤ºè§¦å‘åç­(å¸¸äº®)ï¼Œ							
+							stParam.nLightValue = p.second & 0xff; //ÁÁ¶ÈÖµ 0 -100
+							stParam.nLightState = (p.second >> 8) ? 1 : 2; //1±íÊ¾´¥·¢ºóÁÁ(³£Ãğ) 2±íÊ¾´¥·¢ºóÃğ(³£ÁÁ)£¬							
 							MV_IO_SetLightParam(m_hHKLightCtrol, &stParam);
 						}
 					}
@@ -533,7 +533,7 @@ BOOL CMainApp::InitHardware()
 	return bSucces;
 }
 
-/*è§†è§‰åŠŸèƒ½*/
+/*ÊÓ¾õ¹¦ÄÜ*/
 int CMainApp::InitializeCamera(BOOL bNonVision)
 {
 	BOOL bSucces(FALSE);
@@ -541,7 +541,7 @@ int CMainApp::InitializeCamera(BOOL bNonVision)
 	CMyCamera::EnumDevices(m_stMyDevList);
 	if (0 == m_stMyDevList.size())
 	{
-		AddedErrorMsg(_T("æœç´¢ç›¸æœºä¸ºç©º,å¯èƒ½æœªæ¥å…¥"));
+		AddedErrorMsg(_T("ËÑË÷Ïà»úÎª¿Õ,¿ÉÄÜÎ´½ÓÈë"));
 		return FALSE;
 	}
 
@@ -582,7 +582,7 @@ int CMainApp::InitializeCamera(BOOL bNonVision)
 	}
 	if (m_cParam.m_UseCamera.size() && m_mapCamera.size() == 0)
 	{
-		AddedErrorMsg(_T("ç›¸æœºæ‰“å¼€å¤±è´¥,å¯èƒ½æœªæ¥å…¥æˆ–è€…å ç”¨ä¸­"));
+		AddedErrorMsg(_T("Ïà»ú´ò¿ªÊ§°Ü,¿ÉÄÜÎ´½ÓÈë»òÕßÕ¼ÓÃÖĞ"));
 	}
 	return m_mapCamera.size();
 }
@@ -608,7 +608,7 @@ int CMainApp::InitializeMotionCard(UINT nID /*= 0*/)
 	m_GgMotion.SetAxName(4, _T("Z1"));
 	m_GgMotion.SetAxName(5, _T("Z2"));
 	m_GgMotion.SetAxName(6, _T("R"));
-	m_GgMotion.SetLaserMode(LASER_CTRL_VOLTAGE, 10.0, 0, GG_LASER_CHN);//æ¿€å…‰ç”µå‹æ¨¡æ‹Ÿé‡æ§åˆ¶0~10V
+	m_GgMotion.SetLaserMode(LASER_CTRL_VOLTAGE, 10.0, 0, GG_LASER_CHN);//¼¤¹âµçÑ¹Ä£ÄâÁ¿¿ØÖÆ0~10V
 	m_GgMotion.SetIndependentAxis(DISC_AXIS_INDIC, TRUE);
 	for (i = 0; i < 2; i++)
 	{
@@ -768,7 +768,7 @@ BOOL CMainApp::StartSlaveThread(UINT nType, UINT nIndex)
 	}
 	if (nType >= nSlaveTask.size())
 	{
-		str.Format(_T("å­ä»»åŠ¡æ ‡è¯†%dä¸åœ¨é¢„è®¾èŒƒå›´%då†…"), nType, nSlaveTask.size());
+		str.Format(_T("×ÓÈÎÎñ±êÊ¶%d²»ÔÚÔ¤Éè·¶Î§%dÄÚ"), nType, nSlaveTask.size());
 		AddedProcessMsg(LOG_WARN, str);
 		return FALSE;
 	}
@@ -806,7 +806,7 @@ BOOL CMainApp::StartSlaveThread(UINT nType, UINT nIndex)
 		AfxBeginThread(SlaveThread, &(nSlaveTask[nType]));
 	}
 	else {
-		str.Format(_T("æ–°å­ä»»åŠ¡æ ‡è¯†%dä¸å¯ç”¨"), nType);
+		str.Format(_T("ĞÂ×ÓÈÎÎñ±êÊ¶%d²»¿ÉÓÃ"), nType);
 		AddedProcessMsg(LOG_WARN, str);
 
 	}
@@ -822,11 +822,11 @@ UINT _cdecl CMainApp::SlaveThread(LPVOID lpParam)
 	{
 	case SLAVE_TASK_CLEANUP:
 		theApp.m_bAutoDeleteFiles = TRUE;
-		theApp.AddedProcessMsg(LOG_INFO, _T("å¼€å§‹æ¸…ç†ç¼“å­˜è®°å½•æ–‡ä»¶..."));
+		theApp.AddedProcessMsg(LOG_INFO, _T("¿ªÊ¼ÇåÀí»º´æ¼ÇÂ¼ÎÄ¼ş..."));
 		theApp.m_cParam.AutoDeleteRecordFiles(theApp.m_cParam.m_szCurrentFolder + _T("NG"));
-		theApp.m_cParam.AutoDeleteRecordFiles(theApp.m_cParam.m_szCurrentFolder + _T("æ—¥å¿—"));
+		theApp.m_cParam.AutoDeleteRecordFiles(theApp.m_cParam.m_szCurrentFolder + _T("ÈÕÖ¾"));
 		theApp.m_bAutoDeleteFiles = FALSE;
-		theApp.AddedProcessMsg(LOG_INFO, _T("ç»“æŸæ¸…ç†..."));
+		theApp.AddedProcessMsg(LOG_INFO, _T("½áÊøÇåÀí..."));
 		break;
 	case SLAVE_MOVE_XY:
 		theApp.m_bAutoThreadAlive = TRUE;
@@ -836,7 +836,7 @@ UINT _cdecl CMainApp::SlaveThread(LPVOID lpParam)
 		case NOZZLE_CHECK_POS:
 			if (!(theApp.IsYLoadPos(0) && theApp.IsYLoadPos(1)))
 			{
-				CMyMessageBox dlg(_T("è¯·å°†Y1ã€Y2è½´å®‰å…¨çš„ç§»è‡³ä¸Šæ–™ä½é™„è¿‘ï¼Œå†æ“ä½œ..."), _T("é‡è¦æç¤º"), MB_OK, 5);
+				CMyMessageBox dlg(_T("Çë½«Y1¡¢Y2Öá°²È«µÄÒÆÖÁÉÏÁÏÎ»¸½½ü£¬ÔÙ²Ù×÷..."), _T("ÖØÒªÌáÊ¾"), MB_OK, 5);
 				dlg.DoModal();
 				break;
 			}
@@ -893,12 +893,12 @@ UINT _cdecl CMainApp::SlaveThread(LPVOID lpParam)
 		::PostMessage(theApp.m_pMainWnd->m_hWnd, WM_USER_UPDATEUI, 0x20, 0);
 		switch (theApp.WaitMotionDone(nTask.nIndex, 30000))
 		{
-		case 3://è¶…æ—¶
-			theApp.AddedErrorMsg(_T("å›¾åƒæ§åˆ¶å¹³å°ç§»åŠ¨è¶…æ—¶å¤±è´¥!"));
-		case 1://æ€¥åœ
-		case 2://åœæ­¢
+		case 3://³¬Ê±
+			theApp.AddedErrorMsg(_T("Í¼Ïñ¿ØÖÆÆ½Ì¨ÒÆ¶¯³¬Ê±Ê§°Ü!"));
+		case 1://¼±Í£
+		case 2://Í£Ö¹
 			theApp.m_GgMotion.AxStop(ALL_AXES);
-		case 0://åˆ°ä½
+		case 0://µ½Î»
 		default://
 			break;
 		}
@@ -918,19 +918,19 @@ UINT _cdecl CMainApp::SlaveThread(LPVOID lpParam)
 		::PostMessage(theApp.m_pMainWnd->m_hWnd, WM_USER_UPDATEUI, 0x20, 0);
 		if (!theApp.IsZAllSafe())
 		{
-			theApp.AddedProcessMsg(LOG_WARN, _T("æœ‰å®‰å…¨é£é™©"));
-			CMyMessageBox dlg(_T("å½“å‰ä½ç½®å¹¶ä¸é«˜äºå®‰å…¨é«˜åº¦ï¼Œæ˜¯å¦æœ‰æ„åœ¨æ­¤é«˜åº¦æ‰§è¡ŒåŠ¨ä½œï¼Ÿ\né€‰æ‹©å¦-å°†æŠ¬å‡åˆ°å®‰å…¨ä½ç½®åæ‰§è¡Œ\né€‰æ‹©æ˜¯-ç›´æ¥æ‰§è¡Œï¼Œè¯·ç¡®ä¿åŠ¨ä½œå®‰å…¨æ€§"), _T("é‡è¦æç¤º"), MB_YESNO, 5);
+			theApp.AddedProcessMsg(LOG_WARN, _T("ÓĞ°²È«·çÏÕ"));
+			CMyMessageBox dlg(_T("µ±Ç°Î»ÖÃ²¢²»¸ßÓÚ°²È«¸ß¶È£¬ÊÇ·ñÓĞÒâÔÚ´Ë¸ß¶ÈÖ´ĞĞ¶¯×÷£¿\nÑ¡Ôñ·ñ-½«Ì§Éıµ½°²È«Î»ÖÃºóÖ´ĞĞ\nÑ¡ÔñÊÇ-Ö±½ÓÖ´ĞĞ£¬ÇëÈ·±£¶¯×÷°²È«ĞÔ"), _T("ÖØÒªÌáÊ¾"), MB_YESNO, 5);
 			if (((nTask.nIndex & 0xff) != 5) || (dlg.DoModal() == IDNO))
 			{
 				if (!theApp.ZGoPosition((nWp << 8) | Z1STANDBY_POS, FALSE))
 				{
-					theApp.AddedErrorMsg(_T("ç›¸æœºå¤´ç§»åŠ¨è‡³å¾…æœºå®‰å…¨é«˜åº¦ä½ç½®å¤±è´¥!"));
+					theApp.AddedErrorMsg(_T("Ïà»úÍ·ÒÆ¶¯ÖÁ´ı»ú°²È«¸ß¶ÈÎ»ÖÃÊ§°Ü!"));
 					theApp.m_bAutoThreadAlive = theApp.m_nCurrentRunMode == AUTORUN ? 1 : FALSE;
 					break;
 				}
 				if (!theApp.ZGoPosition((nWp << 8) | Z2STANDBY_POS, FALSE))
 				{
-					theApp.AddedErrorMsg(_T("åŠ å·¥å¤´ç§»åŠ¨è‡³å¾…æœºå®‰å…¨é«˜åº¦ä½ç½®å¤±è´¥!"));
+					theApp.AddedErrorMsg(_T("¼Ó¹¤Í·ÒÆ¶¯ÖÁ´ı»ú°²È«¸ß¶ÈÎ»ÖÃÊ§°Ü!"));
 					theApp.m_bAutoThreadAlive = theApp.m_nCurrentRunMode == AUTORUN ? 1 : FALSE;
 					break;
 				}
@@ -1019,7 +1019,7 @@ UINT _cdecl CMainApp::SlaveThread(LPVOID lpParam)
 			if (tn.bTaskType & 0x01)
 			{
 				CString szMsg;
-				if (tn.nRefMarkIn)//éœ€è§†è§‰ä¿®æ­£
+				if (tn.nRefMarkIn)//ĞèÊÓ¾õĞŞÕı
 				{
 					PointDouble dpt[2];
 					VisionDataMap* pMapVD;
@@ -1030,7 +1030,7 @@ UINT _cdecl CMainApp::SlaveThread(LPVOID lpParam)
 					VisionDataMap& MapVD = *pMapVD;
 					if (MapVD[tn.nRefMarkIn].nVisionStatus == VISION_PROCESSING)
 					{
-						//ç­‰å¾…åé¦ˆè§†è§‰ç»“æŸ
+						//µÈ´ı·´À¡ÊÓ¾õ½áÊø
 						if (WAIT_OBJECT_0 != WaitForSingleObject(theApp.m_hVisonEvent[1], 1000))
 							MapVD[tn.nRefMarkIn].nVisionStatus = VISION_STOP;
 					}
@@ -1046,7 +1046,7 @@ UINT _cdecl CMainApp::SlaveThread(LPVOID lpParam)
 					case VISION_CLASSIFY_OK:
 						break;
 					default:
-						szMsg.Format(_T("%cå·¥ä½ä»»åŠ¡ç‚¹%då‰ç½®è§†è§‰ç»„%dç»“æœçŠ¶æ€ä¸å¯ç”¨ï¼Œå·²å¿½ç•¥"), theApp.m_szWorkerName[nWp], theApp.m_nCurTaskObj[nWp] + 1, tn.nRefMarkIn);
+						szMsg.Format(_T("%c¹¤Î»ÈÎÎñµã%dÇ°ÖÃÊÓ¾õ×é%d½á¹û×´Ì¬²»¿ÉÓÃ£¬ÒÑºöÂÔ"), theApp.m_szWorkerName[nWp], theApp.m_nCurTaskObj[nWp] + 1, tn.nRefMarkIn);
 						theApp.AddedProcessMsg(LOG_WARN, szMsg);
 						break;
 					}
@@ -1063,7 +1063,7 @@ UINT _cdecl CMainApp::SlaveThread(LPVOID lpParam)
 			break;
 		case 9:
 			if (theApp.m_nBallAlarm & 0x33) {
-				theApp.AddedErrorMsg(_T("è¯·å¤„ç†ç„Šæ¥å¤´å¼‚å¸¸æŠ¥è­¦å†æ“ä½œ!"));
+				theApp.AddedErrorMsg(_T("Çë´¦Àíº¸½ÓÍ·Òì³£±¨¾¯ÔÙ²Ù×÷!"));
 				break;
 			}
 			bSuccess = TRUE;
@@ -1103,13 +1103,13 @@ UINT _cdecl CMainApp::SlaveThread(LPVOID lpParam)
 		{
 			if (!theApp.ZGoPosition((nWp << 8) | Z1STANDBY_POS, FALSE))
 			{
-				theApp.AddedErrorMsg(_T("ç›¸æœºå¤´ç§»åŠ¨è‡³å¾…æœºå®‰å…¨é«˜åº¦ä½ç½®å¤±è´¥!"));
+				theApp.AddedErrorMsg(_T("Ïà»úÍ·ÒÆ¶¯ÖÁ´ı»ú°²È«¸ß¶ÈÎ»ÖÃÊ§°Ü!"));
 				theApp.m_bAutoThreadAlive = theApp.m_nCurrentRunMode == AUTORUN ? 1 : FALSE;
 				break;
 			}
 			if (!theApp.ZGoPosition((nWp << 8) | Z2STANDBY_POS, FALSE))
 			{
-				theApp.AddedErrorMsg(_T("åŠ å·¥å¤´ç§»åŠ¨è‡³å¾…æœºå®‰å…¨é«˜åº¦ä½ç½®å¤±è´¥!"));
+				theApp.AddedErrorMsg(_T("¼Ó¹¤Í·ÒÆ¶¯ÖÁ´ı»ú°²È«¸ß¶ÈÎ»ÖÃÊ§°Ü!"));
 				theApp.m_bAutoThreadAlive = theApp.m_nCurrentRunMode == AUTORUN ? 1 : FALSE;
 				break;
 			}
@@ -1146,12 +1146,12 @@ UINT _cdecl CMainApp::SlaveThread(LPVOID lpParam)
 		::PostMessage(theApp.m_pMainWnd->m_hWnd, WM_USER_UPDATEUI, 0x20, 0);
 		if (!theApp.IsZSafe(0x03, Z2_AXIS_NO))
 		{
-			CMyMessageBox dlg(_T("å½“å‰ä½ç½®å¹¶ä¸é«˜äºå®‰å…¨é«˜åº¦ï¼Œæ˜¯å¦åˆ°è·³è½¬é«˜åº¦åå†æ‰§è¡Œï¼Ÿ\né€‰æ‹©å¦-å°†åœ¨å½“å‰ä½ç½®å¤„ç›´æ¥æ‰§è¡Œï¼Œè¯·ç¡®ä¿åŠ¨ä½œå®‰å…¨æ€§"), _T("é‡è¦æç¤º"), MB_YESNO, 5);
+			CMyMessageBox dlg(_T("µ±Ç°Î»ÖÃ²¢²»¸ßÓÚ°²È«¸ß¶È£¬ÊÇ·ñµ½Ìø×ª¸ß¶ÈºóÔÙÖ´ĞĞ£¿\nÑ¡Ôñ·ñ-½«ÔÚµ±Ç°Î»ÖÃ´¦Ö±½ÓÖ´ĞĞ£¬ÇëÈ·±£¶¯×÷°²È«ĞÔ"), _T("ÖØÒªÌáÊ¾"), MB_YESNO, 5);
 			if (dlg.DoModal() == IDYES)
 			{
 				if (!theApp.ZGoPosition(Z2STANDBY_POS, FALSE))
 				{
-					theApp.AddedErrorMsg(_T("åŠ å·¥å¤´ç§»åŠ¨è‡³å®‰å…¨é«˜åº¦ä½ç½®å¤±è´¥!"));
+					theApp.AddedErrorMsg(_T("¼Ó¹¤Í·ÒÆ¶¯ÖÁ°²È«¸ß¶ÈÎ»ÖÃÊ§°Ü!"));
 					theApp.m_bAutoThreadAlive = theApp.m_nCurrentRunMode == AUTORUN ? 1 : FALSE;
 					break;
 				}
@@ -1179,13 +1179,13 @@ UINT _cdecl CMainApp::SlaveThread(LPVOID lpParam)
 		{
 			if (!theApp.ZGoPosition((nWp << 8) | Z1STANDBY_POS, FALSE))
 			{
-				theApp.AddedErrorMsg(_T("ç›¸æœºå¤´ç§»åŠ¨è‡³å¾…æœºå®‰å…¨é«˜åº¦ä½ç½®å¤±è´¥!"));
+				theApp.AddedErrorMsg(_T("Ïà»úÍ·ÒÆ¶¯ÖÁ´ı»ú°²È«¸ß¶ÈÎ»ÖÃÊ§°Ü!"));
 				theApp.m_bAutoThreadAlive = theApp.m_nCurrentRunMode == AUTORUN ? 1 : FALSE;
 				break;
 			}
 			if (!theApp.ZGoPosition((nWp << 8) | Z2STANDBY_POS, FALSE))
 			{
-				theApp.AddedErrorMsg(_T("åŠ å·¥å¤´ç§»åŠ¨è‡³å¾…æœºå®‰å…¨é«˜åº¦ä½ç½®å¤±è´¥!"));
+				theApp.AddedErrorMsg(_T("¼Ó¹¤Í·ÒÆ¶¯ÖÁ´ı»ú°²È«¸ß¶ÈÎ»ÖÃÊ§°Ü!"));
 				theApp.m_bAutoThreadAlive = theApp.m_nCurrentRunMode == AUTORUN ? 1 : FALSE;
 				break;
 			}
@@ -1379,7 +1379,7 @@ void CMainApp::SetExchangeData(IVA_Result& ed, CString str)
 BOOL CMainApp::OpenGate(BOOL bOpen)
 {
 	BYTE i = 0;
-	if (bOpen == 1)//å¼€
+	if (bOpen == 1)//¿ª
 	{
 		if (!m_GgMotion.GetGPInput(m_cParam.In_GateLimitP))
 		{
@@ -1391,7 +1391,7 @@ BOOL CMainApp::OpenGate(BOOL bOpen)
 		else
 			goto End;
 	}
-	else if (bOpen == 2)//å…³
+	else if (bOpen == 2)//¹Ø
 	{
 		if (!m_GgMotion.GetGPInput(m_cParam.In_GateLimitN))
 		{
@@ -1403,7 +1403,7 @@ BOOL CMainApp::OpenGate(BOOL bOpen)
 		else
 			goto End;
 	}
-	else//åœ
+	else//Í£
 		goto End;
 	for (i = 0; (i < 255) && m_bGateAction; i++)
 	{
@@ -1425,7 +1425,7 @@ End:
 	theApp.m_GgMotion.SetOutput(theApp.m_cParam.Ou_OpenGate + 1, FALSE);
 	m_bGateAction = FALSE;
 	if (i == 255)
-		AddedProcessMsg(LOG_WARN, _T("å¼€å…³é—¨åŠ¨ä½œè¶…æ—¶"));
+		AddedProcessMsg(LOG_WARN, _T("¿ª¹ØÃÅ¶¯×÷³¬Ê±"));
 	return TRUE;
 }
 
@@ -1434,9 +1434,9 @@ BOOL CMainApp::ScannerHandle()
 	BOOL bSuccess(FALSE);
 	CString strMsg;
 	double dValue(0.0);
-	AddedProcessMsg(LOG_INFO, _T("å¼€å§‹è½®è¯¢çŠ¶æ€..."));
+	AddedProcessMsg(LOG_INFO, _T("¿ªÊ¼ÂÖÑ¯×´Ì¬..."));
 
-	AddedProcessMsg(LOG_INFO, _T("é€€å‡ºè½®è¯¢çŠ¶æ€..."));
+	AddedProcessMsg(LOG_INFO, _T("ÍË³öÂÖÑ¯×´Ì¬..."));
 	return bSuccess;
 }
 
@@ -1466,19 +1466,19 @@ BOOL CMainApp::GoLoadPosition(BYTE nWp)
 		}
 		if (!m_GgMotion.GetGPInput(m_cParam.In_SafetyAlarm))
 		{
-			Sleep(30);//å»¶æ—¶æ»¤æ³¢
+			Sleep(30);//ÑÓÊ±ÂË²¨
 			if (!m_GgMotion.GetGPInput(m_cParam.In_SafetyAlarm))
 			{
 				m_GgMotion.AxStop(nAx_Y);
 				bInvasion = TRUE;
-				ErrMsg = _T("å…‰å¹•åŒºåŸŸä¾µå…¥ï¼Œè¯·æ’¤ç¦»!");
+				ErrMsg = _T("¹âÄ»ÇøÓòÇÖÈë£¬Çë³·Àë!");
 				theApp.AddedErrorMsg(ErrMsg);
 				if (!m_GgMotion.WaitInputSignal(m_cParam.In_SafetyAlarm, TRUE, m_cParam.uGateDelayTime)) {
-					ErrMsg.Format(_T("å…‰å¹•åŒºåŸŸæ’¤ç¦»è¶…æ—¶ï¼Œé€€æ–™ä»»åŠ¡å¤±è´¥ç»ˆæ­¢ï¼"));
+					ErrMsg.Format(_T("¹âÄ»ÇøÓò³·Àë³¬Ê±£¬ÍËÁÏÈÎÎñÊ§°ÜÖÕÖ¹£¡"));
 					AddedErrorMsg(ErrMsg);
 					break;
 				}
-				Sleep(130);//å»¶æ—¶æ»¤æ³¢
+				Sleep(130);//ÑÓÊ±ÂË²¨
 				continue;
 			}
 		}
@@ -1486,14 +1486,14 @@ BOOL CMainApp::GoLoadPosition(BYTE nWp)
 			CloseErrorMsgDlg();
 			if (!m_GgMotion.AxMovePtp(nAx_Y, m_cParam.SingleAx_VEL[1], m_cParam.SingleAx_ACC[1], pdPos[0]))
 			{
-				AddedProcessMsg(LOG_WARN, _T("Yè½´å¯åŠ¨å¤±è´¥") + m_GgMotion.m_sErrorMsg);
+				AddedProcessMsg(LOG_WARN, _T("YÖáÆô¶¯Ê§°Ü") + m_GgMotion.m_sErrorMsg);
 				break;
 			}
 		}
 		else {
 			if (WAIT_OBJECT_0 == ::WaitForSingleObject(m_hStopRun, 5))
 			{
-				AddedProcessMsg(LOG_WARN, _T("åœæ­¢äº‹ä»¶ç»ˆæ­¢äº†é€€æ–™ä»»åŠ¡"));
+				AddedProcessMsg(LOG_WARN, _T("Í£Ö¹ÊÂ¼şÖÕÖ¹ÁËÍËÁÏÈÎÎñ"));
 				break;
 			}
 			m_GgMotion.WaitInputSignal(m_cParam.In_SafetyAlarm, FALSE, 200);
@@ -1503,7 +1503,7 @@ BOOL CMainApp::GoLoadPosition(BYTE nWp)
 				if (fabs(m_GgMotion.m_dAxisCurPos[nAx_Y - 1] - pdPos[0]) < m_cParam.fTolerance)
 					bSuccess = TRUE;
 				else
-					AddedProcessMsg(LOG_WARN, _T("Yè½´ä¸Šæ–™åŠ¨ä½œåœæ­¢,ä½†æœªæ­£å¸¸åˆ°ä½"));
+					AddedProcessMsg(LOG_WARN, _T("YÖáÉÏÁÏ¶¯×÷Í£Ö¹,µ«Î´Õı³£µ½Î»"));
 				break;
 			}
 		}
@@ -1539,12 +1539,12 @@ UINT _cdecl CMainApp::AutoThread(LPVOID lpParam)
 		if (!theApp.ZGoPosition(Z1STANDBY_POS, FALSE))
 		{
 			bExit = TRUE;
-			theApp.AddedErrorMsg(_T("ç›¸æœºå¤´ç§»åŠ¨è‡³å¾…æœºå®‰å…¨é«˜åº¦ä½ç½®å¤±è´¥!"));
+			theApp.AddedErrorMsg(_T("Ïà»úÍ·ÒÆ¶¯ÖÁ´ı»ú°²È«¸ß¶ÈÎ»ÖÃÊ§°Ü!"));
 		}
 		if (!theApp.ZGoPosition(Z2STANDBY_POS, FALSE))
 		{
 			bExit = TRUE;
-			theApp.AddedErrorMsg(_T("åŠ å·¥å¤´ç§»åŠ¨è‡³å¾…æœºå®‰å…¨é«˜åº¦ä½ç½®å¤±è´¥!"));
+			theApp.AddedErrorMsg(_T("¼Ó¹¤Í·ÒÆ¶¯ÖÁ´ı»ú°²È«¸ß¶ÈÎ»ÖÃÊ§°Ü!"));
 		}
 	}
 
@@ -1568,7 +1568,7 @@ UINT _cdecl CMainApp::AutoThread(LPVOID lpParam)
 			if (bExit)
 			{
 				CString str;
-				str.Format(_T("%cå·¥ä½è¿›å…¥è‡ªåŠ¨å¤±è´¥"), theApp.m_szWorkerName[i]);
+				str.Format(_T("%c¹¤Î»½øÈë×Ô¶¯Ê§°Ü"), theApp.m_szWorkerName[i]);
 				theApp.AddedProcessMsg(LOG_INFO, str);
 				break;
 			}
@@ -1576,8 +1576,8 @@ UINT _cdecl CMainApp::AutoThread(LPVOID lpParam)
 	}
 	if (!bExit)
 		theApp.MasterEndWaitFor();
-	theApp.WriteProfileInt(_T("settings"), _T("å–·å˜´è€ä¹…åº¦"), theApp.m_cParam.m_BaseCfg.nDurability); //å†™å…¥
-	theApp.WriteProfileInt(_T("settings"), _T("è‡ªæ“¦æ‹­"), theApp.m_nAutoCleanExTimes); //å†™å…¥
+	theApp.WriteProfileInt(_T("settings"), _T("Åç×ìÄÍ¾Ã¶È"), theApp.m_cParam.m_BaseCfg.nDurability); //Ğ´Èë
+	theApp.WriteProfileInt(_T("settings"), _T("×Ô²ÁÊÃ"), theApp.m_nAutoCleanExTimes); //Ğ´Èë
 
 	SetEvent(theApp.m_hStopRun);
 	theApp.MasterEndWaitFor();
@@ -1597,7 +1597,7 @@ UINT _cdecl CMainApp::AutoThread(LPVOID lpParam)
 	theApp.m_bAutoThreadAlive = FALSE;
 	theApp.m_nCurrentRunMode &= ~AUTORUN;
 	// 	::PostMessage(pFrame->GetSafeHwnd(), WM_USER_UPDATEUI, 2, 1);
-	theApp.AddedProcessMsg(LOG_INFO, _T("è‡ªåŠ¨æ¨¡å¼å·²é€€å‡ºï¼"));
+	theApp.AddedProcessMsg(LOG_INFO, _T("×Ô¶¯Ä£Ê½ÒÑÍË³ö£¡"));
 	pFrame->UpdateHeadDlg(4, 0);
 	pFrame->PostMessage(WM_USER_UPDATEUI, 0x020, 1);
 	pFrame->PostMessage(WM_USER_UPDATEUI, 0x07, 1);
@@ -1628,7 +1628,7 @@ BOOL CMainApp::StartSubWork(UINT nIndex)
 		SetEvent(m_hSubEvent[nIndex]);
 		return FALSE;
 	}
-	OutputDebugString(_T("å¯åŠ¨å·¥ä½å·¥ä½œçº¿ç¨‹\n"));
+	OutputDebugString(_T("Æô¶¯¹¤Î»¹¤×÷Ïß³Ì\n"));
 	return TRUE;
 }
 
@@ -1658,13 +1658,13 @@ BOOL CMainApp::StartAuto(BOOL bEnable /*= FALSE*/)
 		ClearOverlayInfo(m_nCurrentCameraID);
 		if (m_bIsHikLoading)
 		{
-			CMyMessageBox dlg(_T("è§†è§‰æ–¹æ¡ˆå°šæœªåŠ è½½å®Œæˆï¼Œè¯·ç¨å..."), _T("é‡è¦æç¤º"), MB_OK, 5);
+			CMyMessageBox dlg(_T("ÊÓ¾õ·½°¸ÉĞÎ´¼ÓÔØÍê³É£¬ÇëÉÔºó..."), _T("ÖØÒªÌáÊ¾"), MB_OK, 5);
 			dlg.DoModal();
 			return FALSE;
 		}
 		if (0x02 & ~m_nIsHomeEnd)
 		{
-			CMyMessageBox dlg(_T("ç„Šæ¥å¤´å°šæœªå›é›¶å®Œæˆï¼Œè¯·æ£€æŸ¥åå†è¯•"), _T("é‡è¦æç¤º"), MB_OK, 5);
+			CMyMessageBox dlg(_T("º¸½ÓÍ·ÉĞÎ´»ØÁãÍê³É£¬Çë¼ì²éºóÔÙÊÔ"), _T("ÖØÒªÌáÊ¾"), MB_OK, 5);
 			dlg.DoModal();
 			return FALSE;
 		}
@@ -1672,7 +1672,7 @@ BOOL CMainApp::StartAuto(BOOL bEnable /*= FALSE*/)
 		{
 			ResetEvent(m_hStopRun);
 			SetBallAlarm(FALSE);
-			ErrorMsg = _T("å¯åŠ¨è‡ªåŠ¨æ¨¡å¼...");
+			ErrorMsg = _T("Æô¶¯×Ô¶¯Ä£Ê½...");
 			AddedProcessMsg(LOG_INFO, ErrorMsg);
 			m_bForceStop = FALSE;
 			for (int i = 0; i < 2; i++)
@@ -1693,7 +1693,7 @@ BOOL CMainApp::StartAuto(BOOL bEnable /*= FALSE*/)
 			{
 				SAFE_DELETE(pOperateOrder->nIndex);
 				SAFE_DELETE(pOperateOrder);
-				ErrorMsg = _T("è­¦å‘Šï¼šå¯åŠ¨è‡ªåŠ¨æ¨¡å¼çº¿ç¨‹å¤±è´¥ï¼");
+				ErrorMsg = _T("¾¯¸æ£ºÆô¶¯×Ô¶¯Ä£Ê½Ïß³ÌÊ§°Ü£¡");
 				AddedErrorMsg(ErrorMsg);
 				for (int i = 0; i < 2; i++)
 				{
@@ -1740,24 +1740,24 @@ int CMainApp::MhWaitFor(UINT nCmd, BYTE nHandleWp, DWORD nTime)
 	switch (nCmd)
 	{
 	case TAKE_CAM:
-		strMsg = _T("ç›¸æœºçŠ¶æ€");
+		strMsg = _T("Ïà»ú×´Ì¬");
 		break;
 	case TAKE_NOZZLE:
 		hEvent[2] = m_hNozzleFree;
-		strMsg = _T("ç„Šæ¥çŠ¶æ€");
+		strMsg = _T("º¸½Ó×´Ì¬");
 		break;
 	default:
 		return nResult;
 	}
-	ErrorMsg.Format(_T("%cå·¥ä½ç­‰å¾…%sç©ºé—²"), m_szWorkerName[nHandleWp], strMsg);
+	ErrorMsg.Format(_T("%c¹¤Î»µÈ´ı%s¿ÕÏĞ"), m_szWorkerName[nHandleWp], strMsg);
 	AddedProcessMsg(LOG_INFO, ErrorMsg);
 	DWORD dEvent = ::WaitForMultipleObjects(3, hEvent, FALSE, nTime);
 	switch (dEvent)
 	{
 	case WAIT_TIMEOUT:
 		break;
-	case WAIT_OBJECT_0://æ€¥åœ
-	case WAIT_OBJECT_0 + 1://åœæ­¢
+	case WAIT_OBJECT_0://¼±Í£
+	case WAIT_OBJECT_0 + 1://Í£Ö¹
 	default://
 		nResult = 2;
 		break;
@@ -1792,7 +1792,7 @@ int CMainApp::MhWaitForSafe(UINT nCmd, BYTE nWp)
 					{
 						if (!ZGoPosition((nWp << 8) | Z2STANDBY_POS, FALSE))
 						{
-							ErrMsg.Format(_T("%cå·¥ä½ç„Šæ¥å¤´ç§»åŠ¨è‡³å¾…æœºå®‰å…¨é«˜åº¦å¤±è´¥!"), m_szWorkerName[nWp]);
+							ErrMsg.Format(_T("%c¹¤Î»º¸½ÓÍ·ÒÆ¶¯ÖÁ´ı»ú°²È«¸ß¶ÈÊ§°Ü!"), m_szWorkerName[nWp]);
 							break;
 						}
 					}
@@ -1800,7 +1800,7 @@ int CMainApp::MhWaitForSafe(UINT nCmd, BYTE nWp)
 					{
 						if (!GoPosition((nWp << 8) | X2_MID_POS, TRUE))
 						{
-							ErrMsg.Format(_T("%cå·¥ä½ç„Šæ¥å¤´ç§»åŠ¨è‡³ä¸­é—´å¾…æœºå®‰å…¨ä½ç½®å¤±è´¥!"), m_szWorkerName[nWp]);
+							ErrMsg.Format(_T("%c¹¤Î»º¸½ÓÍ·ÒÆ¶¯ÖÁÖĞ¼ä´ı»ú°²È«Î»ÖÃÊ§°Ü!"), m_szWorkerName[nWp]);
 							break;
 						}
 					}
@@ -1813,9 +1813,9 @@ int CMainApp::MhWaitForSafe(UINT nCmd, BYTE nWp)
 				if (!nResult)
 				{
 					if (m_nCurrentWP[TAKE_NOZZLE] == 0x03) {
-						strMsg.Format(_T("%cå·¥ä½æŸ¥è¯¢ç„Šæ¥å¤´æ§åˆ¶æƒå¼‚å¸¸ï¼Œæ˜¯å¦å¼ºåˆ¶é‡Šæ”¾å…¶æ§åˆ¶æƒï¼Ÿ"), m_szWorkerName[nWp]);
+						strMsg.Format(_T("%c¹¤Î»²éÑ¯º¸½ÓÍ·¿ØÖÆÈ¨Òì³££¬ÊÇ·ñÇ¿ÖÆÊÍ·ÅÆä¿ØÖÆÈ¨£¿"), m_szWorkerName[nWp]);
 						AddedProcessMsg(LOG_WARN, strMsg);
-						CMyMessageBox dlg(strMsg, _T("é‡è¦æç¤º"), MB_YESNO, 5);
+						CMyMessageBox dlg(strMsg, _T("ÖØÒªÌáÊ¾"), MB_YESNO, 5);
 						if (dlg.DoModal() == IDNO)
 							break;
 						SetEvent(m_hNozzleFree);
@@ -1833,12 +1833,12 @@ int CMainApp::MhWaitForSafe(UINT nCmd, BYTE nWp)
 					break;
 				if (nIndex > 10)
 				{
-					ErrMsg.Format(_T("%cå·¥ä½ç­‰å¾…ç„Šæ¥å¤´å®‰å…¨å¤±è´¥ï¼Œè¶…æ—¶......"), m_szWorkerName[nWp]);
+					ErrMsg.Format(_T("%c¹¤Î»µÈ´ıº¸½ÓÍ·°²È«Ê§°Ü£¬³¬Ê±......"), m_szWorkerName[nWp]);
 					break;
 				}
 				else if (nIndex == 0)
 				{
-					strMsg.Format(_T("%cå·¥ä½ç­‰å¾…ç„Šæ¥å¤´å®‰å…¨ï¼Œè¯·ç¨å......"), m_szWorkerName[nWp]);
+					strMsg.Format(_T("%c¹¤Î»µÈ´ıº¸½ÓÍ·°²È«£¬ÇëÉÔºó......"), m_szWorkerName[nWp]);
 					AddedProcessMsg(LOG_WARN, strMsg);
 				}
 				nIndex++;
@@ -1855,7 +1855,7 @@ int CMainApp::MhWaitForSafe(UINT nCmd, BYTE nWp)
 					{
 						if (!ZGoPosition((nWp << 8) | Z1STANDBY_POS, FALSE))
 						{
-							ErrMsg.Format(_T("%cå·¥ä½ç›¸æœºç§»åŠ¨è‡³å¾…æœºå®‰å…¨é«˜åº¦å¤±è´¥!"), m_szWorkerName[nWp]);
+							ErrMsg.Format(_T("%c¹¤Î»Ïà»úÒÆ¶¯ÖÁ´ı»ú°²È«¸ß¶ÈÊ§°Ü!"), m_szWorkerName[nWp]);
 							break;
 						}
 					}
@@ -1863,7 +1863,7 @@ int CMainApp::MhWaitForSafe(UINT nCmd, BYTE nWp)
 					{
 						if (!GoPosition((nWp << 8) | X1_MID_POS, TRUE))
 						{
-							ErrMsg.Format(_T("%cå·¥ä½ç›¸æœºç§»åŠ¨è‡³ä¸­é—´å¾…æœºå®‰å…¨ä½ç½®å¤±è´¥!"), m_szWorkerName[nWp]);
+							ErrMsg.Format(_T("%c¹¤Î»Ïà»úÒÆ¶¯ÖÁÖĞ¼ä´ı»ú°²È«Î»ÖÃÊ§°Ü!"), m_szWorkerName[nWp]);
 							break;
 						}
 					}
@@ -1876,9 +1876,9 @@ int CMainApp::MhWaitForSafe(UINT nCmd, BYTE nWp)
 				if (!nResult)
 				{
 					if (m_nCurrentWP[TAKE_CAM] == 0x03) {
-						strMsg.Format(_T("%cå·¥ä½æŸ¥è¯¢ç›¸æœºæ§åˆ¶æƒå¼‚å¸¸ï¼Œæ˜¯å¦å¼ºåˆ¶é‡Šæ”¾å…¶æ§åˆ¶æƒï¼Ÿ"), m_szWorkerName[nWp]);
+						strMsg.Format(_T("%c¹¤Î»²éÑ¯Ïà»ú¿ØÖÆÈ¨Òì³££¬ÊÇ·ñÇ¿ÖÆÊÍ·ÅÆä¿ØÖÆÈ¨£¿"), m_szWorkerName[nWp]);
 						AddedProcessMsg(LOG_WARN, strMsg);
-						CMyMessageBox dlg(strMsg, _T("é‡è¦æç¤º"), MB_YESNO, 5);
+						CMyMessageBox dlg(strMsg, _T("ÖØÒªÌáÊ¾"), MB_YESNO, 5);
 						if (dlg.DoModal() == IDNO)
 							break;
 						SetEvent(m_hCamFree);
@@ -1896,12 +1896,12 @@ int CMainApp::MhWaitForSafe(UINT nCmd, BYTE nWp)
 					break;
 				if (nIndex > 10)
 				{
-					ErrMsg.Format(_T("%cå·¥ä½ç­‰å¾…ç›¸æœºå®‰å…¨å¤±è´¥ï¼Œè¶…æ—¶......"), m_szWorkerName[nWp]);
+					ErrMsg.Format(_T("%c¹¤Î»µÈ´ıÏà»ú°²È«Ê§°Ü£¬³¬Ê±......"), m_szWorkerName[nWp]);
 					break;
 				}
 				else if (nIndex == 0)
 				{
-					strMsg.Format(_T("%cå·¥ä½ç­‰å¾…ç›¸æœºå®‰å…¨ï¼Œè¯·ç¨å......"), m_szWorkerName[nWp]);
+					strMsg.Format(_T("%c¹¤Î»µÈ´ıÏà»ú°²È«£¬ÇëÉÔºó......"), m_szWorkerName[nWp]);
 					AddedProcessMsg(LOG_WARN, strMsg);
 				}
 				nIndex++;
@@ -2060,14 +2060,14 @@ void CMainApp::ShowMessage(CString str, BOOL bAutoClose, UINT nTime)
 BOOL CMainApp::SnapImage()
 {
 	BOOL bSuccess(FALSE);
-	AddedProcessMsg(LOG_INFO, _T("è§¦å‘æŠ“å›¾"));
+	AddedProcessMsg(LOG_INFO, _T("´¥·¢×¥Í¼"));
 	Sleep(50);
 	ClearOverlayInfo(m_nCurrentCameraID);
 	if (bSuccess)
 	{
 	}
 	else
-		AddedProcessMsg(LOG_WARN, _T("æŠ“å›¾å¤±è´¥"));
+		AddedProcessMsg(LOG_WARN, _T("×¥Í¼Ê§°Ü"));
 
 
 	return bSuccess;
@@ -2155,7 +2155,7 @@ BOOL CMainApp::VisionDataParse(USHORT nIndex, CString szData)
 	if(MapVD[nIndex].nVisionStatus == VISION_POS_OK && ((m_cParam.dVisionOffsetX !=0 && fabs(MapVD[nIndex].VisionData.dOffset.x) >= fabs(m_cParam.dVisionOffsetX)) || (m_cParam.dVisionOffsetY !=0 && fabs(MapVD[nIndex].VisionData.dOffset.y) >= fabs(m_cParam.dVisionOffsetY)) || (m_cParam.dVisionAngle !=0 && fabs(MapVD[nIndex].VisionData.angle) >= fabs(m_cParam.dVisionAngle))))
 	{
 		CString strMsg;
-		strMsg.Format(_T("è¯†åˆ«åç§»è¶…é˜€å€¼,%cå·¥ä½ç»„å·:%d åç§»x:%.3f åç§»y:%.3f åç§»r:%.3f"), m_szWorkerName[nWp],nIndex, MapVD[nIndex].VisionData.dOffset.x, MapVD[nIndex].VisionData.dOffset.y, MapVD[nIndex].VisionData.angle);
+		strMsg.Format(_T("Ê¶±ğÆ«ÒÆ³¬·§Öµ,%c¹¤Î»×éºÅ:%d Æ«ÒÆx:%.3f Æ«ÒÆy:%.3f Æ«ÒÆr:%.3f"), m_szWorkerName[nWp],nIndex, MapVD[nIndex].VisionData.dOffset.x, MapVD[nIndex].VisionData.dOffset.y, MapVD[nIndex].VisionData.angle);
 		AddedProcessMsg(LOG_WARN, strMsg);
 	}
 	return iStart;
@@ -2236,7 +2236,7 @@ BOOL CMainApp::OpenFileDlg(BOOL bOpen /*= TRUE*/, BYTE bType /*= 0*/)
 		else
 		{
 			if (bOpen) {
-				Tip = _T("å³å°†è¯»å–æ–°å›¾åƒæ–‡ä»¶\nç¡®è®¤å—ï¼Ÿ\n");
+				Tip = _T("¼´½«¶ÁÈ¡ĞÂÍ¼ÏñÎÄ¼ş\nÈ·ÈÏÂğ£¿\n");
 				if (IDYES == AfxMessageBox(Tip, MB_YESNO))
 				{
 					if (m_nCurrentCameraID == 0xff)
@@ -2262,7 +2262,7 @@ void CMainApp::CallCostTime(USHORT nCallID, BYTE bEnd)
 	double dCost = Watch.GetTimeSpan();
 	if (bEnd)
 	{
-		str_msg.Format(_T("æ­¥éª¤%dè€—æ—¶ï¼š%.1fæ¯«ç§’"), nCallID, dCost * 0.001);
+		str_msg.Format(_T("²½Öè%dºÄÊ±£º%.1fºÁÃë"), nCallID, dCost * 0.001);
 		AddedProcessMsg(LOG_DEBUG, str_msg);
 	}
 }
@@ -2293,7 +2293,7 @@ BOOL CMainApp::GoPosition(UINT nPos, BOOL bWait /*= TRUE*/)
 		if (1 != bSuccess)
 		{
 			bSuccess = 0;
-			AddedProcessMsg(LOG_WARN, _T("Yè½´å¯åŠ¨å¤±è´¥") + m_GgMotion.m_sErrorMsg);
+			AddedProcessMsg(LOG_WARN, _T("YÖáÆô¶¯Ê§°Ü") + m_GgMotion.m_sErrorMsg);
 			break;
 		}
 		if (bWait)
@@ -2308,12 +2308,12 @@ BOOL CMainApp::GoPosition(UINT nPos, BOOL bWait /*= TRUE*/)
 				if (fabs(m_GgMotion.m_dAxisCurPos[nAx_Y - 1] - pdPos[0]) > m_cParam.fTolerance)
 				{
 					if (nloop++ < 5) goto DELAY_CHECK;
-					AddedProcessMsg(LOG_WARN, _T("Yè½´ä¸Šæ–™ä½åˆ°ä½åå·®è¿‡å¤§"));
+					AddedProcessMsg(LOG_WARN, _T("YÖáÉÏÁÏÎ»µ½Î»Æ«²î¹ı´ó"));
 				}
 				else
 					return TRUE;
 			}
-			AddedProcessMsg(LOG_WARN, _T("åˆ°ä½è¶…æ—¶"));
+			AddedProcessMsg(LOG_WARN, _T("µ½Î»³¬Ê±"));
 			m_GgMotion.AxStop(nAx_Y);
 			bSuccess = FALSE;
 		}
@@ -2483,15 +2483,15 @@ BOOL CMainApp::ZGoPosition(UINT nPos, BOOL bCheck, BOOL bWait /*= TRUE*/)
 	CString str;
 	switch (nCmd)
 	{
-	case Z1STANDBY_POS://å¾…æœºé«˜åº¦
+	case Z1STANDBY_POS://´ı»ú¸ß¶È
 		nAx_Z = Z1_AXIS_NO;
 		tempPoint = m_cParam.m_PrjCfg.Pos_Data.dZPosition[0];
-		str = _T("(Z1)è½´");
+		str = _T("(Z1)Öá");
 		break;
-	case Z2STANDBY_POS://å¾…æœºé«˜åº¦
+	case Z2STANDBY_POS://´ı»ú¸ß¶È
 		nAx_Z = Z2_AXIS_NO;
 		tempPoint = m_cParam.m_PrjCfg.Pos_Data.dZPosition[1];
-		str = _T("(Z2)è½´");
+		str = _T("(Z2)Öá");
 		break;
 	default:
 		return FALSE;
@@ -2504,7 +2504,7 @@ BOOL CMainApp::ZGoPosition(UINT nPos, BOOL bCheck, BOOL bWait /*= TRUE*/)
 			return TRUE;
 		if (!m_GgMotion.CheckMotionDone(nAx_Z, 2000, m_cParam.fPosError))
 		{
-			AddedProcessMsg(LOG_WARN, str + _T("å‰ç½®åŠ¨ä½œåˆ°ä½è¶…æ—¶"));
+			AddedProcessMsg(LOG_WARN, str + _T("Ç°ÖÃ¶¯×÷µ½Î»³¬Ê±"));
 			return FALSE;
 		}
 		bSuccess = m_GgMotion.AxMovePtp(nAx_Z, m_cParam.SingleAx_VEL[2], m_cParam.SingleAx_ACC[2] > 1500 ? 1500 : m_cParam.SingleAx_ACC[2], tempPoint);
@@ -2522,7 +2522,7 @@ BOOL CMainApp::ZGoPosition(UINT nPos, BOOL bCheck, BOOL bWait /*= TRUE*/)
 				{
 					bSuccess = FALSE;
 					str2.Format(_T(":%.3f/%.3f"), m_GgMotion.m_dAxisCurPos[nAx_Z - 1], tempPoint);
-					AddedProcessMsg(LOG_WARN, str + _T("åˆ°ä½è¶…æ—¶") + str2);
+					AddedProcessMsg(LOG_WARN, str + _T("µ½Î»³¬Ê±") + str2);
 				}
 				else
 				{
@@ -2531,13 +2531,13 @@ BOOL CMainApp::ZGoPosition(UINT nPos, BOOL bCheck, BOOL bWait /*= TRUE*/)
 						if (nloop++ < 5) goto DELAY_CHECK;
 						bSuccess = FALSE;
 						str2.Format(_T(":%.3f/%.3f"), m_GgMotion.m_dAxisCurPos[nAx_Z - 1], tempPoint);
-						AddedProcessMsg(LOG_WARN, str + _T("åˆ°ä½åå·®è¿‡å¤§") + str2);
+						AddedProcessMsg(LOG_WARN, str + _T("µ½Î»Æ«²î¹ı´ó") + str2);
 					}
 				}
 
 			}
 			else
-				AddedProcessMsg(LOG_WARN, str + _T("å¯åŠ¨å¤±è´¥"));
+				AddedProcessMsg(LOG_WARN, str + _T("Æô¶¯Ê§°Ü"));
 		}
 		break;
 	case TRUE:
@@ -2559,15 +2559,15 @@ BOOL CMainApp::ZGoPositionAbs(BYTE nAx_Z, double dPos, BOOL bCheck, BOOL bWait /
 	BOOL	bSuccess(FALSE);
 	double dCampare;
 	UINT nOverTime(30000);
-	//CString str = nAx_Z == Z2_AXIS_NO ? _T("Z2è½´") : _T("Z1è½´");
+	//CString str = nAx_Z == Z2_AXIS_NO ? _T("Z2Öá") : _T("Z1Öá");
 	CString str;
 	double	dTolerance(0.1);
 	if (nAx_Z == Z2_AXIS_NO) {
-		str = _T("Z2è½´");
+		str = _T("Z2Öá");
 		dTolerance = m_cParam.fTolerance;
 	}
 	else {
-		str = _T("Z1è½´");
+		str = _T("Z1Öá");
 		dTolerance = m_cParam.dTolerance_zAbs;
 	}
 
@@ -2578,7 +2578,7 @@ BOOL CMainApp::ZGoPositionAbs(BYTE nAx_Z, double dPos, BOOL bCheck, BOOL bWait /
 			return TRUE;
 		if (!m_GgMotion.CheckMotionDone(nAx_Z + 1, 2000, m_cParam.fPosError))
 		{
-			AddedProcessMsg(LOG_WARN, str + _T("å‰ç½®åŠ¨ä½œåˆ°ä½è¶…æ—¶"));
+			AddedProcessMsg(LOG_WARN, str + _T("Ç°ÖÃ¶¯×÷µ½Î»³¬Ê±"));
 			return FALSE;
 		}
 		bSuccess = m_GgMotion.AxMovePtp(nAx_Z + 1, m_cParam.SingleAx_VEL[2], m_cParam.SingleAx_ACC[2] > 1500 ? 1500 : m_cParam.SingleAx_ACC[2], dPos);
@@ -2594,8 +2594,8 @@ BOOL CMainApp::ZGoPositionAbs(BYTE nAx_Z, double dPos, BOOL bCheck, BOOL bWait /
 				if (!m_GgMotion.CheckMotionDone(nAx_Z + 1, nOverTime, m_cParam.fPosError))
 				{
 					bSuccess = FALSE;
-					str.Format(_T("%s:%.3f/%.3f"), nAx_Z == Z2_AXIS_NO ? _T("Z2è½´") : _T("Z1è½´"), m_GgMotion.m_dAxisCurPos[nAx_Z], dPos);
-					AddedProcessMsg(LOG_WARN, str + _T("åˆ°ä½è¶…æ—¶"));
+					str.Format(_T("%s:%.3f/%.3f"), nAx_Z == Z2_AXIS_NO ? _T("Z2Öá") : _T("Z1Öá"), m_GgMotion.m_dAxisCurPos[nAx_Z], dPos);
+					AddedProcessMsg(LOG_WARN, str + _T("µ½Î»³¬Ê±"));
 				}
 				else
 				{
@@ -2603,14 +2603,14 @@ BOOL CMainApp::ZGoPositionAbs(BYTE nAx_Z, double dPos, BOOL bCheck, BOOL bWait /
 					{
 						if (nloop++ < 5) goto DELAY_CHECK;
 						bSuccess = FALSE;
-						str.Format(_T("%s:%.3f/%.3f"), nAx_Z == Z2_AXIS_NO ? _T("Z2è½´") : _T("Z1è½´"), m_GgMotion.m_dAxisCurPos[nAx_Z], dPos);
-						AddedProcessMsg(LOG_WARN, str + _T("åˆ°ä½åå·®è¿‡å¤§"));
+						str.Format(_T("%s:%.3f/%.3f"), nAx_Z == Z2_AXIS_NO ? _T("Z2Öá") : _T("Z1Öá"), m_GgMotion.m_dAxisCurPos[nAx_Z], dPos);
+						AddedProcessMsg(LOG_WARN, str + _T("µ½Î»Æ«²î¹ı´ó"));
 					}
 				}
 
 			}
 			else
-				AddedProcessMsg(LOG_ERROR, str + _T("å¯åŠ¨å¤±è´¥"));
+				AddedProcessMsg(LOG_ERROR, str + _T("Æô¶¯Ê§°Ü"));
 		}
 		break;
 	case TRUE:
@@ -2629,7 +2629,7 @@ BOOL CMainApp::AddedPointMove(BYTE nCrd, std::vector<TrackPoint>& tPoints, BOOL 
 {
 	CString ErrMsg;
 	BOOL bSuccess(FALSE);
-	ErrMsg = _T("å‡ºç°å¼‚å¸¸ï¼");
+	ErrMsg = _T("³öÏÖÒì³££¡");
 	BYTE nCount = tPoints.size();
 	if (nCount == 0)
 		return bSuccess;
@@ -2640,7 +2640,7 @@ BOOL CMainApp::AddedPointMove(BYTE nCrd, std::vector<TrackPoint>& tPoints, BOOL 
 			bSuccess = m_GgMotion.AddArcInpTo(nCrd, tPoints[i]);
 			if (!bSuccess)
 			{
-				ErrMsg.Format(_T("é”™è¯¯ï¼š%s(%d/%d)"), m_GgMotion.m_sErrorMsg, i + 1, nCount);
+				ErrMsg.Format(_T("´íÎó£º%s(%d/%d)"), m_GgMotion.m_sErrorMsg, i + 1, nCount);
 				AddedErrorMsg(ErrMsg);
 				break;
 			}
@@ -2649,7 +2649,7 @@ BOOL CMainApp::AddedPointMove(BYTE nCrd, std::vector<TrackPoint>& tPoints, BOOL 
 			bSuccess = m_GgMotion.AddInpTo(nCrd, tPoints.at(i), i ^ (nCount - 1));
 			if (!bSuccess)
 			{
-				ErrMsg.Format(_T("é”™è¯¯ï¼š%s(%d/%d)"), m_GgMotion.m_sErrorMsg, i + 1, nCount);
+				ErrMsg.Format(_T("´íÎó£º%s(%d/%d)"), m_GgMotion.m_sErrorMsg, i + 1, nCount);
 				AddedErrorMsg(ErrMsg);
 				break;
 			}
@@ -2672,14 +2672,14 @@ BOOL CMainApp::AddedPointMove(BYTE nCrd, std::vector<TrackPoint>& tPoints, BOOL 
 			m_GgMotion.ResetRuninMoveDoneFlag(nCrd);
 			switch (WaitMotionDone(nCrd, wTime + 1000))
 			{
-			case 0://åˆ°ä½
+			case 0://µ½Î»
 			{
 				long lSegment(0);
 				long lSegment2(0);
 				short sRun(1);
 				for (int i = 0; i < m_cParam.nCrdWaitDone; i++/*BYTE i : {0, 1, 2, 3, 4}*/)
 				{
-					if ((!GT_CrdStatus(0, nCrd + 1, &sRun, &lSegment)) && sRun == 0)// æŸ¥è¯¢åæ ‡ç³»1çš„FIFOçš„æ’è¡¥è¿åŠ¨çŠ¶æ€
+					if ((!GT_CrdStatus(0, nCrd + 1, &sRun, &lSegment)) && sRun == 0)// ²éÑ¯×ø±êÏµ1µÄFIFOµÄ²å²¹ÔË¶¯×´Ì¬
 					{
 						if (GT_GetRemainderSegNum(0, nCrd + 1, &lSegment2, 0) == 0 && lSegment2 == 0)
 						{
@@ -2693,25 +2693,25 @@ BOOL CMainApp::AddedPointMove(BYTE nCrd, std::vector<TrackPoint>& tPoints, BOOL 
 						AddedProcessMsg(LOG_DEBUG, ErrMsg);
 						ZeroMemory(&tempPoint, sizeof(tempPoint));
 						m_GgMotion.GetCurCrdPos(nCrd, tempPoint.EndPoint);
-						ErrMsg.Format(_T("å‡ºç°è¿åŠ¨åˆ°ä½é”™è¯¯ï¼C(%.3f,%.3f,%.3f)"), tempPoint.EndPoint[0], tempPoint.EndPoint[1], tempPoint.EndPoint[2]);
+						ErrMsg.Format(_T("³öÏÖÔË¶¯µ½Î»´íÎó£¡C(%.3f,%.3f,%.3f)"), tempPoint.EndPoint[0], tempPoint.EndPoint[1], tempPoint.EndPoint[2]);
 						AddedErrorMsg(ErrMsg);
 					}
 					Sleep(50);
 				}
 				if (!bSuccess)
 				{
-					ErrMsg = _T("å¯åŠ¨æŒ‡ä»¤å‘å‡ºï¼Œè¿åŠ¨æœªå¾—åˆ°å“åº”ï¼");
+					ErrMsg = _T("Æô¶¯Ö¸Áî·¢³ö£¬ÔË¶¯Î´µÃµ½ÏìÓ¦£¡");
 					AddedErrorMsg(ErrMsg);
 				}
 				m_GgMotion.AxCrdStop(nCrd + 1);
 				return bSuccess;
 			}
 			break;
-			case 1://åœæ­¢
+			case 1://Í£Ö¹
 			case 2://
 				break;
 			case 3://
-				ErrMsg = _T("è¿åŠ¨åˆ°ä½è¶…æ—¶ï¼\n");
+				ErrMsg = _T("ÔË¶¯µ½Î»³¬Ê±£¡\n");
 			default://
 				AddedErrorMsg(ErrMsg);
 				break;
@@ -2720,7 +2720,7 @@ BOOL CMainApp::AddedPointMove(BYTE nCrd, std::vector<TrackPoint>& tPoints, BOOL 
 
 		}
 		else {
-			ErrMsg = _T("è¿åŠ¨å¯åŠ¨å¤±è´¥ï¼\n");
+			ErrMsg = _T("ÔË¶¯Æô¶¯Ê§°Ü£¡\n");
 			AddedErrorMsg(ErrMsg + m_GgMotion.m_sErrorMsg);
 		}
 
@@ -2742,14 +2742,14 @@ int CMainApp::WaitMotionDone(BYTE nCrd, DWORD dwMilliseconds /*= 150000*/, BYTE 
 	DWORD dEvent = ::WaitForMultipleObjects(3, hEvent, FALSE, dwMilliseconds);
 	switch (dEvent)
 	{
-	case WAIT_OBJECT_0://æ€¥åœ
+	case WAIT_OBJECT_0://¼±Í£
 		nMotionDone--;
-	case WAIT_OBJECT_0 + 1://åœæ­¢
+	case WAIT_OBJECT_0 + 1://Í£Ö¹
 		nMotionDone--;
 		m_GgMotion.AxCrdStop(nCrd + 1, 0x01 >> (dEvent - WAIT_OBJECT_0));
-		AddedProcessMsg(LOG_DEBUG, _T("å› åœæ­¢äº‹ä»¶é€€å‡ºç­‰å¾…è¿åŠ¨å®Œæˆ"));
+		AddedProcessMsg(LOG_DEBUG, _T("ÒòÍ£Ö¹ÊÂ¼şÍË³öµÈ´ıÔË¶¯Íê³É"));
 		break;
-	case WAIT_OBJECT_0 + 2://åˆ°ä½
+	case WAIT_OBJECT_0 + 2://µ½Î»
 		nMotionDone = 0;
 		break;
 	case WAIT_TIMEOUT:
@@ -2778,7 +2778,7 @@ void CMainApp::SetStop(BOOL bState, BOOL bNeedReset /*= 0*/)
 			m_GgMotion.SetAxSvOn(FALSE);
 			m_GgMotion.SetOutput(m_cParam.Ou_ZBreaker[0] + 1, FALSE);
 			m_GgMotion.SetOutput(m_cParam.Ou_ZBreaker[1] + 1, FALSE);
-			AddedErrorMsg(_T("é©±åŠ¨å™¨è­¦æŠ¥\n(æŠ¥è­¦è§£é™¤åè¯·å¤ä½ï¼Œå¦‚æ— æ³•æ¸…é™¤æŠ¥è­¦ï¼Œè¯·æ–­ç”µé‡å¯è®¾å¤‡åŠç¨‹åºï¼)"));
+			AddedErrorMsg(_T("Çı¶¯Æ÷¾¯±¨\n(±¨¾¯½â³ıºóÇë¸´Î»£¬ÈçÎŞ·¨Çå³ı±¨¾¯£¬Çë¶ÏµçÖØÆôÉè±¸¼°³ÌĞò£¡)"));
 			if (m_cParam.nBuzzerTime)
 				m_GgMotion.SetOutput(m_cParam.Ou_TowerAlarm + 1, TRUE, m_cParam.nBuzzerTime, MC_GPO);//
 			else
@@ -2789,7 +2789,7 @@ void CMainApp::SetStop(BOOL bState, BOOL bNeedReset /*= 0*/)
 			if (0x0f == (m_GgMotion.m_nAlarm & 0x0f))
 			{
 				m_bNeedClose = 1;
-				AddedErrorMsg(_T("è¯·æ–­ç”µé‡å¯è®¾å¤‡åŠç¨‹åºï¼\nè¯·æ–­ç”µé‡å¯è®¾å¤‡åŠç¨‹åºï¼\n)"));
+				AddedErrorMsg(_T("Çë¶ÏµçÖØÆôÉè±¸¼°³ÌĞò£¡\nÇë¶ÏµçÖØÆôÉè±¸¼°³ÌĞò£¡\n)"));
 			}
 		}
 	}
@@ -2824,35 +2824,35 @@ void CMainApp::SetBallAlarm(BOOL bEnable)
 				switch (i)
 				{
 				case 0:
-					strMsg += _T("æ— çƒï¼›");
+					strMsg += _T("ÎŞÇò£»");
 					break;
 				case 1:
-					strMsg += _T("ç¢Ÿç‰‡åŠ¨ä½œå¼‚å¸¸ï¼›");
+					strMsg += _T("µúÆ¬¶¯×÷Òì³££»");
 					break;
 				case 2:
-					strMsg += _T("å µçƒï¼›");
+					strMsg += _T("¶ÂÇò£»");
 					break;
 				case 3:
-					strMsg += _T("æ°®æ°”å¼‚å¸¸ï¼›");
+					strMsg += _T("µªÆøÒì³££»");
 					break;
 				case 4:
-					strMsg += _T("æ¿€å…‰å¼‚å¸¸ï¼›");
+					strMsg += _T("¼¤¹âÒì³££»");
 					break;
 				case 5:
-					strMsg += _T("æŒ‡ä»¤è¿è¡Œå¼‚å¸¸ï¼›");
+					strMsg += _T("Ö¸ÁîÔËĞĞÒì³££»");
 					break;
 				case 6:
-					strMsg += _T("å–·å˜´å†…å£ä¸æ´å‡€ï¼›");
+					strMsg += _T("Åç×ìÄÚ±Ú²»½à¾»£»");
 					break;
 				default:
-					strMsg += _T("æœªçŸ¥å¼‚å¸¸ï¼›");
+					strMsg += _T("Î´ÖªÒì³££»");
 					break;
 				}
 			}
 		}
 		if (!strMsg.IsEmpty())
 		{
-			strMsg = _T("çŠ¶æ€å¼‚å¸¸ï¼š") + strMsg;
+			strMsg = _T("×´Ì¬Òì³££º") + strMsg;
 			AddedErrorMsg(strMsg);
 		}
 	}
@@ -2957,10 +2957,10 @@ UINT CMainApp::VisionResultProcess()
 								cy = STR_DOUBLE(str);
 						}
 						ModiyCalibFileProcess(cx, cy);
-						m_mapNetServer[0]->SendDevMsg(0, _T("SetGlobalValue:æ ‡å®šå®Œæˆ=1"), CP_UTF8);
+						m_mapNetServer[0]->SendDevMsg(0, _T("SetGlobalValue:±ê¶¨Íê³É=1"), CP_UTF8);
 					}
 					else
-						AddedProcessMsg(LOG_ERROR, _T("æ ‡å®šå¤±è´¥"));
+						AddedProcessMsg(LOG_ERROR, _T("±ê¶¨Ê§°Ü"));
 					m_mapNetServer[0]->SendDevMsg(0, _T("ContinueRun"));
 					continue;
 				}
@@ -2997,16 +2997,16 @@ int CMainApp::MasterEndWaitFor(DWORD nTime)
 		break;
 	default:
 	case WAIT_TIMEOUT:
-		AddedProcessMsg(LOG_WARN, _T("ç­‰å¾…ä¸¤å·¥ä½åœæ­¢è¶…æ—¶!"));
+		AddedProcessMsg(LOG_WARN, _T("µÈ´ıÁ½¹¤Î»Í£Ö¹³¬Ê±!"));
 		nResult = 0;
 		break;
 	}
 	if (nResult && !IsZAllSafe())
 	{
 		if (!ZGoPosition(Z1STANDBY_POS, FALSE))
-			AddedErrorMsg(_T("ç›¸æœºå¤´ç§»åŠ¨è‡³å¾…æœºå®‰å…¨é«˜åº¦ä½ç½®å¤±è´¥!"));
+			AddedErrorMsg(_T("Ïà»úÍ·ÒÆ¶¯ÖÁ´ı»ú°²È«¸ß¶ÈÎ»ÖÃÊ§°Ü!"));
 		if (!ZGoPosition(Z2STANDBY_POS, FALSE))
-			AddedErrorMsg(_T("åŠ å·¥å¤´ç§»åŠ¨è‡³å¾…æœºå®‰å…¨é«˜åº¦ä½ç½®å¤±è´¥!"));
+			AddedErrorMsg(_T("¼Ó¹¤Í·ÒÆ¶¯ÖÁ´ı»ú°²È«¸ß¶ÈÎ»ÖÃÊ§°Ü!"));
 	}
 	m_bDebugObs = FALSE;
 	return nResult;
@@ -3066,9 +3066,9 @@ UINT CMainApp::DispatchProcess(BYTE nWp, UINT nStep)
 		else
 		{
 			if (nSuccess == 0)
-				ErrorMsg.Format(_T("%cå·¥ä½ï¼šå¼€å§‹ä»»åŠ¡å¤±è´¥"), m_szWorkerName[nWp]);
+				ErrorMsg.Format(_T("%c¹¤Î»£º¿ªÊ¼ÈÎÎñÊ§°Ü"), m_szWorkerName[nWp]);
 			else
-				AddedProcessMsg(LOG_INFO, _T("è§¦å‘åœæ­¢"));
+				AddedProcessMsg(LOG_INFO, _T("´¥·¢Í£Ö¹"));
 			m_CircleWatch[nWp].Stop(TRUE);
 			nSuccess = 0;
 		}
@@ -3081,19 +3081,19 @@ UINT CMainApp::DispatchProcess(BYTE nWp, UINT nStep)
 			{
 				if (!theApp.ZGoPosition(Z1STANDBY_POS, FALSE))
 				{
-					theApp.AddedErrorMsg(_T("ç›¸æœºå¤´ç§»åŠ¨è‡³å¾…æœºå®‰å…¨é«˜åº¦ä½ç½®å¤±è´¥!"));
+					theApp.AddedErrorMsg(_T("Ïà»úÍ·ÒÆ¶¯ÖÁ´ı»ú°²È«¸ß¶ÈÎ»ÖÃÊ§°Ü!"));
 					break;
 				}
 				if (!theApp.ZGoPosition(Z2STANDBY_POS, FALSE))
 				{
-					theApp.AddedErrorMsg(_T("åŠ å·¥å¤´ç§»åŠ¨è‡³å¾…æœºå®‰å…¨é«˜åº¦ä½ç½®å¤±è´¥!"));
+					theApp.AddedErrorMsg(_T("¼Ó¹¤Í·ÒÆ¶¯ÖÁ´ı»ú°²È«¸ß¶ÈÎ»ÖÃÊ§°Ü!"));
 					break;
 				}
 			}
 		}
 		if ((m_cParam.In_ClampCylinder[nWp][0] < 16) && 0 == m_GgMotion.GetGPInput(m_cParam.In_ClampCylinder[nWp][0]))
 		{
-			strMsg.Format(_T("%cå·¥ä½æ²»å…·æ„Ÿåº”ä¸¢æ–™!"), m_szWorkerName[nWp]);
+			strMsg.Format(_T("%c¹¤Î»ÖÎ¾ß¸ĞÓ¦¶ªÁÏ!"), m_szWorkerName[nWp]);
 			m_nSemiRun[nWp] = START_CMD;
 			m_bLoose[nWp] = 1;
 			nSuccess = 2;
@@ -3130,16 +3130,16 @@ UINT CMainApp::DispatchProcess(BYTE nWp, UINT nStep)
 			else {
 				nSuccess = 2;
 				m_nSemiRun[nWp] = START_CMD;
-				ErrorMsg.Format(_T("%cå·¥ä½ï¼šè§†è§‰è¯†åˆ«å¤±è´¥é€€æ–™ï¼Œé‡æ–°å¼€å¯ä»»åŠ¡!"), m_szWorkerName[nWp]);
+				ErrorMsg.Format(_T("%c¹¤Î»£ºÊÓ¾õÊ¶±ğÊ§°ÜÍËÁÏ£¬ÖØĞÂ¿ªÆôÈÎÎñ!"), m_szWorkerName[nWp]);
 			}			
 		}
 		else
-			ErrorMsg.Format(_T("%cå·¥ä½ï¼šä»»åŠ¡ç‚¹å‡†å¤‡æ‰§è¡Œå¤±è´¥"), m_szWorkerName[nWp]);
+			ErrorMsg.Format(_T("%c¹¤Î»£ºÈÎÎñµã×¼±¸Ö´ĞĞÊ§°Ü"), m_szWorkerName[nWp]);
 		break;
 	case PROCESSING_START:
 		if ((m_cParam.In_ClampCylinder[nWp][0] < 16) && 0 == m_GgMotion.GetGPInput(m_cParam.In_ClampCylinder[nWp][0]))
 		{
-			strMsg.Format(_T("%cå·¥ä½æ²»å…·æ„Ÿåº”ä¸¢æ–™!"), m_szWorkerName[nWp]);
+			strMsg.Format(_T("%c¹¤Î»ÖÎ¾ß¸ĞÓ¦¶ªÁÏ!"), m_szWorkerName[nWp]);
 			m_nSemiRun[nWp] = START_CMD;
 			m_bLoose[nWp] = 1;
 			nSuccess = 2;
@@ -3148,7 +3148,7 @@ UINT CMainApp::DispatchProcess(BYTE nWp, UINT nStep)
 		nSuccess = WorkProcess(nWp, nStep);
 		if (!nSuccess)
 		{
-			ErrorMsg.Format(_T("%cå·¥ä½ï¼šä»»åŠ¡ç‚¹åŠ å·¥å¤±è´¥"), m_szWorkerName[nWp]);
+			ErrorMsg.Format(_T("%c¹¤Î»£ºÈÎÎñµã¼Ó¹¤Ê§°Ü"), m_szWorkerName[nWp]);
 			if (m_cParam.nStopMode == 0)
 				break;
 		}
@@ -3170,9 +3170,9 @@ UINT CMainApp::DispatchProcess(BYTE nWp, UINT nStep)
 	default:
 		nSuccess = WorkProcess(nWp, WAIT_BTN_START);
 		if (0 == nSuccess)
-			ErrorMsg.Format(_T("%cå·¥ä½ï¼šè¿›å…¥ç­‰å¾…å¼€å§‹æŒ‰é’®å¤±è´¥"), m_szWorkerName[nWp]);
+			ErrorMsg.Format(_T("%c¹¤Î»£º½øÈëµÈ´ı¿ªÊ¼°´Å¥Ê§°Ü"), m_szWorkerName[nWp]);
 		else if (2 == nSuccess)
-			AddedProcessMsg(LOG_INFO, _T("è§¦å‘åœæ­¢"));
+			AddedProcessMsg(LOG_INFO, _T("´¥·¢Í£Ö¹"));
 		break;
 	}
 	if (!ErrorMsg.IsEmpty())
@@ -3190,7 +3190,7 @@ UINT CMainApp::AutoBallProcess()
 	CString strMsg = _T("");
 	HANDLE hEvent[2] = { m_hCloseRun,m_hBallProcStartEvent };
 	DWORD dEvent(0);
-	//åŠ è½½é»˜è®¤åˆå§‹é€šé“
+	//¼ÓÔØÄ¬ÈÏ³õÊ¼Í¨µÀ
 	SetChnReady(0x01);
 	while (1)
 	{
@@ -3230,7 +3230,7 @@ UINT CMainApp::AutoBallProcess()
 					{
 						if (nResumeMax--)
 							goto LAB_RESUME;
-						AddedErrorMsg(_T("è¿ç»­å¼‚å¸¸è¿‡å¤šï¼Œè¯·äººå·¥å¤„ç†"));
+						AddedErrorMsg(_T("Á¬ĞøÒì³£¹ı¶à£¬ÇëÈË¹¤´¦Àí"));
 						nSuccess = 0;
 					}
 				}
@@ -3256,7 +3256,7 @@ UINT CMainApp::AutoBallProcess()
 					if (!m_bManualCtrl)
 					{
 						m_nLastBallChn = m_nCurBallChn;
-						CMyMessageBox dlg(_T("äººå·¥å¤„ç†ç»“æŸåï¼Œè¯·ç‚¹å‡»ä¸»ç•Œé¢é¡¶éƒ¨é—ªåŠ¨çš„<å¤„ç†å®Œæˆ>æŒ‰é’®"), _T("é‡è¦æç¤º"), MB_OK, 15);
+						CMyMessageBox dlg(_T("ÈË¹¤´¦Àí½áÊøºó£¬Çëµã»÷Ö÷½çÃæ¶¥²¿ÉÁ¶¯µÄ<´¦ÀíÍê³É>°´Å¥"), _T("ÖØÒªÌáÊ¾"), MB_OK, 15);
 						m_bManualCtrl = 1;
 						::PostMessage(m_pMainWnd->m_hWnd, WM_USER_UPDATEUI, 0x10, 0);
 						dlg.DoModal();
@@ -3299,14 +3299,14 @@ UINT CMainApp::AutoBallProcess()
 				if (nSuccess)
 				{
 					SetEvent(m_hBallProcDoneEvent[LASER_CLEAN_DONE]);
-					AddedProcessMsg(LOG_INFO, _T("æ¸…æ´—æˆåŠŸ"));
+					AddedProcessMsg(LOG_INFO, _T("ÇåÏ´³É¹¦"));
 				}
 				else
-					AddedProcessMsg(LOG_WARN, _T("æ¸…æ´—å¤±è´¥"));
+					AddedProcessMsg(LOG_WARN, _T("ÇåÏ´Ê§°Ü"));
 				break;
 			case BALL_TEST://
 				nSuccess = SetChnReady(1, m_nCurBallChn);
-				Sleep(200);//å»¶æ—¶å°½å¯èƒ½è®©ç•Œé¢å…ˆæ˜¾ç¤º
+				Sleep(200);//ÑÓÊ±¾¡¿ÉÄÜÈÃ½çÃæÏÈÏÔÊ¾
 				m_nTick = TAG_IDLE;
 				{
 					FILETIME ft = { 0 };
@@ -3325,8 +3325,8 @@ UINT CMainApp::AutoBallProcess()
 				}
 				m_bDebugObs = FALSE;
 
-				WriteProfileInt(_T("settings"), _T("å–·å˜´è€ä¹…åº¦"), m_cParam.m_BaseCfg.nDurability); //å†™å…¥
-				WriteProfileInt(_T("settings"), _T("è‡ªæ“¦æ‹­"), m_nAutoCleanExTimes); //å†™
+				WriteProfileInt(_T("settings"), _T("Åç×ìÄÍ¾Ã¶È"), m_cParam.m_BaseCfg.nDurability); //Ğ´Èë
+				WriteProfileInt(_T("settings"), _T("×Ô²ÁÊÃ"), m_nAutoCleanExTimes); //Ğ´
 				m_nSemiBallRun = STANDBY;
 				break;
 			case DISC_ONEMOVE:
@@ -3363,12 +3363,12 @@ UINT CMainApp::AutoCleanProcess(BYTE nWp, BYTE bBack)
 	ZeroMemory(&tempPoint, sizeof(tempPoint));
 	std::vector<TrackPoint> list_pt;
 	if (nWp >> 1) {
-		AddedErrorMsg(_T("æœªæŒ‡å®šæ¸…æ´—å·¥ä½"));
+		AddedErrorMsg(_T("Î´Ö¸¶¨ÇåÏ´¹¤Î»"));
 		goto Ending;
 	}
 	if (0 == ::WaitForSingleObject(m_hStopRun, 10))
 	{
-		AddedProcessMsg(LOG_INFO, _T("åœæ­¢äº‹ä»¶ç»ˆæ­¢æ¸…æ´—ä½çš„ç§»åŠ¨"));
+		AddedProcessMsg(LOG_INFO, _T("Í£Ö¹ÊÂ¼şÖÕÖ¹ÇåÏ´Î»µÄÒÆ¶¯"));
 		goto Ending;
 	}
 	m_GgMotion.RuninConfig(nCrd, 3, nAx_X, nAx_Y, nAx_Z);
@@ -3391,23 +3391,23 @@ UINT CMainApp::AutoCleanProcess(BYTE nWp, BYTE bBack)
 	bResult = AddedPointMove(nCrd, list_pt, TRUE, TRUE);
 	if (!bResult)
 	{
-		AddedErrorMsg(_T("æ¸…æ´—ä½ç§»åŠ¨å¤±è´¥"));
+		AddedErrorMsg(_T("ÇåÏ´Î»ÒÆ¶¯Ê§°Ü"));
 		m_nBallAlarm |= 0x20;
 		goto Ending;
 	}
-	/*ç¬¬ä¸€æ¬¡æ¸…æ´—æ¿€å…‰*/
+	/*µÚÒ»´ÎÇåÏ´¼¤¹â*/
 	bResult = SetChnReady(0x12);
 	if (!bResult)
 		goto End;
 	if (WAIT_TIMEOUT == WaitForSingleObject(m_hCloseRun, 500))
 	{
-		/*ç¬¬äºŒæ¬¡æ¸…æ´—æ¿€å…‰*/
+		/*µÚ¶ş´ÎÇåÏ´¼¤¹â*/
 		bResult = SetChnReady(0x32);
 		if (!bResult)
 			goto End;
 		for (nCount = 0; nCount < 3; nCount++)
 		{
-			/*ç¬¬Næ¬¡æµ‹è¯•æ‰“çƒ*/
+			/*µÚN´Î²âÊÔ´òÇò*/
 			bResult = 0;
 			if (0 == ::WaitForSingleObject(m_hStopRun, 100))
 				goto End;
@@ -3440,7 +3440,7 @@ UINT CMainApp::AutoCleanProcess(BYTE nWp, BYTE bBack)
 		if (!m_nBallAlarm)
 			CloseErrorMsgDlg();
 		SetEvent(m_hBallProcDoneEvent[LASER_CLEAN_DONE]);
-		AddedProcessMsg(LOG_INFO, _T("æ¸…æ´—æ‰§è¡ŒæˆåŠŸ"));
+		AddedProcessMsg(LOG_INFO, _T("ÇåÏ´Ö´ĞĞ³É¹¦"));
 		if (m_cParam.nAutoCleanTimes)
 			m_nAutoCleanTimes = m_cParam.nAutoCleanTimes;
 		else
@@ -3448,7 +3448,7 @@ UINT CMainApp::AutoCleanProcess(BYTE nWp, BYTE bBack)
 		if (0 == bBack) goto Ending;
 		if ((m_cParam.In_ClampCylinder[nWp][0] < 16) && 0 == m_GgMotion.GetGPInput(m_cParam.In_ClampCylinder[nWp][0]))
 		{
-			szMsg.Format(_T("%cå·¥ä½æ²»å…·æ„Ÿåº”ä¸¢æ–™!"), m_szWorkerName[nWp]);
+			szMsg.Format(_T("%c¹¤Î»ÖÎ¾ß¸ĞÓ¦¶ªÁÏ!"), m_szWorkerName[nWp]);
 			AddedErrorMsg(szMsg);
 			m_bLoose[nWp] = 1;
 			goto Ending;
@@ -3462,7 +3462,7 @@ UINT CMainApp::AutoCleanProcess(BYTE nWp, BYTE bBack)
 		if (!bResult)
 		{
 			m_nBallAlarm |= 0x20;
-			szMsg = _T("æ¢å¤ä¸­æ–­ä½ç½®å¤±è´¥");
+			szMsg = _T("»Ö¸´ÖĞ¶ÏÎ»ÖÃÊ§°Ü");
 			AddedErrorMsg(szMsg);
 			goto Ending;
 		}
@@ -3470,14 +3470,14 @@ UINT CMainApp::AutoCleanProcess(BYTE nWp, BYTE bBack)
 End:
 	if ((1 != bResult))
 	{
-		AddedProcessMsg(LOG_WARN, _T("æœ¬æ¬¡æ¸…æ´—æ‰§è¡Œå¤±è´¥"));
+		AddedProcessMsg(LOG_WARN, _T("±¾´ÎÇåÏ´Ö´ĞĞÊ§°Ü"));
 		if (!(m_nCurrentRunMode & AUTORUN)) {
 		Ending:
 			if (!IsZSafe(0x03, Z2_AXIS_NO))
 			{
 				if (!ZGoPosition(Z2STANDBY_POS, FALSE, TRUE))
 				{
-					szMsg = _T("åŠ å·¥å¤´ç§»åŠ¨è‡³å¾…æœºå®‰å…¨é«˜åº¦ä½ç½®å¤±è´¥!");
+					szMsg = _T("¼Ó¹¤Í·ÒÆ¶¯ÖÁ´ı»ú°²È«¸ß¶ÈÎ»ÖÃÊ§°Ü!");
 					AddedErrorMsg(szMsg);
 					bResult = 0;
 				}
@@ -3505,12 +3505,12 @@ UINT CMainApp::AutoCleanExProcess(BYTE nWp)
 
 
 	if (nWp >> 1) {
-		AddedErrorMsg(_T("æœªæŒ‡å®šæ“¦æ‹­å·¥ä½"));
+		AddedErrorMsg(_T("Î´Ö¸¶¨²ÁÊÃ¹¤Î»"));
 		goto End;
 	}
 	if (0 == ::WaitForSingleObject(m_hStopRun, 10))
 	{
-		AddedProcessMsg(LOG_INFO, _T("åœæ­¢äº‹ä»¶ç»ˆæ­¢æ“¦æ‹­ä½çš„ç§»åŠ¨"));
+		AddedProcessMsg(LOG_INFO, _T("Í£Ö¹ÊÂ¼şÖÕÖ¹²ÁÊÃÎ»µÄÒÆ¶¯"));
 		goto End;
 	}
 	m_GgMotion.RuninConfig(nCrd, 3, nAx_X, nAx_Y, nAx_Z);
@@ -3532,7 +3532,7 @@ UINT CMainApp::AutoCleanExProcess(BYTE nWp)
 		if (abs(foffset[i]) > m_cParam.fCleanRang[i])
 		{
 			foffset[i] = 0;
-			AddedErrorMsg(_T("éšæœºæ“¦æ‹­ä½è¶…èŒƒå›´"));
+			AddedErrorMsg(_T("Ëæ»ú²ÁÊÃÎ»³¬·¶Î§"));
 		}
 	}
 	list_pt.at(nCount).EndPoint[0] = m_cParam.m_PrjCfg.Pos_Data.dNozzlePolish[nWp][0] + foffset[0];
@@ -3542,7 +3542,7 @@ UINT CMainApp::AutoCleanExProcess(BYTE nWp)
 	bResult = AddedPointMove(nCrd, list_pt, TRUE, 30000);
 	if (!bResult)
 	{
-		AddedErrorMsg(_T("æ“¦æ‹­ä½ç§»åŠ¨å¤±è´¥"));
+		AddedErrorMsg(_T("²ÁÊÃÎ»ÒÆ¶¯Ê§°Ü"));
 		m_nBallAlarm |= 0x20;
 		goto End;
 	}
@@ -3557,7 +3557,7 @@ UINT CMainApp::AutoCleanExProcess(BYTE nWp)
 				m_nAutoCleanExTimes = m_cParam.nAutoCleanExTimes;
 			else
 				m_nAutoCleanExTimes = m_cParam.nMaxDurability;
-			WriteProfileInt(_T("settings"), _T("è‡ªæ“¦æ‹­"), m_nAutoCleanExTimes); //å†™å…¥
+			WriteProfileInt(_T("settings"), _T("×Ô²ÁÊÃ"), m_nAutoCleanExTimes); //Ğ´Èë
 		}
 		if (bResult && (m_cParam.m_PrjCfg.bAutoCleanEx >> 1))
 		{
@@ -3581,7 +3581,7 @@ UINT CMainApp::AutoCleanExProcess(BYTE nWp)
 			bResult = AddedPointMove(nCrd, list_pt, TRUE, 30000);
 			if (!bResult)
 			{
-				AddedErrorMsg(_T("æ“¦æ‹­åæ¸…æ´—ä½ç§»åŠ¨å¤±è´¥"));
+				AddedErrorMsg(_T("²ÁÊÃºóÇåÏ´Î»ÒÆ¶¯Ê§°Ü"));
 				m_nBallAlarm |= 0x20;
 				goto End;
 			}
@@ -3593,13 +3593,13 @@ UINT CMainApp::AutoCleanExProcess(BYTE nWp)
 End:
 	if ((1 != bResult))
 	{
-		AddedProcessMsg(LOG_WARN, _T("æœ¬æ¬¡æ“¦æ‹­æ‰§è¡Œå¤±è´¥"));
+		AddedProcessMsg(LOG_WARN, _T("±¾´Î²ÁÊÃÖ´ĞĞÊ§°Ü"));
 	}
 	if (!IsZSafe(0x03, (Z2_AXIS_NO)))
 	{
 		if (!ZGoPosition(Z2STANDBY_POS, FALSE, TRUE))
 		{
-			szMsg = _T("åŠ å·¥å¤´ç§»åŠ¨è‡³å¾…æœºå®‰å…¨é«˜åº¦ä½ç½®å¤±è´¥!");
+			szMsg = _T("¼Ó¹¤Í·ÒÆ¶¯ÖÁ´ı»ú°²È«¸ß¶ÈÎ»ÖÃÊ§°Ü!");
 			AddedErrorMsg(szMsg);
 			bResult = 0;
 		}
@@ -3620,14 +3620,14 @@ UINT CMainApp::AutoReballProcess(BYTE nWp)
 	ZeroMemory(&tempPoint, sizeof(tempPoint));
 	std::vector<TrackPoint> list_pt;
 	if (nWp >> 1) {
-		AddedErrorMsg(_T("æœªæŒ‡å®šåŠ çƒå·¥ä½"));
+		AddedErrorMsg(_T("Î´Ö¸¶¨¼ÓÇò¹¤Î»"));
 		goto End;
 	}
-	szMsg.Format(_T("%cå·¥ä½ç§»åŠ¨ç›®æ ‡åŠ çƒ(æ¸…æ´)ä½"), m_szWorkerName[nWp]);
+	szMsg.Format(_T("%c¹¤Î»ÒÆ¶¯Ä¿±ê¼ÓÇò(Çå½à)Î»"), m_szWorkerName[nWp]);
 	AddedProcessMsg(LOG_INFO, szMsg);
 	if (0 == ::WaitForSingleObject(m_hStopRun, 10))
 	{
-		AddedProcessMsg(LOG_INFO, _T("åœæ­¢äº‹ä»¶ç»ˆæ­¢åŠ çƒä½çš„ç§»åŠ¨"));
+		AddedProcessMsg(LOG_INFO, _T("Í£Ö¹ÊÂ¼şÖÕÖ¹¼ÓÇòÎ»µÄÒÆ¶¯"));
 		goto End;
 	}
 
@@ -3652,12 +3652,12 @@ End:
 	if ((1 != bResult))
 	{
 		m_nBallAlarm |= 0x20;
-		AddedErrorMsg(_T("åŠ çƒä½ç§»åŠ¨å¤±è´¥"));
+		AddedErrorMsg(_T("¼ÓÇòÎ»ÒÆ¶¯Ê§°Ü"));
 		if (!IsZSafe(0x03, Z2_AXIS_NO))
 		{
 			if (!ZGoPosition(Z2STANDBY_POS, FALSE, TRUE))
 			{
-				szMsg = _T("åŠ å·¥å¤´ç§»åŠ¨è‡³å¾…æœºå®‰å…¨é«˜åº¦ä½ç½®å¤±è´¥!");
+				szMsg = _T("¼Ó¹¤Í·ÒÆ¶¯ÖÁ´ı»ú°²È«¸ß¶ÈÎ»ÖÃÊ§°Ü!");
 				AddedErrorMsg(szMsg);
 			}
 		}
@@ -3676,7 +3676,7 @@ UINT CMainApp::AutoTuningProcess(BYTE nChn)
 	short sLaserTime(0);
 	short sN2Org(0);
 	short sN2Peak(0);
-	CString strCmd = _T("å‡ºå…‰");
+	CString strCmd = _T("³ö¹â");
 	vector<short> vData1;
 	vData1.assign(10, 0);
 	m_mutex[1].lock();
@@ -3687,7 +3687,7 @@ UINT CMainApp::AutoTuningProcess(BYTE nChn)
 	m_DisX.reserve(512);
 	m_DisY.reserve(512);
 	m_mutex[1].unlock();
-	AddedProcessMsg(LOG_INFO, _T("è°ƒè¯•åŠ¨ä½œå¼€å§‹"));
+	AddedProcessMsg(LOG_INFO, _T("µ÷ÊÔ¶¯×÷¿ªÊ¼"));
 
 	for (auto& d : vData1)
 	{
@@ -3704,7 +3704,7 @@ UINT CMainApp::AutoTuningProcess(BYTE nChn)
 	int sum = std::accumulate(vData1.begin(), vData1.end(), 0);
 	sN2Org = sum / vData1.size();
 	SetChnReady(1, nChn);
-	sLaserTime = m_Curlaserdata.nTime[0] * 0.04;//æ—¶é—´æ¢ç®—
+	sLaserTime = m_Curlaserdata.nTime[0] * 0.04;//Ê±¼ä»»Ëã
 	nSuccess = BallGetReady(0);
 	m_TunWatch.GetTimeSpan();
 #ifdef _DEBUG
@@ -3730,7 +3730,7 @@ UINT CMainApp::AutoTuningProcess(BYTE nChn)
 			m_mutex[1].unlock();
 			i++;
 		}
-		//å‡ºæ¿€å…‰
+		//³ö¼¤¹â
 		nSuccess = m_GgMotion.SetOutput(m_cParam.Ou_LaserOn + 1, TRUE, sLaserTime, MC_GPO, TRUE);
 		if (m_cParam.nMaxDurability && m_cParam.m_BaseCfg.nDurability)
 			--m_cParam.m_BaseCfg.nDurability;
@@ -3761,7 +3761,7 @@ UINT CMainApp::AutoTuningProcess(BYTE nChn)
 				i--;
 		}
 	}
-	AddedProcessMsg(LOG_INFO, _T("è°ƒè¯•åŠ¨ä½œå®Œæˆ"));
+	AddedProcessMsg(LOG_INFO, _T("µ÷ÊÔ¶¯×÷Íê³É"));
 #ifdef _DEBUG
 	return 1;
 
@@ -3780,7 +3780,7 @@ UINT CMainApp::AutoTuningProcessEx(BYTE nChn)
 	short sN2Peak(0);
 	vector<short> vData1;
 	vData1.assign(10, 0);
-	AddedProcessMsg(LOG_INFO, _T("è°ƒè¯•åŠ¨ä½œå¼€å§‹"));
+	AddedProcessMsg(LOG_INFO, _T("µ÷ÊÔ¶¯×÷¿ªÊ¼"));
 	while (m_ObsData.pop()) {};
 	m_nTick = TAG_IDLE;
 	FILETIME ft = { 0 };
@@ -3800,7 +3800,7 @@ UINT CMainApp::AutoTuningProcessEx(BYTE nChn)
 	int sum = std::accumulate(vData1.begin(), vData1.end(), 0);
 	sN2Org = sum / vData1.size();
 	SetChnReady(1, nChn);
-	sLaserTime = m_Curlaserdata.nTime[0] * 0.04;//æ—¶é—´æ¢ç®—
+	sLaserTime = m_Curlaserdata.nTime[0] * 0.04;//Ê±¼ä»»Ëã
 	nSuccess = BallGetReady(0);
 	m_nTick = TAG_BALL_SUPPLY;
 #ifdef _DEBUG
@@ -3811,14 +3811,14 @@ UINT CMainApp::AutoTuningProcessEx(BYTE nChn)
 	{
 		::WaitForSingleObject(m_hCloseRun, 1000);
 
-		//å‡ºæ¿€å…‰
+		//³ö¼¤¹â
 		nSuccess = m_GgMotion.SetOutput(m_cParam.Ou_LaserOn + 1, TRUE, sLaserTime, MC_GPO, TRUE);
 		m_nTick = TAG_LASER_TRI;
 		if (m_cParam.nMaxDurability && m_cParam.m_BaseCfg.nDurability)
 			--m_cParam.m_BaseCfg.nDurability;
 		::WaitForSingleObject(m_hCloseRun, 1000);
 	}
-	AddedProcessMsg(LOG_INFO, _T("è°ƒè¯•åŠ¨ä½œå®Œæˆ"));
+	AddedProcessMsg(LOG_INFO, _T("µ÷ÊÔ¶¯×÷Íê³É"));
 	m_bDebugObs = FALSE;
 	Sleep(10);
 	GetN2PressHs(FALSE);
@@ -3838,7 +3838,7 @@ UINT CMainApp::AutoResumeProcess(BYTE nWp)
 	BYTE nCrd = TAKE_NOZZLE;
 	if (nWp >> 1)
 	{
-		AddedErrorMsg(_T("ä¸¢å¤±ç„Šæ¥å¤´æ‰€æœ‰æƒ,æ¢å¤åŠ å·¥ç‚¹ç§»åŠ¨å¤±è´¥"));
+		AddedErrorMsg(_T("¶ªÊ§º¸½ÓÍ·ËùÓĞÈ¨,»Ö¸´¼Ó¹¤µãÒÆ¶¯Ê§°Ü"));
 		SetEvent(m_hStopRun);
 		return FALSE;
 	}
@@ -3865,12 +3865,12 @@ UINT CMainApp::AutoResumeProcess(BYTE nWp)
 	bResult = AddedPointMove(nCrd, list_pt, TRUE, TRUE);
 	if ((1 != bResult))
 	{
-		AddedErrorMsg(_T("æ¢å¤åŠ å·¥ç‚¹ç§»åŠ¨å¤±è´¥"));
+		AddedErrorMsg(_T("»Ö¸´¼Ó¹¤µãÒÆ¶¯Ê§°Ü"));
 		if (!IsZSafe(0x03, Z2_AXIS_NO))
 		{
 			if (!ZGoPosition(Z2STANDBY_POS, FALSE, TRUE))
 			{
-				szMsg = _T("åŠ å·¥å¤´ç§»åŠ¨è‡³å®‰å…¨é«˜åº¦ä½ç½®å¤±è´¥!");
+				szMsg = _T("¼Ó¹¤Í·ÒÆ¶¯ÖÁ°²È«¸ß¶ÈÎ»ÖÃÊ§°Ü!");
 				AddedErrorMsg(szMsg);
 			}
 		}
@@ -3893,7 +3893,7 @@ UINT CMainApp::ModiyCalibFileProcess(float cx, float cy, CString strFileName)
 	bResult = m_cParam.LoadHikXml(strFileName);
 	if (!bResult || m_cParam.m_CalibMatrix.size() < 6)
 		return bResult;
-	szMsg.Format(_T("å½“å‰-ç²¾åº¦ï¼š%.4f,R=%.f,dx=%.4f,dy=%.4f"), m_cParam.fupxu, m_cParam.fAngle, m_cParam.m_CalibMatrix[2], m_cParam.m_CalibMatrix[5]);
+	szMsg.Format(_T("µ±Ç°-¾«¶È£º%.4f,R=%.f,dx=%.4f,dy=%.4f"), m_cParam.fupxu, m_cParam.fAngle, m_cParam.m_CalibMatrix[2], m_cParam.m_CalibMatrix[5]);
 	AddedProcessMsg(LOG_INFO, szMsg);
 
 	stPointT<double> imgcenter = { cx,cy };
@@ -3901,7 +3901,7 @@ UINT CMainApp::ModiyCalibFileProcess(float cx, float cy, CString strFileName)
 	CCommon::TransformPaneEx<stPointT<double>>(Worldcenter, imgcenter, m_cParam.m_CalibMatrix);
 	m_cParam.m_CalibMatrix[2] -= Worldcenter.x;
 	m_cParam.m_CalibMatrix[5] -= Worldcenter.y;
-	szMsg.Format(_T("ä¿®æ”¹å-R=%.f,dx=%.4f,dy=%.4f"), m_cParam.fAngle, m_cParam.m_CalibMatrix[2], m_cParam.m_CalibMatrix[5]);
+	szMsg.Format(_T("ĞŞ¸Äºó-R=%.f,dx=%.4f,dy=%.4f"), m_cParam.fAngle, m_cParam.m_CalibMatrix[2], m_cParam.m_CalibMatrix[5]);
 	AddedProcessMsg(LOG_INFO, szMsg);
 	bResult = m_cParam.LoadHikXml(strFileName, FALSE);
 	for (auto& c : m_cParam.m_UseCamera)
@@ -3941,7 +3941,7 @@ UINT CMainApp::AutoCalibProcess(BYTE nWp)
 	BOOL bResult(FALSE);
 	CString szMsg;
 	std::vector<TrackPoint> list_pt;
-	szMsg = _T("è§†è§‰æ ‡å®šï¼šå¼€å§‹å‡†å¤‡");
+	szMsg = _T("ÊÓ¾õ±ê¶¨£º¿ªÊ¼×¼±¸");
 	AddedProcessMsg(LOG_INFO, szMsg);
 	m_nIsCaliReady = FALSE;
 	if (m_mapNetServer[0])
@@ -3968,7 +3968,7 @@ UINT CMainApp::AutoCalibProcess(BYTE nWp)
 		bResult = AddedPointMove(nCrd, list_pt, TRUE, TRUE);
 		if (!bResult)
 		{
-			szMsg.Format(_T("è§†è§‰æ ‡å®šç‚¹%dï¼šç§»åŠ¨å¤±è´¥"), i + 1);
+			szMsg.Format(_T("ÊÓ¾õ±ê¶¨µã%d£ºÒÆ¶¯Ê§°Ü"), i + 1);
 			AddedErrorMsg(szMsg);
 			goto End;
 		}
@@ -3983,7 +3983,7 @@ End:
 	{
 		m_mapNetServer[0]->SendDevMsg(0, _T("EC"));
 	}
-	szMsg = _T("è§†è§‰æ ‡å®šï¼šæ‰§è¡Œç»“æŸ");
+	szMsg = _T("ÊÓ¾õ±ê¶¨£ºÖ´ĞĞ½áÊø");
 	AddedProcessMsg(LOG_INFO, szMsg);
 	return bResult;
 }
@@ -4020,11 +4020,11 @@ BOOL CMainApp::MoveFromCCD(BYTE nCam, CPoint pt, BYTE nMode)
 	}
 	if (!nSuccess)
 	{
-		szMsg = _T("æ— æ ‡å®šä¿¡æ¯");
+		szMsg = _T("ÎŞ±ê¶¨ĞÅÏ¢");
 		AddedProcessMsg(LOG_INFO, szMsg);
 		return nSuccess;
 	}
-	szMsg.Format(_T("ç›®æ ‡:ï¼ˆ%d,%dï¼‰åƒç´ ,è·ç¦»ï¼ˆ%.3f,%.3fï¼‰mm"), pt.x, pt.y, ptwd.x, ptwd.y);
+	szMsg.Format(_T("Ä¿±ê:£¨%d,%d£©ÏñËØ,¾àÀë£¨%.3f,%.3f£©mm"), pt.x, pt.y, ptwd.x, ptwd.y);
 	AddedProcessMsg(LOG_INFO, szMsg);
 
 	std::vector<TrackPoint> list_pt;
@@ -4044,7 +4044,7 @@ BOOL CMainApp::MoveFromCCD(BYTE nCam, CPoint pt, BYTE nMode)
 	{
 		if (0 == (m_nIsHomeEnd & 0x01))
 			return nSuccess;
-		CMyMessageBox dlg(_T("ç¡®è®¤ç§»åŠ¨ç„Šæ¥å¤´è‡³ç›®æ ‡ç‚¹ï¼Ÿ"), _T("é‡è¦æç¤º"), MB_YESNO, 5);
+		CMyMessageBox dlg(_T("È·ÈÏÒÆ¶¯º¸½ÓÍ·ÖÁÄ¿±êµã£¿"), _T("ÖØÒªÌáÊ¾"), MB_YESNO, 5);
 		if (dlg.DoModal() == IDNO)
 			return nSuccess;
 		nCrd = TAKE_NOZZLE;
@@ -4071,7 +4071,7 @@ BOOL CMainApp::MoveFromCCD(BYTE nCam, CPoint pt, BYTE nMode)
 		{
 			if (!ZGoPosition(Z2STANDBY_POS, FALSE, TRUE))
 			{
-				szMsg = _T("åŠ å·¥å¤´ç§»åŠ¨è‡³å®‰å…¨é«˜åº¦ä½ç½®å¤±è´¥!");
+				szMsg = _T("¼Ó¹¤Í·ÒÆ¶¯ÖÁ°²È«¸ß¶ÈÎ»ÖÃÊ§°Ü!");
 				AddedErrorMsg(szMsg);
 				return nSuccess;
 			}
@@ -4123,7 +4123,7 @@ BOOL CMainApp::DbClickFromCCD(BYTE nCam, CPoint pt)
 		m_ImageDrawData[0].wd_xy.y = m_GgMotion.m_dAxisCurPos[nAx_Y] + m_cParam.m_BaseCfg.dLCCDOffset[nWp][1] + ptwd.y;
 	}
 	else
-		AddedErrorMsg(_T("æœªè¯»å–åˆ°ç›¸æœºæ ¡æ­£å‚æ•°!"));
+		AddedErrorMsg(_T("Î´¶ÁÈ¡µ½Ïà»úĞ£Õı²ÎÊı!"));
 
 	m_bManualDraw = FALSE;
 	SetEvent(m_hManualDrawDoneEvent);
@@ -4206,7 +4206,7 @@ BOOL CMainApp::BallGetReady(BYTE nMode)
 			if (m_bFirstBall)
 			{
 				double dabs = ceil(m_GgMotion.m_dAxisCurPos[DISC_AXIS] + 0.002);
-				strMsg.Format(_T("é¦–æ¬¡é€çƒ%.3f->%.3f"), m_GgMotion.m_dAxisCurPos[DISC_AXIS], dabs);
+				strMsg.Format(_T("Ê×´ÎËÍÇò%.3f->%.3f"), m_GgMotion.m_dAxisCurPos[DISC_AXIS], dabs);
 				AddedProcessMsg(LOG_INFO, strMsg);
 				nSuccess = m_GgMotion.AxMoveEx(DISC_AXIS_NO, m_cParam.Run_VEL[2], m_cParam.Run_ACC[2], dabs);
 			}
@@ -4217,7 +4217,7 @@ BOOL CMainApp::BallGetReady(BYTE nMode)
 					nc = m_GgMotion.CheckInput(DISC_AXIS, MC_HOME);
 					if (!nc)
 					{
-						strMsg.Format(_T("è­¦å‘Šï¼šå¯¹å°„ä¼ æ„Ÿå™¨çŠ¶æ€å¼‚å¸¸%d(%.3f)"), nc, m_GgMotion.m_dAxisCurPos[DISC_AXIS]);
+						strMsg.Format(_T("¾¯¸æ£º¶ÔÉä´«¸ĞÆ÷×´Ì¬Òì³£%d(%.3f)"), nc, m_GgMotion.m_dAxisCurPos[DISC_AXIS]);
 						AddedProcessMsg(LOG_WARN, strMsg);
 					}
 				}
@@ -4236,7 +4236,7 @@ BOOL CMainApp::BallGetReady(BYTE nMode)
 			}
 		}
 		else {
-			strMsg.Format(_T("æ—‹è½¬ç”µæœºæœªåˆ°ä½(%.3f)ï¼Œå‰æ¬¡åŠ¨ä½œæœªå®Œæˆ"), m_GgMotion.m_dAxisCurPos[DISC_AXIS]);
+			strMsg.Format(_T("Ğı×ªµç»úÎ´µ½Î»(%.3f)£¬Ç°´Î¶¯×÷Î´Íê³É"), m_GgMotion.m_dAxisCurPos[DISC_AXIS]);
 			AddedProcessMsg(LOG_WARN, strMsg);
 		}
 	}
@@ -4248,8 +4248,8 @@ BOOL CMainApp::BallGetReady(BYTE nMode)
 		default:
 		case 0:
 			break;
-		case 1://ç­‰ç”µæœºåˆ°ä½
-		case 2://ç­‰çƒåˆ°ä½
+		case 1://µÈµç»úµ½Î»
+		case 2://µÈÇòµ½Î»
 		case 3:
 			::WaitForSingleObject(m_hCloseRun, 50);
 			//			nSuccess = m_GgMotion.CheckInputCounter(m_cParam.nDiscAxis+1, 2, MC_ARRIVE, 1000);
@@ -4260,7 +4260,7 @@ BOOL CMainApp::BallGetReady(BYTE nMode)
 				{
 					nSuccess = 0;
 					m_nBallAlarm |= 0x02;
-					AddedProcessMsg(LOG_WARN, _T("å¯¹å°„ä¼ æ„Ÿå™¨è®¡æ•°å¼‚å¸¸"));
+					AddedProcessMsg(LOG_WARN, _T("¶ÔÉä´«¸ĞÆ÷¼ÆÊıÒì³£"));
 					break;
 				}
 			}
@@ -4285,7 +4285,7 @@ BOOL CMainApp::BallGetReady(BYTE nMode)
 					// 						nc= m_GgMotion.CheckInputCounter(DISC_AXIS_NO, 2, MC_HOME, 0);
 					// 						if (nc ^ (2 >> m_bFirstBall))
 					// 						{
-					// 							strMsg.Format(_T("è­¦å‘Šï¼šå¯¹å°„ä¼ æ„Ÿå™¨è®¡æ•°å¼‚å¸¸%d(%.3f)"),nc, m_GgMotion.m_dAxisCurPos[DISC_AXIS]);
+					// 							strMsg.Format(_T("¾¯¸æ£º¶ÔÉä´«¸ĞÆ÷¼ÆÊıÒì³£%d(%.3f)"),nc, m_GgMotion.m_dAxisCurPos[DISC_AXIS]);
 					// 							AddedProcessMsg(strMsg);
 					// 						}
 					// 					}
@@ -4347,7 +4347,7 @@ BOOL CMainApp::SetChnReady(BYTE nMode, BYTE nChn)
 		m_Curlaserdata.nPower[2] *=  m_cParam.fLaserMaxVolt * 0.1;
 		m_Curlaserdata.nIndex = nChn;
 		::PostMessage(m_pMainWnd->m_hWnd, WM_USER_UPDATEUI, 9, nChn);
-		strMsg.Format(_T("åˆ‡æ¢é€šé“å·ï¼š%d"), nChn + 1);
+		strMsg.Format(_T("ÇĞ»»Í¨µÀºÅ£º%d"), nChn + 1);
 		AddedProcessMsg(LOG_INFO, strMsg);
 		break;
 	case 2:
@@ -4376,7 +4376,7 @@ BOOL CMainApp::SetChnReady(BYTE nMode, BYTE nChn)
 			nSuccess = !m_LaserCtrl.SetlaserTimeParam(i, m_Curlaserdata.nTime[i], CMyCan::WAIT_SEND);
 		if (!nSuccess)
 		{
-			strMsg.Format(_T("ç¬¬%dæ®µæ¿€å…‰å‚æ•°ä¼ é€å¤±è´¥"), i + 1);
+			strMsg.Format(_T("µÚ%d¶Î¼¤¹â²ÎÊı´«ËÍÊ§°Ü"), i + 1);
 			AddedErrorMsg(strMsg);
 			break;
 		}
@@ -4386,7 +4386,7 @@ BOOL CMainApp::SetChnReady(BYTE nMode, BYTE nChn)
 		}
 	}
 #endif
-	sN2Value = m_Curlaserdata.nTime[0] * 0.04;//æ—¶é—´æ¢ç®—
+	sN2Value = m_Curlaserdata.nTime[0] * 0.04;//Ê±¼ä»»Ëã
 	if (nMode >> 4)
 	{
 		if (!(m_cParam.nFollowLaser & 0x01))
@@ -4405,14 +4405,14 @@ BOOL CMainApp::SetChnReady(BYTE nMode, BYTE nChn)
 			{
 				if (sN2Value && nSuccess)
 					::WaitForSingleObject(m_hCloseRun, m_Curlaserdata.nTime[0] * 0.01);
-				sN2Value = m_Curlaserdata.nTime[1] * 0.04;//æ—¶é—´æ¢ç®—
+				sN2Value = m_Curlaserdata.nTime[1] * 0.04;//Ê±¼ä»»Ëã
 				if (sN2Value && nSuccess)
 				{
 					m_GgMotion.SetDA(m_cParam.Ou_DA_Laser, m_Curlaserdata.nPower[1] * 0.00244);
 					nSuccess = m_GgMotion.SetOutput(m_cParam.Ou_LaserOn + 1, TRUE, sN2Value, MC_GPO, TRUE);
 					::WaitForSingleObject(m_hCloseRun, m_Curlaserdata.nTime[1] * 0.01);
 				}
-				sN2Value = m_Curlaserdata.nTime[2] * 0.04;//æ—¶é—´æ¢ç®—
+				sN2Value = m_Curlaserdata.nTime[2] * 0.04;//Ê±¼ä»»Ëã
 				if (sN2Value && nSuccess)
 				{
 					m_GgMotion.SetDA(m_cParam.Ou_DA_Laser, m_Curlaserdata.nPower[2] * 0.00244);
@@ -4432,8 +4432,8 @@ BOOL CMainApp::SetChnReady(BYTE nMode, BYTE nChn)
 		if (m_cParam.nMaxDurability && m_cParam.m_BaseCfg.nDurability)
 			--m_cParam.m_BaseCfg.nDurability;
 		break;
-	case 2://æ£€æµ‹å µçƒ
-	case 3://æ£€æµ‹å†…å£
+	case 2://¼ì²â¶ÂÇò
+	case 3://¼ì²âÄÚ±Ú
 		m_nTick = TAG_LASER_TRI;
 		if (nSuccess)
 			nSuccess = CheckBallBlocked((nMode >> 4) & 0x01);
@@ -4477,7 +4477,7 @@ BOOL CMainApp::LaserOnByFollow(BYTE nChn, BOOL bForceCreatCord)
 		nTimeOut--;
 		if ((nTimeOut-- == 0) && m_nForceLaserOff.load())
 		{
-			AddedErrorMsg(_T("ç„Šæ¥åŠ¨ä½œé—´éš”å¤ªå¿«ï¼Œè¯·è°ƒæ•´å‚æ•°"));
+			AddedErrorMsg(_T("º¸½Ó¶¯×÷¼ä¸ôÌ«¿ì£¬Çëµ÷Õû²ÎÊı"));
 			return 0;
 		}
 	}
@@ -4535,12 +4535,12 @@ BOOL CMainApp::LaserOnByFollow(BYTE nChn, BOOL bForceCreatCord)
 
 	if (bSuccess)
 	{
-		AddedProcessMsg(LOG_DEBUG, _T("è¿½å…‰æ¿€å…‰æ¨¡å¼1å¼€å§‹ï¼"));
+		AddedProcessMsg(LOG_DEBUG, _T("×·¹â¼¤¹âÄ£Ê½1¿ªÊ¼£¡"));
 		bSuccess = m_GgMotion.RuninMove(TAKE_NOZZLE);
 		if (bSuccess)	ForceLaserOff(nTimeOut);
 	}
 	else
-		AddedErrorMsg(_T("æ’å…¥æ¿€å…‰æ§åˆ¶ç¼“å†²æŒ‡ä»¤å¤±è´¥ï¼"));
+		AddedErrorMsg(_T("²åÈë¼¤¹â¿ØÖÆ»º³åÖ¸ÁîÊ§°Ü£¡"));
 	return bSuccess;
 }
 
@@ -4553,7 +4553,7 @@ void CMainApp::ForceLaserOff(USHORT utime)
 		if (!m_GgMotion.CheckInput(m_cParam.Ou_LaserOn, MC_GPO))
 		{
 			m_GgMotion.AxCrdStop(TAKE_NOZZLE + 1);
-			AddedProcessMsg(LOG_DEBUG, _T("è¿½å…‰æ¿€å…‰æ¨¡å¼1å¼ºåˆ¶ç»“æŸï¼"));
+			AddedProcessMsg(LOG_DEBUG, _T("×·¹â¼¤¹âÄ£Ê½1Ç¿ÖÆ½áÊø£¡"));
 		}
 		m_GgMotion.SetOutput(m_cParam.Ou_LaserOn + 1, 0);
 		m_GgMotion.SetDA(m_cParam.Ou_DA_Laser, 0);
@@ -4642,15 +4642,15 @@ BOOL CMainApp::OneCycleProcess(BYTE nChn)
 	GetExchangeData(m_ExchangeData[CURRENT_TRIGGER], nlQ);
 	// 	if (m_GgMotion.CheckInput(m_cParam.In_LaserReady))
 	// 	{
-	// 		strMsg.Format(_T("ç¬¬%dæ¬¡è§¦å‘åŠ å·¥å‰,æ¿€å…‰çŠ¶æ€æœªå‡†å¤‡å¥½"), ++nlQ);
+	// 		strMsg.Format(_T("µÚ%d´Î´¥·¢¼Ó¹¤Ç°,¼¤¹â×´Ì¬Î´×¼±¸ºÃ"), ++nlQ);
 	// 		AddedProcessMsg(strMsg);
 	// 		goto End;
 	// 	}
-	strMsg.Format(_T("ç¬¬%dæ¬¡è§¦å‘åŠ å·¥å¼€å§‹"), ++nlQ);
+	strMsg.Format(_T("µÚ%d´Î´¥·¢¼Ó¹¤¿ªÊ¼"), ++nlQ);
 	AddedProcessMsg(LOG_DEBUG, strMsg);
 	SetExchangeData(m_ExchangeData[CURRENT_TRIGGER], nlQ);
 
-	//1-å‚æ•°æ›´æ–°
+	//1-²ÎÊı¸üĞÂ
 	if (nChn ^ m_Curlaserdata.nIndex)
 	{
 		nSuccess = SetChnReady(1, nChn);
@@ -4672,7 +4672,7 @@ BOOL CMainApp::OneCycleProcess(BYTE nChn)
 		else if (nSuccess)
 			goto BallReady;
 	}
-	//2-é€çƒ
+	//2-ËÍÇò
 	for (USHORT i = 0; (i < m_cParam.nEmptyBall) && !nSuccess; i++)
 	{
 		nSuccess = BallGetReady(2);
@@ -4686,7 +4686,7 @@ BOOL CMainApp::OneCycleProcess(BYTE nChn)
 		goto End;
 	}
 BallReady:
-	//3-å‡ºæ¿€å…‰
+	//3-³ö¼¤¹â
 	if (!(m_cParam.nFollowLaser & 0x01))
 	{
 		dCur = m_Curlaserdata.nPower[0] * 0.00244;
@@ -4700,21 +4700,21 @@ BallReady:
 			nSuccess = 0;
 			goto End;
 		}
-		sN2Value = m_Curlaserdata.nTime[0] * 0.04;//æ—¶é—´æ¢ç®—
+		sN2Value = m_Curlaserdata.nTime[0] * 0.04;//Ê±¼ä»»Ëã
 		m_GgMotion.SetOutput(m_cParam.Ou_LaserEnable + 1, 1);
 		nSuccess = m_GgMotion.SetOutput(m_cParam.Ou_LaserOn + 1, TRUE, sN2Value, MC_GPO, TRUE);
 		if (m_cParam.nFollowLaser == 2)
 		{
 			if (sN2Value && nSuccess)
 				::WaitForSingleObject(m_hCloseRun, m_Curlaserdata.nTime[0] * 0.01);
-			sN2Value = m_Curlaserdata.nTime[1] * 0.04;//æ—¶é—´æ¢ç®—
+			sN2Value = m_Curlaserdata.nTime[1] * 0.04;//Ê±¼ä»»Ëã
 			if (sN2Value && nSuccess)
 			{
 				m_GgMotion.SetDA(m_cParam.Ou_DA_Laser, m_Curlaserdata.nPower[1] * 0.00244);
 				nSuccess = m_GgMotion.SetOutput(m_cParam.Ou_LaserOn + 1, TRUE, sN2Value, MC_GPO, TRUE);
 				::WaitForSingleObject(m_hCloseRun, m_Curlaserdata.nTime[1] * 0.01);
 			}
-			sN2Value = m_Curlaserdata.nTime[2] * 0.04;//æ—¶é—´æ¢ç®—
+			sN2Value = m_Curlaserdata.nTime[2] * 0.04;//Ê±¼ä»»Ëã
 			if (sN2Value && nSuccess)
 			{
 				m_GgMotion.SetDA(m_cParam.Ou_DA_Laser, m_Curlaserdata.nPower[2] * 0.00244);
@@ -4744,12 +4744,12 @@ BallReady:
 End:
 	if (nSuccess)
 	{
-		strMsg.Format(_T("ç¬¬%dæ¬¡åŠ å·¥å®Œæˆ"), nlQ);
+		strMsg.Format(_T("µÚ%d´Î¼Ó¹¤Íê³É"), nlQ);
 		GetExchangeData(m_ExchangeData[CURRENT_OKCOUNT], nlQ);
 		SetExchangeData(m_ExchangeData[CURRENT_OKCOUNT], ++nlQ);
 	}
 	else
-		strMsg.Format(_T("ç¬¬%dæ¬¡åŠ å·¥ç»ˆæ­¢"), nlQ);
+		strMsg.Format(_T("µÚ%d´Î¼Ó¹¤ÖÕÖ¹"), nlQ);
 	m_nTick = TAG_ENDCHECK_DONE;
 	AddedProcessMsg(LOG_DEBUG, strMsg);
 	m_TunWatch.GetTimeSpan();
@@ -4784,8 +4784,8 @@ UINT CMainApp::WorkProcess(USHORT nWp, UINT nStep)
 		dEvent = ::WaitForMultipleObjects(3, hEvent, FALSE, INFINITE);
 		switch (dEvent)
 		{
-		case WAIT_OBJECT_0://æ€¥åœæ­¢
-		case WAIT_OBJECT_0 + 1://åœæ­¢
+		case WAIT_OBJECT_0://¼±Í£Ö¹
+		case WAIT_OBJECT_0 + 1://Í£Ö¹
 			nSuccess = 2;
 			break;
 		case WAIT_OBJECT_0 + 2://
@@ -4793,10 +4793,10 @@ UINT CMainApp::WorkProcess(USHORT nWp, UINT nStep)
 						if ((m_bSaftyDevice & 0x01) && (m_cParam.In_SafetyAlarm < MAX_INPUT_PORT)) {
 							if (!m_GgMotion.GetGPInput(m_cParam.In_SafetyAlarm))
 							{
-								Sleep(100);//å»¶æ—¶æ»¤æ³¢
+								Sleep(100);//ÑÓÊ±ÂË²¨
 								if (!m_GgMotion.GetGPInput(m_cParam.In_SafetyAlarm))
 								{
-									ErrMsg = _T("å…‰å¹•åŒºåŸŸå¼‚å¸¸!");
+									ErrMsg = _T("¹âÄ»ÇøÓòÒì³£!");
 									SetEvent(m_hStopRun);
 									break;
 								}
@@ -4806,7 +4806,7 @@ UINT CMainApp::WorkProcess(USHORT nWp, UINT nStep)
 			if (!CheckGateSts()) break;
 			if ((m_cParam.In_ClampCylinder[nWp][0] < 16) && (0 == m_GgMotion.GetGPInput(m_cParam.In_ClampCylinder[nWp][0])))
 			{
-				strMsg.Format(_T("%cå·¥ä½æ— æ–™!"), m_szWorkerName[nWp]);
+				strMsg.Format(_T("%c¹¤Î»ÎŞÁÏ!"), m_szWorkerName[nWp]);
 				AddedErrorMsg(strMsg);
 				m_bLoose[nWp] = TRUE;
 				goto ReWAIT_BTN_START;
@@ -4826,10 +4826,10 @@ UINT CMainApp::WorkProcess(USHORT nWp, UINT nStep)
 				if ((m_bSaftyDevice & 0x01) && (m_cParam.In_SafetyAlarm < MAX_INPUT_PORT)) {
 			if (!m_GgMotion.GetGPInput(m_cParam.In_SafetyAlarm))
 			{
-				Sleep(100);//å»¶æ—¶æ»¤æ³¢
+				Sleep(100);//ÑÓÊ±ÂË²¨
 				if (!m_GgMotion.GetGPInput(m_cParam.In_SafetyAlarm))
 				{
-					ErrMsg = _T("å…‰å¹•åŒºåŸŸå¼‚å¸¸!");
+					ErrMsg = _T("¹âÄ»ÇøÓòÒì³£!");
 					SetEvent(m_hStopRun);
 					break;
 				}
@@ -4842,17 +4842,17 @@ UINT CMainApp::WorkProcess(USHORT nWp, UINT nStep)
 			nSuccess = MhWaitForSafe(TAKE_NOZZLE, nWp);
 		else
 		{
-			strMsg.Format(_T("%cå·¥ä½å›ä¸Šæ–™ä½å‰ è§£ç»‘ç›¸æœºåŠ å·¥å¤´å¤±è´¥!"), m_szWorkerName[nWp]);
+			strMsg.Format(_T("%c¹¤Î»»ØÉÏÁÏÎ»Ç° ½â°óÏà»ú¼Ó¹¤Í·Ê§°Ü!"), m_szWorkerName[nWp]);
 			AddedProcessMsg(LOG_DEBUG, strMsg);
 		}
-		WriteProfileInt(_T("settings"), _T("å–·å˜´è€ä¹…åº¦"), m_cParam.m_BaseCfg.nDurability); //å†™å…¥
-		WriteProfileInt(_T("settings"), _T("æ€»ç©ºç¼ºæ•°"), nlQuantity[0]); //å†™å…¥
-		WriteProfileInt(_T("settings"), _T("æ€»ç©ºç¼ºäº§å“æ•°"), nlQuantity[1]); //å†™å…¥
-		WriteProfileInt(_T("settings"), _T("æ€»ç©ºç¼ºNGæ•°"), nlQuantity[2]); //å†™å…¥
+		WriteProfileInt(_T("settings"), _T("Åç×ìÄÍ¾Ã¶È"), m_cParam.m_BaseCfg.nDurability); //Ğ´Èë
+		WriteProfileInt(_T("settings"), _T("×Ü¿ÕÈ±Êı"), nlQuantity[0]); //Ğ´Èë
+		WriteProfileInt(_T("settings"), _T("×Ü¿ÕÈ±²úÆ·Êı"), nlQuantity[1]); //Ğ´Èë
+		WriteProfileInt(_T("settings"), _T("×Ü¿ÕÈ±NGÊı"), nlQuantity[2]); //Ğ´Èë
 
 		if (!nSuccess)
 		{
-			ErrMsg.Format(_T("%cå·¥ä½å›ä¸Šæ–™ä½å‰ è§£ç»‘åŠ å·¥å¤´å¤±è´¥!"), m_szWorkerName[nWp]);
+			ErrMsg.Format(_T("%c¹¤Î»»ØÉÏÁÏÎ»Ç° ½â°ó¼Ó¹¤Í·Ê§°Ü!"), m_szWorkerName[nWp]);
 			break;
 		}
 
@@ -4868,13 +4868,13 @@ UINT CMainApp::WorkProcess(USHORT nWp, UINT nStep)
 			}
 		}
 
-		strMsg.Format(_T("%cå·¥ä½å›ä¸Šæ–™ä½"), m_szWorkerName[nWp]);
+		strMsg.Format(_T("%c¹¤Î»»ØÉÏÁÏÎ»"), m_szWorkerName[nWp]);
 		AddedProcessMsg(LOG_DEBUG, strMsg);
 		if (!CheckGateSts()) break;
-		//ç¿»å›æ­£é¢æå‰
+		//·­»ØÕıÃæÌáÇ°
 		if (m_cParam.nEnableCylinder)
 		{
-			strMsg.Format(_T("%cå·¥ä½æ²»å…·å½’ä½"), m_szWorkerName[nWp]);
+			strMsg.Format(_T("%c¹¤Î»ÖÎ¾ß¹éÎ»"), m_szWorkerName[nWp]);
 			AddedProcessMsg(LOG_DEBUG, strMsg);
 			OperateCylinder(0, m_cParam.Ou_Cylinder[nWp][1]);
 			OperateCylinder(1, m_cParam.Ou_Cylinder[nWp][0]);
@@ -4882,18 +4882,18 @@ UINT CMainApp::WorkProcess(USHORT nWp, UINT nStep)
 
 		if (GoLoadPosition(nWp))
 		{
-			//ç¿»å›æ­£é¢
+			//·­»ØÕıÃæ
 			if (m_cParam.nEnableCylinder)
 			{
-				strMsg.Format(_T("%cå·¥ä½æ²»å…·å½’ä½æ£€æŸ¥"), m_szWorkerName[nWp]);
+				strMsg.Format(_T("%c¹¤Î»ÖÎ¾ß¹éÎ»¼ì²é"), m_szWorkerName[nWp]);
 				AddedProcessMsg(LOG_DEBUG, strMsg);
 				OperateCylinder(0, m_cParam.Ou_Cylinder[nWp][0]);
 				OperateCylinder(0, m_cParam.Ou_Cylinder[nWp][1]);
 				if (0 == OperateCylinder(1, m_cParam.Ou_Cylinder[nWp][0],
 					m_cParam.In_Cylinder[nWp][0] + 1, m_cParam.In_Cylinder[nWp][1] + 1, 0x03, m_cParam.uCylinderTime, TRUE))
-					AddedProcessMsg(LOG_WARN, _T("å½’ä½ç¿»è½¬è¶…æ—¶..."));
+					AddedProcessMsg(LOG_WARN, _T("¹éÎ»·­×ª³¬Ê±..."));
 			}
-			strMsg.Format(_T("%cå·¥ä½å›ä¸Šæ–™ä½å®Œæˆ"), m_szWorkerName[nWp]);
+			strMsg.Format(_T("%c¹¤Î»»ØÉÏÁÏÎ»Íê³É"), m_szWorkerName[nWp]);
 			AddedProcessMsg(LOG_DEBUG, strMsg);
 
 			if (m_CircleWatch[nWp].IsStart())
@@ -4906,7 +4906,7 @@ UINT CMainApp::WorkProcess(USHORT nWp, UINT nStep)
 					m_bOneCycle[nWp] = 0;
 					m_cParam.nlQuantity[1]++;
 					m_mutex[0].lock();
-					theApp.WriteProfileInt(_T("settings"), _T("äº§é‡"), m_cParam.nlQuantity[1].load()); //å†™å…¥
+					theApp.WriteProfileInt(_T("settings"), _T("²úÁ¿"), m_cParam.nlQuantity[1].load()); //Ğ´Èë
 					m_mutex[0].unlock();
 				}
 				::PostMessage(m_pMainWnd->m_hWnd, WM_USER_UPDATEUI, 0x06, nWp);
@@ -4918,16 +4918,16 @@ UINT CMainApp::WorkProcess(USHORT nWp, UINT nStep)
 			dEvent = ::WaitForMultipleObjects(3, hEvent, FALSE, INFINITE);
 			switch (dEvent)
 			{
-			case WAIT_OBJECT_0://æ€¥åœæ­¢
-			case WAIT_OBJECT_0 + 1://åœæ­¢
+			case WAIT_OBJECT_0://¼±Í£Ö¹
+			case WAIT_OBJECT_0 + 1://Í£Ö¹
 				nSuccess = 2;
 				break;
-			case WAIT_OBJECT_0 + 2://è§¦å‘
+			case WAIT_OBJECT_0 + 2://´¥·¢
 				OnUpdateSts(nWp);
 				m_bOneCycle[nWp] = 0;
 				if ((m_cParam.In_ClampCylinder[nWp][0] < 16) && 0 == m_GgMotion.GetGPInput(m_cParam.In_ClampCylinder[nWp][0]))
 				{
-					strMsg.Format(_T("%cå·¥ä½æ— æ–™!"), m_szWorkerName[nWp]);
+					strMsg.Format(_T("%c¹¤Î»ÎŞÁÏ!"), m_szWorkerName[nWp]);
 					AddedErrorMsg(strMsg);
 					m_bLoose[nWp] = 1;
 					goto ReSTART_CMD;
@@ -4943,7 +4943,7 @@ UINT CMainApp::WorkProcess(USHORT nWp, UINT nStep)
 
 						if ((std::chrono::steady_clock::now() > t) && (0 != FlipHomeProcess(1 << nWp)))
 						{
-							strMsg.Format(_T("%cå·¥ä½ç¿»è½¬å›é›¶å¤±è´¥!è¯·åœæœºæ£€æŸ¥..."), m_szWorkerName[nWp]);
+							strMsg.Format(_T("%c¹¤Î»·­×ª»ØÁãÊ§°Ü!ÇëÍ£»ú¼ì²é..."), m_szWorkerName[nWp]);
 							AddedErrorMsg(strMsg);
 							goto ReSTART_CMD;
 						}
@@ -4959,13 +4959,13 @@ UINT CMainApp::WorkProcess(USHORT nWp, UINT nStep)
 
 				::PostMessage(m_pMainWnd->m_hWnd, WM_USER_UPDATEUI, 0x06, nWp);
 
-				//å®‰å…¨æ£€æŸ¥
+				//°²È«¼ì²é
 /*
 				if (m_cParam.nEnableSafetyDev & 0x10)
 				{
 					if ((m_cParam.nEnableSafetyDev&0x01)&&!m_GgMotion.GetGPInput(m_cParam.In_SafetyAlarm])
 					{
-						AddedProcessMsg(_T("å®‰å…¨é—¨ä¸å¯è½ä¸‹ï¼Œè¯·æ£€æŸ¥åé‡è¯•ï¼"));
+						AddedProcessMsg(_T("°²È«ÃÅ²»¿ÉÂäÏÂ£¬Çë¼ì²éºóÖØÊÔ£¡"));
 						goto waitforgate;
 					}
 					theApp.OpenGate(2);
@@ -4975,12 +4975,12 @@ UINT CMainApp::WorkProcess(USHORT nWp, UINT nStep)
 						if ((m_cParam.nEnableSafetyDev & 0x01) &&!m_GgMotion.GetGPInput(m_cParam.In_SafetyAlarm])
 						{
 							theApp.OpenGate(1);
-							AddedProcessMsg(_T("å®‰å…¨é—¨ä¸å¯è½ä¸‹ï¼Œè¯·æ£€æŸ¥åé‡è¯•ï¼"));
+							AddedProcessMsg(_T("°²È«ÃÅ²»¿ÉÂäÏÂ£¬Çë¼ì²éºóÖØÊÔ£¡"));
 							goto waitforgate;
 						}
 						if (i % 100 == 0)
 						{
-							strMsg.Format(_T("ç­‰å¾…å®‰å…¨é—¨è½ä¸‹ï¼Œè¯·ç¨å......%dç§’"), i / 100);
+							strMsg.Format(_T("µÈ´ı°²È«ÃÅÂäÏÂ£¬ÇëÉÔºó......%dÃë"), i / 100);
 							AddedProcessMsg(strMsg);
 						}
 					}
@@ -4994,7 +4994,7 @@ UINT CMainApp::WorkProcess(USHORT nWp, UINT nStep)
 		else
 		{
 			nSuccess = 0;
-			ErrMsg.Format(_T("%cå·¥ä½ç§»åŠ¨è‡³ä¸Šæ–™ä½å¤±è´¥!"), m_szWorkerName[nWp]);
+			ErrMsg.Format(_T("%c¹¤Î»ÒÆ¶¯ÖÁÉÏÁÏÎ»Ê§°Ü!"), m_szWorkerName[nWp]);
 		}
 		break;
 	case PROCESSING_READY:
@@ -5011,7 +5011,7 @@ UINT CMainApp::WorkProcess(USHORT nWp, UINT nStep)
 				break;
 			if ((cleanCheck[nWp] & 0x01) && (0 == m_nAutoCleanTimes) && m_cParam.m_PrjCfg.bAutoClean) {
 				cleanCheck[nWp] &= 0x2;
-				strMsg.Format(_T("%cå·¥ä½å¼€å§‹ä¾‹è¡Œæ¸…æ´—å–·å˜´æµç¨‹"), m_szWorkerName[nWp]);
+				strMsg.Format(_T("%c¹¤Î»¿ªÊ¼ÀıĞĞÇåÏ´Åç×ìÁ÷³Ì"), m_szWorkerName[nWp]);
 				AddedProcessMsg(LOG_INFO, strMsg);
 				if (1 != AutoCleanProcess(nWp, FALSE))
 				{
@@ -5022,7 +5022,7 @@ UINT CMainApp::WorkProcess(USHORT nWp, UINT nStep)
 			cleanCheck[nWp] &= 0x2;
 			if ((cleanCheck[nWp] & 0x02) && (0 == m_nAutoCleanExTimes) && m_cParam.m_PrjCfg.bAutoCleanEx) {
 				cleanCheck[nWp] &= 0x01;
-				strMsg.Format(_T("%cå·¥ä½å¼€å§‹ä¾‹è¡Œæ“¦æ‹­å–·å˜´æµç¨‹"), m_szWorkerName[nWp]);
+				strMsg.Format(_T("%c¹¤Î»¿ªÊ¼ÀıĞĞ²ÁÊÃÅç×ìÁ÷³Ì"), m_szWorkerName[nWp]);
 				AddedProcessMsg(LOG_INFO, strMsg);
 				if (1 != AutoCleanExProcess(nWp))
 				{
@@ -5034,7 +5034,7 @@ UINT CMainApp::WorkProcess(USHORT nWp, UINT nStep)
 
 			if ((m_cParam.In_ClampCylinder[nWp][0] < 16) && 0 == m_GgMotion.GetGPInput(m_cParam.In_ClampCylinder[nWp][0]))
 			{
-				strMsg.Format(_T("%cå·¥ä½æ²»å…·æ„Ÿåº”ä¸¢æ–™!"), m_szWorkerName[nWp]);
+				strMsg.Format(_T("%c¹¤Î»ÖÎ¾ß¸ĞÓ¦¶ªÁÏ!"), m_szWorkerName[nWp]);
 				m_bLoose[nWp] = 1;
 				nSuccess = 2;
 				break;
@@ -5109,8 +5109,8 @@ UINT CMainApp::WorkProcess(USHORT nWp)
 	if (m_nSemiRun[nWp])
 	{
 		CString str;
-		str.Format(_T("%cå·¥ä½æ˜¯å¦ä»ä»»åŠ¡ç‚¹%dç»§ç»­ï¼Ÿ\nå¦åˆ™ä»»åŠ¡å°†é‡ç½®"), m_szWorkerName[nWp], m_nCurTaskObj[nWp] + 1);
-		CMyMessageBox dlg(str, _T("é‡è¦æç¤º"), MB_YESNO, 5);
+		str.Format(_T("%c¹¤Î»ÊÇ·ñ´ÓÈÎÎñµã%d¼ÌĞø£¿\n·ñÔòÈÎÎñ½«ÖØÖÃ"), m_szWorkerName[nWp], m_nCurTaskObj[nWp] + 1);
+		CMyMessageBox dlg(str, _T("ÖØÒªÌáÊ¾"), MB_YESNO, 5);
 		if (dlg.DoModal() == IDNO)
 			m_nSemiRun[nWp] = START_CMD;
 		else
@@ -5148,7 +5148,7 @@ UINT CMainApp::WorkProcess(USHORT nWp)
 	}
 	if (nSafe != 3)
 	{
-		str.Format(_T("%cå·¥ä½æœ‰Zè½´æ— æ³•å›å®‰å…¨ä½å¤±è´¥!è¯·ç¨åæ‰‹åŠ¨ç¡®è®¤"), m_szWorkerName[nWp]);
+		str.Format(_T("%c¹¤Î»ÓĞZÖáÎŞ·¨»Ø°²È«Î»Ê§°Ü!ÇëÉÔºóÊÖ¶¯È·ÈÏ"), m_szWorkerName[nWp]);
 		AddedErrorMsg(str);
 	}
 	if (m_cParam.nEnableCylinder)
@@ -5159,7 +5159,7 @@ UINT CMainApp::WorkProcess(USHORT nWp)
 
 	m_bSubThreadAlive[nWp] = FALSE;
 	SetEvent(m_hSubEvent[nWp]);
-	str.Format(_T("%cå·¥ä½è‡ªåŠ¨ä»»åŠ¡ç»“æŸ"), m_szWorkerName[nWp]);
+	str.Format(_T("%c¹¤Î»×Ô¶¯ÈÎÎñ½áÊø"), m_szWorkerName[nWp]);
 	AddedProcessMsg(LOG_DEBUG, str);
 	return 0;
 }
@@ -5180,22 +5180,22 @@ BOOL CMainApp::DropOut(USHORT nWp)
 		nSuccess = MhWaitForSafe(TAKE_NOZZLE, nWp);
 	else
 	{
-		strMsg.Format(_T("%cå·¥ä½ä¸­é€”å›ä¸Šæ–™ä½å‰ è§£ç»‘ç›¸æœºåŠ å·¥å¤´å¤±è´¥!"), m_szWorkerName[nWp]);
+		strMsg.Format(_T("%c¹¤Î»ÖĞÍ¾»ØÉÏÁÏÎ»Ç° ½â°óÏà»ú¼Ó¹¤Í·Ê§°Ü!"), m_szWorkerName[nWp]);
 		AddedProcessMsg(LOG_DEBUG, strMsg);
 	}
 
 	if (!nSuccess)
 	{
-		ErrMsg.Format(_T("%cå·¥ä½ä¸­é€”å›ä¸Šæ–™ä½å‰ è§£ç»‘åŠ å·¥å¤´å¤±è´¥!"), m_szWorkerName[nWp]);
+		ErrMsg.Format(_T("%c¹¤Î»ÖĞÍ¾»ØÉÏÁÏÎ»Ç° ½â°ó¼Ó¹¤Í·Ê§°Ü!"), m_szWorkerName[nWp]);
 		AddedErrorMsg(ErrMsg);
 		return nSuccess;
 	}
-	strMsg.Format(_T("%cå·¥ä½ä¸­é€”å›ä¸Šæ–™ä½"), m_szWorkerName[nWp]);
+	strMsg.Format(_T("%c¹¤Î»ÖĞÍ¾»ØÉÏÁÏÎ»"), m_szWorkerName[nWp]);
 	AddedProcessMsg(LOG_DEBUG, strMsg);
-	//ç¿»å›æ­£é¢æå‰
+	//·­»ØÕıÃæÌáÇ°
 	if (m_cParam.nEnableCylinder)
 	{
-		strMsg.Format(_T("%cå·¥ä½ä¸­é€”æ²»å…·å½’ä½"), m_szWorkerName[nWp]);
+		strMsg.Format(_T("%c¹¤Î»ÖĞÍ¾ÖÎ¾ß¹éÎ»"), m_szWorkerName[nWp]);
 		AddedProcessMsg(LOG_DEBUG, strMsg);
 		OperateCylinder(0, m_cParam.Ou_Cylinder[nWp][1]);
 		OperateCylinder(1, m_cParam.Ou_Cylinder[nWp][0]);
@@ -5203,18 +5203,18 @@ BOOL CMainApp::DropOut(USHORT nWp)
 
 	if (GoLoadPosition(nWp))
 	{
-		//ç¿»å›æ­£é¢
+		//·­»ØÕıÃæ
 		if (m_cParam.nEnableCylinder)
 		{
-			strMsg.Format(_T("%cå·¥ä½ä¸­é€”æ²»å…·å½’ä½æ£€æŸ¥"), m_szWorkerName[nWp]);
+			strMsg.Format(_T("%c¹¤Î»ÖĞÍ¾ÖÎ¾ß¹éÎ»¼ì²é"), m_szWorkerName[nWp]);
 			AddedProcessMsg(LOG_DEBUG, strMsg);
 			OperateCylinder(0, m_cParam.Ou_Cylinder[nWp][0]);
 			OperateCylinder(0, m_cParam.Ou_Cylinder[nWp][1]);
 			if (0 == OperateCylinder(1, m_cParam.Ou_Cylinder[nWp][0],
 				m_cParam.In_Cylinder[nWp][0] + 1, m_cParam.In_Cylinder[nWp][1] + 1, 0x03, m_cParam.uCylinderTime, TRUE))
-				AddedProcessMsg(LOG_WARN, _T("å½’ä½ç¿»è½¬è¶…æ—¶..."));
+				AddedProcessMsg(LOG_WARN, _T("¹éÎ»·­×ª³¬Ê±..."));
 		}
-		strMsg.Format(_T("%cå·¥ä½ä¸­é€”å›ä¸Šæ–™ä½å®Œæˆ"), m_szWorkerName[nWp]);
+		strMsg.Format(_T("%c¹¤Î»ÖĞÍ¾»ØÉÏÁÏÎ»Íê³É"), m_szWorkerName[nWp]);
 		AddedProcessMsg(LOG_DEBUG, strMsg);
 
 		nSuccess = FALSE;
@@ -5224,10 +5224,10 @@ BOOL CMainApp::DropOut(USHORT nWp)
 		dEvent = ::WaitForMultipleObjects(3, hEvent, FALSE, INFINITE);
 		switch (dEvent)
 		{
-		case WAIT_OBJECT_0://æ€¥åœæ­¢
-		case WAIT_OBJECT_0 + 1://åœæ­¢
+		case WAIT_OBJECT_0://¼±Í£Ö¹
+		case WAIT_OBJECT_0 + 1://Í£Ö¹
 			break;
-		case WAIT_OBJECT_0 + 2://è§¦å‘
+		case WAIT_OBJECT_0 + 2://´¥·¢
 			OnUpdateSts(nWp);
 
 			m_bWaitforTrigger[nWp] &= 0xFE;
@@ -5239,7 +5239,7 @@ BOOL CMainApp::DropOut(USHORT nWp)
 	else
 	{
 		nSuccess = 0;
-		ErrMsg.Format(_T("%cå·¥ä½ç§»åŠ¨è‡³ä¸Šæ–™ä½å¤±è´¥!"), m_szWorkerName[nWp]);
+		ErrMsg.Format(_T("%c¹¤Î»ÒÆ¶¯ÖÁÉÏÁÏÎ»Ê§°Ü!"), m_szWorkerName[nWp]);
 		AddedErrorMsg(ErrMsg);
 	}
 	return nSuccess;
@@ -5268,11 +5268,11 @@ BOOL CMainApp::TaskPointGetReady(USHORT nWp, TaskNode tn, BOOL bTrigger, BOOL bB
 	//	SetDockReady(nWp, tn.bTaskType&0x02,FALSE);
 	switch (nCrd)
 	{
-	case 1://é”¡çƒ
+	case 1://ÎıÇò
 		nAx_X = X2_AXIS_NO;
 		nAx_Z = Z2_AXIS_NO;
 		break;
-	case 0://è§†è§‰
+	case 0://ÊÓ¾õ
 
 		break;
 	}
@@ -5308,15 +5308,15 @@ BOOL CMainApp::TaskPointGetReady(USHORT nWp, TaskNode tn, BOOL bTrigger, BOOL bB
 	}
 
 	dSafe = m_cParam.m_PrjCfg.Pos_Data.dZPosition[nCrd];
-	dTemp = m_GgMotion.m_dAxisCurPos[nAx_Z] - dSafe - 0.05;//ä½äºå®‰å…¨é«˜åº¦
+	dTemp = m_GgMotion.m_dAxisCurPos[nAx_Z] - dSafe - 0.05;//µÍÓÚ°²È«¸ß¶È
 
 	list_pt.push_back(tn);
 
-	if (tn.nRefMarkIn)//éœ€è§†è§‰ä¿®æ­£
+	if (tn.nRefMarkIn)//ĞèÊÓ¾õĞŞÕı
 	{
 		if (bTrigger && MapVD[tn.nRefMarkIn].nVisionStatus == VISION_PROCESSING)
 		{
-			//ç­‰å¾…åé¦ˆè§†è§‰ç»“æŸ
+			//µÈ´ı·´À¡ÊÓ¾õ½áÊø
 			if (WAIT_OBJECT_0 != WaitForSingleObject(m_hVisonEvent[1], 1000))
 				MapVD[tn.nRefMarkIn].nVisionStatus = VISION_STOP;
 		}
@@ -5333,7 +5333,7 @@ BOOL CMainApp::TaskPointGetReady(USHORT nWp, TaskNode tn, BOOL bTrigger, BOOL bB
 			if (m_cParam.nKqMode && MapVD[tn.nRefMarkIn].nExtStatus)
 			{
 				BYTE nk = _mm_popcnt_u32(MapVD[tn.nRefMarkIn].nExtStatus);//
-				szMsg.Format(_T("%cå·¥ä½ä»»åŠ¡ç‚¹%då‰ç½®è§†è§‰ç»„%dç»“æœåˆ¤å®š%dä¸ªç©ºç¼º"), m_szWorkerName[nWp], m_nCurTaskObj[nWp] + 1, tn.nRefMarkIn, nk);
+				szMsg.Format(_T("%c¹¤Î»ÈÎÎñµã%dÇ°ÖÃÊÓ¾õ×é%d½á¹ûÅĞ¶¨%d¸ö¿ÕÈ±"), m_szWorkerName[nWp], m_nCurTaskObj[nWp] + 1, tn.nRefMarkIn, nk);
 				AddedProcessMsg(LOG_WARN, szMsg);
 				nlQuantity[0] += nk;
 				nlQuantity[1] += 1;
@@ -5351,16 +5351,16 @@ BOOL CMainApp::TaskPointGetReady(USHORT nWp, TaskNode tn, BOOL bTrigger, BOOL bB
 			switch (MapVD[tn.nRefMarkIn].nVisionStatus)
 			{
 			case VISION_POS_FAIL:
-				szMsg.Format(_T("%cå·¥ä½ä»»åŠ¡ç‚¹%då‰ç½®è§†è§‰ç»„%dç»“æœå®šä½å¤±è´¥"), m_szWorkerName[nWp], m_nCurTaskObj[nWp] + 1, tn.nRefMarkIn);
+				szMsg.Format(_T("%c¹¤Î»ÈÎÎñµã%dÇ°ÖÃÊÓ¾õ×é%d½á¹û¶¨Î»Ê§°Ü"), m_szWorkerName[nWp], m_nCurTaskObj[nWp] + 1, tn.nRefMarkIn);
 				break;
 			case VISION_CLASSIFY_FAIL:
-				szMsg.Format(_T("%cå·¥ä½ä»»åŠ¡ç‚¹%då‰ç½®è§†è§‰ç»„%dç»“æœåˆ¤å®šå¼‚å¸¸"), m_szWorkerName[nWp], m_nCurTaskObj[nWp] + 1, tn.nRefMarkIn);
+				szMsg.Format(_T("%c¹¤Î»ÈÎÎñµã%dÇ°ÖÃÊÓ¾õ×é%d½á¹ûÅĞ¶¨Òì³£"), m_szWorkerName[nWp], m_nCurTaskObj[nWp] + 1, tn.nRefMarkIn);
 				break;
 			case VISION_STOP:
-				szMsg.Format(_T("%cå·¥ä½ä»»åŠ¡ç‚¹%då‰ç½®è§†è§‰ç»„%dç»“æœçŠ¶æ€è¶…æ—¶"), m_szWorkerName[nWp], m_nCurTaskObj[nWp] + 1, tn.nRefMarkIn);
+				szMsg.Format(_T("%c¹¤Î»ÈÎÎñµã%dÇ°ÖÃÊÓ¾õ×é%d½á¹û×´Ì¬³¬Ê±"), m_szWorkerName[nWp], m_nCurTaskObj[nWp] + 1, tn.nRefMarkIn);
 				break;
 			default:
-				szMsg.Format(_T("%cå·¥ä½ä»»åŠ¡ç‚¹%då‰ç½®è§†è§‰ç»„%dç»“æœçŠ¶æ€å¼‚å¸¸"), m_szWorkerName[nWp], m_nCurTaskObj[nWp] + 1, tn.nRefMarkIn);
+				szMsg.Format(_T("%c¹¤Î»ÈÎÎñµã%dÇ°ÖÃÊÓ¾õ×é%d½á¹û×´Ì¬Òì³£"), m_szWorkerName[nWp], m_nCurTaskObj[nWp] + 1, tn.nRefMarkIn);
 				break;
 			}
 			AddedProcessMsg(LOG_WARN, szMsg);
@@ -5374,12 +5374,12 @@ BOOL CMainApp::TaskPointGetReady(USHORT nWp, TaskNode tn, BOOL bTrigger, BOOL bB
 	dDistance[2] = tn.EndPoint[2] - m_GgMotion.m_dAxisCurPos[nAx_Z];
 	if (bInother)
 	{
-		szMsg.Format(_T("%cå·¥ä½ä»»åŠ¡ç‚¹%dï¼šéœ€èµ°å®‰å…¨é«˜åº¦<%d>"), m_szWorkerName[nWp], m_nCurTaskObj[nWp] + 1, nCrd);
+		szMsg.Format(_T("%c¹¤Î»ÈÎÎñµã%d£ºĞè×ß°²È«¸ß¶È<%d>"), m_szWorkerName[nWp], m_nCurTaskObj[nWp] + 1, nCrd);
 		AddedProcessMsg(LOG_DEBUG, szMsg);
 		if (dTemp > ZERO_FL)
 		{
 			list_pt.at(0).EndPoint[0] = m_GgMotion.m_dAxisCurPos[nAx_X];
-			list_pt.at(0).EndPoint[1] = m_GgMotion.m_dAxisCurPos[nAx_Y] + ((abs(dDistance[1]) > dTemp) ? (sign(dDistance[1]) * dTemp) : dDistance[1]);//è½´åæ ‡ç³»æ–¹å‘å½±å“æ­¤å¤„è¿ç®—ã€‚
+			list_pt.at(0).EndPoint[1] = m_GgMotion.m_dAxisCurPos[nAx_Y] + ((abs(dDistance[1]) > dTemp) ? (sign(dDistance[1]) * dTemp) : dDistance[1]);//Öá×ø±êÏµ·½ÏòÓ°Ïì´Ë´¦ÔËËã¡£
 			list_pt.at(0).EndPoint[2] = dSafe;
 			list_pt.push_back(tn);
 		}
@@ -5398,7 +5398,7 @@ BOOL CMainApp::TaskPointGetReady(USHORT nWp, TaskNode tn, BOOL bTrigger, BOOL bB
 		}
 		else
 		{
-			if (dDistance[2] < ZERO_FL)//ä¸‹æ­¥æ›´é«˜
+			if (dDistance[2] < ZERO_FL)//ÏÂ²½¸ü¸ß
 			{
 				list_pt.back().EndPoint[0] = m_GgMotion.m_dAxisCurPos[nAx_X];
 				list_pt.back().EndPoint[1] = m_GgMotion.m_dAxisCurPos[nAx_Y];
@@ -5410,7 +5410,7 @@ BOOL CMainApp::TaskPointGetReady(USHORT nWp, TaskNode tn, BOOL bTrigger, BOOL bB
 	}
 	if (FALSE == SetDockReady(nWp, tn.bTaskType & 0x02))
 	{
-		szMsg.Format(_T("%cå·¥ä½ä»»åŠ¡ç‚¹%dï¼šç¿»è½¬å¤±è´¥"), m_szWorkerName[nWp], m_nCurTaskObj[nWp] + 1);
+		szMsg.Format(_T("%c¹¤Î»ÈÎÎñµã%d£º·­×ªÊ§°Ü"), m_szWorkerName[nWp], m_nCurTaskObj[nWp] + 1);
 		AddedErrorMsg(szMsg);
 		SetEvent(m_hStopRun);
 		goto End;
@@ -5420,18 +5420,18 @@ BOOL CMainApp::TaskPointGetReady(USHORT nWp, TaskNode tn, BOOL bTrigger, BOOL bB
 	bResult = AddedPointMove(nCrd, list_pt, TRUE, TRUE);
 	if (!bResult)
 	{
-		szMsg.Format(_T("%cå·¥ä½ä»»åŠ¡ç‚¹%dï¼šç§»åŠ¨å¤±è´¥;(%.3f,%.3f,%.3f)"), m_szWorkerName[nWp], m_nCurTaskObj[nWp] + 1, m_GgMotion.m_dAxisCurPos[nAx_X], m_GgMotion.m_dAxisCurPos[nAx_Y], m_GgMotion.m_dAxisCurPos[nAx_Z]);
+		szMsg.Format(_T("%c¹¤Î»ÈÎÎñµã%d£ºÒÆ¶¯Ê§°Ü;(%.3f,%.3f,%.3f)"), m_szWorkerName[nWp], m_nCurTaskObj[nWp] + 1, m_GgMotion.m_dAxisCurPos[nAx_X], m_GgMotion.m_dAxisCurPos[nAx_Y], m_GgMotion.m_dAxisCurPos[nAx_Z]);
 		AddedErrorMsg(szMsg);
 		SetEvent(m_hStopRun);
 		goto End;
 	}
-	//æ‹ç…§ç‚¹
+	//ÅÄÕÕµã
 	if ((tn.bTaskType & 0x01) == 0x00)
 	{
 		bResult = VProcessAction(nWp, tn.cPreAction, bTrigger, bBase);
 		if (!bResult)
 		{
-			szMsg.Format(_T("%cå·¥ä½ä»»åŠ¡ç‚¹%dï¼šé¢„å¤‡åŠ¨ä½œæ‰§è¡Œå¤±è´¥"), m_szWorkerName[nWp], m_nCurTaskObj[nWp] + 1);
+			szMsg.Format(_T("%c¹¤Î»ÈÎÎñµã%d£ºÔ¤±¸¶¯×÷Ö´ĞĞÊ§°Ü"), m_szWorkerName[nWp], m_nCurTaskObj[nWp] + 1);
 			AddedErrorMsg(szMsg);
 			SetEvent(m_hStopRun);
 			goto End;
@@ -5450,7 +5450,7 @@ BOOL CMainApp::TaskPointGetReady(USHORT nWp, TaskNode tn, BOOL bTrigger, BOOL bB
 			}
 
 			szMsg.Format(_T("%d,%d,%.3f,%.3f"), tn.nRefMarkOut & 0x7fff | (nWp << 15), tn.ChnT_No, tn.EndPoint[0], tn.EndPoint[1]);
-			//å‘é€è§¦å‘æ¶ˆæ¯
+			//·¢ËÍ´¥·¢ÏûÏ¢
 			ResetEvent(m_hVisonEvent[1]);
 			MapVD[tn.nRefMarkOut].nVisionStatus = VISION_PROCESSING;
 			if (tn.ChnT_No != 2)
@@ -5462,7 +5462,7 @@ BOOL CMainApp::TaskPointGetReady(USHORT nWp, TaskNode tn, BOOL bTrigger, BOOL bB
 			{
 				if (MapVD[tn.nRefMarkOut].nVisionStatus == VISION_PROCESSING)
 				{
-					//ç­‰å¾…åé¦ˆè§†è§‰ç»“æŸ
+					//µÈ´ı·´À¡ÊÓ¾õ½áÊø
 					if (WAIT_OBJECT_0 != WaitForSingleObject(m_hVisonEvent[1], 1000))
 						MapVD[tn.nRefMarkOut].nVisionStatus = VISION_STOP;
 				}
@@ -5484,16 +5484,16 @@ BOOL CMainApp::TaskPointGetReady(USHORT nWp, TaskNode tn, BOOL bTrigger, BOOL bB
 					switch (MapVD[tn.nRefMarkOut].nVisionStatus)
 					{
 					case VISION_POS_FAIL:
-						szMsg.Format(_T("%cå·¥ä½ä»»åŠ¡ç‚¹%dè§†è§‰ç»„%dåŸºå‡†è®¾å®šç»“æœå®šä½å¤±è´¥"), m_szWorkerName[nWp], m_nCurTaskObj[nWp] + 1, tn.nRefMarkOut);
+						szMsg.Format(_T("%c¹¤Î»ÈÎÎñµã%dÊÓ¾õ×é%d»ù×¼Éè¶¨½á¹û¶¨Î»Ê§°Ü"), m_szWorkerName[nWp], m_nCurTaskObj[nWp] + 1, tn.nRefMarkOut);
 						break;
 					case VISION_CLASSIFY_FAIL:
-						szMsg.Format(_T("%cå·¥ä½ä»»åŠ¡ç‚¹%dè§†è§‰ç»„%dåŸºå‡†è®¾å®šç»“æœåˆ¤å®šå¼‚å¸¸"), m_szWorkerName[nWp], m_nCurTaskObj[nWp] + 1, tn.nRefMarkOut);
+						szMsg.Format(_T("%c¹¤Î»ÈÎÎñµã%dÊÓ¾õ×é%d»ù×¼Éè¶¨½á¹ûÅĞ¶¨Òì³£"), m_szWorkerName[nWp], m_nCurTaskObj[nWp] + 1, tn.nRefMarkOut);
 						break;
 					case VISION_STOP:
-						szMsg.Format(_T("%cå·¥ä½ä»»åŠ¡ç‚¹%dè§†è§‰ç»„%dåŸºå‡†è®¾å®šç»“æœçŠ¶æ€è¶…æ—¶"), m_szWorkerName[nWp], m_nCurTaskObj[nWp] + 1, tn.nRefMarkOut);
+						szMsg.Format(_T("%c¹¤Î»ÈÎÎñµã%dÊÓ¾õ×é%d»ù×¼Éè¶¨½á¹û×´Ì¬³¬Ê±"), m_szWorkerName[nWp], m_nCurTaskObj[nWp] + 1, tn.nRefMarkOut);
 						break;
 					default:
-						szMsg.Format(_T("%cå·¥ä½ä»»åŠ¡ç‚¹%dè§†è§‰ç»„%dåŸºå‡†è®¾å®šç»“æœçŠ¶æ€å¼‚å¸¸"), m_szWorkerName[nWp], m_nCurTaskObj[nWp] + 1, tn.nRefMarkOut);
+						szMsg.Format(_T("%c¹¤Î»ÈÎÎñµã%dÊÓ¾õ×é%d»ù×¼Éè¶¨½á¹û×´Ì¬Òì³£"), m_szWorkerName[nWp], m_nCurTaskObj[nWp] + 1, tn.nRefMarkOut);
 						break;
 					}
 					AddedProcessMsg(LOG_WARN, szMsg);
@@ -5504,7 +5504,7 @@ BOOL CMainApp::TaskPointGetReady(USHORT nWp, TaskNode tn, BOOL bTrigger, BOOL bB
 			{
 				if (MapVD[tn.nRefMarkOut].nVisionStatus == VISION_PROCESSING)
 				{
-					//ç­‰å¾…åé¦ˆè§†è§‰ç»“æŸ
+					//µÈ´ı·´À¡ÊÓ¾õ½áÊø
 					if (WAIT_OBJECT_0 != WaitForSingleObject(m_hVisonEvent[1], 2000))
 						MapVD[tn.nRefMarkOut].nVisionStatus = VISION_POS_FAIL;
 				}
@@ -5512,28 +5512,28 @@ BOOL CMainApp::TaskPointGetReady(USHORT nWp, TaskNode tn, BOOL bTrigger, BOOL bB
 				{
 					if (m_cParam.m_PrjCfg.nLocErrorMode == 2)
 					{
-						szMsg.Format(_T("%cå·¥ä½ä»»åŠ¡ç‚¹%dï¼šè§†è§‰è¯†åˆ«å¤±è´¥ï¼Œä¸­é€”é€€æ–™"), m_szWorkerName[nWp], m_nCurTaskObj[nWp] + 1);
+						szMsg.Format(_T("%c¹¤Î»ÈÎÎñµã%d£ºÊÓ¾õÊ¶±ğÊ§°Ü£¬ÖĞÍ¾ÍËÁÏ"), m_szWorkerName[nWp], m_nCurTaskObj[nWp] + 1);
 						AddedErrorMsg(szMsg);
 						bResult = 0;
 						m_bVisionFailed[nWp] = TRUE;
 						goto End;
 					}
-					CMyMessageBox dlg2(_T("æ˜¯å¦æ‰‹åŠ¨æŒ‡å®šè¯¥ä½ç½®äº§å“çš„è§†è§‰è¯†åˆ«ç‚¹(ä¸ä¸€å®šæ˜¯ç„Šç‚¹)ï¼Ÿ\næŒ‡å®šæ–¹æ³•ï¼šè¯·é€‰æ‹© <æ˜¯>ï¼Œç„¶åé¼ æ ‡å·¦é”®åŒå‡»å›¾åƒç›®æ ‡ç‚¹\nä¸æ“ä½œè¯·é€‰æ‹© <å¦>ï¼Œè·³è¿‡"), _T("é‡è¦æç¤º"), MB_YESNO);
+					CMyMessageBox dlg2(_T("ÊÇ·ñÊÖ¶¯Ö¸¶¨¸ÃÎ»ÖÃ²úÆ·µÄÊÓ¾õÊ¶±ğµã(²»Ò»¶¨ÊÇº¸µã)£¿\nÖ¸¶¨·½·¨£ºÇëÑ¡Ôñ <ÊÇ>£¬È»ºóÊó±ê×ó¼üË«»÷Í¼ÏñÄ¿±êµã\n²»²Ù×÷ÇëÑ¡Ôñ <·ñ>£¬Ìø¹ı"), _T("ÖØÒªÌáÊ¾"), MB_YESNO);
 					if (dlg2.DoModal() == IDYES)
 					{
 						m_bManualDraw = 1;
-						AddedProcessMsg(LOG_INFO, _T("è¿›å…¥ç­‰å¾…æ‰‹åŠ¨å›¾åƒæŒ‡å®šï¼šé¼ æ ‡å·¦é”®åŒå‡»å®ŒæˆæŒ‡å®š"));
+						AddedProcessMsg(LOG_INFO, _T("½øÈëµÈ´ıÊÖ¶¯Í¼ÏñÖ¸¶¨£ºÊó±ê×ó¼üË«»÷Íê³ÉÖ¸¶¨"));
 						ResetEvent(m_hManualDrawDoneEvent);
 						m_ImageDrawData.clear();
 						HANDLE hEvent[2] = { m_hStopRun,m_hManualDrawDoneEvent };
 						DWORD dEvent = ::WaitForMultipleObjects(2, hEvent, FALSE, INFINITE);
-						AddedProcessMsg(LOG_INFO, _T("ç»“æŸæ‰‹åŠ¨å›¾åƒæŒ‡å®š"));
+						AddedProcessMsg(LOG_INFO, _T("½áÊøÊÖ¶¯Í¼ÏñÖ¸¶¨"));
 						if (dEvent == (WAIT_OBJECT_0 + 1))
 						{
 							if (m_ImageDrawData.size())
 							{
-								szMsg.Format(_T("æŒ‡å®š(%.3f,%.3f)\næ˜¯å¦ç¡®è®¤ï¼Ÿ\nä¸æ›´æ”¹è¯·é€‰æ‹© <å¦>"), m_ImageDrawData[0].wd_xy.x, m_ImageDrawData[0].wd_xy.y);
-								CMyMessageBox dlg(szMsg, _T("é‡è¦æç¤º"), MB_YESNO);
+								szMsg.Format(_T("Ö¸¶¨(%.3f,%.3f)\nÊÇ·ñÈ·ÈÏ£¿\n²»¸ü¸ÄÇëÑ¡Ôñ <·ñ>"), m_ImageDrawData[0].wd_xy.x, m_ImageDrawData[0].wd_xy.y);
+								CMyMessageBox dlg(szMsg, _T("ÖØÒªÌáÊ¾"), MB_YESNO);
 								if (dlg.DoModal() == IDYES)
 								{
 									MapVD[tn.nRefMarkOut].VisionData.angle = 0;
@@ -5562,7 +5562,7 @@ End:
 			{
 				if (!ZGoPosition((nWp << 8) | Z1STANDBY_POS, FALSE))
 				{
-					szMsg = _T("ç›¸æœºç§»åŠ¨è‡³å¾…æœºå®‰å…¨é«˜åº¦ä½ç½®å¤±è´¥!");
+					szMsg = _T("Ïà»úÒÆ¶¯ÖÁ´ı»ú°²È«¸ß¶ÈÎ»ÖÃÊ§°Ü!");
 					AddedErrorMsg(szMsg);
 					bResult = FALSE;
 				}
@@ -5573,7 +5573,7 @@ End:
 			{
 				if (!ZGoPosition((nWp << 8) | Z2STANDBY_POS, FALSE))
 				{
-					szMsg = _T("åŠ å·¥å¤´ç§»åŠ¨è‡³å¾…æœºå®‰å…¨é«˜åº¦ä½ç½®å¤±è´¥!");
+					szMsg = _T("¼Ó¹¤Í·ÒÆ¶¯ÖÁ´ı»ú°²È«¸ß¶ÈÎ»ÖÃÊ§°Ü!");
 					AddedErrorMsg(szMsg);
 					bResult = FALSE;
 				}
@@ -5600,7 +5600,7 @@ BOOL CMainApp::TaskPointGetAction(USHORT nWp, TaskNode tn, USHORT nStartAct, USH
 		VisionDataMap& MapVD = *pMapVD;
 		if (MapVD[tn.nRefMarkIn].nVisionStatus == VISION_PROCESSING)
 		{
-			//ç­‰å¾…åé¦ˆè§†è§‰ç»“æŸ
+			//µÈ´ı·´À¡ÊÓ¾õ½áÊø
 			if (WAIT_OBJECT_0 != WaitForSingleObject(m_hVisonEvent[1], 1000))
 				MapVD[tn.nRefMarkIn].nVisionStatus = VISION_STOP;
 		}
@@ -5611,7 +5611,7 @@ BOOL CMainApp::TaskPointGetAction(USHORT nWp, TaskNode tn, USHORT nStartAct, USH
 			TransformAction(tn.cAction, tn.cAction, MapVD[tn.nRefMarkIn].VisionData);
 			if (tn.bTaskType & 0x01)
 			{
-				szMsg.Format(_T("æ¨¡å¼=%dï¼Œç»„å·=%d ï¼ŒçŠ¶æ€= %d"), m_cParam.nKqMode, tn.nRefMarkIn, MapVD[tn.nRefMarkIn].nExtStatus);
+				szMsg.Format(_T("Ä£Ê½=%d£¬×éºÅ=%d £¬×´Ì¬= %d"), m_cParam.nKqMode, tn.nRefMarkIn, MapVD[tn.nRefMarkIn].nExtStatus);
 				AddedProcessMsg(LOG_DEBUG, szMsg);
 				if (m_cParam.nKqMode && MapVD[tn.nRefMarkIn].nExtStatus)
 				{
@@ -5625,16 +5625,16 @@ BOOL CMainApp::TaskPointGetAction(USHORT nWp, TaskNode tn, USHORT nStartAct, USH
 			switch (MapVD[tn.nRefMarkIn].nVisionStatus)
 			{
 			case VISION_POS_FAIL:
-				szMsg.Format(_T("%cå·¥ä½ä»»åŠ¡ç‚¹%dæ‰§è¡Œæœ«ç«¯åŠ¨ä½œï¼šè§†è§‰ç»„%dç»“æœå®šä½å¤±è´¥"), m_szWorkerName[nWp], m_nCurTaskObj[nWp] + 1, tn.nRefMarkIn);
+				szMsg.Format(_T("%c¹¤Î»ÈÎÎñµã%dÖ´ĞĞÄ©¶Ë¶¯×÷£ºÊÓ¾õ×é%d½á¹û¶¨Î»Ê§°Ü"), m_szWorkerName[nWp], m_nCurTaskObj[nWp] + 1, tn.nRefMarkIn);
 				break;
 			case VISION_CLASSIFY_FAIL:
-				szMsg.Format(_T("%cå·¥ä½ä»»åŠ¡ç‚¹%dæ‰§è¡Œæœ«ç«¯åŠ¨ä½œï¼šè§†è§‰ç»„%dç»“æœåˆ¤å®šå¼‚å¸¸"), m_szWorkerName[nWp], m_nCurTaskObj[nWp] + 1, tn.nRefMarkIn);
+				szMsg.Format(_T("%c¹¤Î»ÈÎÎñµã%dÖ´ĞĞÄ©¶Ë¶¯×÷£ºÊÓ¾õ×é%d½á¹ûÅĞ¶¨Òì³£"), m_szWorkerName[nWp], m_nCurTaskObj[nWp] + 1, tn.nRefMarkIn);
 				break;
 			case VISION_STOP:
-				szMsg.Format(_T("%cå·¥ä½ä»»åŠ¡ç‚¹%dæ‰§è¡Œæœ«ç«¯åŠ¨ä½œï¼šè§†è§‰ç»„%dç»“æœçŠ¶æ€è¶…æ—¶"), m_szWorkerName[nWp], m_nCurTaskObj[nWp] + 1, tn.nRefMarkIn);
+				szMsg.Format(_T("%c¹¤Î»ÈÎÎñµã%dÖ´ĞĞÄ©¶Ë¶¯×÷£ºÊÓ¾õ×é%d½á¹û×´Ì¬³¬Ê±"), m_szWorkerName[nWp], m_nCurTaskObj[nWp] + 1, tn.nRefMarkIn);
 				break;
 			default:
-				szMsg.Format(_T("%cå·¥ä½ä»»åŠ¡ç‚¹%dæ‰§è¡Œæœ«ç«¯åŠ¨ä½œï¼šè§†è§‰ç»„%dç»“æœçŠ¶æ€å¼‚å¸¸"), m_szWorkerName[nWp], m_nCurTaskObj[nWp] + 1, tn.nRefMarkIn);
+				szMsg.Format(_T("%c¹¤Î»ÈÎÎñµã%dÖ´ĞĞÄ©¶Ë¶¯×÷£ºÊÓ¾õ×é%d½á¹û×´Ì¬Òì³£"), m_szWorkerName[nWp], m_nCurTaskObj[nWp] + 1, tn.nRefMarkIn);
 				break;
 			}
 			AddedProcessMsg(LOG_WARN, szMsg);
@@ -5659,7 +5659,7 @@ End:
 			{
 				if (!ZGoPositionAbs(Z1_AXIS_NO, dHop, FALSE))
 				{
-					szMsg = _T("ç›¸æœºç§»åŠ¨è‡³è·³è½¬é«˜åº¦ä½ç½®å¤±è´¥!");
+					szMsg = _T("Ïà»úÒÆ¶¯ÖÁÌø×ª¸ß¶ÈÎ»ÖÃÊ§°Ü!");
 					AddedErrorMsg(szMsg);
 					bResult = FALSE;
 				}
@@ -5668,16 +5668,16 @@ End:
 		else {
 			if ((m_GgMotion.m_dAxisCurPos[Z2_AXIS_NO] - dHop) > 0.01)
 			{
-				szMsg.Format(_T("åŠ å·¥å¤´Z2(%.3f)ç§»åŠ¨è‡³è·³è½¬é«˜åº¦ä½ç½®(%.3f)"), m_GgMotion.m_dAxisCurPos[Z2_AXIS_NO], dHop);
+				szMsg.Format(_T("¼Ó¹¤Í·Z2(%.3f)ÒÆ¶¯ÖÁÌø×ª¸ß¶ÈÎ»ÖÃ(%.3f)"), m_GgMotion.m_dAxisCurPos[Z2_AXIS_NO], dHop);
 				AddedProcessMsg(LOG_DEBUG, szMsg);
 				if (!ZGoPositionAbs(Z2_AXIS_NO, dHop, FALSE))
 				{
-					szMsg = _T("åŠ å·¥å¤´ç§»åŠ¨è‡³è·³è½¬é«˜åº¦ä½ç½®å¤±è´¥!");
+					szMsg = _T("¼Ó¹¤Í·ÒÆ¶¯ÖÁÌø×ª¸ß¶ÈÎ»ÖÃÊ§°Ü!");
 					AddedErrorMsg(szMsg);
 					bResult = FALSE;
 				}
 				else
-					AddedProcessMsg(LOG_DEBUG, _T("åŠ å·¥å¤´è·³è½¬é«˜åº¦ä½ç½®å®Œæˆ!"));
+					AddedProcessMsg(LOG_DEBUG, _T("¼Ó¹¤Í·Ìø×ª¸ß¶ÈÎ»ÖÃÍê³É!"));
 
 			}
 		}
@@ -5736,7 +5736,7 @@ BOOL CMainApp::VProcessAction(USHORT nWp, CProcessAction& vAct, BOOL bTrigger, B
 			switch (c.uActionType)
 			{
 			case 0:
-				//è¿ç»­è¾…åŠ©æŒ‡ä»¤æœ‰æ•°é‡é™åˆ¶
+				//Á¬Ğø¸¨ÖúÖ¸ÁîÓĞÊıÁ¿ÏŞÖÆ
 				nLimit++;
 				if (nLimit > 15)
 				{
@@ -5753,7 +5753,7 @@ BOOL CMainApp::VProcessAction(USHORT nWp, CProcessAction& vAct, BOOL bTrigger, B
 				bSuccess = m_GgMotion.Buf_SetOutput(nCrd, c.nPort + 1, c.nActValue);
 				break;
 			case 1:
-				//è¿ç»­è¾…åŠ©æŒ‡ä»¤æœ‰æ•°é‡é™åˆ¶
+				//Á¬Ğø¸¨ÖúÖ¸ÁîÓĞÊıÁ¿ÏŞÖÆ
 				nLimit++;
 				if (nLimit > 15)
 				{
@@ -5787,7 +5787,7 @@ BOOL CMainApp::VProcessAction(USHORT nWp, CProcessAction& vAct, BOOL bTrigger, B
 				}
 				break;
 			case 3:
-				//è¿ç»­è¾…åŠ©æŒ‡ä»¤æœ‰æ•°é‡é™åˆ¶
+				//Á¬Ğø¸¨ÖúÖ¸ÁîÓĞÊıÁ¿ÏŞÖÆ
 				nLimit += 2;
 				if (nLimit > 15)
 				{
@@ -5803,7 +5803,7 @@ BOOL CMainApp::VProcessAction(USHORT nWp, CProcessAction& vAct, BOOL bTrigger, B
 				}
 				bSuccess = m_GgMotion.Buf_SetDelay(nCrd, c.nDelayTime);
 				break;
-			case 6://å…‰æºæ“ä½œ
+			case 6://¹âÔ´²Ù×÷
 				if (nLimit ^ 16)
 				{
 					bSuccess = m_GgMotion.RuninMove(nCrd);
@@ -5815,15 +5815,15 @@ BOOL CMainApp::VProcessAction(USHORT nWp, CProcessAction& vAct, BOOL bTrigger, B
 						m_GgMotion.ResetRuninMoveDoneFlag(nCrd);
 						switch (WaitMotionDone(nCrd, vAct.nOverTime))
 						{
-						case 0://åˆ°ä½
+						case 0://µ½Î»
 							bSuccess = TRUE;
 							break;
-						case 1://åœæ­¢
+						case 1://Í£Ö¹
 							break;
 						case 2://
 							break;
 						case 3://
-							ErrMsg.Format(_T("åŠ¨ä½œè¶…æ—¶%dmsï¼å¯èƒ½è¶…æ—¶æ—¶é—´è®¾å®šå¤ªçŸ­\n"), vAct.nOverTime);
+							ErrMsg.Format(_T("¶¯×÷³¬Ê±%dms£¡¿ÉÄÜ³¬Ê±Ê±¼äÉè¶¨Ì«¶Ì\n"), vAct.nOverTime);
 						default://
 							AddedErrorMsg(ErrMsg);
 							break;
@@ -5831,7 +5831,7 @@ BOOL CMainApp::VProcessAction(USHORT nWp, CProcessAction& vAct, BOOL bTrigger, B
 					}
 					else
 					{
-						ErrMsg.Format(_T("å¯åŠ¨åŠ å·¥åŠ¨ä½œå¤±è´¥ï¼"));
+						ErrMsg.Format(_T("Æô¶¯¼Ó¹¤¶¯×÷Ê§°Ü£¡"));
 						AddedErrorMsg(ErrMsg);
 					}
 					m_GgMotion.AxCrdStop(nCrd + 1);
@@ -5851,10 +5851,10 @@ BOOL CMainApp::VProcessAction(USHORT nWp, CProcessAction& vAct, BOOL bTrigger, B
 							if (m_hHKLightCtrol)
 							{
 								memset(&stParam, 0, sizeof(MV_IO_LIGHT_PARAM));
-								stParam.nLightEdge = 1; //1è¡¨ç¤ºä¸Šå‡æ²¿  2è¡¨ç¤ºä¸‹é™æ²¿
-								stParam.nDurationTime = 0; //è¡¨ç¤ºäº®ç¯æŒç»­æ—¶é—´
-								stParam.nLightState = c.nActValue > 0 ? 2 : 1; //1è¡¨ç¤ºè§¦å‘åäº®(å¸¸ç­) 2è¡¨ç¤ºè§¦å‘åç­(å¸¸äº®)ï¼Œ
-								stParam.nLightValue = c.nActValue; //äº®åº¦å€¼ 0 -100
+								stParam.nLightEdge = 1; //1±íÊ¾ÉÏÉıÑØ  2±íÊ¾ÏÂ½µÑØ
+								stParam.nDurationTime = 0; //±íÊ¾ÁÁµÆ³ÖĞøÊ±¼ä
+								stParam.nLightState = c.nActValue > 0 ? 2 : 1; //1±íÊ¾´¥·¢ºóÁÁ(³£Ãğ) 2±íÊ¾´¥·¢ºóÃğ(³£ÁÁ)£¬
+								stParam.nLightValue = c.nActValue; //ÁÁ¶ÈÖµ 0 -100
 								MV_IO_SetLightParam(m_hHKLightCtrol, &stParam);
 							}
 						}
@@ -5884,15 +5884,15 @@ BOOL CMainApp::VProcessAction(USHORT nWp, CProcessAction& vAct, BOOL bTrigger, B
 						m_GgMotion.ResetRuninMoveDoneFlag(nCrd);
 						switch (WaitMotionDone(nCrd, vAct.nOverTime))
 						{
-						case 0://åˆ°ä½
+						case 0://µ½Î»
 							bSuccess = TRUE;
 							break;
-						case 1://åœæ­¢
+						case 1://Í£Ö¹
 							break;
 						case 2://
 							break;
 						case 3://
-							ErrMsg.Format(_T("åŠ¨ä½œè¶…æ—¶%dmsï¼å¯èƒ½è¶…æ—¶æ—¶é—´è®¾å®šå¤ªçŸ­\n"), vAct.nOverTime);
+							ErrMsg.Format(_T("¶¯×÷³¬Ê±%dms£¡¿ÉÄÜ³¬Ê±Ê±¼äÉè¶¨Ì«¶Ì\n"), vAct.nOverTime);
 						default://
 							AddedErrorMsg(ErrMsg);
 							break;
@@ -5900,7 +5900,7 @@ BOOL CMainApp::VProcessAction(USHORT nWp, CProcessAction& vAct, BOOL bTrigger, B
 					}
 					else
 					{
-						ErrMsg.Format(_T("å¯åŠ¨åŠ å·¥åŠ¨ä½œå¤±è´¥ï¼"));
+						ErrMsg.Format(_T("Æô¶¯¼Ó¹¤¶¯×÷Ê§°Ü£¡"));
 						AddedErrorMsg(ErrMsg);
 					}
 					m_GgMotion.AxCrdStop(nCrd + 1);
@@ -5911,7 +5911,7 @@ BOOL CMainApp::VProcessAction(USHORT nWp, CProcessAction& vAct, BOOL bTrigger, B
 				{
 					if (MapVD[c.nPort].nVisionStatus == VISION_PROCESSING)
 					{
-						//ç­‰å¾…åé¦ˆè§†è§‰ç»“æŸ
+						//µÈ´ı·´À¡ÊÓ¾õ½áÊø
 						WaitForSingleObject(m_hVisonEvent[1], c.nDelayTime);
 					}
 
@@ -5925,17 +5925,17 @@ BOOL CMainApp::VProcessAction(USHORT nWp, CProcessAction& vAct, BOOL bTrigger, B
 						switch (MapVD[c.nPort].nVisionStatus)
 						{
 						case VISION_POS_FAIL:
-							szMsg.Format(_T("%cå·¥ä½ä»»åŠ¡ç‚¹%dæ‰§è¡Œè§†è§‰æ“ä½œï¼šè§†è§‰ç»„%dç»“æœå®šä½å¤±è´¥"), m_szWorkerName[nWp], m_nCurTaskObj[nWp] + 1, c.nPort);
+							szMsg.Format(_T("%c¹¤Î»ÈÎÎñµã%dÖ´ĞĞÊÓ¾õ²Ù×÷£ºÊÓ¾õ×é%d½á¹û¶¨Î»Ê§°Ü"), m_szWorkerName[nWp], m_nCurTaskObj[nWp] + 1, c.nPort);
 							break;
 						case VISION_CLASSIFY_FAIL:
-							szMsg.Format(_T("%cå·¥ä½ä»»åŠ¡ç‚¹%dæ‰§è¡Œè§†è§‰æ“ä½œï¼šè§†è§‰ç»„%dç»“æœåˆ¤å®šå¼‚å¸¸"), m_szWorkerName[nWp], m_nCurTaskObj[nWp] + 1, c.nPort);
+							szMsg.Format(_T("%c¹¤Î»ÈÎÎñµã%dÖ´ĞĞÊÓ¾õ²Ù×÷£ºÊÓ¾õ×é%d½á¹ûÅĞ¶¨Òì³£"), m_szWorkerName[nWp], m_nCurTaskObj[nWp] + 1, c.nPort);
 							break;
 						case VISION_STOP:
 						case VISION_PROCESSING:
-							szMsg.Format(_T("%cå·¥ä½ä»»åŠ¡ç‚¹%dæ‰§è¡Œè§†è§‰æ“ä½œï¼šè§†è§‰ç»„%dç»“æœçŠ¶æ€è¶…æ—¶"), m_szWorkerName[nWp], m_nCurTaskObj[nWp] + 1, c.nPort);
+							szMsg.Format(_T("%c¹¤Î»ÈÎÎñµã%dÖ´ĞĞÊÓ¾õ²Ù×÷£ºÊÓ¾õ×é%d½á¹û×´Ì¬³¬Ê±"), m_szWorkerName[nWp], m_nCurTaskObj[nWp] + 1, c.nPort);
 							break;
 						default:
-							szMsg.Format(_T("%cå·¥ä½ä»»åŠ¡ç‚¹%dæ‰§è¡Œè§†è§‰æ“ä½œï¼šè§†è§‰ç»„%dç»“æœçŠ¶æ€å¼‚å¸¸"), m_szWorkerName[nWp], m_nCurTaskObj[nWp] + 1, c.nPort);
+							szMsg.Format(_T("%c¹¤Î»ÈÎÎñµã%dÖ´ĞĞÊÓ¾õ²Ù×÷£ºÊÓ¾õ×é%d½á¹û×´Ì¬Òì³£"), m_szWorkerName[nWp], m_nCurTaskObj[nWp] + 1, c.nPort);
 							break;
 						}
 						AddedProcessMsg(LOG_WARN, szMsg);
@@ -5952,7 +5952,7 @@ BOOL CMainApp::VProcessAction(USHORT nWp, CProcessAction& vAct, BOOL bTrigger, B
 					}
 					c.vExtParam.resize(1, 0);
 					szMsg.Format(_T("%d,%d,%.3f,%.3f"), c.nActValue & 0x7fff | (nWp << 15), c.vExtParam.at(0), tempPoint.EndPoint[0] + m_cParam.m_BaseCfg.dLCCDOffset[nWp][0], tempPoint.EndPoint[1] + m_cParam.m_BaseCfg.dLCCDOffset[nWp][1]);
-					//å‘é€è§¦å‘æ¶ˆæ¯
+					//·¢ËÍ´¥·¢ÏûÏ¢
 					ResetEvent(m_hVisonEvent[1]);
 					MapVD[c.nActValue].nVisionStatus = VISION_PROCESSING;
 					if (m_mapNetServer[0])
@@ -5962,7 +5962,7 @@ BOOL CMainApp::VProcessAction(USHORT nWp, CProcessAction& vAct, BOOL bTrigger, B
 						WaitForSingleObject(m_hStopRun, 50 + m_cParam.nSnapAfterDelay);
 						if (MapVD[c.nActValue].nVisionStatus == VISION_PROCESSING)
 						{
-							//ç­‰å¾…åé¦ˆè§†è§‰ç»“æŸ
+							//µÈ´ı·´À¡ÊÓ¾õ½áÊø
 							if (WAIT_OBJECT_0 != WaitForSingleObject(m_hVisonEvent[1], c.nDelayTime + 1000))
 								MapVD[c.nActValue].nVisionStatus = VISION_STOP;
 						}
@@ -5984,17 +5984,17 @@ BOOL CMainApp::VProcessAction(USHORT nWp, CProcessAction& vAct, BOOL bTrigger, B
 							switch (MapVD[c.nActValue].nVisionStatus)
 							{
 							case VISION_POS_FAIL:
-								szMsg.Format(_T("%cå·¥ä½ä»»åŠ¡ç‚¹%dåŠ¨ä½œï¼Œè§†è§‰ç»„%dåŸºå‡†è®¾å®šå®šä½å¤±è´¥"), m_szWorkerName[nWp], m_nCurTaskObj[nWp] + 1, c.nActValue);
+								szMsg.Format(_T("%c¹¤Î»ÈÎÎñµã%d¶¯×÷£¬ÊÓ¾õ×é%d»ù×¼Éè¶¨¶¨Î»Ê§°Ü"), m_szWorkerName[nWp], m_nCurTaskObj[nWp] + 1, c.nActValue);
 								break;
 							case VISION_CLASSIFY_FAIL:
-								szMsg.Format(_T("%cå·¥ä½ä»»åŠ¡ç‚¹%dåŠ¨ä½œï¼Œè§†è§‰ç»„%dåŸºå‡†è®¾å®šåˆ¤å®šå¼‚å¸¸"), m_szWorkerName[nWp], m_nCurTaskObj[nWp] + 1, c.nActValue);
+								szMsg.Format(_T("%c¹¤Î»ÈÎÎñµã%d¶¯×÷£¬ÊÓ¾õ×é%d»ù×¼Éè¶¨ÅĞ¶¨Òì³£"), m_szWorkerName[nWp], m_nCurTaskObj[nWp] + 1, c.nActValue);
 								break;
 							case VISION_PROCESSING:
 							case VISION_STOP:
-								szMsg.Format(_T("%cå·¥ä½ä»»åŠ¡ç‚¹%dåŠ¨ä½œï¼Œè§†è§‰ç»„%dåŸºå‡†è®¾å®šçŠ¶æ€è¶…æ—¶"), m_szWorkerName[nWp], m_nCurTaskObj[nWp] + 1, c.nActValue);
+								szMsg.Format(_T("%c¹¤Î»ÈÎÎñµã%d¶¯×÷£¬ÊÓ¾õ×é%d»ù×¼Éè¶¨×´Ì¬³¬Ê±"), m_szWorkerName[nWp], m_nCurTaskObj[nWp] + 1, c.nActValue);
 								break;
 							default:
-								szMsg.Format(_T("%cå·¥ä½ä»»åŠ¡ç‚¹%dåŠ¨ä½œï¼Œè§†è§‰ç»„%dåŸºå‡†è®¾å®šçŠ¶æ€å¼‚å¸¸"), m_szWorkerName[nWp], m_nCurTaskObj[nWp] + 1, c.nActValue);
+								szMsg.Format(_T("%c¹¤Î»ÈÎÎñµã%d¶¯×÷£¬ÊÓ¾õ×é%d»ù×¼Éè¶¨×´Ì¬Òì³£"), m_szWorkerName[nWp], m_nCurTaskObj[nWp] + 1, c.nActValue);
 								break;
 							}
 							AddedProcessMsg(LOG_WARN, szMsg);
@@ -6022,15 +6022,15 @@ BOOL CMainApp::VProcessAction(USHORT nWp, CProcessAction& vAct, BOOL bTrigger, B
 					m_GgMotion.ResetRuninMoveDoneFlag(nCrd);
 					switch (WaitMotionDone(nCrd, vAct.nOverTime))
 					{
-					case 0://åˆ°ä½
+					case 0://µ½Î»
 						bSuccess = TRUE;
 						break;
-					case 1://åœæ­¢
+					case 1://Í£Ö¹
 						break;
 					case 2://
 						break;
 					case 3://
-						ErrMsg.Format(_T("åŠ¨ä½œè¶…æ—¶%dmsï¼å¯èƒ½è¶…æ—¶æ—¶é—´è®¾å®šå¤ªçŸ­\n"), vAct.nOverTime);
+						ErrMsg.Format(_T("¶¯×÷³¬Ê±%dms£¡¿ÉÄÜ³¬Ê±Ê±¼äÉè¶¨Ì«¶Ì\n"), vAct.nOverTime);
 					default://
 						AddedErrorMsg(ErrMsg);
 						break;
@@ -6038,7 +6038,7 @@ BOOL CMainApp::VProcessAction(USHORT nWp, CProcessAction& vAct, BOOL bTrigger, B
 				}
 				else
 				{
-					ErrMsg.Format(_T("å¯åŠ¨å·¥è‰ºåŠ¨ä½œå¤±è´¥ï¼"));
+					ErrMsg.Format(_T("Æô¶¯¹¤ÒÕ¶¯×÷Ê§°Ü£¡"));
 					AddedErrorMsg(ErrMsg);
 				}
 				m_GgMotion.AxCrdStop(nCrd + 1);
@@ -6046,7 +6046,7 @@ BOOL CMainApp::VProcessAction(USHORT nWp, CProcessAction& vAct, BOOL bTrigger, B
 			}
 			else
 			{
-				ErrMsg.Format(_T("å·¥è‰ºåŠ¨ä½œé…ç½®å¤±è´¥ï¼"));
+				ErrMsg.Format(_T("¹¤ÒÕ¶¯×÷ÅäÖÃÊ§°Ü£¡"));
 				AddedErrorMsg(ErrMsg);
 			}
 		}
@@ -6099,7 +6099,7 @@ BOOL CMainApp::ProcessAction(USHORT nWp, CProcessAction& vAct)
 				it++;
 		}
 
-		/*æ£€æŸ¥ä¸­æ–­ç°åœºï¼ˆforé”¡çƒç„Šï¼‰*/
+		/*¼ì²éÖĞ¶ÏÏÖ³¡£¨forÎıÇòº¸£©*/
 		if (m_nCurProcAction[nWp] > vAct.vAction.size())
 			m_nCurProcAction[nWp] = 0;
 		if (m_nCurProcAction[nWp] > 1)
@@ -6123,7 +6123,7 @@ BOOL CMainApp::ProcessAction(USHORT nWp, CProcessAction& vAct)
 			}
 			if (list_pt.size() == 3)
 			{
-				/*å®‰å…¨ç§»åŠ¨*/
+				/*°²È«ÒÆ¶¯*/
 				list_pt[0].EndPoint[2] -= m_cParam.m_PrjCfg.fClimbHeight[1];
 				list_pt[1].EndPoint[2] = list_pt[0].EndPoint[2];
 				bSuccess = AddedPointMove(nCrd, list_pt);
@@ -6135,7 +6135,7 @@ BOOL CMainApp::ProcessAction(USHORT nWp, CProcessAction& vAct)
 		{
 			if ((m_nCurrentRunMode == AUTORUN) && (m_cParam.In_ClampCylinder[nWp][0] < 16) && 0 == m_GgMotion.GetGPInput(m_cParam.In_ClampCylinder[nWp][0]))
 			{
-				ErrMsg.Format(_T("%cå·¥ä½æ²»å…·æ„Ÿåº”ä¸¢æ–™!"), m_szWorkerName[nWp]);
+				ErrMsg.Format(_T("%c¹¤Î»ÖÎ¾ß¸ĞÓ¦¶ªÁÏ!"), m_szWorkerName[nWp]);
 				AddedErrorMsg(ErrMsg);
 				m_bLoose[nWp] = 1;
 				return TRUE;
@@ -6144,14 +6144,14 @@ BOOL CMainApp::ProcessAction(USHORT nWp, CProcessAction& vAct)
 			nResume++;
 			if ((!c.bOn) || (nResume < m_nCurProcAction[nWp]))
 				continue;
-			Msg.Format(_T("%cå·¥ä½ä»»åŠ¡ç‚¹%dè§£æåŠ¨ä½œ%d"), m_szWorkerName[nWp], m_nCurTaskObj[nWp] + 1, nResume);
+			Msg.Format(_T("%c¹¤Î»ÈÎÎñµã%d½âÎö¶¯×÷%d"), m_szWorkerName[nWp], m_nCurTaskObj[nWp] + 1, nResume);
 			AddedProcessMsg(LOG_TRACE, Msg);
 			m_nCurProcAction[nWp] = 0;
 
 			switch (c.uActionType)
 			{
 			case 0:
-				//è¿ç»­è¾…åŠ©æŒ‡ä»¤æœ‰æ•°é‡é™åˆ¶
+				//Á¬Ğø¸¨ÖúÖ¸ÁîÓĞÊıÁ¿ÏŞÖÆ
 				nLimit++;
 				if (nLimit > 15)
 				{
@@ -6170,7 +6170,7 @@ BOOL CMainApp::ProcessAction(USHORT nWp, CProcessAction& vAct)
 				bSuccess = m_GgMotion.Buf_SetOutput(nCrd, c.nPort + 1, c.nActValue);
 				break;
 			case 1:
-				//è¿ç»­è¾…åŠ©æŒ‡ä»¤æœ‰æ•°é‡é™åˆ¶
+				//Á¬Ğø¸¨ÖúÖ¸ÁîÓĞÊıÁ¿ÏŞÖÆ
 				nLimit++;
 				if (nLimit > 15)
 				{
@@ -6204,7 +6204,7 @@ BOOL CMainApp::ProcessAction(USHORT nWp, CProcessAction& vAct)
 				}
 				break;
 			case 3:
-				//è¿ç»­è¾…åŠ©æŒ‡ä»¤æœ‰æ•°é‡é™åˆ¶
+				//Á¬Ğø¸¨ÖúÖ¸ÁîÓĞÊıÁ¿ÏŞÖÆ
 				nLimit += 2;
 				if (nLimit > 15)
 				{
@@ -6239,7 +6239,7 @@ BOOL CMainApp::ProcessAction(USHORT nWp, CProcessAction& vAct)
 				}
 				if (!bSuccess)
 					break;
-				Msg.Format(_T("ç©ºç¼ºæ ‡è¯†= %d"), m_nKq);
+				Msg.Format(_T("¿ÕÈ±±êÊ¶= %d"), m_nKq);
 				AddedProcessMsg(LOG_DEBUG, Msg);
 
 				if (m_nKq & 0x01)
@@ -6263,15 +6263,15 @@ BOOL CMainApp::ProcessAction(USHORT nWp, CProcessAction& vAct)
 						m_GgMotion.ResetRuninMoveDoneFlag(nCrd);
 						switch (WaitMotionDone(nCrd, vAct.nOverTime))
 						{
-						case 0://åˆ°ä½
+						case 0://µ½Î»
 							bSuccess = TRUE;
 							break;
-						case 1://åœæ­¢
+						case 1://Í£Ö¹
 							break;
 						case 2://
 							break;
 						case 3://
-							ErrMsg.Format(_T("åŠ¨ä½œè¶…æ—¶%dmsï¼å¯èƒ½è¶…æ—¶æ—¶é—´è®¾å®šå¤ªçŸ­\n"), vAct.nOverTime);
+							ErrMsg.Format(_T("¶¯×÷³¬Ê±%dms£¡¿ÉÄÜ³¬Ê±Ê±¼äÉè¶¨Ì«¶Ì\n"), vAct.nOverTime);
 						default://
 							AddedErrorMsg(ErrMsg);
 							break;
@@ -6279,7 +6279,7 @@ BOOL CMainApp::ProcessAction(USHORT nWp, CProcessAction& vAct)
 					}
 					else
 					{
-						ErrMsg.Format(_T("å¯åŠ¨åŠ å·¥åŠ¨ä½œå¤±è´¥ï¼"));
+						ErrMsg.Format(_T("Æô¶¯¼Ó¹¤¶¯×÷Ê§°Ü£¡"));
 						AddedErrorMsg(ErrMsg);
 					}
 					m_GgMotion.AxCrdStop(nCrd + 1);
@@ -6296,7 +6296,7 @@ BOOL CMainApp::ProcessAction(USHORT nWp, CProcessAction& vAct)
 					if ((m_nSemiBallRun != STANDBY) && (dEvent != (WAIT_OBJECT_0 + 2)))
 					{
 						bSuccess = FALSE;
-						ErrMsg.Format(_T("ç„Šæ¥å¤´æœªå‡†å¤‡å¥½ï¼Œè¯·æ£€æŸ¥ç„Šæ¥å¤´å·¥ä½œçŠ¶æ€ï¼"));
+						ErrMsg.Format(_T("º¸½ÓÍ·Î´×¼±¸ºÃ£¬Çë¼ì²éº¸½ÓÍ·¹¤×÷×´Ì¬£¡"));
 						AddedErrorMsg(ErrMsg);
 						break;
 					}
@@ -6307,7 +6307,7 @@ BOOL CMainApp::ProcessAction(USHORT nWp, CProcessAction& vAct)
 						if ((m_nSemiBallRun != STANDBY) || (WAIT_OBJECT_0 == ::WaitForSingleObject(m_hStopRun, 0)))
 						{
 							bSuccess = FALSE;
-							ErrMsg.Format(_T("ç„Šæ¥å¤´å·¥ä½œçŠ¶æ€æœªå‡†å¤‡å¥½ï¼Œè¯·æ£€æŸ¥ç„Šæ¥å¤´ï¼"));
+							ErrMsg.Format(_T("º¸½ÓÍ·¹¤×÷×´Ì¬Î´×¼±¸ºÃ£¬Çë¼ì²éº¸½ÓÍ·£¡"));
 							AddedErrorMsg(ErrMsg);
 							break;
 						}
@@ -6320,9 +6320,9 @@ BOOL CMainApp::ProcessAction(USHORT nWp, CProcessAction& vAct)
 				dEvent = ::WaitForMultipleObjects(3, hEvent, FALSE, 5000);
 				if (/*(m_nCurrentRunMode & AUTORUN)&&*/(dEvent == WAIT_TIMEOUT))
 				{
-					ErrMsg.Format(_T("è¿›å…¥ç­‰å¾…çŠ¶æ€ï¼šç„Šæ¥å¤´é¡»5åˆ†é’Ÿå†…æ¢å¤æ­£å¸¸ï¼Œå¦åˆ™ä»»åŠ¡å°†é€€å‡ºï¼"));//
+					ErrMsg.Format(_T("½øÈëµÈ´ı×´Ì¬£ºº¸½ÓÍ·Ğë5·ÖÖÓÄÚ»Ö¸´Õı³££¬·ñÔòÈÎÎñ½«ÍË³ö£¡"));//
 					AddedProcessMsg(LOG_INFO, ErrMsg);
-					dEvent = ::WaitForMultipleObjects(3, hEvent, FALSE, 300000);//å†ç­‰5åˆ†é’Ÿ
+					dEvent = ::WaitForMultipleObjects(3, hEvent, FALSE, 300000);//ÔÙµÈ5·ÖÖÓ
 				}
 
 				if (dEvent != (WAIT_OBJECT_0 + 2))
@@ -6330,11 +6330,11 @@ BOOL CMainApp::ProcessAction(USHORT nWp, CProcessAction& vAct)
 					bSuccess = FALSE;
 					if (dEvent == WAIT_TIMEOUT)
 					{
-						ErrMsg.Format(_T("ç­‰å¾…ç„Šæ¥å¤´æ¢å¤è¶…æ—¶ï¼"));
+						ErrMsg.Format(_T("µÈ´ıº¸½ÓÍ·»Ö¸´³¬Ê±£¡"));
 						AddedErrorMsg(ErrMsg);
 					}
 					else {
-						ErrMsg.Format(_T("ç„Šæ¥åŠ¨ä½œçŠ¶æ€å¼‚å¸¸"));//
+						ErrMsg.Format(_T("º¸½Ó¶¯×÷×´Ì¬Òì³£"));//
 						AddedProcessMsg(LOG_WARN, ErrMsg);
 					}
 				}
@@ -6364,15 +6364,15 @@ BOOL CMainApp::ProcessAction(USHORT nWp, CProcessAction& vAct)
 					m_GgMotion.ResetRuninMoveDoneFlag(nCrd);
 					switch (WaitMotionDone(nCrd, vAct.nOverTime))
 					{
-					case 0://åˆ°ä½
+					case 0://µ½Î»
 						bSuccess = TRUE;
 						break;
-					case 1://åœæ­¢
+					case 1://Í£Ö¹
 						break;
 					case 2://
 						break;
 					case 3://
-						ErrMsg.Format(_T("åŠ¨ä½œè¶…æ—¶%dmsï¼å¯èƒ½è¶…æ—¶æ—¶é—´è®¾å®šå¤ªçŸ­\n"), vAct.nOverTime);
+						ErrMsg.Format(_T("¶¯×÷³¬Ê±%dms£¡¿ÉÄÜ³¬Ê±Ê±¼äÉè¶¨Ì«¶Ì\n"), vAct.nOverTime);
 					default://
 						AddedErrorMsg(ErrMsg);
 						break;
@@ -6380,7 +6380,7 @@ BOOL CMainApp::ProcessAction(USHORT nWp, CProcessAction& vAct)
 				}
 				else
 				{
-					ErrMsg.Format(_T("å¯åŠ¨å·¥è‰ºåŠ¨ä½œå¤±è´¥ï¼"));
+					ErrMsg.Format(_T("Æô¶¯¹¤ÒÕ¶¯×÷Ê§°Ü£¡"));
 					AddedErrorMsg(ErrMsg);
 				}
 				m_GgMotion.AxCrdStop(nCrd + 1);
@@ -6389,7 +6389,7 @@ BOOL CMainApp::ProcessAction(USHORT nWp, CProcessAction& vAct)
 			}
 			else
 			{
-				ErrMsg.Format(_T("å·¥è‰ºåŠ¨ä½œé…ç½®å¤±è´¥ï¼"));
+				ErrMsg.Format(_T("¹¤ÒÕ¶¯×÷ÅäÖÃÊ§°Ü£¡"));
 				AddedErrorMsg(ErrMsg);
 			}
 		}
@@ -6406,7 +6406,7 @@ BOOL CMainApp::StartVision()
 	if (!m_bVisionAlive)
 	{
 		ResetEvent(m_hStopRun);
-		ErrorMsg = _T("å¯åŠ¨è§†è§‰æ•°æ®æ¥æ”¶å‡†å¤‡...");
+		ErrorMsg = _T("Æô¶¯ÊÓ¾õÊı¾İ½ÓÊÕ×¼±¸...");
 		AddedProcessMsg(LOG_DEBUG, ErrorMsg);
 
 		pLuckyBag pOperateOrder = new LuckyBag;
@@ -6418,7 +6418,7 @@ BOOL CMainApp::StartVision()
 		{
 			SAFE_DELETE(pOperateOrder->nIndex);
 			SAFE_DELETE(pOperateOrder);
-			ErrorMsg = _T("è­¦å‘Šï¼šå¯åŠ¨è§†è§‰æ•°æ®æ¥æ”¶çº¿ç¨‹å¤±è´¥ï¼");
+			ErrorMsg = _T("¾¯¸æ£ºÆô¶¯ÊÓ¾õÊı¾İ½ÓÊÕÏß³ÌÊ§°Ü£¡");
 			AddedErrorMsg(ErrorMsg);
 		}
 		else {
@@ -6446,7 +6446,7 @@ UINT _cdecl CMainApp::VisionThread(LPVOID lpParam)
 	};
 	theApp.m_bVisionAlive = FALSE;
 	// 	::PostMessage(pFrame->GetSafeHwnd(), WM_USER_UPDATEUI, 2, 1);
-	theApp.AddedProcessMsg(LOG_DEBUG, _T("è§†è§‰è½®è¯¢å·²é€€å‡ºï¼"));
+	theApp.AddedProcessMsg(LOG_DEBUG, _T("ÊÓ¾õÂÖÑ¯ÒÑÍË³ö£¡"));
 	return 0;
 }
 
@@ -6461,12 +6461,12 @@ BOOL CMainApp::TransformTrack(CProcessAction_NODE& tdst, const CProcessAction_NO
 	double aMatrix[3][3] = { { cos(trans.angle * ARADIAN), sin(trans.angle * ARADIAN), 0 }, { -sin(trans.angle * ARADIAN), cos(trans.angle * ARADIAN), 0 }, { 0, 0, 1 } };
 	for (UINT i = 0; i < nCount; i++)
 	{
-		//ä»…å¯¹è¿åŠ¨ç‚¹å˜æ¢
+		//½ö¶ÔÔË¶¯µã±ä»»
 		if (tdst.uActionType ^ 0x02)
 			continue;
 		double bMatrix[3];
 		double ResultMatrix[3] = { 0, 0, 0 };
-		//ç›®æ ‡ç‚¹å˜æ¢
+		//Ä¿±êµã±ä»»
 		bMatrix[0] = tdst.vActionPoint.at(i).EndPoint[0];
 		bMatrix[1] = tdst.vActionPoint.at(i).EndPoint[1];
 		bMatrix[2] = 1;
@@ -6478,7 +6478,7 @@ BOOL CMainApp::TransformTrack(CProcessAction_NODE& tdst, const CProcessAction_NO
 		}
 		tdst.vActionPoint.at(i).EndPoint[0] = ResultMatrix[0];
 		tdst.vActionPoint.at(i).EndPoint[1] = ResultMatrix[1];
-		//è¾…åŠ©ç‚¹å˜æ¢
+		//¸¨Öúµã±ä»»
 		if (tdst.vActionPoint.at(i).uType >> 1)
 		{
 			ZeroMemory(ResultMatrix, sizeof(ResultMatrix));
@@ -6541,12 +6541,12 @@ BOOL CMainApp::StartReturnHome(UINT nMode)
 			CMainFrame* pFrame = (CMainFrame*)(m_pMainWnd);
 			pFrame->ShowHomeProcessDlg();
 
-			//		theApp.m_GgMotion.LoadConfig(theApp.m_cParam.m_szCurrentFolder + _T("GTS_TCVåˆå§‹.cfg"));
+			//		theApp.m_GgMotion.LoadConfig(theApp.m_cParam.m_szCurrentFolder + _T("GTS_TCV³õÊ¼.cfg"));
 			ResetEvent(m_hStopRun);
 			pThread = AfxBeginThread(HomeThread, (LPVOID)nMode);
 			if (!pThread)
 			{
-				ErrorMsg = _T("è­¦å‘Šï¼šå¯åŠ¨å¤ä½å¤±è´¥ï¼\n");
+				ErrorMsg = _T("¾¯¸æ£ºÆô¶¯¸´Î»Ê§°Ü£¡\n");
 				AddedErrorMsg(ErrorMsg);
 				bSuccess = FALSE;
 			}
@@ -6567,7 +6567,7 @@ void CMainApp::HomeProcess()
 	BYTE Flip_First(0);
 	int nResult(1);
 	int nBallExisted = GetN2PressHs() >= m_cParam.vSprayChanel.at(0).nPressureExt ? 1 : 0;
-	//å…ˆZ
+	//ÏÈZ
 	BYTE nAx = (1 << Z1_AXIS_NO) | (1 << Z2_AXIS_NO);
 	HWND hWnd = pFrame->m_pHomeProcessDlg->m_hWnd;
 	// 	::PostMessage(pFrame->m_hWnd, WM_USER_UPDATEUI, 0, 0);
@@ -6582,11 +6582,11 @@ void CMainApp::HomeProcess()
 		{
 			Flip_First = 1;
 			CString strMsg;
-			AddedProcessMsg(LOG_INFO, _T("æœ‰ç¿»è½¬å°å¤„æœªçŸ¥çŠ¶æ€..."));
+			AddedProcessMsg(LOG_INFO, _T("ÓĞ·­×ªÌ¨´¦Î´Öª×´Ì¬..."));
 
 			if (m_GgMotion.AxisGoLimit(nAx, dir))
 			{
-				AddedErrorMsg(_T("Zè½´åœç•™è´Ÿæé™ä½å¤±è´¥"));
+				AddedErrorMsg(_T("ZÖáÍ£Áô¸º¼«ÏŞÎ»Ê§°Ü"));
 				m_bHomeThreadAlive = FALSE;
 				m_nCurrentRunMode = 0;
 				::PostMessage(pFrame->m_hWnd, WM_USER_HOMED, (WPARAM)0xff, nResult);
@@ -6598,13 +6598,13 @@ void CMainApp::HomeProcess()
 				switch (nRet)
 				{
 				case 1:
-					strMsg = _T("å·¦å·¥ä½ç¿»è½¬å›é›¶å¤±è´¥!è¯·åœæœºæ£€æŸ¥...");
+					strMsg = _T("×ó¹¤Î»·­×ª»ØÁãÊ§°Ü!ÇëÍ£»ú¼ì²é...");
 					break;
 				case 2:
-					strMsg = _T("å³å·¥ä½ç¿»è½¬å›é›¶å¤±è´¥!è¯·åœæœºæ£€æŸ¥...");
+					strMsg = _T("ÓÒ¹¤Î»·­×ª»ØÁãÊ§°Ü!ÇëÍ£»ú¼ì²é...");
 					break;
 				case 3:
-					strMsg = _T("ä¸¤å·¥ä½ç¿»è½¬å›é›¶å¤±è´¥!è¯·åœæœºæ£€æŸ¥...");
+					strMsg = _T("Á½¹¤Î»·­×ª»ØÁãÊ§°Ü!ÇëÍ£»ú¼ì²é...");
 					break;
 				}
 				AddedErrorMsg(strMsg);
@@ -6645,7 +6645,7 @@ void CMainApp::HomeProcess()
 			m_nCurrentRunMode &= 0x0e;
 			if (!GoLoadPosition(0))
 			{
-				AddedErrorMsg(_T("å·¦å·¥ä½èµ°ä¸Šæ–™ä½å¤±è´¥!è¯·æ£€æŸ¥..."));
+				AddedErrorMsg(_T("×ó¹¤Î»×ßÉÏÁÏÎ»Ê§°Ü!Çë¼ì²é..."));
 				m_bHomeThreadAlive = FALSE;
 				m_nCurrentRunMode = 0;
 				::PostMessage(pFrame->m_hWnd, WM_USER_HOMED, (WPARAM)0xff, nResult);
@@ -6653,7 +6653,7 @@ void CMainApp::HomeProcess()
 			}
 			if (!GoLoadPosition(1))
 			{
-				AddedErrorMsg(_T("å³å·¥ä½èµ°ä¸Šæ–™ä½å¤±è´¥!è¯·æ£€æŸ¥..."));
+				AddedErrorMsg(_T("ÓÒ¹¤Î»×ßÉÏÁÏÎ»Ê§°Ü!Çë¼ì²é..."));
 				m_bHomeThreadAlive = FALSE;
 				m_nCurrentRunMode = 0;
 				::PostMessage(pFrame->m_hWnd, WM_USER_HOMED, (WPARAM)0xff, nResult);
@@ -6694,7 +6694,7 @@ void CMainApp::HomeProcess()
 	{
 		if (WAIT_TIMEOUT == ::WaitForMultipleObjects(2, m_hFlipHomeEvent, TRUE, m_cParam.nFlipHomeOverTime * 1000))
 		{
-			AddedErrorMsg(_T("è­¦å‘Šï¼šç­‰å¾…ç¿»è½¬å›é›¶è¶…æ—¶ï¼"));
+			AddedErrorMsg(_T("¾¯¸æ£ºµÈ´ı·­×ª»ØÁã³¬Ê±£¡"));
 			SetEvent(m_hStopRun);
 		}
 	}
@@ -6755,7 +6755,7 @@ void CMainApp::AutoHomeProcess()
 	BYTE Flip_First(0);
 	int nResult(1);
 	int nBallExisted = GetN2PressHs() >= m_cParam.vSprayChanel.at(0).nPressureExt ? 1 : 0;
-	//å…ˆZ
+	//ÏÈZ
 	BYTE nAx = (1 << Z1_AXIS_NO) | (1 << Z2_AXIS_NO);
 	HWND hWnd = pFrame->m_pHomeProcessDlg->m_hWnd;
 	// 	::PostMessage(pFrame->m_hWnd, WM_USER_UPDATEUI, 0, 0);
@@ -6771,11 +6771,11 @@ void CMainApp::AutoHomeProcess()
 		{
 			Flip_First = 1;
 			CString strMsg;
-			AddedProcessMsg(LOG_INFO, _T("æœ‰ç¿»è½¬å°å¤„æœªçŸ¥çŠ¶æ€..."));
+			AddedProcessMsg(LOG_INFO, _T("ÓĞ·­×ªÌ¨´¦Î´Öª×´Ì¬..."));
 
 			if (m_GgMotion.AxisGoLimit(nAx, dir))
 			{
-				AddedErrorMsg(_T("Zè½´åœç•™è´Ÿæé™ä½å¤±è´¥"));
+				AddedErrorMsg(_T("ZÖáÍ£Áô¸º¼«ÏŞÎ»Ê§°Ü"));
 				m_bHomeThreadAlive = FALSE;
 				m_nCurrentRunMode = 0;
 				::PostMessage(pFrame->m_hWnd, WM_USER_HOMED, (WPARAM)0xff, nResult);
@@ -6787,13 +6787,13 @@ void CMainApp::AutoHomeProcess()
 				switch (nRet)
 				{
 				case 1:
-					strMsg = _T("å·¦å·¥ä½ç¿»è½¬å›é›¶å¤±è´¥!è¯·åœæœºæ£€æŸ¥...");
+					strMsg = _T("×ó¹¤Î»·­×ª»ØÁãÊ§°Ü!ÇëÍ£»ú¼ì²é...");
 					break;
 				case 2:
-					strMsg = _T("å³å·¥ä½ç¿»è½¬å›é›¶å¤±è´¥!è¯·åœæœºæ£€æŸ¥...");
+					strMsg = _T("ÓÒ¹¤Î»·­×ª»ØÁãÊ§°Ü!ÇëÍ£»ú¼ì²é...");
 					break;
 				case 3:
-					strMsg = _T("ä¸¤å·¥ä½ç¿»è½¬å›é›¶å¤±è´¥!è¯·åœæœºæ£€æŸ¥...");
+					strMsg = _T("Á½¹¤Î»·­×ª»ØÁãÊ§°Ü!ÇëÍ£»ú¼ì²é...");
 					break;
 				}
 				AddedErrorMsg(strMsg);
@@ -6834,7 +6834,7 @@ void CMainApp::AutoHomeProcess()
 			m_nCurrentRunMode &= 0x0e;
 			if (!GoLoadPosition(0))
 			{
-				AddedErrorMsg(_T("å·¦å·¥ä½èµ°ä¸Šæ–™ä½å¤±è´¥!è¯·æ£€æŸ¥..."));
+				AddedErrorMsg(_T("×ó¹¤Î»×ßÉÏÁÏÎ»Ê§°Ü!Çë¼ì²é..."));
 				m_bHomeThreadAlive = FALSE;
 				m_nCurrentRunMode = 0;
 				//::PostMessage(pFrame->m_hWnd, WM_USER_HOMED, (WPARAM)0xff, nResult);
@@ -6843,7 +6843,7 @@ void CMainApp::AutoHomeProcess()
 			}
 			if (!GoLoadPosition(1))
 			{
-				AddedErrorMsg(_T("å³å·¥ä½èµ°ä¸Šæ–™ä½å¤±è´¥!è¯·æ£€æŸ¥..."));
+				AddedErrorMsg(_T("ÓÒ¹¤Î»×ßÉÏÁÏÎ»Ê§°Ü!Çë¼ì²é..."));
 				m_bHomeThreadAlive = FALSE;
 				m_nCurrentRunMode = 0;
 				//::PostMessage(pFrame->m_hWnd, WM_USER_HOMED, (WPARAM)0xff, nResult);
@@ -6885,7 +6885,7 @@ void CMainApp::AutoHomeProcess()
 	{
 		if (WAIT_TIMEOUT == ::WaitForMultipleObjects(2, m_hFlipHomeEvent, TRUE, m_cParam.nFlipHomeOverTime * 1000))
 		{
-			AddedErrorMsg(_T("è­¦å‘Šï¼šç­‰å¾…ç¿»è½¬å›é›¶è¶…æ—¶ï¼"));
+			AddedErrorMsg(_T("¾¯¸æ£ºµÈ´ı·­×ª»ØÁã³¬Ê±£¡"));
 			SetEvent(m_hStopRun);
 		}
 	}
@@ -6896,9 +6896,9 @@ void CMainApp::AutoHomeProcess()
 End:
 	pFrame->ShowHomeProcessDlg(0);
 	if (nResult)
-		AddedProcessMsg(LOG_WARN, _T("å›é›¶æµç¨‹ç»“æŸ"));
+		AddedProcessMsg(LOG_WARN, _T("»ØÁãÁ÷³Ì½áÊø"));
 	else
-		AddedProcessMsg(LOG_INFO, _T("å›é›¶æˆåŠŸå®Œæˆ"));
+		AddedProcessMsg(LOG_INFO, _T("»ØÁã³É¹¦Íê³É"));
 }
 
 void CMainApp::XYHomeProcess()
@@ -6923,11 +6923,11 @@ void CMainApp::XYHomeProcess()
 		{
 			Flip_First = 1;
 			CString strMsg;
-			AddedProcessMsg(LOG_INFO, _T("æœ‰ç¿»è½¬å°å¤„æœªçŸ¥çŠ¶æ€..."));
+			AddedProcessMsg(LOG_INFO, _T("ÓĞ·­×ªÌ¨´¦Î´Öª×´Ì¬..."));
 
 			if (m_GgMotion.AxisGoLimit(nAx, dir))
 			{
-				AddedErrorMsg(_T("Zè½´åœç•™è´Ÿæé™ä½å¤±è´¥"));
+				AddedErrorMsg(_T("ZÖáÍ£Áô¸º¼«ÏŞÎ»Ê§°Ü"));
 				m_bHomeThreadAlive = FALSE;
 				m_nCurrentRunMode = 0;
 				::PostMessage(pFrame->m_hWnd, WM_USER_HOMED, (WPARAM)0xff, nResult);
@@ -6939,13 +6939,13 @@ void CMainApp::XYHomeProcess()
 				switch (nRet)
 				{
 				case 1:
-					strMsg = _T("å·¦å·¥ä½ç¿»è½¬å›é›¶å¤±è´¥!è¯·åœæœºæ£€æŸ¥...");
+					strMsg = _T("×ó¹¤Î»·­×ª»ØÁãÊ§°Ü!ÇëÍ£»ú¼ì²é...");
 					break;
 				case 2:
-					strMsg = _T("å³å·¥ä½ç¿»è½¬å›é›¶å¤±è´¥!è¯·åœæœºæ£€æŸ¥...");
+					strMsg = _T("ÓÒ¹¤Î»·­×ª»ØÁãÊ§°Ü!ÇëÍ£»ú¼ì²é...");
 					break;
 				case 3:
-					strMsg = _T("ä¸¤å·¥ä½ç¿»è½¬å›é›¶å¤±è´¥!è¯·åœæœºæ£€æŸ¥...");
+					strMsg = _T("Á½¹¤Î»·­×ª»ØÁãÊ§°Ü!ÇëÍ£»ú¼ì²é...");
 					break;
 				}
 				AddedErrorMsg(strMsg);
@@ -6988,7 +6988,7 @@ void CMainApp::XYHomeProcess()
 				m_GgMotion.SoftLimitConfig(AXIS_X + i, TRUE, m_cParam.dSoftLimit[i][1], m_cParam.dSoftLimit[i][0]);
 			if (!GoLoadPosition(0))
 			{
-				AddedErrorMsg(_T("å·¦å·¥ä½èµ°ä¸Šæ–™ä½å¤±è´¥!è¯·æ£€æŸ¥..."));
+				AddedErrorMsg(_T("×ó¹¤Î»×ßÉÏÁÏÎ»Ê§°Ü!Çë¼ì²é..."));
 				m_bHomeThreadAlive = FALSE;
 				m_nCurrentRunMode = 0;
 				::PostMessage(pFrame->m_hWnd, WM_USER_HOMED, (WPARAM)0xff, nResult);
@@ -6996,7 +6996,7 @@ void CMainApp::XYHomeProcess()
 			}
 			if (!GoLoadPosition(1))
 			{
-				AddedErrorMsg(_T("å³å·¥ä½èµ°ä¸Šæ–™ä½å¤±è´¥!è¯·æ£€æŸ¥..."));
+				AddedErrorMsg(_T("ÓÒ¹¤Î»×ßÉÏÁÏÎ»Ê§°Ü!Çë¼ì²é..."));
 				m_bHomeThreadAlive = FALSE;
 				m_nCurrentRunMode = 0;
 				::PostMessage(pFrame->m_hWnd, WM_USER_HOMED, (WPARAM)0xff, nResult);
@@ -7095,7 +7095,7 @@ BOOL CMainApp::FlipHomeProcess(BYTE nWp, BYTE bType)
 		{
 			m_GgMotion.SetInputEvent(m_cParam.In_Home[i], FALSE);
 			m_GgMotion.SetOutput(m_cParam.Ou_Home[i] + 1, TRUE, 250, MC_GPO);
-			strMsg.Format(_T("%cæ—‹è½¬è§¦å‘å›é›¶ï¼"), m_szWorkerName[i]);
+			strMsg.Format(_T("%cĞı×ª´¥·¢»ØÁã£¡"), m_szWorkerName[i]);
 			AddedProcessMsg(LOG_INFO, strMsg);
 			ResetEvent(m_hFlipHomeEvent[i]);
 			Sleep(250);
@@ -7110,7 +7110,7 @@ BOOL CMainApp::FlipHomeProcess(BYTE nWp, BYTE bType)
 			{
 				if (m_GgMotion.WaitInputSignal(m_cParam.In_Home[i], TRUE))
 				{
-					strMsg.Format(_T("%cæ—‹è½¬å›é›¶æˆåŠŸï¼"), m_szWorkerName[i]);
+					strMsg.Format(_T("%cĞı×ª»ØÁã³É¹¦£¡"), m_szWorkerName[i]);
 					AddedProcessMsg(LOG_INFO, strMsg);
 					m_nIsHomeEnd |= i ? FLIP_RHOMING : FLIP_LHOMING;
 					nResult ^= 1 << i;
@@ -7153,7 +7153,7 @@ BOOL CMainApp::FlipHomeProcess(BYTE nWp, BYTE bType)
 int CMainApp::StartUpProcess()
 {
 	InitHardware();
-	//åŠ è½½æ–‡ä»¶
+	//¼ÓÔØÎÄ¼ş
 	SetHardWareRun();
 	CStartUpDlg::AddMsg(_T(""));
 	SetEvent(m_hStartUpEvent);
@@ -7197,9 +7197,9 @@ BOOL CMainApp::Init_Check()
 	PROCESSENTRY32 pp = { 0 };
 	if (!m_cParam.InitializeContext())
 	{
-		AfxMessageBox(_T("åˆå§‹åŒ–è¯»æœ¬ç›®å½•ä¸‹é…ç½®æ–‡ä»¶å¤±è´¥ï¼Œå·²ç”Ÿæˆåˆå§‹åŒ–å‚æ•°!"));
+		AfxMessageBox(_T("³õÊ¼»¯¶Á±¾Ä¿Â¼ÏÂÅäÖÃÎÄ¼şÊ§°Ü£¬ÒÑÉú³É³õÊ¼»¯²ÎÊı!"));
 	}
-	CString str = m_cParam.m_szCurrentFolder + _T("\\æ›´æ–°æ—¥å¿—.txt");
+	CString str = m_cParam.m_szCurrentFolder + _T("\\¸üĞÂÈÕÖ¾.txt");
 	CCommon::ReleaseRes(str, IDR_TXT_VERSION, _T("txt"));
 	if (m_cParam.nVersion ^ MY_VERSION)
 	{
@@ -7244,12 +7244,12 @@ BOOL CMainApp::LoadPrj(CString Info)
 	}
 	if (Info == _T(""))
 	{
-		AfxMessageBox(_T("æ–¹æ¡ˆåä¸ºç©º"));
+		AfxMessageBox(_T("·½°¸ÃûÎª¿Õ"));
 		return FALSE;
 	}
 	if (m_bIsHikLoading)
 	{
-		CMyMessageBox dlg(_T("è§†è§‰æ–¹æ¡ˆå°šæœªåŠ è½½å®Œæˆï¼Œè¯·ç¨åå†æ“ä½œ..."), _T("é‡è¦æç¤º"), MB_OK, 5);
+		CMyMessageBox dlg(_T("ÊÓ¾õ·½°¸ÉĞÎ´¼ÓÔØÍê³É£¬ÇëÉÔºóÔÙ²Ù×÷..."), _T("ÖØÒªÌáÊ¾"), MB_OK, 5);
 		dlg.DoModal();
 		return FALSE;
 	}
@@ -7259,14 +7259,14 @@ BOOL CMainApp::LoadPrj(CString Info)
 	CDABMDoc* pDoc = (CDABMDoc*)((CFrameWnd*)AfxGetMainWnd())->GetActiveDocument();
 	if (!m_cParam.LoadPrjData(Info, TRUE))
 	{
-		AfxMessageBox(_T("è¯»å–é…ç½®PRJæ–‡ä»¶å¤±è´¥"));
+		AfxMessageBox(_T("¶ÁÈ¡ÅäÖÃPRJÎÄ¼şÊ§°Ü"));
 		return FALSE;
 	}
 	CMainFrame* pFrame = (CMainFrame*)(m_pMainWnd);
 	pFrame->m_pMidView->EnableImageViewBasicInfo(TRUE);
 	if (!pDoc->OnOpenDocument(m_cParam.DefaultProjectFolder + m_cParam.DefaultProjectName + _T(".mdata")))
 	{
-		AfxMessageBox(_T("è¯»å–æµç¨‹mdataæ–‡ä»¶å¤±è´¥"));
+		AfxMessageBox(_T("¶ÁÈ¡Á÷³ÌmdataÎÄ¼şÊ§°Ü"));
 	}
 	if (bUpdate) {
 		::PostMessage(m_pMainWnd->GetSafeHwnd(), WM_USER_UPDATEUI, 3, 0);
@@ -7276,7 +7276,7 @@ BOOL CMainApp::LoadPrj(CString Info)
 
 	/*
 		if (m_mapNetServer[0])
-			m_mapNetServer[0]->SendDevMsg(0, _T("æ–¹æ¡ˆ:")+Info, CP_UTF8);
+			m_mapNetServer[0]->SendDevMsg(0, _T("·½°¸:")+Info, CP_UTF8);
 	*/
 	return TRUE;
 }
@@ -7287,12 +7287,12 @@ BOOL CMainApp::RunHik(CString Info, BOOL bShow)
 		Info = m_strCurPrj;
 	if (Info == _T(""))
 	{
-		AfxMessageBox(_T("æ–¹æ¡ˆåä¸ºç©º"));
+		AfxMessageBox(_T("·½°¸ÃûÎª¿Õ"));
 		return FALSE;
 	}
 	if (m_bIsHikLoading)
 	{
-		CMyMessageBox dlg(_T("è§†è§‰æ–¹æ¡ˆå°šæœªåŠ è½½å®Œæˆï¼Œè¯·ç¨åå†æ“ä½œ..."), _T("é‡è¦æç¤º"), MB_OK, 5);
+		CMyMessageBox dlg(_T("ÊÓ¾õ·½°¸ÉĞÎ´¼ÓÔØÍê³É£¬ÇëÉÔºóÔÙ²Ù×÷..."), _T("ÖØÒªÌáÊ¾"), MB_OK, 5);
 		dlg.DoModal();
 		return FALSE;
 	}
@@ -7302,7 +7302,7 @@ BOOL CMainApp::RunHik(CString Info, BOOL bShow)
 	str = m_cParam.m_szCurrentSol;
 	if ((int)ShellExecute(NULL, _T("open"), str, NULL, NULL, SW_SHOWNORMAL) < 32)
 	{
-		AfxMessageBox(_T("è§†è§‰æ–¹æ¡ˆæ–‡ä»¶ä¸å­˜åœ¨æˆ–è€…è·¯å¾„ä¸å¯¹!"));
+		AfxMessageBox(_T("ÊÓ¾õ·½°¸ÎÄ¼ş²»´æÔÚ»òÕßÂ·¾¶²»¶Ô!"));
 		return FALSE;
 	}
 	m_bIsHikLoading = TRUE;
@@ -7323,7 +7323,7 @@ BOOL CMainApp::SaveHik(CString Info)
 	}
 	if (Info == _T(""))
 	{
-		AfxMessageBox(_T("æ–¹æ¡ˆè·¯å¾„ä¸ºç©º"));
+		AfxMessageBox(_T("·½°¸Â·¾¶Îª¿Õ"));
 		return FALSE;
 	}
 	CString    cstraFilePath(CT2W(Info, CP_UTF8));
@@ -7335,7 +7335,7 @@ BOOL CMainApp::SaveHik(CString Info)
 
 void CMainApp::ShowHikWnd(BOOL bShow)
 {
-	// TODO:  åœ¨æ­¤æ·»åŠ æ§ä»¶é€šçŸ¥å¤„ç†ç¨‹åºä»£ç 
+	// TODO:  ÔÚ´ËÌí¼Ó¿Ø¼şÍ¨Öª´¦Àí³ÌĞò´úÂë
 	static BOOL bHandle(FALSE);
 	if (bHandle) return;
 	bHandle = 1;
@@ -7343,28 +7343,28 @@ void CMainApp::ShowHikWnd(BOOL bShow)
 	WINDOWINFO m_WinInfo;
 	m_WinInfo.cbSize = sizeof(WINDOWINFO);
 	CString str;
-	auto pWndPrev = ::FindWindowEx(nullptr, nullptr, NULL, _T("è¿è¡Œç•Œé¢"));//VisionMaster
-	//	AddedProcessMsg(LOG_TRACE, _T("æŸ¥æ‰¾è§†è§‰è½¯ä»¶çª—å£..."));
+	auto pWndPrev = ::FindWindowEx(nullptr, nullptr, NULL, _T("ÔËĞĞ½çÃæ"));//VisionMaster
+	//	AddedProcessMsg(LOG_TRACE, _T("²éÕÒÊÓ¾õÈí¼ş´°¿Ú..."));
 	while (nOvertime && !pWndPrev) {
 		if (WAIT_OBJECT_0 == WaitForSingleObject(m_hCloseRun, 1000)) return;
 		nOvertime--;
-		pWndPrev = ::FindWindowEx(nullptr, nullptr, NULL, _T("è¿è¡Œç•Œé¢"));
+		pWndPrev = ::FindWindowEx(nullptr, nullptr, NULL, _T("ÔËĞĞ½çÃæ"));
 	}
 	if (!pWndPrev)
 		pWndPrev = ::FindWindowEx(nullptr, nullptr, NULL, _T("VisionMaster"));//
 	if (pWndPrev)
 	{
-		//		AddedProcessMsg(LOG_TRACE, _T("æ‰¾åˆ°è§†è§‰è½¯ä»¶çª—å£..."));
+		//		AddedProcessMsg(LOG_TRACE, _T("ÕÒµ½ÊÓ¾õÈí¼ş´°¿Ú..."));
 		if (!bShow)
 		{
 			nOvertime = 11;
 			while (nOvertime-- && m_bIsHikLoading) {
 				if (WAIT_OBJECT_0 == WaitForSingleObject(m_hCloseRun, 1000)) return;
 			}
-			pWndPrev = ::FindWindowEx(nullptr, nullptr, NULL, _T("è¿è¡Œç•Œé¢"));
+			pWndPrev = ::FindWindowEx(nullptr, nullptr, NULL, _T("ÔËĞĞ½çÃæ"));
 			if (::IsWindowVisible(pWndPrev))
 				::SetWindowPos(pWndPrev, HWND_BOTTOM, 0, 0, 0, 0, SWP_ASYNCWINDOWPOS | SWP_NOMOVE | SWP_NOSIZE | SWP_HIDEWINDOW);
-			//			AddedProcessMsg(LOG_TRACE, _T("åå°åŒ–è§†è§‰è½¯ä»¶"));
+			//			AddedProcessMsg(LOG_TRACE, _T("ºóÌ¨»¯ÊÓ¾õÈí¼ş"));
 		}
 		else if (!::IsWindowVisible(pWndPrev))
 		{
@@ -7375,7 +7375,7 @@ void CMainApp::ShowHikWnd(BOOL bShow)
 	else
 	{
 		m_bIsHikLoading = FALSE;
-		AddedErrorMsg(_T("è§†è§‰è½¯ä»¶æœåŠ¡æœªæˆåŠŸå¯åŠ¨!"));
+		AddedErrorMsg(_T("ÊÓ¾õÈí¼ş·şÎñÎ´³É¹¦Æô¶¯!"));
 	}
 	bHandle = 0;
 }
@@ -7398,7 +7398,7 @@ BOOL CMainApp::StartPolling()
 		ResetEvent(m_hPollingStop);
 		if (!(pThread = AfxBeginThread(PollingThread, (LPVOID)this)))
 			return FALSE;
-		OutputDebugString(_T("å¯åŠ¨è½®è¯¢ç›‘æ§\n"));
+		OutputDebugString(_T("Æô¶¯ÂÖÑ¯¼à¿Ø\n"));
 	}
 	return TRUE;
 }
@@ -7409,7 +7409,7 @@ BOOL CMainApp::StartBallingWork()
 	CWinThread* pThread(NULL);
 	if (!(pThread = AfxBeginThread(BallThread, (LPVOID)this)))
 		return FALSE;
-	OutputDebugString(_T("å¯åŠ¨é”¡çƒç„Šå·¥ä½œçº¿ç¨‹\n"));
+	OutputDebugString(_T("Æô¶¯ÎıÇòº¸¹¤×÷Ïß³Ì\n"));
 	return TRUE;
 }
 
@@ -7424,11 +7424,11 @@ BOOL CMainApp::PollingHandle()
 	bSuccess = m_LaserCtrl.GetStatus(CMyCan::SEND_WAIT);
 	if (bSuccess == -3)
 	{
-		ErrorMsg = _T("æ¿€å…‰æ§åˆ¶å™¨è½®è¯¢çŠ¶æ€è¶…æ—¶");
+		ErrorMsg = _T("¼¤¹â¿ØÖÆÆ÷ÂÖÑ¯×´Ì¬³¬Ê±");
 	}
 	else if (bSuccess)
 	{
-		ErrorMsg = _T("æ¿€å…‰æ§åˆ¶å™¨é€šè®¯è½®è¯¢å¼‚å¸¸");
+		ErrorMsg = _T("¼¤¹â¿ØÖÆÆ÷Í¨Ñ¶ÂÖÑ¯Òì³£");
 	}
 	bSuccess = !bSuccess;
 	if (bSuccess)
@@ -7439,12 +7439,12 @@ BOOL CMainApp::PollingHandle()
 			bSuccess = m_LaserCtrl.SetlaserEnable(TRUE, CMyCan::SEND_WAIT);
 			if (bSuccess == -3)
 			{
-				ErrorMsg = _T("æ‰§è¡Œæ¿€å…‰ä½¿èƒ½è¶…æ—¶");
+				ErrorMsg = _T("Ö´ĞĞ¼¤¹âÊ¹ÄÜ³¬Ê±");
 			}
 			else if (bSuccess)
-				ErrorMsg = _T("æ‰§è¡Œæ¿€å…‰ä½¿èƒ½é€šè®¯å¼‚å¸¸");
+				ErrorMsg = _T("Ö´ĞĞ¼¤¹âÊ¹ÄÜÍ¨Ñ¶Òì³£");
 			else
-				ErrorMsg = _T("æ¿€å…‰æ§åˆ¶é€šè®¯æ¢å¤");
+				ErrorMsg = _T("¼¤¹â¿ØÖÆÍ¨Ñ¶»Ö¸´");
 			bSuccess = !bSuccess;
 		}
 
@@ -7517,16 +7517,16 @@ UINT _cdecl CMainApp::PollingThread(LPVOID lpParam)
 	{
 		ResetEvent(theApp.m_LaserCtrl.m_hRecvEvent);
 		if (::WaitForSingleObject(theApp.m_LaserCtrl.m_hRecvEvent, 500) == WAIT_OBJECT_0)
-			ErrorMsg.Format(_T("æ¿€å…‰æ§åˆ¶å™¨ç‰ˆæœ¬ï¼š%C"), theApp.m_LaserCtrl.m_ldpCur.nVersion);
+			ErrorMsg.Format(_T("¼¤¹â¿ØÖÆÆ÷°æ±¾£º%C"), theApp.m_LaserCtrl.m_ldpCur.nVersion);
 		else
-			ErrorMsg = _T("æ¿€å…‰æ§åˆ¶å™¨ç‰ˆæœ¬è·å–è¶…æ—¶");
+			ErrorMsg = _T("¼¤¹â¿ØÖÆÆ÷°æ±¾»ñÈ¡³¬Ê±");
 	}
 	else if (bSuccess != -3)
 	{
-		ErrorMsg = _T("æ¿€å…‰æ§åˆ¶å™¨é€šè®¯å¼‚å¸¸");
+		ErrorMsg = _T("¼¤¹â¿ØÖÆÆ÷Í¨Ñ¶Òì³£");
 	}
 	else
-		ErrorMsg = _T("æ‰§è¡Œè·å–æ¿€å…‰æ§åˆ¶å™¨ç‰ˆæœ¬è¶…æ—¶");
+		ErrorMsg = _T("Ö´ĞĞ»ñÈ¡¼¤¹â¿ØÖÆÆ÷°æ±¾³¬Ê±");
 	theApp.AddedProcessMsg(ErrorMsg);
 #endif
 	HANDLE hEvent[2] = { theApp.m_hPollingStop,theApp.m_hAggressiveEvent };
@@ -7552,7 +7552,7 @@ UINT _cdecl CMainApp::PollingThread(LPVOID lpParam)
 	theApp.m_GgMotion.SetDA(theApp.m_cParam.Ou_DA_Laser, 0);
 
 	theApp.m_bPollingAlive = FALSE;
-	OutputDebugString(_T("åœæ­¢è½®è¯¢\n"));
+	OutputDebugString(_T("Í£Ö¹ÂÖÑ¯\n"));
 	return 0;
 }
 
@@ -7567,10 +7567,10 @@ BOOL CMainApp::SetHardWareRun()
 	bSuccess = m_LaserCtrl.SetlaserEnable(TRUE, CMyCan::WAIT_SEND);
 	if (bSuccess == -3)
 	{
-		ErrorMsg = _T("æ‰§è¡Œæ¿€å…‰ä½¿èƒ½è¶…æ—¶");
+		ErrorMsg = _T("Ö´ĞĞ¼¤¹âÊ¹ÄÜ³¬Ê±");
 	}
 	else if (bSuccess)
-		ErrorMsg = _T("æ‰§è¡Œæ¿€å…‰ä½¿èƒ½é€šè®¯å¼‚å¸¸");
+		ErrorMsg = _T("Ö´ĞĞ¼¤¹âÊ¹ÄÜÍ¨Ñ¶Òì³£");
 	if (!ErrorMsg.IsEmpty())
 		AddedProcessMsg(ErrorMsg);
 #endif
@@ -7603,22 +7603,22 @@ BOOL CMainApp::AddBuffImage(int camid, BYTE* pData, MV_FRAME_OUT_INFO_EX* pFrame
 void CMainApp::WriteCsv()
 {
 	CTime time = CTime::GetCurrentTime();
-	CString strMsg = time.Format(_T("%Hæ—¶è°ƒè¯•æ°”å‹æ•°æ®.csv"));
+	CString strMsg = time.Format(_T("%HÊ±µ÷ÊÔÆøÑ¹Êı¾İ.csv"));
 	g_Logger.SetCurCsvName(strMsg);
 
 	CString strData = _T("");
 	CString strItem;
 	CStringArray  mapLableName;
-	mapLableName.InsertAt(0, _T("æœªå®šä¹‰"), 9);
+	mapLableName.InsertAt(0, _T("Î´¶¨Òå"), 9);
 	mapLableName.SetAt(TAG_IDLE, _T(""));
-	mapLableName.SetAt(TAG_BALL_SUPPLY, _T("å¼€å§‹é€çƒ:"));
-	mapLableName.SetAt(TAG_BALL_INCHECK, _T("ä¾›çƒæ£€æŸ¥:"));
-	mapLableName.SetAt(TAG_BALL_INCHECK_DONE, _T("ä¾›çƒæ£€æŸ¥ç»“æŸ:"));
-	mapLableName.SetAt(TAG_LASER_TRI, _T("å‡ºå…‰:"));
-	mapLableName.SetAt(TAG_BALL_OUTCHECK, _T("æ£€æµ‹å µçƒ:"));
-	mapLableName.SetAt(TAG_BALL_OUTCHECK_DONE, _T("æ£€æµ‹å µçƒç»“æŸ:"));
-	mapLableName.SetAt(TAG_ENDCHECK_DONE, _T("å®Œæˆ:"));
-	mapLableName.SetAt(TAG_ENDCHECK_DONE + 1, _T("æœªçŸ¥"));
+	mapLableName.SetAt(TAG_BALL_SUPPLY, _T("¿ªÊ¼ËÍÇò:"));
+	mapLableName.SetAt(TAG_BALL_INCHECK, _T("¹©Çò¼ì²é:"));
+	mapLableName.SetAt(TAG_BALL_INCHECK_DONE, _T("¹©Çò¼ì²é½áÊø:"));
+	mapLableName.SetAt(TAG_LASER_TRI, _T("³ö¹â:"));
+	mapLableName.SetAt(TAG_BALL_OUTCHECK, _T("¼ì²â¶ÂÇò:"));
+	mapLableName.SetAt(TAG_BALL_OUTCHECK_DONE, _T("¼ì²â¶ÂÇò½áÊø:"));
+	mapLableName.SetAt(TAG_ENDCHECK_DONE, _T("Íê³É:"));
+	mapLableName.SetAt(TAG_ENDCHECK_DONE + 1, _T("Î´Öª"));
 	MyLabel ml;
 	// 	SYSTEMTIME st;
 	// 	FILETIME ft = { 0 };
@@ -7645,7 +7645,7 @@ BOOL CMainApp::SetDockReady(USHORT nWp, BOOL bState, BOOL bComfirm /* = TRUE */)
 		/*(m_GgMotion.GetGPInput(m_cParam.In_ClampCylinder[nWp][1]) == 1)*/) ||
 		!m_cParam.nEnableCylinder)
 	{
-		szMsg.Format(_T("%cæ²»å…·æ— éœ€ç¿»åŠ¨%d"), m_szWorkerName[nWp], bState);
+		szMsg.Format(_T("%cÖÎ¾ßÎŞĞè·­¶¯%d"), m_szWorkerName[nWp], bState);
 		AddedProcessMsg(LOG_DEBUG, szMsg);
 		return bSuccess;
 	}
@@ -7653,7 +7653,7 @@ BOOL CMainApp::SetDockReady(USHORT nWp, BOOL bState, BOOL bComfirm /* = TRUE */)
 	{
 		if (!ZGoPosition(Z1STANDBY_POS, FALSE, TRUE))
 		{
-			szMsg = _T("ç›¸æœºå¤´ç§»åŠ¨è‡³å®‰å…¨é«˜åº¦ä½ç½®å¤±è´¥!");
+			szMsg = _T("Ïà»úÍ·ÒÆ¶¯ÖÁ°²È«¸ß¶ÈÎ»ÖÃÊ§°Ü!");
 			AddedErrorMsg(szMsg);
 			return FALSE;
 		}
@@ -7662,7 +7662,7 @@ BOOL CMainApp::SetDockReady(USHORT nWp, BOOL bState, BOOL bComfirm /* = TRUE */)
 	{
 		if (!ZGoPosition(Z2STANDBY_POS, FALSE, TRUE))
 		{
-			szMsg = _T("åŠ å·¥å¤´ç§»åŠ¨è‡³å®‰å…¨é«˜åº¦ä½ç½®å¤±è´¥!");
+			szMsg = _T("¼Ó¹¤Í·ÒÆ¶¯ÖÁ°²È«¸ß¶ÈÎ»ÖÃÊ§°Ü!");
 			AddedErrorMsg(szMsg);
 			return FALSE;
 		}
@@ -7711,7 +7711,7 @@ BOOL CMainApp::CheckGateSts()
 		}
 		if (!bSuccess)//
 		{
-			ErrMsg.Format(_T("é—¨%dè¢«æ‰“å¼€!"), i);
+			ErrMsg.Format(_T("ÃÅ%d±»´ò¿ª!"), i);
 			AddedErrorMsg(ErrMsg);
 			SetEvent(m_hStopRun);
 		}
@@ -7736,14 +7736,14 @@ BOOL CMainApp::OperateCylinder(BOOL bState, UINT nOutPort,
 		((nCheck1 && nInPort && m_GgMotion.GetGPInput(nInPort - 1) == bState) || !nCheck1) &&
 		((nCheck2 && nInPort2 && m_GgMotion.GetGPInput(nInPort2 - 1) == !bState) || !nCheck2))
 	{
-		AddedProcessMsg(LOG_DEBUG, _T("æ°”ç¼¸æ— éœ€åŠ¨ä½œ"));
+		AddedProcessMsg(LOG_DEBUG, _T("Æø¸×ÎŞĞè¶¯×÷"));
 		goto EndCheck;
 	}
 	m_GgMotion.SetOutput(nOutPort + 1, bState);
 	if (nCheck1 && nInPort)
 	{
 		if (!m_GgMotion.WaitInputSignal(nInPort - 1, bState, dwWaitTime)) {
-			ErrMsg.Format(_T("è­¦å‘Šï¼šæ°”ç¼¸åŠ¨ä½œ1æœªåˆ°ä½"));
+			ErrMsg.Format(_T("¾¯¸æ£ºÆø¸×¶¯×÷1Î´µ½Î»"));
 			AddedErrorMsg(ErrMsg);
 			bSuccess = FALSE;
 			goto EndCheck;
@@ -7752,7 +7752,7 @@ BOOL CMainApp::OperateCylinder(BOOL bState, UINT nOutPort,
 	if (nCheck2 && nInPort2)
 	{
 		if (!m_GgMotion.WaitInputSignal(nInPort2 - 1, !bState, dwWaitTime)) {
-			ErrMsg.Format(_T("è­¦å‘Šï¼šæ°”ç¼¸åŠ¨ä½œ2æœªåˆ°ä½"));
+			ErrMsg.Format(_T("¾¯¸æ£ºÆø¸×¶¯×÷2Î´µ½Î»"));
 			AddedErrorMsg(ErrMsg);
 			bSuccess = FALSE;
 			goto EndCheck;
@@ -7778,7 +7778,7 @@ UINT CMainApp::LaserTuningProcess()
 	if (m_nCurrentRunMode)return 0;
 	m_nCurrentRunMode = DEBUGRUN;
 	m_bAutoThreadAlive = 1;
-	AddedProcessMsg(LOG_INFO, _T("è¿ç»­è§¦å‘æµ‹è¯•æ¿€å…‰å™¨ï¼ŒåŠ¨ä½œå¼€å§‹"));
+	AddedProcessMsg(LOG_INFO, _T("Á¬Ğø´¥·¢²âÊÔ¼¤¹âÆ÷£¬¶¯×÷¿ªÊ¼"));
 	if (m_nTunBallChn == 0xff) m_nTunBallChn = m_nCurBallChn;
 	if (m_nTunBallChn == 0xff) m_nTunBallChn = 0;
 	SetChnReady(0x01, m_nTunBallChn);
@@ -7787,7 +7787,7 @@ UINT CMainApp::LaserTuningProcess()
 	while (nlQ < m_cParam.nDebugMode && ::WaitForSingleObject(m_hStopRun, 2000) == WAIT_TIMEOUT) {
 		for (size_t i = 0; i < 5; i++)
 		{
-			strMsg.Format(_T("ç¬¬%dæ¬¡å‡ºå…‰æµ‹è¯•ï¼Œè§¦å‘"), ++nlQ);
+			strMsg.Format(_T("µÚ%d´Î³ö¹â²âÊÔ£¬´¥·¢"), ++nlQ);
 			AddedProcessMsg(LOG_DEBUG, strMsg);
 			SetChnReady(0x40);
 			if (WAIT_TIMEOUT != ::WaitForSingleObject(m_hStopRun, 50))
@@ -7796,9 +7796,9 @@ UINT CMainApp::LaserTuningProcess()
 				break;
 		}
 		if ((nlQ % 3 == 0))
-			AddedProcessMsg(LOG_INFO, _T("è¿ç»­æµ‹è¯•æ¿€å…‰å™¨ä¸­ï¼Œé—²äººå‹¿åŠ¨"));
+			AddedProcessMsg(LOG_INFO, _T("Á¬Ğø²âÊÔ¼¤¹âÆ÷ÖĞ£¬ÏĞÈËÎğ¶¯"));
 	}
-	AddedProcessMsg(LOG_INFO, _T("æ¿€å…‰å™¨æµ‹è¯•ç»“æŸ"));
+	AddedProcessMsg(LOG_INFO, _T("¼¤¹âÆ÷²âÊÔ½áÊø"));
 	m_nCurrentRunMode = 0;
 	m_bAutoThreadAlive = 0;
 	return 1;

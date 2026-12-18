@@ -1,4 +1,4 @@
-ï»¿// ImageView.cpp : å®ç°æ–‡ä»¶
+// ImageView.cpp : ÊµÏÖÎÄ¼ş
 //
 
 #include "stdafx.h"
@@ -12,12 +12,12 @@ BOOL CImageView::CreatShareImageBuffer(UINT nSize)
 {
 	DWORD lRet;
 	m_hImgBuffMutex= CreateMutexW(NULL, FALSE, _T("Global\\IMAGE_BUFFER_READY"));
-	m_hMapFile = CreateFileMappingW(  //åˆ›å»ºä¸€ä¸ªæœ‰åçš„å…±äº«å†…å­˜
-		(HANDLE)INVALID_HANDLE_VALUE, //INVALID_HANDLE_VALUEè¡¨ç¤ºåˆ›å»ºä¸€ä¸ªè¿›ç¨‹é—´å…±äº«çš„å¯¹è±¡
+	m_hMapFile = CreateFileMappingW(  //´´½¨Ò»¸öÓĞÃûµÄ¹²ÏíÄÚ´æ
+		(HANDLE)INVALID_HANDLE_VALUE, //INVALID_HANDLE_VALUE±íÊ¾´´½¨Ò»¸ö½ø³Ì¼ä¹²ÏíµÄ¶ÔÏó
 		NULL,
-		PAGE_READWRITE,  //è¯»å†™å…±äº«
+		PAGE_READWRITE,  //¶ÁĞ´¹²Ïí
 		0,
-		nSize,       //å…±äº«åŒºé—´å¤§å°
+		nSize,       //¹²ÏíÇø¼ä´óĞ¡
 		_T("Global\\CAM_IMAGE_BUFFER"));
 	if (!m_hMapFile)
 	{
@@ -25,8 +25,8 @@ BOOL CImageView::CreatShareImageBuffer(UINT nSize)
 		return 0;
 	}
 	if (m_pBaseMapFile)
-		UnmapViewOfFile(m_pBaseMapFile); //å–æ¶ˆæœ¬è¿›ç¨‹åœ°å€ç©ºé—´çš„æ˜ å°„:
-	m_pBaseMapFile = MapViewOfFile(  //æ˜ å°„åˆ°æœ¬è¿›ç¨‹çš„åœ°å€ç©ºé—´
+		UnmapViewOfFile(m_pBaseMapFile); //È¡Ïû±¾½ø³ÌµØÖ·¿Õ¼äµÄÓ³Éä:
+	m_pBaseMapFile = MapViewOfFile(  //Ó³Éäµ½±¾½ø³ÌµÄµØÖ·¿Õ¼ä
 		m_hMapFile,
 		FILE_MAP_READ | FILE_MAP_WRITE,
 		0,
@@ -53,7 +53,7 @@ CImageView::~CImageView()
 	for (auto& p : m_vWndList)
 		SAFE_DELETEDLG(p);
 	if (m_pBaseMapFile)
-		UnmapViewOfFile(m_pBaseMapFile); //å–æ¶ˆæœ¬è¿›ç¨‹åœ°å€ç©ºé—´çš„æ˜ å°„:
+		UnmapViewOfFile(m_pBaseMapFile); //È¡Ïû±¾½ø³ÌµØÖ·¿Õ¼äµÄÓ³Éä:
 	if (m_hMapFile)
 		CloseHandle(m_hMapFile);
 	if (m_hImgBuffMutex)
@@ -76,7 +76,7 @@ BEGIN_MESSAGE_MAP(CImageView, CFormView )
 END_MESSAGE_MAP()
 
 
-// CImageView è¯Šæ–­
+// CImageView Õï¶Ï
 
 #ifdef _DEBUG
 void CImageView::AssertValid() const
@@ -93,12 +93,12 @@ void CImageView::Dump(CDumpContext& dc) const
 #endif //_DEBUG
 
 
-// CImageView æ¶ˆæ¯å¤„ç†ç¨‹åº
+// CImageView ÏûÏ¢´¦Àí³ÌĞò
 
 void CImageView::OnInitialUpdate()
 {
 	CFormView ::OnInitialUpdate();
-	// TODO: åœ¨æ­¤æ·»åŠ ä¸“ç”¨ä»£ç å’Œ/æˆ–è°ƒç”¨åŸºç±»
+	// TODO: ÔÚ´ËÌí¼Ó×¨ÓÃ´úÂëºÍ/»òµ÷ÓÃ»ùÀà
 // 	CRect ClientRc;
 // 	GetClientRect(ClientRc);
 // 	m_groupView[0].bShow = TRUE;
@@ -118,7 +118,7 @@ LRESULT CImageView::OnUpdateDlg(WPARAM wParam, LPARAM lParam)
 
 void CImageView::OnTimer(UINT_PTR nIDEvent)
 {
-	// TODO: åœ¨æ­¤æ·»åŠ æ¶ˆæ¯å¤„ç†ç¨‹åºä»£ç å’Œ/æˆ–è°ƒç”¨é»˜è®¤å€¼
+	// TODO: ÔÚ´ËÌí¼ÓÏûÏ¢´¦Àí³ÌĞò´úÂëºÍ/»òµ÷ÓÃÄ¬ÈÏÖµ
 	int bAbort(1);
 	switch (nIDEvent)
 	{
@@ -150,7 +150,7 @@ void CImageView::OnSize(UINT nType, int cx, int cy)
 {
 	CFormView::OnSize(nType, cx, cy);
 	RecalcuView();
-	// TODO: åœ¨æ­¤å¤„æ·»åŠ æ¶ˆæ¯å¤„ç†ç¨‹åºä»£ç 
+	// TODO: ÔÚ´Ë´¦Ìí¼ÓÏûÏ¢´¦Àí³ÌĞò´úÂë
 }
 
 LRESULT CImageView::OnUpdateDisplay(WPARAM wParam, LPARAM lParam)
@@ -182,7 +182,7 @@ LRESULT CImageView::OnUpdateDisplay(WPARAM wParam, LPARAM lParam)
 				{
 					iad = pBuffer->stFrameInfo.nFrameNum;
 					bPaint=pContain->pWnd->SetImg((BYTE*)&(pBuffer->pChunkData), pBuffer->stFrameInfo.nWidth, pBuffer->stFrameInfo.nHeight, pBuffer->stFrameInfo.enPixelType);
-// 					info.Format(_T("å–å¾—é”%x:%d,åˆ·æ–°%d"), m_hImgBuffMutex,pBuffer->nUseFlag, bPaint);
+// 					info.Format(_T("È¡µÃËø%x:%d,Ë¢ĞÂ%d"), m_hImgBuffMutex,pBuffer->nUseFlag, bPaint);
 // 					theApp.AddedProcessMsg(info);
 					pBuffer->nUseFlag = 0;
 				}
@@ -193,7 +193,7 @@ LRESULT CImageView::OnUpdateDisplay(WPARAM wParam, LPARAM lParam)
 					Obj_Cfg* pCfg = p->GetDrawObj(0);
 					if (pCfg && (0 == pCfg->GetFlag(CFlags::FlagDisVisible)))
 					{
-						info.Format(_T("å¤–é‡‡ç›¸æœº%d:é‡‡é›†æ€»å¸§ %ld"),nID&0x0f+1, iad);
+						info.Format(_T("Íâ²ÉÏà»ú%d:²É¼¯×ÜÖ¡ %ld"),nID&0x0f+1, iad);
 						_tcsncpy_s(pCfg->name, _countof(pCfg->name), info, _TRUNCATE);
 					}
 				}
@@ -204,7 +204,7 @@ LRESULT CImageView::OnUpdateDisplay(WPARAM wParam, LPARAM lParam)
 			else
 			{
 #ifdef _DEBUG4
-				info.Format(_T("é”å ç”¨%x"), m_hImgBuffMutex);
+				info.Format(_T("ËøÕ¼ÓÃ%x"), m_hImgBuffMutex);
 				theApp.AddedProcessMsg(LOG_WARN, info);
 #endif			
 			}
@@ -226,7 +226,7 @@ LRESULT CImageView::OnUpdateDisplay(WPARAM wParam, LPARAM lParam)
 					Obj_Cfg* pCfg = p->GetDrawObj(0);
 					if (pCfg && (0 == pCfg->GetFlag(CFlags::FlagDisVisible)))
 					{
-						info.Format(_T("é‡‡é›†/æ˜¾ç¤ºé—´éš”:%d/%.0f ms\r\n%s:åˆ·æ–°%.1f ms æ€»å¸§ %ld"),pCam->GetAcquisitionInterval(), pCam->GetDisplayLimitFPS(), pCam->Camera_GetName(), pCam->m_fDisplayFps, nCount);
+						info.Format(_T("²É¼¯/ÏÔÊ¾¼ä¸ô:%d/%.0f ms\r\n%s:Ë¢ĞÂ%.1f ms ×ÜÖ¡ %ld"),pCam->GetAcquisitionInterval(), pCam->GetDisplayLimitFPS(), pCam->Camera_GetName(), pCam->m_fDisplayFps, nCount);
 						_tcsncpy_s(pCfg->name, _countof(pCfg->name), info, _TRUNCATE);
 					}
 				}
@@ -252,7 +252,7 @@ LRESULT CImageView::OnUpdateDisplay(WPARAM wParam, LPARAM lParam)
 					Obj_Cfg* pCfg = p->GetDrawObj(0);
 					if (pCfg && (0 == pCfg->GetFlag(CFlags::FlagDisVisible)))
 					{
-						info.Format(_T("%så›¾åƒé™æ­¢"), pCam->Camera_GetName());
+						info.Format(_T("%sÍ¼Ïñ¾²Ö¹"), pCam->Camera_GetName());
 						_tcsncpy_s(pCfg->name, _countof(pCfg->name), info, _TRUNCATE);
 					}
 					pContain->pWnd->PostMessage(WM_USER_INVALIDATE);
@@ -515,13 +515,13 @@ void CImageView::SetViewNum(BYTE num)
 			DWORD dwStyle = (WS_CHILD | WS_BORDER | SS_CENTER | SS_NOTIFY | SS_CENTERIMAGE)&(~WS_VISIBLE);
 			if (pLabel->Create(_T(""), dwStyle, CRect(10, 10, 100, 80), this, CONTAINER_BASE +i))
 			{
-				pLabel->SetFontName(_T("å¾®è½¯é›…é»‘"));
+				pLabel->SetFontName(_T("Î¢ÈíÑÅºÚ"));
 				pLabel->SetFontSize(m_nDefaultFontSize);
 				m_vWndList.push_back(pLabel);
 			}
 			else{
 				SAFE_DELETEDLG(pLabel);
-				AfxMessageBox(_T("æ–°å»ºå›¾åƒæ˜¾ç¤ºçª—å£å¤±è´¥"));
+				AfxMessageBox(_T("ĞÂ½¨Í¼ÏñÏÔÊ¾´°¿ÚÊ§°Ü"));
 				break;
 			}
 		}
@@ -588,7 +588,7 @@ void CImageView::SetViewZoomStyle(BYTE nViewID, ImgViewZoom & nStyle)
 
 void CImageView::OnDraw(CDC* pDC)
 {
-	// TODO: åœ¨æ­¤æ·»åŠ ä¸“ç”¨ä»£ç å’Œ/æˆ–è°ƒç”¨åŸºç±»
+	// TODO: ÔÚ´ËÌí¼Ó×¨ÓÃ´úÂëºÍ/»òµ÷ÓÃ»ùÀà
 	CFormView::OnDraw(pDC);
 // 	CRect rc;
 // 	GetClientRect(rc);
@@ -602,12 +602,12 @@ void CImageView::OnDestroy()
 	for (auto& p : m_vWndList)
 		SAFE_DELETEDLG(p);
 
-	// TODO:  åœ¨æ­¤å¤„æ·»åŠ æ¶ˆæ¯å¤„ç†ç¨‹åºä»£ç 
+	// TODO:  ÔÚ´Ë´¦Ìí¼ÓÏûÏ¢´¦Àí³ÌĞò´úÂë
 }
 
 BOOL CImageView::OnNotify(WPARAM wParam, LPARAM lParam, LRESULT* pResult)
 {
-	// TODO:  åœ¨æ­¤æ·»åŠ ä¸“ç”¨ä»£ç å’Œ/æˆ–è°ƒç”¨åŸºç±»
+	// TODO:  ÔÚ´ËÌí¼Ó×¨ÓÃ´úÂëºÍ/»òµ÷ÓÃ»ùÀà
 	for (auto &g : m_groupView)
 	{
 		CImageDisPlayer* p = g.second.pWnd;

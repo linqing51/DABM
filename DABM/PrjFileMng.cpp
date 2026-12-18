@@ -1,4 +1,4 @@
-ï»¿// PrjFileMng.cpp : å®ç°æ–‡ä»¶
+// PrjFileMng.cpp : ÊµÏÖÎÄ¼ş
 //
 
 #include "stdafx.h"
@@ -9,7 +9,7 @@
 #include "DABMDoc.h"
 #include "MyMessageBox.h"
 
-// CPrjFileMng å¯¹è¯æ¡†
+// CPrjFileMng ¶Ô»°¿ò
 
 IMPLEMENT_DYNAMIC(CPrjFileMng, CDialogEx)
 
@@ -45,22 +45,22 @@ BEGIN_MESSAGE_MAP(CPrjFileMng, CDialogEx)
 END_MESSAGE_MAP()
 
 
-// CPrjFileMng æ¶ˆæ¯å¤„ç†ç¨‹åº
+// CPrjFileMng ÏûÏ¢´¦Àí³ÌĞò
 
 
 void CPrjFileMng::OnBnClickedOk()
 {
-	// TODO:  åœ¨æ­¤æ·»åŠ æ§ä»¶é€šçŸ¥å¤„ç†ç¨‹åºä»£ç 
+	// TODO:  ÔÚ´ËÌí¼Ó¿Ø¼şÍ¨Öª´¦Àí³ÌĞò´úÂë
 	CDialogEx::OnOK();
 }
 
 
 void CPrjFileMng::OnBnClickedButtonSave()
 {
-	// TODO:  åœ¨æ­¤æ·»åŠ æ§ä»¶é€šçŸ¥å¤„ç†ç¨‹åºä»£ç 
+	// TODO:  ÔÚ´ËÌí¼Ó¿Ø¼şÍ¨Öª´¦Àí³ÌĞò´úÂë
 	if (theApp.m_bIsHikLoading)
 	{
-		AfxMessageBox(_T("å½“å‰åŠ è½½ä¸­ï¼Œä¸æ”¯æŒæ“ä½œ"));
+		AfxMessageBox(_T("µ±Ç°¼ÓÔØÖĞ£¬²»Ö§³Ö²Ù×÷"));
 		return;
 	}
 	CDABMDoc* pDoc = (CDABMDoc*)((CFrameWnd*)AfxGetMainWnd())->GetActiveDocument();
@@ -71,26 +71,26 @@ void CPrjFileMng::OnBnClickedButtonSave()
 	SetTimer(1, 500, NULL);
 	theApp.m_bChangeSet = 0;
 	CString str2;
-	str2.Format(_T("æ‰‹åŠ¨ä¿å­˜%sæˆåŠŸ"), (LPCTSTR)theApp.m_cParam.DefaultProjectName);
+	str2.Format(_T("ÊÖ¶¯±£´æ%s³É¹¦"), (LPCTSTR)theApp.m_cParam.DefaultProjectName);
 	theApp.AddedProcessMsg(LOG_TRACE, str2);
 }
 
 void CPrjFileMng::OnBnClickedButtonSaveAs()
 {
-	// TODO:  åœ¨æ­¤æ·»åŠ æ§ä»¶é€šçŸ¥å¤„ç†ç¨‹åºä»£ç 
+	// TODO:  ÔÚ´ËÌí¼Ó¿Ø¼şÍ¨Öª´¦Àí³ÌĞò´úÂë
 	if (theApp.m_bIsHikLoading)
 	{
-		AfxMessageBox(_T("å½“å‰åŠ è½½ä¸­ï¼Œä¸æ”¯æŒæ“ä½œ"));
+		AfxMessageBox(_T("µ±Ç°¼ÓÔØÖĞ£¬²»Ö§³Ö²Ù×÷"));
 		return;
 	}
 	CString str=theApp.m_cParam.DefaultProjectName;
-	CNameEditDlg dlg(str + _T("_å‰¯æœ¬"));
+	CNameEditDlg dlg(str + _T("_¸±±¾"));
 	if (IDOK == dlg.DoModal())
 	{
 		dlg.m_strName.MakeUpper();
 		if (!theApp.m_cParam.PrjMng(str, dlg.m_strName))
 		{
-			AfxMessageBox(_T("åˆ›å»ºæ–‡ä»¶å¤±è´¥"));
+			AfxMessageBox(_T("´´½¨ÎÄ¼şÊ§°Ü"));
 			return;
 		}
 		theApp.m_cParam.DefaultProjectName = dlg.m_strName;
@@ -108,15 +108,15 @@ void CPrjFileMng::OnBnClickedButtonSaveAs()
 		::PostMessage(theApp.m_pMainWnd->GetSafeHwnd(), WM_USER_UPDATEUI, 0xe3, 0);
 		theApp.m_bChangeSet = 0;
 		CString str2;
-		str2.Format(_T("%sæ‰‹åŠ¨å¦å­˜%sæˆåŠŸ"), (LPCTSTR)str, (LPCTSTR)theApp.m_cParam.DefaultProjectName);
+		str2.Format(_T("%sÊÖ¶¯Áí´æ%s³É¹¦"), (LPCTSTR)str, (LPCTSTR)theApp.m_cParam.DefaultProjectName);
 		theApp.AddedProcessMsg(LOG_TRACE, str2);
 	}
 }
 
-//å¤‡ä»½æˆ–æ–°å»ºæ–‡ä»¶
+//±¸·İ»òĞÂ½¨ÎÄ¼ş
 void CPrjFileMng::OnBnClickedButtonNew()
 {
-	// TODO:  åœ¨æ­¤æ·»åŠ æ§ä»¶é€šçŸ¥å¤„ç†ç¨‹åºä»£ç 
+	// TODO:  ÔÚ´ËÌí¼Ó¿Ø¼şÍ¨Öª´¦Àí³ÌĞò´úÂë
 	CTime time = CTime::GetCurrentTime();
 	CString str;
 	m_listPrj.GetText(m_listPrj.GetCurSel(),str);
@@ -125,15 +125,15 @@ void CPrjFileMng::OnBnClickedButtonNew()
 	if (IDOK==dlg.DoModal())
 	{
 		CString str2;
-		str2.Format(_T("åˆ›å»º%s"), (LPCTSTR)str);
+		str2.Format(_T("´´½¨%s"), (LPCTSTR)str);
 		dlg.m_strName.MakeUpper();
 		if(!theApp.m_cParam.PrjMng(str, dlg.m_strName))
 		{
-			str2 += _T("å¤±è´¥!");
+			str2 += _T("Ê§°Ü!");
 			AfxMessageBox(str2);
 		}
 		else
-			str2 += _T("æˆåŠŸ");
+			str2 += _T("³É¹¦");
 		theApp.AddedProcessMsg(LOG_TRACE, str2);
 		PostMessage(WM_USER_UPDATEUI);
 	}
@@ -141,7 +141,7 @@ void CPrjFileMng::OnBnClickedButtonNew()
 
 void CPrjFileMng::OnBnClickedButtonLoad()
 {
-	// TODO:  åœ¨æ­¤æ·»åŠ æ§ä»¶é€šçŸ¥å¤„ç†ç¨‹åºä»£ç 
+	// TODO:  ÔÚ´ËÌí¼Ó¿Ø¼şÍ¨Öª´¦Àí³ÌĞò´úÂë
 	BOOL bUpdate(FALSE);
 	CString str;
 	m_listPrj.GetText(m_listPrj.GetCurSel(), str);
@@ -152,10 +152,10 @@ void CPrjFileMng::OnBnClickedButtonLoad()
 	{
 		if (bUpdate){
 			PostMessage(WM_USER_UPDATEUI);
-			CMyMessageBox dlg(_T("æ˜¯å¦è®¾ä¸ºé»˜è®¤å¯åŠ¨æ–¹æ¡ˆï¼Ÿ\né€‰æ‹©æ˜¯å°†è‡ªåŠ¨æ‰§è¡Œä¸€æ¬¡ä¿å­˜é…ç½®æ–‡ä»¶çš„æ“ä½œã€‚"), _T("é‡è¦æç¤º"), MB_YESNO, theApp.m_cParam.nAutoCloseBox);
+			CMyMessageBox dlg(_T("ÊÇ·ñÉèÎªÄ¬ÈÏÆô¶¯·½°¸£¿\nÑ¡ÔñÊÇ½«×Ô¶¯Ö´ĞĞÒ»´Î±£´æÅäÖÃÎÄ¼şµÄ²Ù×÷¡£"), _T("ÖØÒªÌáÊ¾"), MB_YESNO, theApp.m_cParam.nAutoCloseBox);
 			bUpdate = dlg.DoModal();
 			CString str2;
-			str2.Format(_T("%sæ‰‹åŠ¨åŠ è½½%sæˆåŠŸ,%d"),(LPCTSTR)str, (LPCTSTR)theApp.m_cParam.DefaultProjectName, bUpdate);
+			str2.Format(_T("%sÊÖ¶¯¼ÓÔØ%s³É¹¦,%d"),(LPCTSTR)str, (LPCTSTR)theApp.m_cParam.DefaultProjectName, bUpdate);
 			theApp.AddedProcessMsg(LOG_TRACE,str2);
 			if ( bUpdate== IDYES)
 				theApp.m_cParam.LoadParameter(FALSE);
@@ -168,18 +168,18 @@ void CPrjFileMng::OnBnClickedButtonLoad()
 
 void CPrjFileMng::OnBnClickedButtonRename()
 {
-	// TODO:  åœ¨æ­¤æ·»åŠ æ§ä»¶é€šçŸ¥å¤„ç†ç¨‹åºä»£ç 
+	// TODO:  ÔÚ´ËÌí¼Ó¿Ø¼şÍ¨Öª´¦Àí³ÌĞò´úÂë
 	BOOL bUpdate(FALSE);
 	CString str;
 	if (theApp.m_bIsHikLoading)
 	{
-		AfxMessageBox(_T("å½“å‰åŠ è½½ä¸­ï¼Œä¸æ”¯æŒæ“ä½œ"));
+		AfxMessageBox(_T("µ±Ç°¼ÓÔØÖĞ£¬²»Ö§³Ö²Ù×÷"));
 		return;
 	}
 	m_listPrj.GetText(m_listPrj.GetCurSel(),str);
-	if (str.Find(_T("é»˜è®¤æ–¹æ¡ˆ"))!=-1)
+	if (str.Find(_T("Ä¬ÈÏ·½°¸"))!=-1)
 	{
-		AfxMessageBox(_T("ä¿ç•™æ–¹æ¡ˆä¸å…è®¸æ”¹å"));
+		AfxMessageBox(_T("±£Áô·½°¸²»ÔÊĞí¸ÄÃû"));
 		return;
 	}
 	if (str == theApp.m_cParam.DefaultProjectName)
@@ -190,7 +190,7 @@ void CPrjFileMng::OnBnClickedButtonRename()
 		dlg.m_strName.MakeUpper();
 		if (!theApp.m_cParam.PrjMng(str, dlg.m_strName, 1))
 		{
-			AfxMessageBox(_T("é‡å‘½åå¤±è´¥"));
+			AfxMessageBox(_T("ÖØÃüÃûÊ§°Ü"));
 			return;
 		}
 		if(bUpdate){
@@ -198,7 +198,7 @@ void CPrjFileMng::OnBnClickedButtonRename()
 			::PostMessage(theApp.m_pMainWnd->GetSafeHwnd(), WM_USER_UPDATEUI, 0xe3, 0);
 		}
 		CString str2;
-		str2.Format(_T("%sé‡å‘½å%sæˆåŠŸ,%d"), (LPCTSTR)str, (LPCTSTR)dlg.m_strName, bUpdate);
+		str2.Format(_T("%sÖØÃüÃû%s³É¹¦,%d"), (LPCTSTR)str, (LPCTSTR)dlg.m_strName, bUpdate);
 		theApp.AddedProcessMsg(LOG_TRACE, str2);
 		PostMessage(WM_USER_UPDATEUI);
 	}
@@ -206,29 +206,29 @@ void CPrjFileMng::OnBnClickedButtonRename()
 
 void CPrjFileMng::OnBnClickedButtonDelete()
 {
-	// TODO:  åœ¨æ­¤æ·»åŠ æ§ä»¶é€šçŸ¥å¤„ç†ç¨‹åºä»£ç 
+	// TODO:  ÔÚ´ËÌí¼Ó¿Ø¼şÍ¨Öª´¦Àí³ÌĞò´úÂë
 	CString str;
 	m_listPrj.GetText(m_listPrj.GetCurSel(), str);
 	if (theApp.m_bIsHikLoading)
 	{
-		AfxMessageBox(_T("å½“å‰åŠ è½½ä¸­ï¼Œä¸æ”¯æŒæ“ä½œ"));
+		AfxMessageBox(_T("µ±Ç°¼ÓÔØÖĞ£¬²»Ö§³Ö²Ù×÷"));
 		return;
 	}
-	if (str == theApp.m_cParam.DefaultProjectName || (str.Find(_T("é»˜è®¤æ–¹æ¡ˆ")) != -1))
+	if (str == theApp.m_cParam.DefaultProjectName || (str.Find(_T("Ä¬ÈÏ·½°¸")) != -1))
 	{
-		AfxMessageBox(_T("å½“å‰å’Œä¿ç•™æ–¹æ¡ˆä¸å…è®¸åˆ é™¤"));
+		AfxMessageBox(_T("µ±Ç°ºÍ±£Áô·½°¸²»ÔÊĞíÉ¾³ı"));
 		return;
 	}
-	if (IDYES == MessageBox(_T("ç¡®è®¤åˆ é™¤æ–¹æ¡ˆæ–‡ä»¶ï¼Ÿ"), _T("æç¤º"), MB_YESNO))	{
+	if (IDYES == MessageBox(_T("È·ÈÏÉ¾³ı·½°¸ÎÄ¼ş£¿"), _T("ÌáÊ¾"), MB_YESNO))	{
 		CString str2;
-		str2.Format(_T("åˆ é™¤%s"), (LPCTSTR)str);
+		str2.Format(_T("É¾³ı%s"), (LPCTSTR)str);
 		if (!theApp.m_cParam.PrjMng(str, NULL, 2))
 		{
-			str2 += _T("å¤±è´¥");
+			str2 += _T("Ê§°Ü");
 			AfxMessageBox(str2);
 		}
 		else
-			str2+=_T("æˆåŠŸ");
+			str2+=_T("³É¹¦");
 		theApp.AddedProcessMsg(LOG_TRACE, str2);
 		PostMessage(WM_USER_UPDATEUI);
 	}
@@ -239,16 +239,16 @@ BOOL CPrjFileMng::OnInitDialog()
 {
 	CDialogEx::OnInitDialog();
 	CString str;
-	// TODO:  åœ¨æ­¤æ·»åŠ é¢å¤–çš„åˆå§‹åŒ–
+	// TODO:  ÔÚ´ËÌí¼Ó¶îÍâµÄ³õÊ¼»¯
 	PostMessage(WM_USER_UPDATEUI);
 	return TRUE;  // return TRUE unless you set the focus to a control
-	// å¼‚å¸¸:  OCX å±æ€§é¡µåº”è¿”å› FALSE
+	// Òì³£:  OCX ÊôĞÔÒ³Ó¦·µ»Ø FALSE
 }
 
 
 void CPrjFileMng::OnTimer(UINT_PTR nIDEvent)
 {
-	// TODO:  åœ¨æ­¤æ·»åŠ æ¶ˆæ¯å¤„ç†ç¨‹åºä»£ç å’Œ/æˆ–è°ƒç”¨é»˜è®¤å€¼
+	// TODO:  ÔÚ´ËÌí¼ÓÏûÏ¢´¦Àí³ÌĞò´úÂëºÍ/»òµ÷ÓÃÄ¬ÈÏÖµ
 	switch (nIDEvent)
 	{
 	case 1:

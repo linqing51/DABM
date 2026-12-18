@@ -1,4 +1,4 @@
-ï»¿// ProcessPackage.cpp : å®ç°æ–‡ä»¶
+// ProcessPackage.cpp : ÊµÏÖÎÄ¼ş
 //
 
 #include "stdafx.h"
@@ -46,7 +46,7 @@ BEGIN_MESSAGE_MAP(CProcessPackageDlg, CFormView)
 END_MESSAGE_MAP()
 
 
-// CProcessPackageDlg è¯Šæ–­
+// CProcessPackageDlg Õï¶Ï
 
 #ifdef _DEBUG
 
@@ -64,7 +64,7 @@ void CProcessPackageDlg::Dump(CDumpContext& dc) const
 #endif //_DEBUG
 
 
-// CProcessPackageDlg æ¶ˆæ¯å¤„ç†ç¨‹åº
+// CProcessPackageDlg ÏûÏ¢´¦Àí³ÌĞò
 
 LRESULT CProcessPackageDlg::OnUpdateDlg(WPARAM wParam /*= 0*/, LPARAM lParam /*= 0*/)
 {
@@ -115,7 +115,7 @@ LRESULT CProcessPackageDlg::OnUpdateDlg(WPARAM wParam /*= 0*/, LPARAM lParam /*=
 		break;
 	case 6:
 		break;
-	case 7:////æ›´æ–°æŒ‡ç¤ºå™¨çŠ¶æ€
+	case 7:////¸üĞÂÖ¸Ê¾Æ÷×´Ì¬
 		break;
 	case  8:
 		break;
@@ -140,14 +140,14 @@ void CProcessPackageDlg::OnNMClickTreeEz(NMHDR* pNMHDR, LRESULT* pResult)
 
 void CProcessPackageDlg::OnContextMenu(CWnd* pWnd, CPoint point)
 {
-	// TODO:  åœ¨æ­¤å¤„æ·»åŠ æ¶ˆæ¯å¤„ç†ç¨‹åºä»£ç 
+	// TODO:  ÔÚ´Ë´¦Ìí¼ÓÏûÏ¢´¦Àí³ÌĞò´úÂë
 	BOOL	bEnable = theApp.GetUserType() && !theApp.m_bAutoThreadAlive;
 	if ((pWnd != &m_obj) || !bEnable || m_nCurrentpp == -1)
 		return;
 
 	if (point != CPoint(-1, -1))
 	{
-		// é€‰æ‹©å·²å•å‡»çš„é¡¹: 
+		// Ñ¡ÔñÒÑµ¥»÷µÄÏî: 
 		CPoint ptTree = point;
 		m_obj.ScreenToClient(&ptTree);
 
@@ -155,7 +155,7 @@ void CProcessPackageDlg::OnContextMenu(CWnd* pWnd, CPoint point)
 		HTREEITEM hTreeItem = m_obj.HitTest(ptTree, &flags);
 		if (hTreeItem != NULL)
 			m_obj.SelectItem(hTreeItem);
-		m_selTreeItem = hTreeItem;//è®°å½•ä¸‹é€‰ä¸­çš„ITEM
+		m_selTreeItem = hTreeItem;//¼ÇÂ¼ÏÂÑ¡ÖĞµÄITEM
 		m_nCurrentAct = GetCurrentAct(m_selTreeItem);
 	}
 	m_obj.SetFocus();
@@ -169,58 +169,58 @@ void CProcessPackageDlg::OnContextMenu(CWnd* pWnd, CPoint point)
 	if (m_nCurrentAct ^ -1)
 	{
 		CString str_type = str.Left(2);
-		if (str_type != _T("ä½ç§»"))
+		if (str_type != _T("Î»ÒÆ"))
 		{
-			menu.AppendMenuW(MF_STRING, ACTION_EXETO, _T("æ‰§è¡ŒåŠ¨ä½œè‡³æ­¤"));
+			menu.AppendMenuW(MF_STRING, ACTION_EXETO, _T("Ö´ĞĞ¶¯×÷ÖÁ´Ë"));
 			submenu.AppendMenuW(MF_STRING, ACT_ADD_IO, _T("IO"));
-			submenu.AppendMenuW(MF_STRING, ACT_ADD_DA, _T("æ¨¡æ‹Ÿé‡"));
-			submenu.AppendMenuW(MF_STRING, ACT_ADD_MOVE, _T("ç§»åŠ¨"));
-			submenu.AppendMenuW(MF_STRING, ACT_ADD_DELAY, _T("å»¶æ—¶"));
-			submenu.AppendMenuW(MF_STRING, ACT_ADD_BALLING, _T("é”¡çƒç„Š"));
-			submenu.AppendMenuW(MF_STRING, ACT_ADD_LIGHT, _T("å…‰æº"));
+			submenu.AppendMenuW(MF_STRING, ACT_ADD_DA, _T("Ä£ÄâÁ¿"));
+			submenu.AppendMenuW(MF_STRING, ACT_ADD_MOVE, _T("ÒÆ¶¯"));
+			submenu.AppendMenuW(MF_STRING, ACT_ADD_DELAY, _T("ÑÓÊ±"));
+			submenu.AppendMenuW(MF_STRING, ACT_ADD_BALLING, _T("ÎıÇòº¸"));
+			submenu.AppendMenuW(MF_STRING, ACT_ADD_LIGHT, _T("¹âÔ´"));
 			if (theApp.m_cParam.nActVision)
-				submenu.AppendMenuW(MF_STRING, ACT_ADD_VISION, _T("è§†è§‰"));
+				submenu.AppendMenuW(MF_STRING, ACT_ADD_VISION, _T("ÊÓ¾õ"));
 			menu.AppendMenuW(MF_POPUP | MF_STRING,
-				(UINT)submenu.m_hMenu, _T("æ·»åŠ åŠ¨ä½œ"));
-			submenu2.AppendMenuW(MF_STRING, ACT_DELE, _T("ç§»é™¤å½“å‰åŠ¨ä½œ"));
-			submenu2.AppendMenuW(MF_STRING, ACT_DELE_FRONT, _T("ç§»é™¤å‰ç½®åŠ¨ä½œ"));
-			submenu2.AppendMenuW(MF_STRING, ACT_DELE_BACK, _T("ç§»é™¤åç½®åŠ¨ä½œ"));
+				(UINT)submenu.m_hMenu, _T("Ìí¼Ó¶¯×÷"));
+			submenu2.AppendMenuW(MF_STRING, ACT_DELE, _T("ÒÆ³ıµ±Ç°¶¯×÷"));
+			submenu2.AppendMenuW(MF_STRING, ACT_DELE_FRONT, _T("ÒÆ³ıÇ°ÖÃ¶¯×÷"));
+			submenu2.AppendMenuW(MF_STRING, ACT_DELE_BACK, _T("ÒÆ³ıºóÖÃ¶¯×÷"));
 			menu.AppendMenuW(MF_POPUP | MF_STRING,
-				(UINT)submenu2.m_hMenu, _T("ç§»é™¤åŠ¨ä½œ"));
+				(UINT)submenu2.m_hMenu, _T("ÒÆ³ı¶¯×÷"));
 			menu.AppendMenuW(MF_SEPARATOR);
-			menu.AppendMenuW(MF_STRING, EDIT_ACT, _T("ç¼–è¾‘åŠ¨ä½œ"));
+			menu.AppendMenuW(MF_STRING, EDIT_ACT, _T("±à¼­¶¯×÷"));
 			menu.AppendMenuW(MF_SEPARATOR);
-			menu.AppendMenuW(MF_STRING, ACT_COPY, _T("å¤åˆ¶"));
+			menu.AppendMenuW(MF_STRING, ACT_COPY, _T("¸´ÖÆ"));
 			if (((m_nCurrentpp > 255) && (m_ncopy > 1)) || ((m_nCurrentpp < 256) && (m_ncopy < 2)))
-				menu.AppendMenuW(MF_STRING, ACT_PASTE, _T("ç²˜è´´"));
+				menu.AppendMenuW(MF_STRING, ACT_PASTE, _T("Õ³Ìù"));
 			menu.AppendMenuW(MF_SEPARATOR);
-			menu.AppendMenuW(MF_STRING, ACT_CUT, _T("å‰ªåˆ‡"));
+			menu.AppendMenuW(MF_STRING, ACT_CUT, _T("¼ôÇĞ"));
 			menu.AppendMenuW(MF_SEPARATOR);
-			menu.AppendMenuW(MF_STRING, ACT_ENABLE, _T("ç¦ç”¨åŠ¨ä½œ"));
+			menu.AppendMenuW(MF_STRING, ACT_ENABLE, _T("½ûÓÃ¶¯×÷"));
 		}
 	}
 	else
 	{
-		menu.AppendMenuW(MF_STRING, ACTION_EXE, _T("æ‰§è¡Œå·¥è‰º"));
+		menu.AppendMenuW(MF_STRING, ACTION_EXE, _T("Ö´ĞĞ¹¤ÒÕ"));
 		submenu.AppendMenuW(MF_STRING, ACT_ADD_IO, _T("IO"));
-		submenu.AppendMenuW(MF_STRING, ACT_ADD_DA, _T("æ¨¡æ‹Ÿé‡"));
-		submenu.AppendMenuW(MF_STRING, ACT_ADD_MOVE, _T("ç§»åŠ¨"));
-		submenu.AppendMenuW(MF_STRING, ACT_ADD_DELAY, _T("å»¶æ—¶"));
-		submenu.AppendMenuW(MF_STRING, ACT_ADD_BALLING, _T("é”¡çƒç„Š"));
-		submenu.AppendMenuW(MF_STRING, ACT_ADD_LIGHT, _T("å…‰æº"));
+		submenu.AppendMenuW(MF_STRING, ACT_ADD_DA, _T("Ä£ÄâÁ¿"));
+		submenu.AppendMenuW(MF_STRING, ACT_ADD_MOVE, _T("ÒÆ¶¯"));
+		submenu.AppendMenuW(MF_STRING, ACT_ADD_DELAY, _T("ÑÓÊ±"));
+		submenu.AppendMenuW(MF_STRING, ACT_ADD_BALLING, _T("ÎıÇòº¸"));
+		submenu.AppendMenuW(MF_STRING, ACT_ADD_LIGHT, _T("¹âÔ´"));
 		if (theApp.m_cParam.nActVision)
-			submenu.AppendMenuW(MF_STRING, ACT_ADD_VISION, _T("è§†è§‰"));
+			submenu.AppendMenuW(MF_STRING, ACT_ADD_VISION, _T("ÊÓ¾õ"));
 		menu.AppendMenuW(MF_POPUP | MF_STRING,
-			(UINT)submenu.m_hMenu, _T("æ·»åŠ åŠ¨ä½œ"));
-		menu.AppendMenuW(MF_STRING, EDIT_ATRRIB, _T("ç¼–è¾‘å±æ€§"));
+			(UINT)submenu.m_hMenu, _T("Ìí¼Ó¶¯×÷"));
+		menu.AppendMenuW(MF_STRING, EDIT_ATRRIB, _T("±à¼­ÊôĞÔ"));
 		menu.AppendMenuW(MF_SEPARATOR);
-		menu.AppendMenuW(MF_STRING, ACT_DELE_ALL, _T("ç§»é™¤å…¨éƒ¨åŠ¨ä½œ"));
+		menu.AppendMenuW(MF_STRING, ACT_DELE_ALL, _T("ÒÆ³ıÈ«²¿¶¯×÷"));
 		menu.AppendMenuW(MF_SEPARATOR);
-		menu.AppendMenuW(MF_STRING, ACT_COPY, _T("å¤åˆ¶"));
+		menu.AppendMenuW(MF_STRING, ACT_COPY, _T("¸´ÖÆ"));
 		if (((m_nCurrentpp > 255) && (m_ncopy > 1)) || ((m_nCurrentpp < 256) && (m_ncopy < 2)))
-			menu.AppendMenuW(MF_STRING, ACT_PASTE, _T("ç²˜è´´"));
+			menu.AppendMenuW(MF_STRING, ACT_PASTE, _T("Õ³Ìù"));
 		menu.AppendMenuW(MF_SEPARATOR);
-		menu.AppendMenuW(MF_STRING, ACT_CUT, _T("å‰ªåˆ‡"));
+		menu.AppendMenuW(MF_STRING, ACT_CUT, _T("¼ôÇĞ"));
 	}
 	if (menu.GetMenuItemCount())
 		menu.TrackPopupMenu(TPM_LEFTALIGN | TPM_LEFTBUTTON, point.x, point.y, this);
@@ -238,7 +238,7 @@ void CProcessPackageDlg::OnCommandMy(UINT nID)
 	case ACTION_EXE:
 		if (!theApp.IsCamSafe())
 		{
-			sz.Format(_T("å–·å˜´åœ¨ç›¸æœºä¸Šæ–¹åŒºåŸŸ...è¯·ç§»å¼€åå†è¯•"));
+			sz.Format(_T("Åç×ìÔÚÏà»úÉÏ·½ÇøÓò...ÇëÒÆ¿ªºóÔÙÊÔ"));
 			theApp.AddedProcessMsg(LOG_WARN, sz);
 			return;
 		}
@@ -249,7 +249,7 @@ void CProcessPackageDlg::OnCommandMy(UINT nID)
 	case ACTION_EXETO:
 		if (!theApp.IsCamSafe())
 		{
-			sz.Format(_T("å–·å˜´åœ¨ç›¸æœºä¸Šæ–¹åŒºåŸŸ...è¯·ç§»å¼€åå†è¯•"));
+			sz.Format(_T("Åç×ìÔÚÏà»úÉÏ·½ÇøÓò...ÇëÒÆ¿ªºóÔÙÊÔ"));
 			theApp.AddedProcessMsg(LOG_WARN, sz);
 			return;
 		}
@@ -290,7 +290,7 @@ void CProcessPackageDlg::OnCommandMy(UINT nID)
 		break;
 	case ACT_DELE:
 	{
-		CMyMessageBox dlg(_T("ç¡®å®šç§»é™¤æ­¤åŠ¨ä½œï¼Ÿ"), _T("é‡è¦æç¤º"), MB_YESNO, 5);
+		CMyMessageBox dlg(_T("È·¶¨ÒÆ³ı´Ë¶¯×÷£¿"), _T("ÖØÒªÌáÊ¾"), MB_YESNO, 5);
 		if (dlg.DoModal() == IDYES)
 		{
 			if (m_nCurrentpp < 256)
@@ -306,7 +306,7 @@ void CProcessPackageDlg::OnCommandMy(UINT nID)
 	break;
 	case ACT_DELE_FRONT:
 		if (m_nCurrentAct) {
-			CMyMessageBox dlg(_T("ç¡®å®šç§»é™¤æ­¤åŠ¨ä½œçš„å‰ç½®åŠ¨ä½œï¼Ÿ"), _T("é‡è¦æç¤º"), MB_YESNO, 5);
+			CMyMessageBox dlg(_T("È·¶¨ÒÆ³ı´Ë¶¯×÷µÄÇ°ÖÃ¶¯×÷£¿"), _T("ÖØÒªÌáÊ¾"), MB_YESNO, 5);
 			if (dlg.DoModal() == IDYES)
 			{
 				if (m_nCurrentpp < 256)
@@ -326,7 +326,7 @@ void CProcessPackageDlg::OnCommandMy(UINT nID)
 		if (m_nCurrentpp < 256)
 		{
 			if ((m_nCurrentAct + 1) < (int)theApp.m_cParam.UserPP[m_nCurrentpp].cAction.vAction.size()) {
-				CMyMessageBox dlg(_T("ç¡®å®šç§»é™¤æ­¤åŠ¨ä½œçš„åç½®åŠ¨ä½œï¼Ÿ"), _T("é‡è¦æç¤º"), MB_YESNO, 5);
+				CMyMessageBox dlg(_T("È·¶¨ÒÆ³ı´Ë¶¯×÷µÄºóÖÃ¶¯×÷£¿"), _T("ÖØÒªÌáÊ¾"), MB_YESNO, 5);
 				if (dlg.DoModal() == IDYES)
 				{
 					theApp.m_cParam.UserPP[m_nCurrentpp].cAction.vAction.resize(m_nCurrentAct + 1);
@@ -337,7 +337,7 @@ void CProcessPackageDlg::OnCommandMy(UINT nID)
 		else
 		{
 			if ((m_nCurrentAct + 1) < (int)theApp.m_cParam.UserCPP[m_nCurrentpp].cAction.vAction.size()) {
-				CMyMessageBox dlg(_T("ç¡®å®šç§»é™¤æ­¤åŠ¨ä½œçš„åç½®åŠ¨ä½œï¼Ÿ"), _T("é‡è¦æç¤º"), MB_YESNO, 5);
+				CMyMessageBox dlg(_T("È·¶¨ÒÆ³ı´Ë¶¯×÷µÄºóÖÃ¶¯×÷£¿"), _T("ÖØÒªÌáÊ¾"), MB_YESNO, 5);
 				if (dlg.DoModal() == IDYES)
 				{
 					theApp.m_cParam.UserCPP[m_nCurrentpp - 256].cAction.vAction.resize(m_nCurrentAct + 1);
@@ -350,7 +350,7 @@ void CProcessPackageDlg::OnCommandMy(UINT nID)
 		break;
 	case ACT_DELE_ALL:
 	{
-		CMyMessageBox dlg(_T("ç¡®å®šç§»é™¤å…¨éƒ¨åŠ¨ä½œï¼Ÿ"), _T("é‡è¦æç¤º"), MB_YESNO, 5);
+		CMyMessageBox dlg(_T("È·¶¨ÒÆ³ıÈ«²¿¶¯×÷£¿"), _T("ÖØÒªÌáÊ¾"), MB_YESNO, 5);
 		if (dlg.DoModal() == IDYES)
 		{
 			if (m_nCurrentpp < 256)
@@ -381,7 +381,7 @@ void CProcessPackageDlg::OnCommandMy(UINT nID)
 void CProcessPackageDlg::OnTvnGetInfoTipTree(NMHDR* pNMHDR, LRESULT* pResult)
 {
 	LPNMTVGETINFOTIP pGetInfoTip = reinterpret_cast<LPNMTVGETINFOTIP>(pNMHDR);
-	// TODO: åœ¨æ­¤æ·»åŠ æ§ä»¶é€šçŸ¥å¤„ç†ç¨‹åºä»£ç 
+	// TODO: ÔÚ´ËÌí¼Ó¿Ø¼şÍ¨Öª´¦Àí³ÌĞò´úÂë
 	CPoint pt;
 	UINT flag(0);
 	GetCursorPos(&pt);
@@ -402,7 +402,7 @@ void CProcessPackageDlg::OnTvnGetInfoTipTree(NMHDR* pNMHDR, LRESULT* pResult)
 		}
 		if (!str.IsEmpty())
 		{
-			str = _T("ä»»åŠ¡æè¿°ï¼š\r\n") + str;
+			str = _T("ÈÎÎñÃèÊö£º\r\n") + str;
 			_tcsncpy_s(pGetInfoTip->pszText, pGetInfoTip->cchTextMax, str, _TRUNCATE);
 		}
 	}
@@ -426,7 +426,7 @@ void CProcessPackageDlg::UpdateTreeData()
 		if (it == theApp.m_cParam.UserPP.end())
 			return;
 		v = &theApp.m_cParam.UserPP[nCurrentpp].cAction.vAction;
-		str.Format(_T("åŠ å·¥å·¥è‰º%03då·:%s"), m_nCurrentpp, theApp.m_cParam.UserPP[m_nCurrentpp].stepName);
+		str.Format(_T("¼Ó¹¤¹¤ÒÕ%03dºÅ:%s"), m_nCurrentpp, theApp.m_cParam.UserPP[m_nCurrentpp].stepName);
 	}
 	else
 	{
@@ -435,7 +435,7 @@ void CProcessPackageDlg::UpdateTreeData()
 		if (it == theApp.m_cParam.UserCPP.end())
 			return;
 		v = &theApp.m_cParam.UserCPP[nCurrentpp].cAction.vAction;
-		str.Format(_T("æ“¦æ‹­å·¥è‰º%03då·:%s"), nCurrentpp + 1, theApp.m_cParam.UserCPP[nCurrentpp].stepName);
+		str.Format(_T("²ÁÊÃ¹¤ÒÕ%03dºÅ:%s"), nCurrentpp + 1, theApp.m_cParam.UserCPP[nCurrentpp].stepName);
 	}
 
 	hItem = m_obj.InsertItem(str, TVI_ROOT);
@@ -444,43 +444,43 @@ void CProcessPackageDlg::UpdateTreeData()
 		switch (a.uActionType)
 		{
 		case 0:
-			str.Format(_T("%d:IOç«¯å£-%d-%s"), nIndex, a.nPort, a.nActValue ? _T("ON") : _T("OFF"));
+			str.Format(_T("%d:IO¶Ë¿Ú-%d-%s"), nIndex, a.nPort, a.nActValue ? _T("ON") : _T("OFF"));
 			hSubActItem = m_obj.InsertItem(str, hItem);
 			break;
 		case 1:
-			str.Format(_T("%d:æ¨¡æ‹Ÿé‡ç«¯å£-%d-%.1fV"), nIndex, a.nPort + 1, a.nActValue * 0.1);
+			str.Format(_T("%d:Ä£ÄâÁ¿¶Ë¿Ú-%d-%.1fV"), nIndex, a.nPort + 1, a.nActValue * 0.1);
 			hSubActItem = m_obj.InsertItem(str, hItem);
 			break;
 		case 2:
-			str.Format(_T("%d:ç›¸å¯¹è¿åŠ¨%dä¸ªç‚¹"), nIndex, a.vActionPoint.size());
+			str.Format(_T("%d:Ïà¶ÔÔË¶¯%d¸öµã"), nIndex, a.vActionPoint.size());
 			hSubActItem = m_obj.InsertItem(str, hItem);
 			for (size_t i = 0; i < a.vActionPoint.size(); i++)
 			{
-				str.Format(_T("ä½ç§»%d:æ­¥è· X:%.3f Y:%.3f Z:%.3f"), i + 1, a.vActionPoint.at(i).EndPoint[0], a.vActionPoint.at(i).EndPoint[1], a.vActionPoint.at(i).EndPoint[2]);
+				str.Format(_T("Î»ÒÆ%d:²½¾à X:%.3f Y:%.3f Z:%.3f"), i + 1, a.vActionPoint.at(i).EndPoint[0], a.vActionPoint.at(i).EndPoint[1], a.vActionPoint.at(i).EndPoint[2]);
 				m_obj.InsertItem(str, hSubActItem);
 			}
 			break;
 		case 4:
-			str.Format(_T("%d:é”¡çƒåŠ å·¥-é€šé“%d"), nIndex, a.nPort + 1);
+			str.Format(_T("%d:ÎıÇò¼Ó¹¤-Í¨µÀ%d"), nIndex, a.nPort + 1);
 			hSubActItem = m_obj.InsertItem(str, hItem);
 			for (size_t i = 0; i < a.vActionPoint.size(); i++)
 			{
-				str.Format(_T("ä½ç§»%d:æ­¥è· X:%.3f Y:%.3f Z:%.3f"), i + 1, a.vActionPoint.at(i).EndPoint[0], a.vActionPoint.at(i).EndPoint[1], a.vActionPoint.at(i).EndPoint[2]);
+				str.Format(_T("Î»ÒÆ%d:²½¾à X:%.3f Y:%.3f Z:%.3f"), i + 1, a.vActionPoint.at(i).EndPoint[0], a.vActionPoint.at(i).EndPoint[1], a.vActionPoint.at(i).EndPoint[2]);
 				m_obj.InsertItem(str, hSubActItem);
 			}
 
 			break;
 		case 6:
-			str.Format(_T("%d:å…‰æº-%däº®åº¦-%d"), nIndex, a.nPort, a.nActValue);
+			str.Format(_T("%d:¹âÔ´-%dÁÁ¶È-%d"), nIndex, a.nPort, a.nActValue);
 			hSubActItem = m_obj.InsertItem(str, hItem);
 			break;
 		case 7:
-			str.Format(_T("%d:è§†è§‰è¾“å…¥-%dè¾“å‡º-%d"), nIndex, a.nPort, a.nActValue);
+			str.Format(_T("%d:ÊÓ¾õÊäÈë-%dÊä³ö-%d"), nIndex, a.nPort, a.nActValue);
 			hSubActItem = m_obj.InsertItem(str, hItem);
 			break;
 		default:
 		case 3:
-			str.Format(_T("%d:å»¶æ—¶%dms"), nIndex, a.nDelayTime);
+			str.Format(_T("%d:ÑÓÊ±%dms"), nIndex, a.nDelayTime);
 			hSubActItem = m_obj.InsertItem(str, hItem);
 			break;
 		}
@@ -583,7 +583,7 @@ void CProcessPackageDlg::SetActDetail()
 		{
 			theApp.m_cParam.UserPP[m_nCurrentpp].cAction.vAction.at(m_nCurrentAct) = dlg.m_data;
 			CString str;
-			str.Format(_T("å·¥è‰º%dçš„åŠ¨ä½œ%då±æ€§è¢«æ›´æ–°ï¼"), m_nCurrentpp, m_nCurrentAct + 1);
+			str.Format(_T("¹¤ÒÕ%dµÄ¶¯×÷%dÊôĞÔ±»¸üĞÂ£¡"), m_nCurrentpp, m_nCurrentAct + 1);
 			theApp.AddedProcessMsg(LOG_DEBUG, str);
 		}
 		else
@@ -633,7 +633,7 @@ void CProcessPackageDlg::PasteAct(COleDataObject& dataObject)
 
 BOOL CProcessPackageDlg::ActCopy()
 {
-	// å¤åˆ¶åˆ°å‰ªè´´æ¿
+	// ¸´ÖÆµ½¼ôÌù°å
 	if (m_nCurrentpp == -1)
 		return FALSE;
 	CSharedFile file;
@@ -729,7 +729,7 @@ BOOL CProcessPackageDlg::ActPaste()
 
 void CProcessPackageDlg::OnTimer(UINT_PTR nIDEvent)
 {
-	// TODO:  åœ¨æ­¤æ·»åŠ æ¶ˆæ¯å¤„ç†ç¨‹åºä»£ç å’Œ/æˆ–è°ƒç”¨é»˜è®¤å€¼
+	// TODO:  ÔÚ´ËÌí¼ÓÏûÏ¢´¦Àí³ÌĞò´úÂëºÍ/»òµ÷ÓÃÄ¬ÈÏÖµ
 	CMainFrame* pFrame = (CMainFrame*)AfxGetMainWnd();
 	static int num(4);
 	int sts(0);
@@ -759,7 +759,7 @@ void CProcessPackageDlg::OnTimer(UINT_PTR nIDEvent)
 
 void CProcessPackageDlg::OnCbnSelchangeComboProcess()
 {
-	// TODO: åœ¨æ­¤æ·»åŠ æ§ä»¶é€šçŸ¥å¤„ç†ç¨‹åºä»£ç 
+	// TODO: ÔÚ´ËÌí¼Ó¿Ø¼şÍ¨Öª´¦Àí³ÌĞò´úÂë
 	CString cl_str;
 	m_ppSelect.GetWindowTextW(cl_str);
 	if (!cl_str.IsEmpty())
@@ -774,11 +774,11 @@ void CProcessPackageDlg::OnCbnSelchangeComboProcess()
 
 void CProcessPackageDlg::OnBnClickedButtonDelete()
 {
-	// TODO: åœ¨æ­¤æ·»åŠ æ§ä»¶é€šçŸ¥å¤„ç†ç¨‹åºä»£ç 
+	// TODO: ÔÚ´ËÌí¼Ó¿Ø¼şÍ¨Öª´¦Àí³ÌĞò´úÂë
 	PpMap::iterator it = theApp.m_cParam.UserPP.find(m_nCurrentpp);
 	if (it == theApp.m_cParam.UserPP.end())
 		return;
-	CMyMessageBox dlg(_T("ç¡®è®¤åˆ é™¤è¯¥å·¥è‰ºåŒ…ï¼Ÿ"), _T("é‡è¦æç¤º"), MB_YESNO, 5);
+	CMyMessageBox dlg(_T("È·ÈÏÉ¾³ı¸Ã¹¤ÒÕ°ü£¿"), _T("ÖØÒªÌáÊ¾"), MB_YESNO, 5);
 	if (dlg.DoModal() == IDNO)
 		return;
 
@@ -790,12 +790,12 @@ void CProcessPackageDlg::OnBnClickedButtonDelete()
 
 void CProcessPackageDlg::OnBnClickedButtonAdd()
 {
-	// TODO: åœ¨æ­¤æ·»åŠ æ§ä»¶é€šçŸ¥å¤„ç†ç¨‹åºä»£ç 
+	// TODO: ÔÚ´ËÌí¼Ó¿Ø¼şÍ¨Öª´¦Àí³ÌĞò´úÂë
 	CPPTaskDlg dlg;
 	dlg.m_nID = 1;
 	if (theApp.m_cParam.UserPP.size() > 255)
 	{
-		CMyMessageBox dlg(_T("å½“å‰é™åˆ¶å·¥è‰ºåŒ…æ€»é‡ä¸è¶…è¿‡256ä¸ªï¼Œæ— æ³•ç»§ç»­æ·»åŠ "), _T("å¤±è´¥æç¤º"), MB_OK, 5);
+		CMyMessageBox dlg(_T("µ±Ç°ÏŞÖÆ¹¤ÒÕ°ü×ÜÁ¿²»³¬¹ı256¸ö£¬ÎŞ·¨¼ÌĞøÌí¼Ó"), _T("Ê§°ÜÌáÊ¾"), MB_OK, 5);
 		dlg.DoModal();
 		return;
 	}
@@ -817,5 +817,5 @@ void CProcessPackageDlg::OnBnClickedButtonAdd()
 
 void CProcessPackageDlg::OnBnClickedButtonApply()
 {
-	// TODO: åœ¨æ­¤æ·»åŠ æ§ä»¶é€šçŸ¥å¤„ç†ç¨‹åºä»£ç 
+	// TODO: ÔÚ´ËÌí¼Ó¿Ø¼şÍ¨Öª´¦Àí³ÌĞò´úÂë
 }

@@ -1,22 +1,22 @@
-ï»¿#pragma once
+#pragma once
 
 
-// CHomeSettingDlg å¯¹è¯æ¡†
+// CHomeSettingDlg ¶Ô»°¿ò
 
 class CHomeSettingDlg : public CDialog
 {
 	DECLARE_DYNAMIC(CHomeSettingDlg)
 
 public:
-	CHomeSettingDlg(CWnd* pParent = NULL);   // æ ‡å‡†æ„é€ å‡½æ•°
+	CHomeSettingDlg(CWnd* pParent = NULL);   // ±ê×¼¹¹Ôìº¯Êı
 	virtual ~CHomeSettingDlg();
 
-// å¯¹è¯æ¡†æ•°æ®
+// ¶Ô»°¿òÊı¾İ
 	enum { IDD = IDD_DIALOG_HOMINGSETTING };
-	float			m_dAxisSpeed[15];//0--2:Hé€Ÿåº¦ï¼›3-5ï¼šHåŠ é€Ÿåº¦ï¼›6-11:è¿è¡Œé€Ÿåº¦&åŠ é€Ÿåº¦ï¼›
+	float			m_dAxisSpeed[15];//0--2:HËÙ¶È£»3-5£ºH¼ÓËÙ¶È£»6-11:ÔËĞĞËÙ¶È&¼ÓËÙ¶È£»
 	float			m_dZSafePos[5];//0-safe;1-limit;
 protected:
-	virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV æ”¯æŒ
+	virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV Ö§³Ö
 	afx_msg void OnKillFocusEditVel(UINT idCtl);
 	afx_msg void OnKillFocusEditVel2(UINT idCtl);
 	afx_msg void OnKillFocusEditPos(UINT idCtl);

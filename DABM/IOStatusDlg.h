@@ -1,18 +1,18 @@
-ï»¿#pragma once
+#pragma once
 #include "Label.h"
 
-// CIOStatusDlg å¯¹è¯æ¡†
+// CIOStatusDlg ¶Ô»°¿ò
 
 class CIOStatusDlg : public CDialogEx
 {
 	DECLARE_DYNAMIC(CIOStatusDlg)
 	UINT				nOuptSts;
 public:
-	CIOStatusDlg(CWnd* pParent = NULL);   // æ ‡å‡†æ„é€ å‡½æ•°
+	CIOStatusDlg(CWnd* pParent = NULL);   // ±ê×¼¹¹Ôìº¯Êı
 	virtual ~CIOStatusDlg();
 
 
-// å¯¹è¯æ¡†æ•°æ®
+// ¶Ô»°¿òÊı¾İ
 	enum { IDD = IDD_DIALOG_IO };
 public:
 	CLabel			m_lStatus[12];//0-2:x-pnh:3-5:y-pnh;6-8:z-pnh;9-11:alarm
@@ -20,7 +20,7 @@ public:
 	CMFCButton          m_btnCheck[16];
 	CMFCButton          m_btnStatic[16];
 protected:
-	virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV æ”¯æŒ
+	virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV Ö§³Ö
 
 	DECLARE_MESSAGE_MAP()
 public:

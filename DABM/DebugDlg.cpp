@@ -1,4 +1,4 @@
-ï»¿// DebugDlg.cpp : å®ç°æ–‡ä»¶
+// DebugDlg.cpp : ÊµÏÖÎÄ¼ş
 //
 
 #include "stdafx.h"
@@ -8,7 +8,7 @@
 #include "MainFrm.h"
 #include "SettingCCD.h"
 #include "MyMessageBox.h"
-// CDebugDlg å¯¹è¯æ¡†
+// CDebugDlg ¶Ô»°¿ò
 
 IMPLEMENT_DYNCREATE(CDebugDlg, CFormView)
 
@@ -53,12 +53,12 @@ BEGIN_MESSAGE_MAP(CDebugDlg, CFormView)
 END_MESSAGE_MAP()
 
 
-// CDebugDlg æ¶ˆæ¯å¤„ç†ç¨‹åº
+// CDebugDlg ÏûÏ¢´¦Àí³ÌĞò
 
 
 void CDebugDlg::OnBnClickedButton1()
 {
-	// TODO:  åœ¨æ­¤æ·»åŠ æ§ä»¶é€šçŸ¥å¤„ç†ç¨‹åºä»£ç 
+	// TODO:  ÔÚ´ËÌí¼Ó¿Ø¼şÍ¨Öª´¦Àí³ÌĞò´úÂë
 	GetDlgItem(IDC_BUTTON1)->EnableWindow(FALSE);
 	CMainFrame* pFrame = (CMainFrame*)AfxGetMainWnd();
 	double fxx(0.0);
@@ -69,15 +69,15 @@ void CDebugDlg::OnBnClickedButton1()
 	CString str_Name;
 	CString str_Value;
 	GetDlgItemText(IDC_EDIT_CMD, str);
-	str.Replace(_T("ï¼š"),_T(":"));
-	str.Replace(_T("ï¼Ÿ"), _T("?"));
-	str.Replace(_T("ï¼Œ"), _T(","));
+	str.Replace(_T("£º"),_T(":"));
+	str.Replace(_T("£¿"), _T("?"));
+	str.Replace(_T("£¬"), _T(","));
 
 	if (AfxExtractSubString(str_CMD, str, 0, ':'))//':'
 	{
 		if (str_CMD.IsEmpty())
 			goto End;
-		if (str_CMD==_T("é…ç½®"))
+		if (str_CMD==_T("ÅäÖÃ"))
 		{
 			if (AfxExtractSubString(str_CMD, str, 1, ':'))//':'
 			{
@@ -89,9 +89,9 @@ void CDebugDlg::OnBnClickedButton1()
 					if (str_Name.IsEmpty())
 						goto End;
 					if (theApp.m_cParam.Get(str_Name, str_Value))
-						theApp.AddedProcessMsg(LOG_DEBUG, str_Name + _T("å‚æ•°è·å–æˆåŠŸï¼š") + str_Value);
+						theApp.AddedProcessMsg(LOG_DEBUG, str_Name + _T("²ÎÊı»ñÈ¡³É¹¦£º") + str_Value);
 					else
-						theApp.AddedProcessMsg(LOG_DEBUG, str_Name + _T("å‚æ•°è·å–å¤±è´¥ï¼Œæš‚ä¸æ”¯æŒçš„å‚æ•°å"));
+						theApp.AddedProcessMsg(LOG_DEBUG, str_Name + _T("²ÎÊı»ñÈ¡Ê§°Ü£¬Ôİ²»Ö§³ÖµÄ²ÎÊıÃû"));
 				}
 				else if (str_CMD.Find('=', 1) != -1)
 				{
@@ -103,15 +103,15 @@ void CDebugDlg::OnBnClickedButton1()
 						if (str_Value.IsEmpty())
 							goto End;
 						if (theApp.m_cParam.Set(str_Name, str_Value))
-							theApp.AddedProcessMsg(LOG_DEBUG, _T("å‚æ•°è®¾ç½®æˆåŠŸ:") +str_Value );
+							theApp.AddedProcessMsg(LOG_DEBUG, _T("²ÎÊıÉèÖÃ³É¹¦:") +str_Value );
 						else
-							theApp.AddedProcessMsg(LOG_DEBUG, str_Name + _T("å‚æ•°è®¾ç½®å¤±è´¥"));
+							theApp.AddedProcessMsg(LOG_DEBUG, str_Name + _T("²ÎÊıÉèÖÃÊ§°Ü"));
 						theApp.m_bChangeSet=1;
 					}
 				}
 			}
 		} 
-		else if(str_CMD == _T("è°ƒè¯•"))
+		else if(str_CMD == _T("µ÷ÊÔ"))
 		{
 			if (AfxExtractSubString(str_CMD, str, 1, 58))//':'
 			{
@@ -126,7 +126,7 @@ void CDebugDlg::OnBnClickedButton1()
 					if (theApp.m_mapNetServer[0])
 						theApp.m_mapNetServer[0]->SendDevMsg(0, str_CMD, CP_UTF8);
 				}
-				else if(str_CMD == _T("èƒ½é‡"))
+				else if(str_CMD == _T("ÄÜÁ¿"))
 				{
 					if (AfxExtractSubString(str_CMD, str, 2,58))//
 					{	
@@ -152,18 +152,18 @@ void CDebugDlg::OnBnClickedButton1()
 				else if (str_CMD == _T("2"))
 				{
 					CWnd*pWndPrev;
-					pWndPrev = CWnd::FindWindow(NULL,_T("è¿è¡Œç•Œé¢") );
+					pWndPrev = CWnd::FindWindow(NULL,_T("ÔËĞĞ½çÃæ") );
 					if (NULL != pWndPrev /*&& !pWndPrev->IsWindowVisible()*/)
 					{
 						pWndPrev->PostMessage(WM_CLOSE);
-						::AfxMessageBox(_T("é‡å¤å¯åŠ¨"));
+						::AfxMessageBox(_T("ÖØ¸´Æô¶¯"));
 					}
 					else
 					{
 						str = _T("C:\\Users\\Public\\Desktop\\VisionMaster 4.1.0.lnk");
 						if ((int)ShellExecute(NULL, _T("open"), str, NULL, NULL, SW_SHOWNORMAL) < 32)
 						{
-							AfxMessageBox(_T("å·¥å…·æœªå®‰è£…æˆ–è€…è·¯å¾„ä¸å¯¹!"));
+							AfxMessageBox(_T("¹¤¾ßÎ´°²×°»òÕßÂ·¾¶²»¶Ô!"));
 							goto End;
 						}
 
@@ -216,7 +216,7 @@ void CDebugDlg::OnBnClickedButton1()
 						x.detach();
 					}
 				}
-				else if (str_CMD == _T("å‹å·®æ›²çº¿"))
+				else if (str_CMD == _T("Ñ¹²îÇúÏß"))
 				{
 					if (!theApp.m_bDebugObs)
 					{
@@ -231,7 +231,7 @@ void CDebugDlg::OnBnClickedButton1()
 						
 					}
 				}
-				else if (str_CMD == _T("æ¿€å…‰å™¨æµ‹è¯•"))
+				else if (str_CMD == _T("¼¤¹âÆ÷²âÊÔ"))
 				{
 					thread x([&]() {
 						theApp.LaserTuningProcess();
@@ -241,7 +241,7 @@ void CDebugDlg::OnBnClickedButton1()
 
 			}
 		}
-		else if (str_CMD == _T("æ•°æ®")) {
+		else if (str_CMD == _T("Êı¾İ")) {
 			if (AfxExtractSubString(str_CMD, str, 1, ':'))//':'
 			{
 				if (str_CMD.IsEmpty())
@@ -251,31 +251,31 @@ void CDebugDlg::OnBnClickedButton1()
 					AfxExtractSubString(str_Name, str_CMD, 0, '?');//'?'
 					if (str_Name.IsEmpty())
 						goto End;
-					if (str_Name == _T("ç©ºç¼º"))
+					if (str_Name == _T("¿ÕÈ±"))
 					{
-						str_Value.Format(_T("æ€»è®¡ï¼šç©ºç¼º%dä¸ªï¼Œæ¶‰åŠäº§å“%dä¸ªï¼Œåˆ¤å®šNG%dä¸ª"), theApp.nlQuantity[0], theApp.nlQuantity[1], theApp.nlQuantity[2]);
+						str_Value.Format(_T("×Ü¼Æ£º¿ÕÈ±%d¸ö£¬Éæ¼°²úÆ·%d¸ö£¬ÅĞ¶¨NG%d¸ö"), theApp.nlQuantity[0], theApp.nlQuantity[1], theApp.nlQuantity[2]);
 						theApp.AddedProcessMsg(LOG_DEBUG, str_Value);
 					}
 					else
-						theApp.AddedProcessMsg(LOG_DEBUG, str_Name + _T("æ•°æ®è·å–å¤±è´¥ï¼Œæš‚ä¸æ”¯æŒçš„æ•°æ®å"));
+						theApp.AddedProcessMsg(LOG_DEBUG, str_Name + _T("Êı¾İ»ñÈ¡Ê§°Ü£¬Ôİ²»Ö§³ÖµÄÊı¾İÃû"));
 				}
 				else if (str_CMD.Find('=', 1) != -1)
 				{
 					AfxExtractSubString(str_Name, str_CMD, 0, 61);//'='
 					if (str_Name.IsEmpty())
 						goto End;
-					if (str_Name == _T("ç©ºç¼º"))
+					if (str_Name == _T("¿ÕÈ±"))
 					{
 						theApp.nlQuantity[0]=0;
 						theApp.nlQuantity[1] = 0;
 						theApp.nlQuantity[2] = 0;
-						theApp.WriteProfileInt(_T("settings"), _T("æ€»ç©ºç¼ºæ•°"), 0); //å†™å…¥
-						theApp.WriteProfileInt(_T("settings"), _T("æ€»ç©ºç¼ºäº§å“æ•°"), 0); //å†™å…¥
-						theApp.WriteProfileInt(_T("settings"), _T("æ€»ç©ºç¼ºNGæ•°"), 0); //å†™å…¥
-						theApp.AddedProcessMsg(LOG_DEBUG, _T("ç©ºç¼ºæ€»è®¡å·²æ¸…é›¶"));
+						theApp.WriteProfileInt(_T("settings"), _T("×Ü¿ÕÈ±Êı"), 0); //Ğ´Èë
+						theApp.WriteProfileInt(_T("settings"), _T("×Ü¿ÕÈ±²úÆ·Êı"), 0); //Ğ´Èë
+						theApp.WriteProfileInt(_T("settings"), _T("×Ü¿ÕÈ±NGÊı"), 0); //Ğ´Èë
+						theApp.AddedProcessMsg(LOG_DEBUG, _T("¿ÕÈ±×Ü¼ÆÒÑÇåÁã"));
 					}
 					else
-						theApp.AddedProcessMsg(LOG_DEBUG, str_Name + _T("-æš‚ä¸æ”¯æŒçš„æ•°æ®å"));
+						theApp.AddedProcessMsg(LOG_DEBUG, str_Name + _T("-Ôİ²»Ö§³ÖµÄÊı¾İÃû"));
 
 				}
 			}
@@ -288,9 +288,9 @@ End:
 
 void CDebugDlg::OnBnClickedButton2()
 {
-	// TODO:  åœ¨æ­¤æ·»åŠ æ§ä»¶é€šçŸ¥å¤„ç†ç¨‹åºä»£ç 
+	// TODO:  ÔÚ´ËÌí¼Ó¿Ø¼şÍ¨Öª´¦Àí³ÌĞò´úÂë
 	BOOL bVisiable(FALSE);
-	auto pWndPrev = ::FindWindowEx(nullptr, nullptr, NULL, _T("è¿è¡Œç•Œé¢"));//VisionMaster
+	auto pWndPrev = ::FindWindowEx(nullptr, nullptr, NULL, _T("ÔËĞĞ½çÃæ"));//VisionMaster
 	if (!pWndPrev)
 		pWndPrev = ::FindWindowEx(nullptr, nullptr, NULL, _T("VisionMaster"));//
 	if (pWndPrev)
@@ -313,15 +313,15 @@ void CDebugDlg::OnBnClickedButton2()
 	 	SetTimer(3, 1000, NULL);
 	}
 	if (bVisiable)
-		SetDlgItemText(IDC_BUTTON2, _T("å…³é—­è§†è§‰è®¾ç½®"));
+		SetDlgItemText(IDC_BUTTON2, _T("¹Ø±ÕÊÓ¾õÉèÖÃ"));
 	else
-		SetDlgItemText(IDC_BUTTON2, _T("å±•ç¤ºè§†è§‰è®¾ç½®"));
+		SetDlgItemText(IDC_BUTTON2, _T("Õ¹Ê¾ÊÓ¾õÉèÖÃ"));
 }
 
 
 void CDebugDlg::OnBnClickedCheckDemo()
 {
-	// TODO:  åœ¨æ­¤æ·»åŠ æ§ä»¶é€šçŸ¥å¤„ç†ç¨‹åºä»£ç 
+	// TODO:  ÔÚ´ËÌí¼Ó¿Ø¼şÍ¨Öª´¦Àí³ÌĞò´úÂë
 	UpdateData();
 	theApp.m_cParam.nDemoMode = ((CButton*)GetDlgItem(IDC_CHECK_DEMO))->GetCheck();
 	theApp.m_bChangeSet = 1;
@@ -341,19 +341,19 @@ void CDebugDlg::OnBnClickedCheckSaveLog()
 
 void CDebugDlg::OnBnClickedCheckDebuglive()
 {
-	// TODO:  åœ¨æ­¤æ·»åŠ æ§ä»¶é€šçŸ¥å¤„ç†ç¨‹åºä»£ç 
+	// TODO:  ÔÚ´ËÌí¼Ó¿Ø¼şÍ¨Öª´¦Àí³ÌĞò´úÂë
 }
 
 void CDebugDlg::OnBnClickedButton4()
 {
-	// TODO:  åœ¨æ­¤æ·»åŠ æ§ä»¶é€šçŸ¥å¤„ç†ç¨‹åºä»£ç 
+	// TODO:  ÔÚ´ËÌí¼Ó¿Ø¼şÍ¨Öª´¦Àí³ÌĞò´úÂë
 	theApp.StartReturnHome(3);
 }
 
 
 void CDebugDlg::OnTimer(UINT_PTR nIDEvent)
 {
-	// TODO:  åœ¨æ­¤æ·»åŠ æ¶ˆæ¯å¤„ç†ç¨‹åºä»£ç å’Œ/æˆ–è°ƒç”¨é»˜è®¤å€¼
+	// TODO:  ÔÚ´ËÌí¼ÓÏûÏ¢´¦Àí³ÌĞò´úÂëºÍ/»òµ÷ÓÃÄ¬ÈÏÖµ
 	static BYTE n = 0;
 	switch (nIDEvent)
 	{
@@ -377,17 +377,17 @@ void CDebugDlg::OnTimer(UINT_PTR nIDEvent)
 		if (++n>9)
 		{
 			n = 0;
-			SetDlgItemText(IDC_BUTTON2, _T("å±•ç¤ºè§†è§‰è®¾ç½®"));
+			SetDlgItemText(IDC_BUTTON2, _T("Õ¹Ê¾ÊÓ¾õÉèÖÃ"));
 			GetDlgItem(IDC_BUTTON2)->EnableWindow(TRUE);
 			KillTimer(nIDEvent);
 		}
 		else
 		{
-			auto pWndPrev = ::FindWindowEx(nullptr, nullptr, NULL, _T("è¿è¡Œç•Œé¢"));//VisionMaster
+			auto pWndPrev = ::FindWindowEx(nullptr, nullptr, NULL, _T("ÔËĞĞ½çÃæ"));//VisionMaster
 			if (pWndPrev)
 			{
 				n = 0;
-				SetDlgItemText(IDC_BUTTON2, _T("å…³é—­è§†è§‰è®¾ç½®"));
+				SetDlgItemText(IDC_BUTTON2, _T("¹Ø±ÕÊÓ¾õÉèÖÃ"));
 				GetDlgItem(IDC_BUTTON2)->EnableWindow(TRUE);
 				KillTimer(nIDEvent);
 			}
@@ -405,7 +405,7 @@ LRESULT CDebugDlg::OnUpdateDlg(WPARAM wParam /*= 0*/, LPARAM lParam /*= 0*/)
 		break;
 	case 1:
 		((CButton*)GetDlgItem(IDC_CHECK_SENSOR))->SetCheck(theApp.m_cParam.m_PrjCfg.bAutoCleanEx);
-		SetDlgItemText(IDC_CHECK_SENSOR, (theApp.m_cParam.m_PrjCfg.bAutoCleanEx != 2) ? _T("è‡ªåŠ¨æ“¦æ‹­å–·å˜´") : _T("æ“¦æ‹­å–·å˜´&å‡ºå…‰"));
+		SetDlgItemText(IDC_CHECK_SENSOR, (theApp.m_cParam.m_PrjCfg.bAutoCleanEx != 2) ? _T("×Ô¶¯²ÁÊÃÅç×ì") : _T("²ÁÊÃÅç×ì&³ö¹â"));
 		break;
 	}
 	return 0;
@@ -413,7 +413,7 @@ LRESULT CDebugDlg::OnUpdateDlg(WPARAM wParam /*= 0*/, LPARAM lParam /*= 0*/)
 
 void CDebugDlg::OnHScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBar)
 {
-	// TODO:  åœ¨æ­¤æ·»åŠ æ¶ˆæ¯å¤„ç†ç¨‹åºä»£ç å’Œ/æˆ–è°ƒç”¨é»˜è®¤å€¼
+	// TODO:  ÔÚ´ËÌí¼ÓÏûÏ¢´¦Àí³ÌĞò´úÂëºÍ/»òµ÷ÓÃÄ¬ÈÏÖµ
 	CString str;
 	CSliderCtrl* pSlider = (CSliderCtrl*)pScrollBar;
 	switch (pScrollBar->GetDlgCtrlID())
@@ -433,7 +433,7 @@ void CDebugDlg::OnInitialUpdate()
 	((CButton*)GetDlgItem(IDC_CHECK_SAVELOG))->SetCheck(theApp.m_cParam.bSaveLog);
 	((CButton*)GetDlgItem(IDC_CHECK_DEMO2))->SetCheck(theApp.m_cParam.m_PrjCfg.bAutoClean);
 	((CButton*)GetDlgItem(IDC_CHECK_SENSOR))->SetCheck(theApp.m_cParam.m_PrjCfg.bAutoCleanEx);
-	SetDlgItemText(IDC_CHECK_SENSOR, (theApp.m_cParam.m_PrjCfg.bAutoCleanEx != 2) ? _T("è‡ªåŠ¨æ“¦æ‹­å–·å˜´") : _T("æ“¦æ‹­å–·å˜´&å‡ºå…‰"));
+	SetDlgItemText(IDC_CHECK_SENSOR, (theApp.m_cParam.m_PrjCfg.bAutoCleanEx != 2) ? _T("×Ô¶¯²ÁÊÃÅç×ì") : _T("²ÁÊÃÅç×ì&³ö¹â"));
 	CString szNo;
 	CComboBox* pCombox[4];
 	pCombox[0] = (CComboBox*)GetDlgItem(IDC_COMBO1);
@@ -460,7 +460,7 @@ void CDebugDlg::OnInitialUpdate()
 	for (BYTE i = 0; i < 6; i++)
 		m_btnIndictorColor[i].SetColor(theApp.m_cParam.cfg_RunColor[i]);
 	GetDlgItem(IDC_BUTTON4)->ShowWindow(theApp.m_cParam.nEnableCylinder ?  SW_SHOW : SW_HIDE);
-	// TODO:  åœ¨æ­¤æ·»åŠ ä¸“ç”¨ä»£ç å’Œ/æˆ–è°ƒç”¨åŸºç±»
+	// TODO:  ÔÚ´ËÌí¼Ó×¨ÓÃ´úÂëºÍ/»òµ÷ÓÃ»ùÀà
 	srand((unsigned)time(NULL));
 }
 
@@ -474,14 +474,14 @@ void CDebugDlg::OnBnClickedButton5()
 	{
 		MV_IO_LIGHT_PARAM stParam;
 		memset(&stParam, 0, sizeof(MV_IO_LIGHT_PARAM));
-		stParam.nLightEdge = 1; //1è¡¨ç¤ºä¸Šå‡æ²¿  2è¡¨ç¤ºä¸‹é™æ²¿
-		stParam.nDurationTime = 0; //è¡¨ç¤ºäº®ç¯æŒç»­æ—¶é—´
-		if (strSz.Find(_T("å¼€"))==-1)
+		stParam.nLightEdge = 1; //1±íÊ¾ÉÏÉıÑØ  2±íÊ¾ÏÂ½µÑØ
+		stParam.nDurationTime = 0; //±íÊ¾ÁÁµÆ³ÖĞøÊ±¼ä
+		if (strSz.Find(_T("¿ª"))==-1)
 		{
-			stParam.nLightState = 1; //1è¡¨ç¤ºè§¦å‘åäº®(å¸¸ç­) 2è¡¨ç¤ºè§¦å‘åç­(å¸¸äº®)ï¼Œ
+			stParam.nLightState = 1; //1±íÊ¾´¥·¢ºóÁÁ(³£Ãğ) 2±íÊ¾´¥·¢ºóÃğ(³£ÁÁ)£¬
 			stParam.nPortNumber = 0x0f;
-			stParam.nLightValue = 0; //äº®åº¦å€¼ 0 -100
-			strSz = _T("ä¸€é”®å¼€");
+			stParam.nLightValue = 0; //ÁÁ¶ÈÖµ 0 -100
+			strSz = _T("Ò»¼ü¿ª");
 			MV_IO_SetLightParam(theApp.m_hHKLightCtrol, &stParam);
 		}
 		else
@@ -489,30 +489,30 @@ void CDebugDlg::OnBnClickedButton5()
 			for (auto& p : theApp.m_cParam.vLightValue)
 			{
 				stParam.nPortNumber = 1 << (p.first);
-				stParam.nLightValue = p.second & 0xff; //äº®åº¦å€¼ 0 -100
-				stParam.nLightState = (p.second >> 8) ? 1 : 2; //1è¡¨ç¤ºè§¦å‘åäº®(å¸¸ç­) 2è¡¨ç¤ºè§¦å‘åç­(å¸¸äº®)ï¼Œ							
+				stParam.nLightValue = p.second & 0xff; //ÁÁ¶ÈÖµ 0 -100
+				stParam.nLightState = (p.second >> 8) ? 1 : 2; //1±íÊ¾´¥·¢ºóÁÁ(³£Ãğ) 2±íÊ¾´¥·¢ºóÃğ(³£ÁÁ)£¬							
 				MV_IO_SetLightParam(theApp.m_hHKLightCtrol, &stParam);
 			}
-			strSz = _T("ä¸€é”®å…³");
+			strSz = _T("Ò»¼ü¹Ø");
 		}
 		SetDlgItemText(IDC_BUTTON5, strSz);
 	}
 	else	if (theApp.m_LightCtrol.IsConect())
 	{
 		if (nSts != 0x03) {
-			theApp.AddedProcessMsg(LOG_WARN, _T("è¯·å‹¿é¢‘ç¹æ“ä½œ"));
+			theApp.AddedProcessMsg(LOG_WARN, _T("ÇëÎğÆµ·±²Ù×÷"));
 			return;
 		}
-		if (strSz.Find(_T("å¼€")) == -1)
+		if (strSz.Find(_T("¿ª")) == -1)
 		{
 			nSts = 1;
-			strSz = _T("ä¸€é”®å¼€");
+			strSz = _T("Ò»¼ü¿ª");
 		}
 		else
 		{
 			nSts = 0;
 
-			strSz = _T("ä¸€é”®å…³");
+			strSz = _T("Ò»¼ü¹Ø");
 		}
 		thread x([&]() {
 			BYTE nn(0);
@@ -529,7 +529,7 @@ void CDebugDlg::OnBnClickedButton5()
 	}
 	else
 	{
-		theApp.AddedProcessMsg(LOG_WARN,_T("å°šæœªæˆåŠŸè¿æ¥å…‰æºæ§åˆ¶"));
+		theApp.AddedProcessMsg(LOG_WARN,_T("ÉĞÎ´³É¹¦Á¬½Ó¹âÔ´¿ØÖÆ"));
 	}
 }
 
@@ -539,7 +539,7 @@ void CDebugDlg::OnBnClickedButton6()
 		return;
 	if (theApp.m_bIsHikLoading)
 	{
-		CMyMessageBox dlg(_T("è§†è§‰æ–¹æ¡ˆå°šæœªåŠ è½½å®Œæˆï¼Œè¯·ç¨å..."), _T("é‡è¦æç¤º"), MB_OK, 5);
+		CMyMessageBox dlg(_T("ÊÓ¾õ·½°¸ÉĞÎ´¼ÓÔØÍê³É£¬ÇëÉÔºó..."), _T("ÖØÒªÌáÊ¾"), MB_OK, 5);
 		dlg.DoModal();
 		return ;
 	}
@@ -557,12 +557,12 @@ void CDebugDlg::OnBnClickedButton7()
 		nWp = 0;
 	else
 	{
-		theApp.AddedProcessMsg(LOG_INFO, _T("è¯·å°†X2è½´ç§»åŠ¨åˆ°æŒ‡å®šå·¥ä½åŒºåŸŸ"));
+		theApp.AddedProcessMsg(LOG_INFO, _T("Çë½«X2ÖáÒÆ¶¯µ½Ö¸¶¨¹¤Î»ÇøÓò"));
 		return;
 	}
 	theApp.StartSlaveThread(theApp.SLAVE_TASK_TEST, (nWp << 8) | (theApp.CLEAN_PROCESSING_START + 1));
 
-	theApp.AddedProcessMsg(LOG_DEBUG, _T("æ‰‹åŠ¨æ“ä½œï¼šæ‰§è¡Œæ“¦æ‹­å–·å˜´æµç¨‹"));
+	theApp.AddedProcessMsg(LOG_DEBUG, _T("ÊÖ¶¯²Ù×÷£ºÖ´ĞĞ²ÁÊÃÅç×ìÁ÷³Ì"));
 }
 
 void CDebugDlg::OnBnClickedButton8()
@@ -592,36 +592,36 @@ void CDebugDlg::OnBnClickedButton12()
 
 void CDebugDlg::OnBnClickedButton13()
 {
-	// TODO:  åœ¨æ­¤æ·»åŠ æ§ä»¶é€šçŸ¥å¤„ç†ç¨‹åºä»£ç 
+	// TODO:  ÔÚ´ËÌí¼Ó¿Ø¼şÍ¨Öª´¦Àí³ÌĞò´úÂë
 }
 
 void CDebugDlg::OnBnClickedButton14()
 {
-	// TODO:  åœ¨æ­¤æ·»åŠ æ§ä»¶é€šçŸ¥å¤„ç†ç¨‹åºä»£ç 
+	// TODO:  ÔÚ´ËÌí¼Ó¿Ø¼şÍ¨Öª´¦Àí³ÌĞò´úÂë
 }
 
 void CDebugDlg::OnBnClickedButton15()
 {
-	// TODO:  åœ¨æ­¤æ·»åŠ æ§ä»¶é€šçŸ¥å¤„ç†ç¨‹åºä»£ç 
+	// TODO:  ÔÚ´ËÌí¼Ó¿Ø¼şÍ¨Öª´¦Àí³ÌĞò´úÂë
 }
 
 void CDebugDlg::OnBnClickedButtonCcdsetting()
 {
-	// TODO:  åœ¨æ­¤æ·»åŠ æ§ä»¶é€šçŸ¥å¤„ç†ç¨‹åºä»£ç 
+	// TODO:  ÔÚ´ËÌí¼Ó¿Ø¼şÍ¨Öª´¦Àí³ÌĞò´úÂë
 	CSettingCCD dlg;
 	dlg.DoModal();
 }
 
 void CDebugDlg::OnCbnSelchangeComboPos()
 {
-	// TODO: åœ¨æ­¤æ·»åŠ æ§ä»¶é€šçŸ¥å¤„ç†ç¨‹åºä»£ç 
+	// TODO: ÔÚ´ËÌí¼Ó¿Ø¼şÍ¨Öª´¦Àí³ÌĞò´úÂë
 	CMainFrame* pFrame = (CMainFrame*)AfxGetMainWnd();
 
 }
 
 void CDebugDlg::OnCbnSelchangeComboStyle()
 {
-	// TODO: åœ¨æ­¤æ·»åŠ æ§ä»¶é€šçŸ¥å¤„ç†ç¨‹åºä»£ç 
+	// TODO: ÔÚ´ËÌí¼Ó¿Ø¼şÍ¨Öª´¦Àí³ÌĞò´úÂë
 	CMainFrame* pFrame = (CMainFrame*)AfxGetMainWnd();
 
 }
@@ -629,33 +629,33 @@ void CDebugDlg::OnCbnSelchangeComboStyle()
 
 void CDebugDlg::OnEnChangeMfceditbrowse1()
 {
-	// TODO:  å¦‚æœè¯¥æ§ä»¶æ˜¯ RICHEDIT æ§ä»¶ï¼Œå®ƒå°†ä¸
-	// å‘é€æ­¤é€šçŸ¥ï¼Œé™¤éé‡å†™ CFormView::OnInitDialog()
-	// å‡½æ•°å¹¶è°ƒç”¨ CRichEditCtrl().SetEventMask()ï¼Œ
-	// åŒæ—¶å°† ENM_CHANGE æ ‡å¿—â€œæˆ–â€è¿ç®—åˆ°æ©ç ä¸­ã€‚
+	// TODO:  Èç¹û¸Ã¿Ø¼şÊÇ RICHEDIT ¿Ø¼ş£¬Ëü½«²»
+	// ·¢ËÍ´ËÍ¨Öª£¬³ı·ÇÖØĞ´ CFormView::OnInitDialog()
+	// º¯Êı²¢µ÷ÓÃ CRichEditCtrl().SetEventMask()£¬
+	// Í¬Ê±½« ENM_CHANGE ±êÖ¾¡°»ò¡±ÔËËãµ½ÑÚÂëÖĞ¡£
 	CString str;
 
-	// TODO:  åœ¨æ­¤æ·»åŠ æ§ä»¶é€šçŸ¥å¤„ç†ç¨‹åºä»£ç 
+	// TODO:  ÔÚ´ËÌí¼Ó¿Ø¼şÍ¨Öª´¦Àí³ÌĞò´úÂë
 }
 
 
 void CDebugDlg::OnBnClickedButtonHik()
 {
-	// TODO: åœ¨æ­¤æ·»åŠ æ§ä»¶é€šçŸ¥å¤„ç†ç¨‹åºä»£ç 
+	// TODO: ÔÚ´ËÌí¼Ó¿Ø¼şÍ¨Öª´¦Àí³ÌĞò´úÂë
 	OnBnClickedButtonCcdsetting();
 }
 
 
 void CDebugDlg::OnBnClickedCheckDemo2()
 {
-	// TODO: åœ¨æ­¤æ·»åŠ æ§ä»¶é€šçŸ¥å¤„ç†ç¨‹åºä»£ç 
+	// TODO: ÔÚ´ËÌí¼Ó¿Ø¼şÍ¨Öª´¦Àí³ÌĞò´úÂë
 
 }
 
 
 void CDebugDlg::OnCbnSelchangeCombo1()
 {
-	// TODO: åœ¨æ­¤æ·»åŠ æ§ä»¶é€šçŸ¥å¤„ç†ç¨‹åºä»£ç 
+	// TODO: ÔÚ´ËÌí¼Ó¿Ø¼şÍ¨Öª´¦Àí³ÌĞò´úÂë
 	CString szNo;
 	CComboBox* pCombox;
 	pCombox = (CComboBox*)GetDlgItem(IDC_COMBO1);
@@ -668,11 +668,11 @@ void CDebugDlg::OnCbnSelchangeCombo1()
 		{
 			MV_IO_LIGHT_PARAM stParam;
 			memset(&stParam, 0, sizeof(MV_IO_LIGHT_PARAM));
-			stParam.nLightEdge = 1; //1è¡¨ç¤ºä¸Šå‡æ²¿  2è¡¨ç¤ºä¸‹é™æ²¿
-			stParam.nDurationTime = 0; //è¡¨ç¤ºäº®ç¯æŒç»­æ—¶é—´
-			stParam.nLightState = 2; //1è¡¨ç¤ºè§¦å‘åäº®(å¸¸ç­) 2è¡¨ç¤ºè§¦å‘åç­(å¸¸äº®)ï¼Œ
+			stParam.nLightEdge = 1; //1±íÊ¾ÉÏÉıÑØ  2±íÊ¾ÏÂ½µÑØ
+			stParam.nDurationTime = 0; //±íÊ¾ÁÁµÆ³ÖĞøÊ±¼ä
+			stParam.nLightState = 2; //1±íÊ¾´¥·¢ºóÁÁ(³£Ãğ) 2±íÊ¾´¥·¢ºóÃğ(³£ÁÁ)£¬
 			stParam.nPortNumber = 1 << (p->first);
-			stParam.nLightValue = n; //äº®åº¦å€¼ 0 -100
+			stParam.nLightValue = n; //ÁÁ¶ÈÖµ 0 -100
 			MV_IO_SetLightParam(theApp.m_hHKLightCtrol, &stParam);
 
 		}
@@ -686,7 +686,7 @@ void CDebugDlg::OnCbnSelchangeCombo1()
 
 void CDebugDlg::OnCbnSelchangeCombo2()
 {
-	// TODO: åœ¨æ­¤æ·»åŠ æ§ä»¶é€šçŸ¥å¤„ç†ç¨‹åºä»£ç 
+	// TODO: ÔÚ´ËÌí¼Ó¿Ø¼şÍ¨Öª´¦Àí³ÌĞò´úÂë
 	CString szNo;
 	CComboBox* pCombox;
 	pCombox = (CComboBox*)GetDlgItem(IDC_COMBO2);
@@ -698,11 +698,11 @@ void CDebugDlg::OnCbnSelchangeCombo2()
 		if (theApp.m_hHKLightCtrol) {
 			MV_IO_LIGHT_PARAM stParam;
 			memset(&stParam, 0, sizeof(MV_IO_LIGHT_PARAM));
-			stParam.nLightEdge = 1; //1è¡¨ç¤ºä¸Šå‡æ²¿  2è¡¨ç¤ºä¸‹é™æ²¿
-			stParam.nDurationTime = 0; //è¡¨ç¤ºäº®ç¯æŒç»­æ—¶é—´
-			stParam.nLightState = 2; //1è¡¨ç¤ºè§¦å‘åäº®(å¸¸ç­) 2è¡¨ç¤ºè§¦å‘åç­(å¸¸äº®)ï¼Œ
+			stParam.nLightEdge = 1; //1±íÊ¾ÉÏÉıÑØ  2±íÊ¾ÏÂ½µÑØ
+			stParam.nDurationTime = 0; //±íÊ¾ÁÁµÆ³ÖĞøÊ±¼ä
+			stParam.nLightState = 2; //1±íÊ¾´¥·¢ºóÁÁ(³£Ãğ) 2±íÊ¾´¥·¢ºóÃğ(³£ÁÁ)£¬
 			stParam.nPortNumber = 1 << (p->first);
-			stParam.nLightValue = n; //äº®åº¦å€¼ 0 -100
+			stParam.nLightValue = n; //ÁÁ¶ÈÖµ 0 -100
 			MV_IO_SetLightParam(theApp.m_hHKLightCtrol, &stParam);
 		}
 		else
@@ -716,7 +716,7 @@ void CDebugDlg::OnCbnSelchangeCombo2()
 
 void CDebugDlg::OnCbnSelchangeCombo3()
 {
-	// TODO: åœ¨æ­¤æ·»åŠ æ§ä»¶é€šçŸ¥å¤„ç†ç¨‹åºä»£ç 
+	// TODO: ÔÚ´ËÌí¼Ó¿Ø¼şÍ¨Öª´¦Àí³ÌĞò´úÂë
 	CString szNo;
 	CComboBox* pCombox;
 	pCombox = (CComboBox*)GetDlgItem(IDC_COMBO3);
@@ -729,11 +729,11 @@ void CDebugDlg::OnCbnSelchangeCombo3()
 		{
 			MV_IO_LIGHT_PARAM stParam;
 			memset(&stParam, 0, sizeof(MV_IO_LIGHT_PARAM));
-			stParam.nLightEdge = 1; //1è¡¨ç¤ºä¸Šå‡æ²¿  2è¡¨ç¤ºä¸‹é™æ²¿
-			stParam.nDurationTime = 0; //è¡¨ç¤ºäº®ç¯æŒç»­æ—¶é—´
-			stParam.nLightState = 2; //1è¡¨ç¤ºè§¦å‘åäº®(å¸¸ç­) 2è¡¨ç¤ºè§¦å‘åç­(å¸¸äº®)ï¼Œ
+			stParam.nLightEdge = 1; //1±íÊ¾ÉÏÉıÑØ  2±íÊ¾ÏÂ½µÑØ
+			stParam.nDurationTime = 0; //±íÊ¾ÁÁµÆ³ÖĞøÊ±¼ä
+			stParam.nLightState = 2; //1±íÊ¾´¥·¢ºóÁÁ(³£Ãğ) 2±íÊ¾´¥·¢ºóÃğ(³£ÁÁ)£¬
 			stParam.nPortNumber = 4;
-			stParam.nLightValue = n; //äº®åº¦å€¼ 0 -100
+			stParam.nLightValue = n; //ÁÁ¶ÈÖµ 0 -100
 			MV_IO_SetLightParam(theApp.m_hHKLightCtrol, &stParam);
 		}
 		else
@@ -747,7 +747,7 @@ void CDebugDlg::OnCbnSelchangeCombo3()
 
 void CDebugDlg::OnCbnSelchangeCombo4()
 {
-	// TODO: åœ¨æ­¤æ·»åŠ æ§ä»¶é€šçŸ¥å¤„ç†ç¨‹åºä»£ç 
+	// TODO: ÔÚ´ËÌí¼Ó¿Ø¼şÍ¨Öª´¦Àí³ÌĞò´úÂë
 	CString szNo;
 	CComboBox* pCombox;
 	pCombox = (CComboBox*)GetDlgItem(IDC_COMBO4);
@@ -759,11 +759,11 @@ void CDebugDlg::OnCbnSelchangeCombo4()
 		if (theApp.m_hHKLightCtrol) {
 			MV_IO_LIGHT_PARAM stParam;
 			memset(&stParam, 0, sizeof(MV_IO_LIGHT_PARAM));
-			stParam.nLightEdge = 1; //1è¡¨ç¤ºä¸Šå‡æ²¿  2è¡¨ç¤ºä¸‹é™æ²¿
-			stParam.nDurationTime = 0; //è¡¨ç¤ºäº®ç¯æŒç»­æ—¶é—´
-			stParam.nLightState = 2; //1è¡¨ç¤ºè§¦å‘åäº®(å¸¸ç­) 2è¡¨ç¤ºè§¦å‘åç­(å¸¸äº®)ï¼Œ
+			stParam.nLightEdge = 1; //1±íÊ¾ÉÏÉıÑØ  2±íÊ¾ÏÂ½µÑØ
+			stParam.nDurationTime = 0; //±íÊ¾ÁÁµÆ³ÖĞøÊ±¼ä
+			stParam.nLightState = 2; //1±íÊ¾´¥·¢ºóÁÁ(³£Ãğ) 2±íÊ¾´¥·¢ºóÃğ(³£ÁÁ)£¬
 			stParam.nPortNumber = 8;
-			stParam.nLightValue = n; //äº®åº¦å€¼ 0 -100
+			stParam.nLightValue = n; //ÁÁ¶ÈÖµ 0 -100
 			MV_IO_SetLightParam(theApp.m_hHKLightCtrol, &stParam);
 		}
 		else
@@ -777,7 +777,7 @@ void CDebugDlg::OnCbnSelchangeCombo4()
 
 void CDebugDlg::OnBnClickedMfccolorbutton(UINT idCtl)
 {
-	// TODO: åœ¨æ­¤æ·»åŠ æ§ä»¶é€šçŸ¥å¤„ç†ç¨‹åºä»£ç 
+	// TODO: ÔÚ´ËÌí¼Ó¿Ø¼şÍ¨Öª´¦Àí³ÌĞò´úÂë
 	BYTE i = idCtl - IDC_MFCCOLORBUTTON1;
 	if (i > 5)
 		return;
@@ -812,22 +812,22 @@ void CDebugDlg::OnBnClickedMfccolorbutton(UINT idCtl)
 
 void CDebugDlg::OnBnClickedCheckClean()
 {
-	// TODO: åœ¨æ­¤æ·»åŠ æ§ä»¶é€šçŸ¥å¤„ç†ç¨‹åºä»£ç 
+	// TODO: ÔÚ´ËÌí¼Ó¿Ø¼şÍ¨Öª´¦Àí³ÌĞò´úÂë
 	UpdateData();
 	int nMode = ((CButton*)GetDlgItem(IDC_CHECK_SENSOR))->GetCheck();
 	if (!theApp.m_cParam.m_PrjCfg.bAutoCleanEx)
 	{
 		if (abs(theApp.m_cParam.m_PrjCfg.Pos_Data.dNozzlePolish[0][0] * theApp.m_cParam.m_PrjCfg.Pos_Data.dNozzlePolish[0][1] * theApp.m_cParam.m_PrjCfg.Pos_Data.dNozzlePolish[1][0] * theApp.m_cParam.m_PrjCfg.Pos_Data.dNozzlePolish[1][1]) < 1)
 		{
-			CMyMessageBox dlg(_T("ç¨åè¯·è®¾ç½®å–·å˜´æ“¦æ‹­ä½ç½®..."), _T("é‡è¦æç¤º"), MB_OK, 5);
+			CMyMessageBox dlg(_T("ÉÔºóÇëÉèÖÃÅç×ì²ÁÊÃÎ»ÖÃ..."), _T("ÖØÒªÌáÊ¾"), MB_OK, 5);
 			dlg.DoModal();
 		}
 	}
 	theApp.m_cParam.m_PrjCfg.bAutoCleanEx = nMode;
-	SetDlgItemText(IDC_CHECK_SENSOR, (theApp.m_cParam.m_PrjCfg.bAutoCleanEx != 2) ? _T("è‡ªåŠ¨æ“¦æ‹­å–·å˜´") : _T("æ“¦æ‹­å–·å˜´&å‡ºå…‰"));
+	SetDlgItemText(IDC_CHECK_SENSOR, (theApp.m_cParam.m_PrjCfg.bAutoCleanEx != 2) ? _T("×Ô¶¯²ÁÊÃÅç×ì") : _T("²ÁÊÃÅç×ì&³ö¹â"));
 	theApp.m_bChangeSet = 1;
 	CString str;
-	str.Format(_T("è‡ªæ“¦æ‹­æ¨¡å¼:%d"), theApp.m_cParam.m_PrjCfg.bAutoCleanEx);
+	str.Format(_T("×Ô²ÁÊÃÄ£Ê½:%d"), theApp.m_cParam.m_PrjCfg.bAutoCleanEx);
 	theApp.AddedProcessMsg(LOG_DEBUG, str);
 
 }
