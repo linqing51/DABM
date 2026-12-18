@@ -52,9 +52,9 @@ BEGIN_MESSAGE_MAP(CHeadDlg, CFormView)
 	ON_BN_CLICKED(IDC_BUTTON_AUTO, &CHeadDlg::OnBnClickedButtonAuto)
 	ON_BN_CLICKED(IDC_BUTTON_STOP, &CHeadDlg::OnBnClickedButtonStop)
 	ON_BN_CLICKED(IDC_BUTTON_RESET, &CHeadDlg::OnBnClickedButtonReset)
- 	ON_BN_CLICKED(IDC_MFCBUTTON_HOME, &CHeadDlg::OnBnClickedButtonHome)
+	 ON_BN_CLICKED(IDC_MFCBUTTON_HOME, &CHeadDlg::OnBnClickedButtonHome)
 	ON_BN_CLICKED(IDC_BUTTON_SAVECFG, &CHeadDlg::OnBnClickedButtonSavecfg)
- 	ON_BN_CLICKED(IDC_BUTTON_HOMESET, &CHeadDlg::OnBnClickedButtonHomeSet)
+	 ON_BN_CLICKED(IDC_BUTTON_HOMESET, &CHeadDlg::OnBnClickedButtonHomeSet)
 
 	ON_BN_CLICKED(IDC_BUTTON_IOVIEW, &CHeadDlg::OnBnClickedButtonIoview)
 	ON_BN_CLICKED(IDC_BUTTON_DATAVIEW, &CHeadDlg::OnBnClickedButtonDataView)
@@ -95,7 +95,7 @@ void CHeadDlg::OnInitialUpdate()
 	CFormView::OnInitialUpdate();
 	// TODO:  在此添加专用代码和/或调用基类
 	// 	pBtn->SizeToContent();
-	HDC hdc = ::GetDC(NULL); 
+	HDC hdc = ::GetDC(NULL);
 	float dpi = GetDeviceCaps(hdc, LOGPIXELSY);
 	::ReleaseDC(NULL, hdc);
 	dpi *= 0.0139;
@@ -167,12 +167,12 @@ void CHeadDlg::OnBnClickedButtonViewSetting()
 }
 
 void CHeadDlg::OnBnClickedButtonHome()
-{	
+{
 	if (theApp.m_bNeedClose) {
 		theApp.AddedErrorMsg(_T("请重启程序后再操作！\n请重启程序后再操作！\n请重启程序后再操作！\n)"));
 		return;
 	}
-	CMainFrame* pFrame = (CMainFrame*)AfxGetMainWnd();	
+	CMainFrame* pFrame = (CMainFrame*)AfxGetMainWnd();
 	pFrame->OperationMode(0);
 }
 
@@ -312,7 +312,7 @@ LRESULT CHeadDlg::OnUpdateDlg(WPARAM wParam /*= 0*/, LPARAM lParam /*= 0*/)
 		m_BtnAuto.EnableWindow(bEnable&&(theApp.m_nIsHomeEnd&0x01));
  //		GetDlgItem(IDC_BUTTON_VIEWCFG)->EnableWindow(bEnable&&!theApp.m_bAutoThreadAlive);
 // 		m_BtnMng.EnableWindow(bEnable);
- 		m_BtnSetting.EnableWindow(bEnable&&!theApp.m_bAutoThreadAlive);
+		 m_BtnSetting.EnableWindow(bEnable&&!theApp.m_bAutoThreadAlive);
 		m_BtnReset.EnableWindow(!theApp.m_bAutoThreadAlive);
 		break;
 	case 1:

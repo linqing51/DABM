@@ -66,4 +66,3 @@ public:
 	afx_msg BOOL OnSelchanged(NMHDR* pNMHDR, LRESULT* pResult);
 
 };
-

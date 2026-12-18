@@ -98,7 +98,7 @@ void CMainDlg::OnInitialUpdate()
 	m_btnCheck.m_bRightImage = TRUE;
 	m_btnCheck.m_nFlatStyle = CMFCButton::BUTTONSTYLE_SEMIFLAT;
 	m_btnCheck.SetCheck(theApp.m_cParam.nDisksolderMode);
-	return ;  
+	return ;
 }
 
 void CMainDlg::OnTimer(UINT_PTR nIDEvent)
@@ -523,7 +523,7 @@ void CMainDlg::OnBnClickedButtonTest()
 
 // 	theApp.m_Curlaserdata = theApp.m_cParam.vSprayChanel.at(j);
 // 	theApp.m_Curlaserdata.nIndex = j;
- 	theApp.m_nCurBallChn = j;
+	 theApp.m_nCurBallChn = j;
 	theApp.m_nSemiBallRun = theApp.BALL_TEST;
 	SetEvent(theApp.m_hBallProcStartEvent);
 	SetTimer(2, 500, NULL);

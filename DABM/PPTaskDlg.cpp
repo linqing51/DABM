@@ -61,7 +61,7 @@ BOOL CPPTaskDlg::OnInitDialog()
 	PostMessage(WM_USER_UPDATEUI, 0, 0);
 
 	return TRUE;  // return TRUE unless you set the focus to a control
-			    // 异常: OCX 属性页应返回 FALSE
+				// 异常: OCX 属性页应返回 FALSE
 }
 
 LRESULT CPPTaskDlg::OnUpdateDlg(WPARAM wParam /*= 0*/, LPARAM lParam /*= 0*/)

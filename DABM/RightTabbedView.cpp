@@ -87,7 +87,7 @@ void CRightTabbedView::OnContextMenu(CWnd*, CPoint point)
 
 }
 
-int CRightTabbedView::OnCreate(LPCREATESTRUCT lpCreateStruct) 
+int CRightTabbedView::OnCreate(LPCREATESTRUCT lpCreateStruct)
 {
 	if (CView::OnCreate(lpCreateStruct) == -1)
 		return -1;
@@ -118,7 +118,7 @@ int CRightTabbedView::OnCreate(LPCREATESTRUCT lpCreateStruct)
 	return 0;
 }
 
-BOOL CRightTabbedView::OnEraseBkgnd(CDC* pDC) 
+BOOL CRightTabbedView::OnEraseBkgnd(CDC* pDC)
 {
 	return FALSE;
 }

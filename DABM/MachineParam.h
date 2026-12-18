@@ -31,7 +31,7 @@ typedef struct _AppCfg{
 	int				nModeSupport;//视觉\打标\固高平台模块
 	UINT			nDurability;//耐久度
 	BYTE			bReserve[60];//占位保留
-	//X_Y_Z_Axis	
+	//X_Y_Z_Axis
 	double			dLCCDOffset[2][3];//激光相机偏移；
 	float			dNozzleClean[2][3];//
 	_FIXEDPOS         Pos_Data;
@@ -53,11 +53,11 @@ typedef struct _ProjectCfg{
 	BYTE			bAutoClean;//自动清洁
 	BYTE			bFixedPosMode;//系统位置模式：全局、项目
 	BYTE			bFixedN2Mode;//供气阀模式：全局、项目
-	USHORT			nSupplyN2;//独立供气压 
+	USHORT			nSupplyN2;//独立供气压
 	BYTE			nLocErrorMode = 0;//异常模式:0:跳过；1：人工接入;2:退料
 	BYTE			bAutoCleanEx;//自动擦拭
 	BYTE			bReserve[22];//占位保留
-						   //X_Y_Z_Axis	
+						   //X_Y_Z_Axis
 	double			dYPosition[2];//0-左上料;1-右上料;
 	_FIXEDPOS         Pos_Data;
 	float			fClimbHeight[3];//0：相机；1：喷嘴；2 换行
@@ -67,10 +67,10 @@ typedef struct _ProjectCfg{
 
 	//product
 	UINT			nReserve[19];//占位保留
-	UINT			nVersion;//版本						 
+	UINT			nVersion;//版本
 }ProjectCfg,*lpProjectCfg;
 
-class CMachineParam  
+class CMachineParam
 {
 	UINT nPrjNum;
 public:
@@ -133,8 +133,8 @@ public:
 	BYTE			In_N2=0;//2  氮气
 	BYTE			In_GateLimitP = 16;//
 	BYTE			In_GateLimitN = 16;//
-	BYTE			In_LaserReady = 6;//  
-	BYTE			In_LaserAlarm = 5;//  
+	BYTE			In_LaserReady = 6;//
+	BYTE			In_LaserAlarm = 5;//
 	BYTE			In_ExtStop = 1;//
 	BYTE			In_ExtStart[2];//7 外控启动
 	BYTE			In_Sensor[2][2];//感应
@@ -146,14 +146,14 @@ public:
 	BYTE			In_AD_N2 = 2;//外部模拟量输入口
 	BYTE			In_AD_N2Diff = 1;//外部模拟量输入口
 	BYTE			In_AD_LaserReady = 8;//7
- 	BYTE			In_AD_LaserAlarm = 7;//8
+	 BYTE			In_AD_LaserAlarm = 7;//8
 
 
 	//0--Output
 	//Common Output
 	BYTE			Ou_ZBreaker[2];// -Z轴刹车
 	BYTE			Ou_GateBreaker = 16;//1门刹车
- 	BYTE			Ou_OpenGate=16;//1 前门升
+	 BYTE			Ou_OpenGate=16;//1 前门升
 	BYTE			Ou_CloseGate = 16;// 前门降
 	BYTE			Ou_TowerRed = 16;// 灯塔红灯运行
 	BYTE			Ou_TowerYellow = 16;// 灯塔黄灯运行
@@ -210,16 +210,16 @@ public:
 	BYTE			nEnableMulitVision = 0;//支持多重视觉
 	BYTE			nFlipHomeOverTime = 30;//翻转回零超时
 	BYTE			nStagesHomeMode = 0;//0:ORG&&Z;1:LMT&&Z;2:LMT;3:ORG
-	BYTE			nHomeDir = 0;//回零方向	  
+	BYTE			nHomeDir = 0;//回零方向
 	BYTE			nCrdWaitDone = 5;//等待运动完成
 	BYTE			nVisionFailedDropOutMode = 0;//识别失败退料重新上料任务继续or重新开始
 
 	USHORT			uCylinderTime=1000;//气缸动作时间
 	USHORT			uGateDelayTime;//门动作时间
 	USHORT			nEmptyBall;//无球阈值
-	USHORT			nSupplyN2Low;//供气低压 
+	USHORT			nSupplyN2Low;//供气低压
 	USHORT			nValLow;//低压
-	USHORT			nSupplyN2;//供气压 
+	USHORT			nSupplyN2;//供气压
 	USHORT			nFallOverTime;//落球超时
 	USHORT			nFallMinTime;//落球最低延时
 	USHORT			nLaserOnDelay;//出光延时
@@ -229,8 +229,8 @@ public:
 	USHORT			nDoneDelay = 0;//完成延时
 	USHORT			nOutMinTime = 0;//喷球最低延时
 	USHORT			nTestDelay=50;//测试打球间隔
-	USHORT			nDrvDelayTime=500;//驱动延时 
-	USHORT			nCleanTime;//清洗激光时间ms 
+	USHORT			nDrvDelayTime=500;//驱动延时
+	USHORT			nCleanTime;//清洗激光时间ms
 	USHORT			nCleanPower;//清洗激光能量
 	USHORT			nModifyRecord;//记录配置修改版本深度
 	USHORT			nTunRecord = 648;//调试数据记录深度
@@ -252,7 +252,7 @@ public:
 	float			fupxu = 0.001;//默认x像素精度
 	float			fupyu = 0.001;//默认y像素精度
 	float			fPosError = 10;//脉冲到位误差
-	float			fTolerance = 0.1;//安全位容差	
+	float			fTolerance = 0.1;//安全位容差
 	float			fCleanRang[2];//擦拭范围
 	int				nPPU;//脉冲分辨率
 	int				rPPU;//脉冲分辨率
@@ -288,4 +288,3 @@ public:
 	std::map<UINT, CString>		vEnableUseIO;//可控IO
 	CCleanAction   		vCleanAction;//清洗动作
 };
-

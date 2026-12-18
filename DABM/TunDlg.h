@@ -47,5 +47,3 @@ public:
 	afx_msg void OnBnClickedButtonStop();
 	afx_msg void OnCbnSelchangeComboTime();
 };
-
-

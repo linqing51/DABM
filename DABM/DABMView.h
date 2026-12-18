@@ -43,4 +43,3 @@ protected:
 inline CDABMDoc* CDABMView::GetDocument() const
    { return reinterpret_cast<CDABMDoc*>(m_pDocument); }
 #endif
-

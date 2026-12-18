@@ -58,5 +58,3 @@ public:
 	afx_msg void OnStnDblclickStatic2();
 	afx_msg void OnStnClickedStatic4();
 };
-
-

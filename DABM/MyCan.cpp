@@ -161,8 +161,8 @@ BOOL CMyCan::Init(HWND pPortOwner, CString Connect_str)
 	TCHAR  PortName[50] = _T("CAN1");		// portnumber
 	UINT  baud = 500;			// baudrate
 	BYTE  nFilterMode = 1;		// 1:single 0:dual
-	UINT  ReadTimeout = 500;		// 
-	UINT  WriteTimeout = 11;		// 
+	UINT  ReadTimeout = 500;		//
+	UINT  WriteTimeout = 11;		//
 
 	int Ret;
 	CString str;

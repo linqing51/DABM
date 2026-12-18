@@ -165,7 +165,7 @@ void CRotatedRectT<T>::GetVertex(vector<T2>& vt)
 }
 
 template<class T>
-CRect CRotatedRectT<T>::BoundingRect() 
+CRect CRotatedRectT<T>::BoundingRect()
 {
 	vector<stPointT<T>> pt;
 	GetVertex(pt);
@@ -196,7 +196,7 @@ BOOL CRotatedRectT<T>::PtInRect(stPointT<T2> point) const
 	tp.y = fpy*cos(-rc_angle*ARADIAN) + fpx*sin(-rc_angle*ARADIAN) + rc_center.y;
 	float hw = abs(rc_size.cx *0.5);
 	float hh = abs(rc_size.cy *0.5);
-	
+
 	if ((tp.x>(rc_center.x+hw))|| (tp.x<(rc_center.x - hw))|| (tp.y>(rc_center.y + hh)) || (tp.y<(rc_center.y - hh)))
 		return 0;
 	return 1;

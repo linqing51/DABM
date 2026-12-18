@@ -218,13 +218,13 @@ void CEventsManage::UpdateVarList()
 		//基准值
 		szNo.Format(_T("%.3f"), v.second.angle);
 		m_listVar.SetItemText(nIndex, 5, szNo);
-		//值			
+		//值
 		szNo.Format(_T("%.3f"), v.second.VisionData.dOffset.x);
 		m_listVar.SetItemText(nIndex, 6, szNo);
-		//值			
+		//值
 		szNo.Format(_T("%.3f"), v.second.VisionData.dOffset.y);
 		m_listVar.SetItemText(nIndex, 7, szNo);
-		//值			
+		//值
 		szNo.Format(_T("%.3f"), v.second.VisionData.angle);
 		m_listVar.SetItemText(nIndex, 8, szNo);
 		nIndex++;
@@ -337,7 +337,7 @@ void CEventsManage::OnStnClickedButtonWp()
 	m_nCurWP ^= 0x01;
 	if (m_nCurWP)
 		old = m_btnSwitch.SetBitmap(theApp.m_RightBitmap);
-	else 
+	else
 		old = m_btnSwitch.SetBitmap(theApp.m_LeftBitmap);
 	SAFE_DELETEOBJ(old);
 	PostMessage(WM_USER_UPDATEUI, 2);

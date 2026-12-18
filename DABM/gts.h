@@ -121,7 +121,7 @@
 #define CRD_OPERATION_TYPE_BUF_FOLLOW_EVENT      (61)
 #define CRD_OPERATION_TYPE_BUF_FOLLOW_EVENT_TRIGGER	 (62)	//新前瞻指令需要通过这些宏进行区分，GT_BufFollowEventCross和GT_BufFollowEventTrigger共用CRD_OPERATION_TYPE_BUF_FOLLOW_EVENT，因此增加此宏进行区分
 #define CRD_OPERATION_TYPE_BUF_FOLLOW_START      (63)
-#define CRD_OPERATION_TYPE_BUF_FOLLOW_NEXT       (66)	
+#define CRD_OPERATION_TYPE_BUF_FOLLOW_NEXT       (66)
 #define CRD_OPERATION_TYPE_BUF_FOLLOW_RETURN     (68)
 
 #define CRD_OPERATION_TYPE_BUF_EVENT_ON			 (70)
@@ -192,10 +192,10 @@
 
 typedef struct TrapPrm
 {
-    double acc;
-    double dec;
-    double velStart;
-    short  smoothTime;
+	double acc;
+	double dec;
+	double velStart;
+	short  smoothTime;
 } TTrapPrm;
 
 typedef struct TTrapTime
@@ -207,43 +207,43 @@ typedef struct TTrapTime
 
 typedef struct JogPrm
 {
-    double acc;
-    double dec;
-    double smooth;
+	double acc;
+	double dec;
+	double smooth;
 } TJogPrm;
 
 typedef struct Pid
 {
-    double kp;
-    double ki;
-    double kd;
-    double kvff;
-    double kaff;
-    long   integralLimit;
-    long   derivativeLimit;
-    short  limit;
+	double kp;
+	double ki;
+	double kd;
+	double kvff;
+	double kaff;
+	long   integralLimit;
+	long   derivativeLimit;
+	short  limit;
 } TPid;
 
 typedef struct ThreadSts
 {
-    short  run;
-    short  error;
-    double result;
-    short  line;
+	short  run;
+	short  error;
+	double result;
+	short  line;
 } TThreadSts;
 
 typedef struct VarInfo
 {
-    short id;
-    short dataType;
-    char  name[32];
+	short id;
+	short dataType;
+	char  name[32];
 } TVarInfo;
 
 typedef struct CompileInfo
 {
-    char  *pFileName;
-    short *pLineNo;
-    char  *pMessage;
+	char  *pFileName;
+	short *pLineNo;
+	char  *pMessage;
 } TCompileInfo;
 
 //速度形态类型
@@ -252,7 +252,7 @@ const long TYPE_EVEN = 2;
 const long TYPE_DCC = 4;
 
 //速度形态信息
-typedef struct 
+typedef struct
 {
 	long segVelType;             //速度形态类型
 	long endVelType;             //最后一个速度形态
@@ -270,62 +270,62 @@ typedef struct
 
 typedef struct CrdPrm
 {
-    short dimension;                              // 坐标系维数
-    short profile[8];                             // 关联profile和坐标轴
-    double synVelMax;                             // 最大合成速度
-    double synAccMax;                             // 最大合成加速度
-    short evenTime;                               // 最小匀速时间
-    short setOriginFlag;                          // 设置原点坐标值标志,0:默认当前规划位置为原点位置;1:用户指定原点位置
-    long originPos[8];                            // 用户指定的原点位置
+	short dimension;                              // 坐标系维数
+	short profile[8];                             // 关联profile和坐标轴
+	double synVelMax;                             // 最大合成速度
+	double synAccMax;                             // 最大合成加速度
+	short evenTime;                               // 最小匀速时间
+	short setOriginFlag;                          // 设置原点坐标值标志,0:默认当前规划位置为原点位置;1:用户指定原点位置
+	long originPos[8];                            // 用户指定的原点位置
 }TCrdPrm;
 
 typedef struct CrdBufOperation
 {
-    short flag;                                   // 标志该插补段是否含有IO和延时
-    unsigned short delay;                         // 延时时间
-    short doType;                                 // 缓存区IO的类型,0:不输出IO
-    unsigned short doMask;                        // 缓存区IO的输出控制掩码
-    unsigned short doValue;                       // 缓存区IO的输出值
-    unsigned short dataExt[CRD_OPERATION_DATA_EXT_MAX];     // 辅助操作扩展数据
+	short flag;                                   // 标志该插补段是否含有IO和延时
+	unsigned short delay;                         // 延时时间
+	short doType;                                 // 缓存区IO的类型,0:不输出IO
+	unsigned short doMask;                        // 缓存区IO的输出控制掩码
+	unsigned short doValue;                       // 缓存区IO的输出值
+	unsigned short dataExt[CRD_OPERATION_DATA_EXT_MAX];     // 辅助操作扩展数据
 }TCrdBufOperation;
 
 typedef struct CrdData
 {
-    short motionType;                             // 运动类型,0:直线插补,1:圆弧插补
-    short circlePlat;                             // 圆弧插补的平面
-    long pos[8];							      // 当前段各轴终点位置
-    double radius;                                // 圆弧插补的半径
-    short circleDir;                              // 圆弧旋转方向,0:顺时针;1:逆时针
-    double center[3];                             // 圆弧插补的圆心坐标
-    double vel;                                   // 当前段合成目标速度
-    double acc;                                   // 当前段合成加速度
-    short velEndZero;                             // 标志当前段的终点速度是否强制为0,0:不强制为0;1:强制为0
-    TCrdBufOperation operation;                   // 缓存区延时和IO结构体
+	short motionType;                             // 运动类型,0:直线插补,1:圆弧插补
+	short circlePlat;                             // 圆弧插补的平面
+	long pos[8];							      // 当前段各轴终点位置
+	double radius;                                // 圆弧插补的半径
+	short circleDir;                              // 圆弧旋转方向,0:顺时针;1:逆时针
+	double center[3];                             // 圆弧插补的圆心坐标
+	double vel;                                   // 当前段合成目标速度
+	double acc;                                   // 当前段合成加速度
+	short velEndZero;                             // 标志当前段的终点速度是否强制为0,0:不强制为0;1:强制为0
+	TCrdBufOperation operation;                   // 缓存区延时和IO结构体
 
-    double cos[8];								  // 当前段各轴对应的余弦值
-    double velEnd;                                // 当前段合成终点速度
-    double velEndAdjust;                          // 调整终点速度时用到的变量(前瞻模块)
-    double r;                                     // 当前段合成位移量
+	double cos[8];								  // 当前段各轴对应的余弦值
+	double velEnd;                                // 当前段合成终点速度
+	double velEndAdjust;                          // 调整终点速度时用到的变量(前瞻模块)
+	double r;                                     // 当前段合成位移量
 }TCrdData;
 
 typedef struct Trigger
 {
-    short encoder;
-    short probeType;
-    short probeIndex;
+	short encoder;
+	short probeType;
+	short probeIndex;
 	short sense;
-    short offset;
+	short offset;
 	unsigned long loop;
-    short windowOnly;
-    long firstPosition;
-    long lastPosition;
+	short windowOnly;
+	long firstPosition;
+	long lastPosition;
 }TTrigger;
 
 typedef struct TriggerStatus
 {
-    short execute;
-    short done;
-    long position;
+	short execute;
+	short done;
+	long position;
 }TTriggerStatus;
 
 typedef struct TriggerStatusEx
@@ -346,29 +346,29 @@ typedef struct
 
 typedef struct
 {
-    long px;
-    long py;
+	long px;
+	long py;
 } T2DCompareData;
 
 typedef struct
 {
-    double px;
-    double py;
+	double px;
+	double py;
 } T2DCompareDataEx;
 
 typedef struct
 {
-    short encx;
-    short ency;
-    short source;
-    short outputType;
-    short startLevel;
-    short time;
-    short maxerr;
-    short threshold;
+	short encx;
+	short ency;
+	short source;
+	short outputType;
+	short startLevel;
+	short time;
+	short maxerr;
+	short threshold;
 } T2DComparePrm;
 
-typedef struct  
+typedef struct
 {
 	short mode;
 	short encoderX;
@@ -402,7 +402,7 @@ typedef struct
 	unsigned long count;
 }T2DCompareLinear;
 
-typedef struct  
+typedef struct
 {
 	double time;
 	long segmentUsed;
@@ -410,7 +410,7 @@ typedef struct
 	long segmentTail;
 } TCrdTime;
 
-typedef struct  
+typedef struct
 {
 	short enable;
 	short smoothMode;
@@ -422,7 +422,7 @@ typedef struct
 	double jerkMax;
 } TCrdSmoothInfo;
 
-typedef struct  
+typedef struct
 {
 	short percent;
 	short accStartPercent;
@@ -854,7 +854,7 @@ GT_API GT_ComparePulse(short cardNum,short level,short outputType,short time);
 GT_API GT_CompareStop(short cardNum);
 GT_API GT_CompareStatus(short cardNum,short *pStatus,long *pCount);
 GT_API GT_CompareData(short cardNum,short encoder,short source,short pulseType,short startLevel,short time,
-                      long *pBuf1,short count1,long *pBuf2,short count2);
+					  long *pBuf1,short count1,long *pBuf2,short count2);
 GT_API GT_CompareLinear(short cardNum,short encoder,short channel,long startPos,long repeatTimes,long interval,short time,short source);
 GT_API GT_CompareContinuePulseMode(short cardNum,short mode,short count,short standTime);
 
@@ -934,14 +934,14 @@ GT_API GT_SetUuid(short cardNum,char *pCode,short count);
 //////////////////////////////////////////////////////////////////////////
 //2D Compensate
 //////////////////////////////////////////////////////////////////////////
-typedef struct  
+typedef struct
 {
 	short count[2];                               // 行数和列数，最小值为2
 	long posBegin[2];                             // 起点位置
 	long step[2];                                 // 步长
 } TCompensate2DTable;
 
-typedef struct  
+typedef struct
 {
 	short enable;                                  // 2D补偿使能标志
 	short tableIndex;                              // 所使用的2D补偿表
@@ -1012,7 +1012,7 @@ GT_API GT_GetCompensate2DValue(short cardNum,short axis,double *pValue);
 #define HOME_MODE_FORCED_HOME				(40)
 #define HOME_MODE_FORCED_HOME_INDEX			(41)
 
-typedef struct  
+typedef struct
 {
 	short mode;						// 回零模式
 	short moveDir;					// 设置启动搜索时的运动方向
@@ -1022,7 +1022,7 @@ typedef struct
 	short pad1[3];					// 保留1
 	double velHigh;					// Home搜索速度
 	double velLow;					// Index搜索速度
-	double acc;					
+	double acc;
 	double dec;
 	short smoothTime;
 	short pad2[3];					// 保留2
@@ -1033,7 +1033,7 @@ typedef struct
 	long pad3[2];					// 保留3
 } THomePrm;
 
-typedef struct  
+typedef struct
 {
 	short run;
 	short stage;
@@ -1068,7 +1068,7 @@ GT_API GT_GetControlConfigEx(short cardNum,short control,TControlConfigEx *pCont
 //////////////////////////////////////////////////////////////////////////
 typedef struct AdcConfig
 {
-	short active;	
+	short active;
 	short reverse;
 	double a;			//输入电压线性变换a值，取值为1
 	double b;			//输入电压线性变换b值，取值为0
@@ -1136,9 +1136,9 @@ GT_API GT_SetAxisOnDelayTime(short cardNum,unsigned short ms);
 GT_API GT_GetAxisOnDelayTime(short cardNum,unsigned short *pMs);
 
 GT_API GT_SetLaserDisTable1D(short cardNum,short count,double *pRatio,long *pPos,double minPower,double maxPower,double *pLimitPower,short channel=0);
-GT_API GT_SetLaserDisTable2D(short cardNum,short axisIndex[2],short count[2],double *pRatio,long *pXPos,long *pYPos, 
+GT_API GT_SetLaserDisTable2D(short cardNum,short axisIndex[2],short count[2],double *pRatio,long *pXPos,long *pYPos,
 							 double minPower,double maxPower,double *pLimitPower,short channel=0);
-GT_API GT_SetLaserDisTable2DEx(short cardNum,short axisIndex[2],short count[2],double *pRatio,long posBegin[2],long posStep[2], 
+GT_API GT_SetLaserDisTable2DEx(short cardNum,short axisIndex[2],short count[2],double *pRatio,long posBegin[2],long posStep[2],
 							   double minPower,double maxPower,double *pLimitPower,short channel=0);
 GT_API GT_SetLaserCrdMap(short cardNum,short channel,short map);
 GT_API GT_GetLaserCrdMap(short cardNum,short channel,short *pMap);
@@ -1175,20 +1175,20 @@ GT_API GT_GetLeadScrewLink(short cardNum,short axis,short *pLink);
 //////////////////////////////////////////////////////////////////////////
 //Crd Follow
 //////////////////////////////////////////////////////////////////////////
-typedef struct  
+typedef struct
 {
 	short crdAxis;
 	short masterIndex;
 	short masterType;
 } TBufFollowMaster;
 
-typedef struct  
+typedef struct
 {
 	long masterPos;
 	long pad;
 } TBufFollowEventCross;
 
-typedef struct  
+typedef struct
 {
 	short triggerIndex;
 	long triggerOffset;
@@ -1196,7 +1196,7 @@ typedef struct
 } TBufFollowEventTrigger;
 
 
-typedef struct  
+typedef struct
 {
 	short stage;
 	double slavePos;
@@ -1204,7 +1204,7 @@ typedef struct
 	unsigned long loopCount;
 } TCrdFollowStatus;
 
-typedef struct  
+typedef struct
 {
 	double velRatioMax;
 	double accRatioMax;
@@ -1229,7 +1229,7 @@ GT_API GT_GetCrdFollowLoop(short cardNum,short crd,unsigned long *pLoop);
 GT_API GT_SetCrdFollowPrm(short cardNum,short crd,TCrdFollowPrm *pPrm);
 GT_API GT_GetCrdFollowPrm(short cardNum,short crd,TCrdFollowPrm *pPrm);
 
-typedef struct  
+typedef struct
 {
 	short source;
 	short enable;
@@ -1242,7 +1242,7 @@ GT_API GT_SetTransformOrthogonal(short cardNum,short index,TTransformOrthogonal 
 GT_API GT_GetTransformOrthogonal(short cardNum,short index,TTransformOrthogonal *pOrthogonal);
 GT_API GT_GetTransformOrthogonalPosition(short cardNum,short index,double *pPositionX,double *pPositionY);
 
-typedef struct  
+typedef struct
 {
 	short source;
 	short enable;
@@ -1280,7 +1280,7 @@ typedef struct
 GT_API GT_SetMotionSmooth(short cardNum,short axis,TMotionSmooth *pSmooth);
 GT_API GT_GetMotionSmooth(short cardNum,short axis,TMotionSmooth *pSmooth);
 
-typedef struct  
+typedef struct
 {
 	short master[2];
 	short masterValueSource[2];
@@ -1288,7 +1288,7 @@ typedef struct
 	long gearRatioDenominator[2];
 } TCombineAxes;
 
-typedef struct  
+typedef struct
 {
 	short enable;
 	double slavePos;
@@ -1306,7 +1306,7 @@ GT_API GT_GetAxisAddition(short cardNum,short axis,short dataType,short *pAdditi
 GT_API GT_SetLeadScrewCrossComp(short cardNum,short axis,short n,long startPos,long lenPos,long *pCompPos,long *pCompNeg,short link);
 GT_API GT_EnableLeadScrewCrossComp(short cardNum,short axis,short mode);
 
-typedef enum 
+typedef enum
 {
 	MC_POSITIVE_DIRECTION,
 	MC_NEGATIVE_DIRECTION,
@@ -1357,7 +1357,7 @@ GT_API GT_GetMoveVelocity(short cardNum,short profile,TMoveVelocityPrm *pPrm);
 //////////////////////////////////////////////////////////////////////////
 //Smart Cutter
 //////////////////////////////////////////////////////////////////////////
-typedef struct  
+typedef struct
 {
 	short x;						// X轴对应的规划轴
 	short y;						// Y轴对应的规划轴
@@ -1375,7 +1375,7 @@ typedef struct
 	double adcThreshold;			// ADC触发补偿的阈值
 } TSmartCutterPrm;
 
-typedef struct  
+typedef struct
 {
 	short enable;
 	short execute;
@@ -1437,7 +1437,7 @@ GT_API GT_GetEncoderOutSelect(short cardNum,short *pMode);
 #define STANDARD_HOME_ERROR_ENCODER_DIR_SCALE (-1) //规划器与编码器方向方向相反或者当量不一致
 
 
-typedef struct  
+typedef struct
 {
 	short mode;		 // 回原点模式取值范围1~36
 	double highSpeed; // 搜索Home的速度，单位pulse/ms
@@ -1450,7 +1450,7 @@ typedef struct
 	short pad1[3];	 // 保留（不需要设置）
 } TStandardHomePrm;
 
-typedef struct  
+typedef struct
 {
 	short run;     // 是正在进行回原点，0—已停止运动，1-正在回原点
 	short stage;   // 回原点运动的阶段
@@ -1464,7 +1464,7 @@ GT_API GT_ExecuteStandardHome(short cardNum,short axis,TStandardHomePrm *pHomePr
 GT_API GT_GetStandardHomePrm(short cardNum,short axis,TStandardHomePrm *pHomePrm);
 GT_API GT_GetStandardHomeStatus(short cardNum,short axis,TStandardHomeStatus *pHomeStatus);
 
-typedef struct  
+typedef struct
 {
 	short year;
 	short month;
@@ -1752,7 +1752,7 @@ GT_API GT_CrdDisableVariableCircle(short cardNum,short crd,short fifo);
 //////////////////////////////////////////////////////////////////////////
 //MovePosPlc
 //////////////////////////////////////////////////////////////////////////
-typedef struct  
+typedef struct
 {
 	long pos1;
 	long pos2;
@@ -1779,7 +1779,7 @@ typedef struct
 	double pos[ELLIPSE_AUX_POINT_COUNT][8];    // 椭圆上辅助点坐标
 } TEllipseAuxPoint;
 
-typedef struct  
+typedef struct
 {
 	double centerPoint[8];                     // 椭圆圆心坐标
 	double theta;                              // 椭圆旋转角度
@@ -1794,7 +1794,7 @@ typedef union
 	double reserve[60];
 } TEllipseParameterUnion;
 
-typedef struct  
+typedef struct
 {
 	double endPoint[8];                        // 终点坐标
 	short plane;		                       // 椭圆平面选择，0：XY；1：YZ；2：ZX
@@ -1822,18 +1822,18 @@ GT_API GT_EllipseEx(short cardNum,short crd,TEllipseParameter *pEllipse,double s
 //pos1---------------椭圆上辅助点坐标1
 //pos2---------------椭圆上辅助点坐标2
 //-------------------------------------------------------
-typedef struct  
+typedef struct
 {
-	short plane;		                     
-	short dir;			                     
-	short overrideSelect;	                 
-	short pad;		                         
+	short plane;
+	short dir;
+	short overrideSelect;
+	short pad;
 
 	double endPoint1;
 	double endPoint2;
 
-	double pos1[ELLIPSE_AUX_POINT_COUNT];    
-	double pos2[ELLIPSE_AUX_POINT_COUNT];    
+	double pos1[ELLIPSE_AUX_POINT_COUNT];
+	double pos2[ELLIPSE_AUX_POINT_COUNT];
 } TEllipseAuxPoint2D;
 
 //-------------------------------------------------------
@@ -1852,10 +1852,10 @@ typedef struct
 //-------------------------------------------------------
 typedef struct
 {
-	short plane;		                     
-	short dir;			                     
-	short overrideSelect;	                 
-	short pad;		                         
+	short plane;
+	short dir;
+	short overrideSelect;
+	short pad;
 
 	double endPoint1;
 	double endPoint2;

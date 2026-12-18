@@ -71,4 +71,3 @@ public:
 	int GetConectID() override;
 
 };
-

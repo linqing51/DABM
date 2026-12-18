@@ -72,7 +72,7 @@ void CTaskDlg::OnBnClickedOk()
 	CString szNo;
 	CComboBox* pCombox;
 	pCombox = (CComboBox*)GetDlgItem(IDC_COMBO_ROW);
-	if (0 == (m_data.bTaskType & 0x01)) 
+	if (0 == (m_data.bTaskType & 0x01))
 		m_data.ChnT_No = pCombox->GetCurSel();
 	else
 		m_data.ChnB_No = pCombox->GetCurSel();

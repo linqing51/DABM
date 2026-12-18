@@ -196,4 +196,3 @@ public:
 inline CDABMDoc* CDrawMapView::GetDocument() const
 { return reinterpret_cast<CDABMDoc*> (m_pDocument); }
 #endif
-

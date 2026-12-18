@@ -14,4 +14,3 @@ public:
 	virtual TChartString GetText(CChartSerieBase<SChartXYPoint>* pSerie, unsigned PointIndex) override;
 
 };
-

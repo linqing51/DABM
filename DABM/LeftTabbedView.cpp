@@ -88,7 +88,7 @@ void CleftTabbedView::OnContextMenu(CWnd*, CPoint point)
 {
 }
 
-int CleftTabbedView::OnCreate(LPCREATESTRUCT lpCreateStruct) 
+int CleftTabbedView::OnCreate(LPCREATESTRUCT lpCreateStruct)
 {
 	if (CView::OnCreate(lpCreateStruct) == -1)
 		return -1;
@@ -121,7 +121,7 @@ int CleftTabbedView::OnCreate(LPCREATESTRUCT lpCreateStruct)
 	return 0;
 }
 
-BOOL CleftTabbedView::OnEraseBkgnd(CDC* pDC) 
+BOOL CleftTabbedView::OnEraseBkgnd(CDC* pDC)
 {
 	return FALSE;
 }
@@ -203,7 +203,7 @@ BOOL CleftTabbedView::CreatSettingView(UINT nType)
 	pView->OnInitialUpdate();
 	SetActiveView(m_nSettingViewTabNum);
 	EnableSwitch(FALSE);
-	
+
 	return TRUE;
 }
 

@@ -470,9 +470,3 @@ BOOL CLaserCtrl::DealPacketCall(void * pBuf, void * pCall)
 	p->DealCanPacket((IcanMsg *)pBuf);
 	return 0;
 }
-
-
-
-
-
-

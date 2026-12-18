@@ -120,7 +120,7 @@ void CPrjFileMng::OnBnClickedButtonNew()
 	CTime time = CTime::GetCurrentTime();
 	CString str;
 	m_listPrj.GetText(m_listPrj.GetCurSel(),str);
-	
+
 	CNameEditDlg dlg(str+time.Format(_T("_NEW_BK_%Y%m%d%H%M%S")));
 	if (IDOK==dlg.DoModal())
 	{

@@ -105,7 +105,7 @@ BOOL CMainApp::InitInstance()
 
 	EnableTaskbarInteraction(FALSE);
 
-	// 使用 RichEdit 控件需要  AfxInitRichEdit2()	
+	// 使用 RichEdit 控件需要  AfxInitRichEdit2()
 	AfxInitRichEdit2();
 
 	// 标准初始化
@@ -184,7 +184,7 @@ BOOL CMainApp::InitInstance()
 	theCrashDumper.Enable(m_pszAppName, false);
 
 	// 唯一的一个窗口已初始化，因此显示它并对其进行更新
-	/*启动初始化*/	
+	/*启动初始化*/
 	BOOL bSuccess(TRUE);
 	m_pStartupDlg = new CStartUpDlg;
 	if (m_pStartupDlg->GetSafeHwnd() == NULL)
@@ -519,7 +519,7 @@ BOOL CMainApp::InitHardware()
 						{
 							stParam.nPortNumber = 1 << (p.first);
 							stParam.nLightValue = p.second & 0xff; //亮度值 0 -100
-							stParam.nLightState = (p.second >> 8) ? 1 : 2; //1表示触发后亮(常灭) 2表示触发后灭(常亮)，							
+							stParam.nLightState = (p.second >> 8) ? 1 : 2; //1表示触发后亮(常灭) 2表示触发后灭(常亮)，
 							MV_IO_SetLightParam(m_hHKLightCtrol, &stParam);
 						}
 					}
@@ -1698,13 +1698,13 @@ BOOL CMainApp::StartAuto(BOOL bEnable /*= FALSE*/)
 				for (int i = 0; i < 2; i++)
 				{
 					m_GgMotion.m_dCrdVel[i] = m_cParam.Run_VEL[0];
-					m_GgMotion.m_dCrdAcc[i] = m_cParam.Run_ACC[0];					
+					m_GgMotion.m_dCrdAcc[i] = m_cParam.Run_ACC[0];
 				}
 
 			}
 			else {
 				bResult = TRUE;
-				// 				::PostMessage(m_pMainWnd->m_hWnd, WM_USER_UPDATEUI, 2, 0);			
+				// 				::PostMessage(m_pMainWnd->m_hWnd, WM_USER_UPDATEUI, 2, 0);
 			}
 		}
 		else
@@ -3131,7 +3131,7 @@ UINT CMainApp::DispatchProcess(BYTE nWp, UINT nStep)
 				nSuccess = 2;
 				m_nSemiRun[nWp] = START_CMD;
 				ErrorMsg.Format(_T("%c工位：视觉识别失败退料，重新开启任务!"), m_szWorkerName[nWp]);
-			}			
+			}
 		}
 		else
 			ErrorMsg.Format(_T("%c工位：任务点准备执行失败"), m_szWorkerName[nWp]);
@@ -6745,7 +6745,7 @@ void CMainApp::AutoHomeProcess()
 	m_GgMotion.m_dHomeAcc[Z1_AXIS_NO] = m_cParam.HOME_ACC[2];
 	m_GgMotion.m_dHomeVel[Z2_AXIS_NO] = m_cParam.HOME_VEL[2];
 	m_GgMotion.m_dHomeAcc[Z2_AXIS_NO] = m_cParam.HOME_ACC[2];
-	
+
 	CMainFrame* pFrame = (CMainFrame*)(m_pMainWnd);
 	pFrame->ShowHomeProcessDlg();
 	m_bHomeThreadAlive = XY_HOMING | R_HOMING | (m_cParam.nEnableCylinder ? (FLIP_LHOMING | FLIP_RHOMING) : 0);
@@ -6764,7 +6764,7 @@ void CMainApp::AutoHomeProcess()
 		m_GgMotion.SoftLimitConfig(AXIS_X + i, FALSE);
 	m_GgMotion.SoftLimitConfig(DISC_AXIS_NO, FALSE);
 	::PostMessage(hWnd, WM_USER_HOMING, 0, 0);
-	
+
 	if (m_cParam.nEnableCylinder)
 	{
 		if ((GetDockSts(0) == -1) || (GetDockSts(1) == -1))

@@ -52,7 +52,7 @@ typedef struct SAxisSpeed
 	double AxSpd[4];
 }AxisSpeed;
 
-class CGgMotion 
+class CGgMotion
 {
 	enum MyEnum
 	{
@@ -135,7 +135,7 @@ private:
 	std::vector<BYTE>	m_lockport;
 protected:
 	BOOL				m_bInit;
-	CCriticalSection	m_CriticalCard;	
+	CCriticalSection	m_CriticalCard;
 // ²Ù×÷
 public:
 public:
@@ -228,4 +228,3 @@ protected:
 	void ErrorInfo();
 	BOOL GetMotionStatus(ULONG &lChangeAxis);
 };
-

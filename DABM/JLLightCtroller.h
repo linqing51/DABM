@@ -13,4 +13,3 @@ public:
 	HANDLE		 m_hEvent[2];//
 	BYTE            m_nValue;
 };
-

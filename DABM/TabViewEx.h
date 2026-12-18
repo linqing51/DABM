@@ -73,5 +73,3 @@ public:
 #ifdef _AFX_PACKING
 #pragma pack(pop)
 #endif
-
-

@@ -88,7 +88,7 @@ void CColorListCtrl::DrawItem(LPDRAWITEMSTRUCT lpDrawItemStruct)
 	LV_ITEM lvi;
 
 	lvi.mask = LVIF_TEXT | LVIF_PARAM ;
-	lvi.iItem = lpDrawItemStruct->itemID ; 
+	lvi.iItem = lpDrawItemStruct->itemID ;
 	lvi.iSubItem = 0;
 	lvi.pszText = lpBuffer ;
 	lvi.cchTextMax = sizeof(lpBuffer);
@@ -106,17 +106,17 @@ void CColorListCtrl::DrawItem(LPDRAWITEMSTRUCT lpDrawItemStruct)
 	GetClientRect(&rtClient);
 	for ( int nCol=0; GetColumn(nCol, &lvc); nCol++)
 	{
-		if ( nCol > 0 ) 
+		if ( nCol > 0 )
 		{
 			// Get Previous Column Width in order to move the next display item
 			GetColumn(nCol-1, &lvcprev) ;
 			lpDrawItemStruct->rcItem.left += lvcprev.cx ;
-			lpDrawItemStruct->rcItem.right += lpDrawItemStruct->rcItem.left; 
+			lpDrawItemStruct->rcItem.right += lpDrawItemStruct->rcItem.left;
 		}
 
-		CRect rcItem;   
-		if (!GetSubItemRect(lpDrawItemStruct->itemID,nCol,LVIR_LABEL,rcItem))   
-			continue;   
+		CRect rcItem;
+		if (!GetSubItemRect(lpDrawItemStruct->itemID,nCol,LVIR_LABEL,rcItem))
+			continue;
 
 		::ZeroMemory(&lvi, sizeof(lvi));
 		lvi.iItem = lpDrawItemStruct->itemID;
@@ -154,7 +154,7 @@ void CColorListCtrl::DrawItem(LPDRAWITEMSTRUCT lpDrawItemStruct)
 			{
 				pDC->FillSolidRect(rcTemp,bgColor->rgb);
 			}
-			
+
 			//pDC->SetTextColor(m_color);
 		}
 
@@ -191,9 +191,9 @@ void CColorListCtrl::DrawItem(LPDRAWITEMSTRUCT lpDrawItemStruct)
 		{
 			pDC->SetTextColor(textColor->rgb);
 		}
-		CFont * nOldFont; 
+		CFont * nOldFont;
 		nOldFont = pDC->SelectObject(&m_font);
-		DrawText(lpDrawItemStruct->hDC, lpBuffer, wcslen(lpBuffer), 
+		DrawText(lpDrawItemStruct->hDC, lpBuffer, wcslen(lpBuffer),
 			&rcItem, uFormat) ;
 
 		pDC->SelectStockObject(SYSTEM_FONT) ;
@@ -332,7 +332,7 @@ stColor* CColorListCtrl::FindItemBackColor(int col,int row) //查找颜色
 void CColorListCtrl::SetItemBackColor(int col,int row,COLORREF color) //设置单元格背景色
 {
 	stColor *pColor=FindItemBackColor(col, row);
-	
+
 	if(pColor==NULL)
 	{
 		pColor= new stColor;

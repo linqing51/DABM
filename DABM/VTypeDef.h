@@ -5,7 +5,7 @@
 // #include<cstdlib>
 // #include<cmath>
 #include<algorithm>
-// 
+//
 // #include<cstdio>
 #ifndef _VTYPEDEF_H_
 #define _VTYPEDEF_H_
@@ -29,14 +29,14 @@ enum DRAW_LAYER {
 	BASIC_INFO_LAYER = 0, ASSISANT_INFO_LAYER, MATCH_INFO_LAYER, CALCULATED_INFO_LAYER, LINE_DETECT_INFO_LAYER, SHAPE_DETECT_INFO_LAYER,
 	OBJ_INFO_LAYER, MEASURE_INFO_LAYER, SEARCH_RC_TEMPLATE, RC_TEMPLATE, SEARCH_RC_LINE, CODEFIND_LAYER, LAST_LAYER, USER_LAYER
 };
-enum VISION_STS { 
+enum VISION_STS {
 	NORMAL = 0, VISION_PROCESSING, VISION_POS_FAIL, VISION_POS_OK, VISION_CLASSIFY_FAIL, VISION_CLASSIFY_OK, VISION_STOP, VISION_ERROR
 };//
 
 enum UI_COLOR
 {
 	AliceBlue = 0xFFF8F0,
-    DarkRed = 0x00008B,
+	DarkRed = 0x00008B,
 	DarkCyan = 0x8B8B00,//
 	DarkGoldenrod = 0x0B86B8,
 	DarkGray = 0xA9A9A9,
@@ -189,16 +189,16 @@ using namespace std;
 enum { MAXN = 1000 };
 const double eps = 1e-8, inf = 1e50, Pi = acos(-1.0);
 #if (_MSC_VER > 1800)  //vc2013
-template <typename T> 
+template <typename T>
  inline constexpr int signum(T x, std::false_type is_signed) {
 	 return T(0) < x;
  }
-template <typename T> 
+template <typename T>
 inline constexpr int signum(T x, std::true_type is_signed) {
 	return (x < 0) ? -1 : (x > 0);
 }
 
-template <typename T> 
+template <typename T>
 inline constexpr int signum(T x) {
 	return signum(x, std::is_signed<T>());
 }

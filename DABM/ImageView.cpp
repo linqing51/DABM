@@ -134,7 +134,7 @@ void CImageView::OnTimer(UINT_PTR nIDEvent)
 			bAbort=0;
 			if (0x01 != c.second.bShow)
 				continue;
-            PostMessage(WM_USER_SHOWIMAGE,0 , LPARAM(c.second.nCameraID)<<16);
+			PostMessage(WM_USER_SHOWIMAGE,0 , LPARAM(c.second.nCameraID)<<16);
 		}
 		if (bAbort)
 			KillTimer(nIDEvent);
@@ -174,7 +174,7 @@ LRESULT CImageView::OnUpdateDisplay(WPARAM wParam, LPARAM lParam)
 			UINT iad = 0;
 			static uintmap<short> blastPaint;
 			short bPaint = 0;
-            pContain->bShow=0x11;
+			pContain->bShow=0x11;
 			if (WAIT_OBJECT_0 == ::WaitForSingleObject(m_hImgBuffMutex, 0))
 			{
 				MY_SHARE_DATA_CONTENT* pBuffer = (MY_SHARE_DATA_CONTENT*)m_pBaseMapFile;
@@ -206,9 +206,9 @@ LRESULT CImageView::OnUpdateDisplay(WPARAM wParam, LPARAM lParam)
 #ifdef _DEBUG4
 				info.Format(_T("ËøÕ¼ÓÃ%x"), m_hImgBuffMutex);
 				theApp.AddedProcessMsg(LOG_WARN, info);
-#endif			
+#endif
 			}
-            pContain->bShow = 0x01;
+			pContain->bShow = 0x01;
 		}
 	}
 	else if(wParam)
@@ -547,7 +547,7 @@ void CImageView::SetViewNum(BYTE num)
 }
 
 void CImageView::SetShareImageMode(BYTE bOn, BYTE nViewID, BYTE nIMGID, CString filepath)
-{ 
+{
 	for (auto& i : m_groupView)
 	{
 		if (i.first == nViewID)
@@ -645,7 +645,7 @@ BOOL CImageView::OnNotify(WPARAM wParam, LPARAM lParam, LRESULT* pResult)
 				std::shared_ptr<CLightDrawObj> pobj = p->GetDrawObj(CImageDisPlayer::WINDOW_LAYER, nm.iItem);
 				pobj->GetDrawObj(nm.iSubItem);
 			}
-		}	
+		}
 	}
 sendnotify:
 	return CFormView::OnNotify(wParam, lParam, pResult);
@@ -665,7 +665,7 @@ void CImageView::UpdateOverlay(CLightDrawObj& src, BYTE nWndID, UINT nLayer, UIN
 				p->RemoveDrawObj(nSrcIndex);
 			else
 				p->SetDrawObj(nSrcIndex - 1,pCfg);
-		} 
+		}
 		else
 		{
 			*p = src;

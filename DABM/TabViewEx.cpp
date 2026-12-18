@@ -154,13 +154,13 @@ LRESULT CTabViewEx::OnChangeActiveTab(WPARAM wp, LPARAM)
 
 		pFrame->SetActiveView(pView);
 
- 		OnActivateView(pView);
+		 OnActivateView(pView);
 	}
 	else
 	{
 		pFrame->SetActiveView(NULL);
 
- 		OnActivateView(NULL);
+		 OnActivateView(NULL);
 	}
 
 	return 0;
@@ -237,7 +237,7 @@ int CTabViewEx::OnMouseActivate(CWnd* pDesktopWnd, UINT nHitTest, UINT message)
 			// re-activate this view
 			((CInternalTabView*)pCurrView)->OnActivateView(TRUE, pCurrView, pCurrView);
 		}
-		else 
+		else
 		{
 			// activate this view
 			pParentFrame->SetActiveView(pCurrView);

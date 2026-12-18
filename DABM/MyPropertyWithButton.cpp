@@ -91,5 +91,3 @@ BOOL CMyPropertyWithButton::OnUpdateValue()
 
 
 // CMyPropertyWithButton 消息处理程序
-
-

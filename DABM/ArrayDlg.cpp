@@ -99,7 +99,7 @@ void CArrayDlg::OnBnClickedOk()
 	m_Offset.y = STR_DOUBLE(str) * 10000;
 	if (m_nRow == 0 || m_nCol == 0 /*|| (m_Offset.x == 0 && m_Offset.y == 0)*/)
 		return;
-	
+
 	CDialogEx::OnOK();
 }
 

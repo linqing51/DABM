@@ -272,4 +272,3 @@ double CCommon::GetAngle_H(stPointT<T> u, BYTE bRad) {
 		return dAngle;
 	return ArcRadian(dAngle);
 }
-

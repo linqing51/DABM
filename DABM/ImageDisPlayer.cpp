@@ -691,14 +691,14 @@ BOOL CImageDisPlayer::SetImg(unsigned char * pData, int nWidth, int nHeight, int
 		return FALSE;
 	if (pData&&!m_imgShow.IsNull()&&m_imgShow.GetBPP()==nBitCount&&(abs(m_imgShow.GetHeight())==nHeight)&&m_imgShow.GetWidth()==nWidth)
 		goto copydata;
-	//销毁原有图像  
+	//销毁原有图像
 	if (!m_imgShow.IsNull())
 		m_imgShow.Destroy();
 	if (pData == NULL)
 		return FALSE;
-	//源图像参数  
+	//源图像参数
 	BYTE *srcPtr(NULL);
-	//创建新图像  
+	//创建新图像
 	int srcHeight = nHeight;
 
 	if(!m_imgShow.Create(nWidth, -srcHeight, nBitCount, nBitCount == 32))
@@ -717,10 +717,10 @@ BOOL CImageDisPlayer::SetImg(unsigned char * pData, int nWidth, int nHeight, int
 			}
 		}
 
-		m_imgShow.SetColorTable(0, 256, &vpalette.at(0));//复制调色板程序  
+		m_imgShow.SetColorTable(0, 256, &vpalette.at(0));//复制调色板程序
 	}
 copydata:
-	//目标图像参数  
+	//目标图像参数
 	BYTE *destPtr = (BYTE*)m_imgShow.GetBits();
 	int destPitch = m_imgShow.GetPitch();
 //	int DataSizePerLine = (nWidth* nBitCount + 31) / 32 * 4;
@@ -817,7 +817,7 @@ BOOL CImageDisPlayer::SaveImg(CString filepath, BYTE nMode/*=0*/)
 void CImageDisPlayer::OnContextMenu(CWnd* pWnd, CPoint point)
 {
 	// TODO: 在此处添加消息处理程序代码
-	if (!m_bRpopmenu) 
+	if (!m_bRpopmenu)
 	{
 		m_bRpopmenu = TRUE;
 		return;
@@ -872,7 +872,7 @@ BOOL CImageDisPlayer::OnCommand(WPARAM wParam, LPARAM lParam)
 {
 	// TODO: 在此添加专用代码和/或调用基类
 #if 0
-	UINT   nMenuItemID = LOWORD(wParam);  
+	UINT   nMenuItemID = LOWORD(wParam);
 	switch (nMenuItemID)
 	{
 	case ROI_SHOW:
@@ -954,7 +954,7 @@ void CImageDisPlayer::OnUpdateCommand(CCmdUI * pCmdUI)
 {
 	switch (pCmdUI->m_nID)
 	{
-		case ROI_SHOW: 
+		case ROI_SHOW:
 			pCmdUI->SetCheck(!m_RoiTool.GetFlag(CFlags::FlagDisVisible ));
 			break;
 		case ROI_EDIT:
@@ -963,5 +963,5 @@ void CImageDisPlayer::OnUpdateCommand(CCmdUI * pCmdUI)
 		default:
 		break;
 	}
-	
+
 }

@@ -1,19 +1,19 @@
-/* 
+/*
  * $Id: mdump.cpp 20251 2010-07-22 06:49:14Z dgkang $
- * 
+ *
  * this file is part of eMule
  * Copyright (C)2002-2006 Merkur ( strEmail.Format("%s@%s", "devteam", "emule-project.net") / http://www.emule-project.net )
- * 
+ *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation; either
  * version 2 of the License, or (at your option) any later version.
- * 
+ *
  * This program is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
- * 
+ *
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
@@ -53,16 +53,16 @@ LPTOP_LEVEL_EXCEPTION_FILTER WINAPI MySetUnhandledExceptionFilter(
 BOOL DisableSetUnhandledExceptionFilter()
 {
 	HMODULE hKernel32 = LoadLibrary(_T("kernel32.dll"));
-	if (hKernel32 == NULL) 
+	if (hKernel32 == NULL)
 		return FALSE;
 
 	void *pOrgEntry = GetProcAddress(hKernel32, "SetUnhandledExceptionFilter");
-	if(pOrgEntry == NULL) 
+	if(pOrgEntry == NULL)
 		return FALSE;
 
 	unsigned char newJump[ 100 ];
 	DWORD dwOrgEntryAddr = (DWORD) pOrgEntry;
-	dwOrgEntryAddr += 5; 
+	dwOrgEntryAddr += 5;
 	void *pNewFunc = &MySetUnhandledExceptionFilter;
 	DWORD dwNewEntryAddr = (DWORD) pNewFunc;
 	DWORD dwRelativeAddr = dwNewEntryAddr - dwOrgEntryAddr;
@@ -82,7 +82,7 @@ BOOL DisableSetUnhandledExceptionFilter()
 void DisableSetUnhandledExceptionFilter()
 {
 	void *addr = (void*)GetProcAddress(LoadLibrary(_T("kernel32.dll")),"SetUnhandledExceptionFilter");
-	if (addr) 
+	if (addr)
 	{
 		unsigned char code[16];
 		int size = 0;
@@ -165,7 +165,7 @@ LONG CMiniDumper::TopLevelFilter(struct _EXCEPTION_POINTERS* pExceptionInfo)
 	catch(...)
 	{
 	}
-	
+
 */
 
 

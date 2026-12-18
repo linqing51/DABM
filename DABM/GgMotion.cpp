@@ -85,13 +85,13 @@ CGgMotion::~CGgMotion(void)
 }
 
 BOOL CGgMotion::CloseDevice()
-{ 
+{
 	StopThread();
 	ShowMessage = [](LPCTSTR, BOOL, UINT)->void {};
 	AxStop(ALL_AXES);
 	SetOutput(ALL_CH,FALSE);
 	SetAxSvOn(FALSE);
- 	InitEvent();
+	 InitEvent();
 	m_bInit = FALSE;
 	GT_Reset(m_nCardID);
 	GT_Close(m_nCardID);
@@ -99,7 +99,7 @@ BOOL CGgMotion::CloseDevice()
 }
 
 BOOL CGgMotion::InitDevice(USHORT AxisUsedNum,CString CfgPath)
-{ 
+{
 	int bResult(1);
 	CT2A p(CfgPath);
 	/*
@@ -113,7 +113,7 @@ BOOL CGgMotion::InitDevice(USHORT AxisUsedNum,CString CfgPath)
 */
 	bResult = GT_Open((short)m_nCardID);
 //	bResult = bResult? bResult:GT_Reset(DeviceNumber);
-		
+
 	if(bResult)
 	{
 		m_sErrorMsg.Format(_T("%d号运动控制器打开失败!"),m_nCardID);
@@ -147,11 +147,11 @@ BOOL CGgMotion::InitDevice(USHORT AxisUsedNum,CString CfgPath)
 	{
 		GT_AxisOn(m_nCardID,i);
 // 		GT_EncOff(m_nCardID,i);
- 		GT_SetStopDec(m_nCardID,i,10,150);
+		 GT_SetStopDec(m_nCardID,i,10,150);
 // 		GT_SetStopIo(m_nCardID,i,0,MC_GPI,i);//5--急停IO端口号
 // 		GT_SetStopIo(m_nCardID,i,1,MC_ARRIVE,i);
 // 		GT_SetAdcFilter(m_nCardID,i,25);//2--模拟量IO端口号
-		GT_SetAxisBand(m_nCardID,i,10,10);//设置轴到位误差带。 
+		GT_SetAxisBand(m_nCardID,i,10,10);//设置轴到位误差带。
 // 		GT_SetPosErr(m_nCardID,i,100);//?
 		GT_SetSoftLimit(m_nCardID, i, 0x7fffffff, 0x80000000);
 	}
@@ -236,7 +236,7 @@ double CGgMotion::UnitToCrd(USHORT AxisNum, double dValue)
 }
 
 void CGgMotion::SetEStop(BOOL Estop)
-{ 
+{
 	m_bEStop = Estop;
 	if (m_bEStop)
 	{
@@ -249,7 +249,7 @@ void CGgMotion::SetEStop(BOOL Estop)
 }
 
 void CGgMotion::AxStop(USHORT AxisNum,BOOL bEmg)//AxisNum is zero for all Axis
-{ 
+{
 	if (AxisNum>m_ulAxisCount)
 		AxisNum = 0;
 	long mask = AxisNum ? 1<<(AxisNum-1) : (0x3ff&~m_ulAxisIndependent);
@@ -375,8 +375,8 @@ BOOL CGgMotion::SetMpgPos(double dPosition)
 }
 
 BOOL CGgMotion::GetCurPos(USHORT AxisNum,double *pdPosition,int nCount)//AxisNum is zero for all Axis
-{ 
-    BOOL bResult;
+{
+	BOOL bResult;
 	if (!m_bInit)
 	{
 		m_sErrorMsg = _T("未初始化");
@@ -390,7 +390,7 @@ BOOL CGgMotion::GetCurPos(USHORT AxisNum,double *pdPosition,int nCount)//AxisNum
 	if (AxisNum>m_ulAxisCount || AxisNum == 0)
 		AxisNum = 1;
 	m_CriticalCard.Lock();
-	
+
 // 	bResult = GT_GetPrfPos(m_nCardID, AxisNum, pdPosition, nCount);
 	bResult = GT_GetAxisEncPos(m_nCardID, AxisNum, pdPosition, nCount);
 	m_CriticalCard.Unlock();
@@ -398,7 +398,7 @@ BOOL CGgMotion::GetCurPos(USHORT AxisNum,double *pdPosition,int nCount)//AxisNum
 	{
 		pdPosition[AxisNum + i - 1] = PulseToUnit(AxisNum+i, pdPosition[AxisNum + i - 1]);
 	}
-	
+
 	return bResult? FALSE:TRUE;
 }
 
@@ -508,8 +508,8 @@ BOOL CGgMotion::GetMotionStatus(ULONG &lChangeAxis)
 }
 
 BOOL CGgMotion::AxMovePtp(USHORT AxisNum,double Vel,double dAcc,double EndPoint,BOOL bAbsOrRel)//AxisNum could not be zero,jerk:0-T,1-S; mode:0-MoveAbsolute,1-MoveRelative
-{ 
-	TTrapPrm trap; 
+{
+	TTrapPrm trap;
 	long MotionMod(0);
 	ULONG uInitValue(0);
 	double dPrfPos;
@@ -615,8 +615,8 @@ BOOL CGgMotion::AxMoveP(USHORT AxisNum, double dVel, double dAcc, long EndPoint,
 }
 
 BOOL CGgMotion::AxVelMove(USHORT AxisNum,double Vel,double dAcc,USHORT Direction)//AxisNum could not be zero
-{ 
-	TJogPrm jog; 
+{
+	TJogPrm jog;
 	double dVel;
 	long MotionMod(0);
 	if (AxisNum>m_ulAxisCount||AxisNum==0||m_bEStop||!m_bInit)
@@ -726,7 +726,7 @@ BOOL CGgMotion::AxMoveEx(USHORT AxisNum, double dVel, double dAcc, double EndPoi
 }
 
 BOOL CGgMotion::GetMotionDone(USHORT AxisNum,BOOL *pbDone,int nCount)
-{ 
+{
 	USHORT i(0);
 	ULONG nChange(0);
 	long lAxisStatus[MAX_AXIS_NUM]={0};
@@ -741,7 +741,7 @@ BOOL CGgMotion::GetMotionDone(USHORT AxisNum,BOOL *pbDone,int nCount)
 	for (;i<nCount;i++)
 		pbDone[i] =/* ((lAxisStatus[AxisNum+i]>>11) & 0x1) &&*/ ((lInp>>i)& 0x01);
 	return TRUE;
-	 
+
 }
 
 BOOL CGgMotion::CheckCrdMotionDone(BYTE nCrd, UINT nWaitTime, double dAxisErr)
@@ -788,7 +788,7 @@ BOOL CGgMotion::CheckMotionDone(BYTE AxisNum, UINT nWaitTime, double dAxisErr)
 	UINT j(0);
 	nWaitTime = (nWaitTime + 5)/10;
 	double derr(10000.0);
-	do 
+	do
 	{
 		if (m_bEStop)
 			break;
@@ -874,7 +874,7 @@ void CGgMotion::Debug_CrdInfo(BYTE nCrd)
 	short sRun(0);
 	double dPosition[4] = {0};
 	CString str;
-	GT_CrdStatus(m_nCardID, nCrd + 1, &sRun, &lSegment, 0);// 查询坐标系的FIFO的插补运动状态  
+	GT_CrdStatus(m_nCardID, nCrd + 1, &sRun, &lSegment, 0);// 查询坐标系的FIFO的插补运动状态
 	GT_GetRemainderSegNum(m_nCardID, nCrd + 1, &lSegment2, 0);
 	GT_CrdSpace(m_nCardID, nCrd + 1, &space);
 	GT_GetCrdPos(m_nCardID, nCrd + 1, dPosition);
@@ -993,7 +993,7 @@ int CGgMotion::AxisGoLimit(USHORT AxisNum, USHORT nDireFlag)
 }
 
 BOOL CGgMotion::ResetAxisErr()
-{ 
+{
 	SetOutput(ALL_AXES,TRUE,200, MC_CLEAR);
 	Sleep(250);
 // 	GT_ClrSts(m_nCardID, 1, m_ulAxisCount);
@@ -1002,7 +1002,7 @@ BOOL CGgMotion::ResetAxisErr()
 	{
 		long lAxisStatus[MAX_AXIS_NUM] = { 0 };
 		GT_GetSts(m_nCardID, 1, lAxisStatus, m_ulAxisCount);
-		for(USHORT i=0;i<m_ulAxisCount;i++)	
+		for(USHORT i=0;i<m_ulAxisCount;i++)
 		{
 			if (((lAxisStatus[i]>>9)&0x07)==1)
 			{
@@ -1022,7 +1022,7 @@ BOOL CGgMotion::ResetAxisErr()
 }
 
 BOOL CGgMotion::SetAxSvOn(BOOL OnOff, USHORT AxisNum, USHORT			nDrvDelayTime)
-{ 
+{
 	USHORT i(1);
 	if (!m_bInit)
 	{
@@ -1097,7 +1097,7 @@ BOOL CGgMotion::SetAxVelLimit(USHORT AxisNum, double dvel /*= 400*/ , double dAc
 }
 
 BOOL CGgMotion:: HardLimitConfig(USHORT AxisNum,ULONG OnOff,ULONG HighLow)
-{ 
+{
 	if(!AxisNum||!m_bInit)
 		return FALSE;
 	if (OnOff)
@@ -1114,7 +1114,7 @@ BOOL CGgMotion:: HardLimitConfig(USHORT AxisNum,ULONG OnOff,ULONG HighLow)
 }
 
 BOOL CGgMotion:: SoftLimitConfig(USHORT AxisNum,ULONG OnOff,double PosLimit,double NegLimit)
-{ 
+{
 	if(!AxisNum||!m_bInit)
 		return FALSE;
 	PosLimit = UnitToPulse(AxisNum,PosLimit);
@@ -1124,7 +1124,7 @@ BOOL CGgMotion:: SoftLimitConfig(USHORT AxisNum,ULONG OnOff,double PosLimit,doub
 }
 
 BOOL CGgMotion::HomeConfig(USHORT AxisNum,ULONG HighLow)
-{ 
+{
 	if(!AxisNum||!m_bInit)
 		return FALSE;
 	return 0;
@@ -1220,7 +1220,7 @@ BOOL CGgMotion::RuninConfig(BYTE nCrd, BYTE AxisNum , BYTE X , BYTE Y , BYTE Z ,
 		nResult = GT_SetupLookAheadCrd(m_nCardID, nCrd + 1, machineMode);//加载前瞻，设置机床模型
 		if (nResult == 0)
 		{
- 			nResult = GT_SetAxisLimitModeLa(m_nCardID, nCrd + 1, axisLimitMode);         //  设置轴限制
+			 nResult = GT_SetAxisLimitModeLa(m_nCardID, nCrd + 1, axisLimitMode);         //  设置轴限制
 			nResult = GT_SetAxisVelValidModeLa(m_nCardID, nCrd + 1, ((1<< AxisNum)-1)&0x07);
 			nResult = GT_InitLookAheadEx(m_nCardID, nCrd + 1, &lookAheadPara, 0, 0);//初始化前瞻
 		}
@@ -1238,7 +1238,7 @@ BOOL CGgMotion::RuninConfig(BYTE nCrd, BYTE AxisNum , BYTE X , BYTE Y , BYTE Z ,
 	}
 	else
 	{
-		nResult = GT_InitLookAhead(m_nCardID, nCrd + 1, 0, 5, 50, 100, m_tForeData[nCrd]);//初始化插补前瞻缓存区。 
+		nResult = GT_InitLookAhead(m_nCardID, nCrd + 1, 0, 5, 50, 100, m_tForeData[nCrd]);//初始化插补前瞻缓存区。
 		nResult = GT_InitLookAhead(m_nCardID, nCrd + 1, 1, 5, 50, 100, &m_tForeData[nCrd][100]);
 
 	}
@@ -1349,7 +1349,7 @@ BOOL CGgMotion::RuninConfigRel(BYTE nCrd, BYTE AxisNum, BYTE X, BYTE Y, BYTE Z, 
 	}
 	else
 	{
-		nResult = GT_InitLookAhead(m_nCardID, nCrd + 1, 0, 5, 50, 100, m_tForeData[nCrd]);//初始化插补前瞻缓存区。 
+		nResult = GT_InitLookAhead(m_nCardID, nCrd + 1, 0, 5, 50, 100, m_tForeData[nCrd]);//初始化插补前瞻缓存区。
 		nResult = GT_InitLookAhead(m_nCardID, nCrd + 1, 1, 5, 50, 100, &m_tForeData[nCrd][100]);
 
 	}
@@ -1489,7 +1489,7 @@ BOOL CGgMotion::AddInpTo(BYTE nCrd, const TrackPoint& tPoint, BOOL bNotEnd)
 		return AddInpTo4D(nCrd, tPoint, bNotEnd);
 	int nResult(0);
 	long lSpace(0);
-	
+
 	double Vel = tPoint.Vel>0.0001  ? tPoint.Vel:(tPoint.Vel>ZERO_FL ? 0.001:m_dCrdVel[nCrd]);
 	double Acc ;
 	double PosX;
@@ -1524,7 +1524,7 @@ BOOL CGgMotion::AddInpTo(BYTE nCrd, const TrackPoint& tPoint, BOOL bNotEnd)
 		GT_CrdSpace(m_nCardID, nCrd + 1,&lSpace);
 		if (lSpace == 0)
 			m_sErrorMsg.Format(_T("%d号控制器运动缓冲区不足,错误码%d"), m_nCardID,nResult);
-		else 
+		else
 			m_sErrorMsg = GetErrorCodeText(nResult,_T("添加三维直线:"));
 		TRACE1("---->After Space:%d\n", lSpace);
 		return FALSE;
@@ -1845,8 +1845,8 @@ BOOL CGgMotion::GetRuninMoveDone(BYTE nCrd, USHORT nBuffer/*=0*/)
 		return FALSE;
 	}
 	long lSegment(0);
-	short sRun(0);		
-	GT_CrdStatus (m_nCardID,nCrd+1, &sRun, &lSegment, nBuffer);// 查询坐标系的FIFO的插补运动状态  
+	short sRun(0);
+	GT_CrdStatus (m_nCardID,nCrd+1, &sRun, &lSegment, nBuffer);// 查询坐标系的FIFO的插补运动状态
 
 	std::unique_lock<std::mutex> _lock(*(crd_mutex[nCrd]));
 	if (!(m_bCrdDone[nCrd]^sRun))
@@ -1864,7 +1864,7 @@ BOOL CGgMotion::GetRuninMoveDone(BYTE nCrd, USHORT nBuffer/*=0*/)
 			TRACE("---------------->Reset m_hCrdMotionDone\n");
 
 		}
-	}	
+	}
 	return !sRun;
 }
 
@@ -2076,7 +2076,7 @@ int CGgMotion::AxisComplexHome(USHORT AxisNum, USHORT nDireFlag, BYTE nMode)
 				bNegLimit = lGpiValue & j;
 				GT_GetDi(m_nCardID,MC_HOME,&lGpiValue);
 				bHomeSensor = lGpiValue & j;
-				
+
 				long Axstatus(0);
 				GT_GetSts(m_nCardID,i,&Axstatus);
 				if (Axstatus&0x400)//运动中
@@ -2099,7 +2099,7 @@ int CGgMotion::AxisComplexHome(USHORT AxisNum, USHORT nDireFlag, BYTE nMode)
 							AxStop(0,TRUE);
 							return -2;
 						}
-					}else{ 
+					}else{
 						nFind |=j;
 					}
 				}
@@ -2130,7 +2130,7 @@ int CGgMotion::AxisComplexHome(USHORT AxisNum, USHORT nDireFlag, BYTE nMode)
 				return -4;
 			}
 			Sleep(200);
-			do 
+			do
 			{
 				GT_GetSts(m_nCardID,i,&Axstatus);
 				GT_GetDi(m_nCardID,MC_HOME,&lGpiValue);
@@ -2324,7 +2324,7 @@ int CGgMotion::AxisHomeMid(USHORT AxisNum, USHORT nDireFlag, BYTE nNextOrgMode)
 				m_sErrorMsg.Format(_T("%d号控制器%s轴脱离原点信号运动启动失败"), m_nCardID, m_strAxName.GetAt(AxisNum - 1));
 				goto End;
 			}
-			do 
+			do
 			{
 				::WaitForSingleObject(m_hShutDown, 50);
 				Axstatus = 0;
@@ -2427,7 +2427,7 @@ int CGgMotion::AxisHomeMid(USHORT AxisNum, USHORT nDireFlag, BYTE nNextOrgMode)
 		ShowMessage(m_sErrorMsg, TRUE, 5);
 		m_sErrorMsg = _T("");
 	}
-	//  启动Home捕获 
+	//  启动Home捕获
 	GT_ClearCaptureStatus(m_nCardID, AxisNum);
 	GT_SetCaptureSense(m_nCardID, AxisNum, CAPTURE_HOME, nFind^0x01);
 	nResult = GT_SetCaptureMode(m_nCardID, AxisNum, CAPTURE_HOME);
@@ -2705,9 +2705,9 @@ End:
 }
 
 void CGgMotion:: ErrorInfo()
-{ 
-	
-	
+{
+
+
 	return ;
 
 }
@@ -2776,7 +2776,7 @@ BOOL CGgMotion::SetOutput(UINT nIndex,BOOL bOnoff,int nType)//起始位为1
 			nResult = !GT_SetDoBit(m_nCardID,nType,nIndex,!bOnoff);
 	}
 	else
-		nResult = !GT_SetDo(m_nCardID,nType,lValue);	
+		nResult = !GT_SetDo(m_nCardID,nType,lValue);
 	m_CriticalCard.Unlock();
 	return nResult;
 }
@@ -2891,7 +2891,7 @@ BOOL  CGgMotion::GetDA(UINT nIndex, double& dValue)//起始位为1
 BOOL CGgMotion::SetDA(UINT nIndex,double dVol)//起始位为1
 {
 	short nResult(1);
-	short sSetValue; 
+	short sSetValue;
 	if(nIndex>3||dVol>10 || dVol<0||!m_bInit)
 		return FALSE;
 	sSetValue = 3276.7*dVol;
@@ -2926,7 +2926,7 @@ void CGgMotion::SetIndependentAxis(USHORT nIndex, BOOL bOnoff)
 	{
 		m_ulAxisIndependent |= nIndex;
 
-	} 
+	}
 	else
 	{
 		m_ulAxisIndependent &= ~nIndex;
@@ -2968,7 +2968,7 @@ BOOL CGgMotion::StopThread()
 		SetEvent(m_hShutDown);
 	} while (m_bThreadAlive);
 	TRACE("------------->Motion Monitoring Thread over …………\n");
-	return TRUE;	
+	return TRUE;
 }
 
 UINT CGgMotion::MotionThread(LPVOID pParam)
@@ -3122,7 +3122,7 @@ BOOL CGgMotion::WaitInputSignal(int nPortNum, int nFlag, DWORD dwMilliseconds, B
 		}
 		break;
 	}
-	return FALSE;	
+	return FALSE;
 }
 
 BOOL CGgMotion::GetInitSts()
@@ -3184,7 +3184,7 @@ BOOL CGgMotion::CheckInputCounter(UINT nIndex, ULONG uValue, int nType, UINT nWa
 	UINT j(0);
 	ULONG uNewValue(0);
 	nWaitTime /= 10;
-	do 
+	do
 	{
 		::WaitForSingleObject(m_hShutDown, nWaitTime?10:0);
 		if (m_bEStop)
@@ -3355,9 +3355,9 @@ BOOL CGgMotion::Buf_LaserOut(BYTE nCrd, UINT nIndex, BOOL bOnoff, BYTE bMode, do
 	if (bMode)
 	{
 		if (USING_NEWLOOKAHEAD)
-			nResult = GT_BufLaserPrfCmdEx(m_nCardID, nCrd+1, dPower, 0, nIndex); // 
+			nResult = GT_BufLaserPrfCmdEx(m_nCardID, nCrd+1, dPower, 0, nIndex); //
 		else
-			nResult = GT_BufLaserPrfCmd(m_nCardID, nCrd+1, dPower, 0, nIndex); // 
+			nResult = GT_BufLaserPrfCmd(m_nCardID, nCrd+1, dPower, 0, nIndex); //
 	}
 	if (USING_NEWLOOKAHEAD)
 	{
@@ -3401,13 +3401,13 @@ CString CGgMotion::GetErrorCodeText(int error, CString info)
 	case 103:          errorMsg = _T("前瞻坐标系未建立 ");   break;
 	case 104:          errorMsg = _T("初始化前瞻函数没被调用或者调用失败时 ");   break;
 	case 107:          errorMsg = _T("前瞻坐标系号不在范围内或圆弧参数不合理 ");   break;
-	case 110:          errorMsg = _T("平台校验出错 ");   break; 
+	case 110:          errorMsg = _T("平台校验出错 ");   break;
 	case -1:
 	case -2:
 	case -3:
 	case -4:
 	case -5:
-		errorMsg = _T("指令执行错误-检查当前指令的执行条件是否满足 "); 
+		errorMsg = _T("指令执行错误-检查当前指令的执行条件是否满足 ");
 		break;
 	case -6:          errorMsg = _T("打开控制器失败 "); break;
 	case -7:          errorMsg = _T("运动控制器没有响应-更换运动控制器 "); break;

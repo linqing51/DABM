@@ -3,7 +3,7 @@
 //
 // Picture displaying control with support for the following formats:
 // GIF (including animated GIF87a and GIF89a), JPEG, BMP, WMF, ICO, CUR
-// 
+//
 // Written by Oleg Bykov (oleg_bykoff@rsdn.ru)
 // Copyright (c) 2001
 //
@@ -12,28 +12,28 @@
 //   - change its identifier to something else (e.g. IDC_MYPIC)
 //   - associate a CStatic with it using ClassWizard
 //   - in your dialog's header file replace CStatic with CPictureEx
-//     (don't forget to #include "PictureEx.h" and add 
+//     (don't forget to #include "PictureEx.h" and add
 //     PictureEx.h and PictureEx.cpp to your project)
 //   - call one of the overloaded CPictureEx::Load() functions somewhere
 //     (OnInitDialog is a good place to start)
 //   - if the preceding Load() succeeded call Draw()
-//  
-// You can also add the control by defining a member variable of type 
-// CPictureEx, calling CPictureEx::Create (derived from CStatic), then 
+//
+// You can also add the control by defining a member variable of type
+// CPictureEx, calling CPictureEx::Create (derived from CStatic), then
 // CPictureEx::Load and CPictureEx::Draw.
 //
 // By default, the control initializes its background to COLOR_3DFACE
 // (see CPictureEx::PrepareDC()). You can change the background by
 // calling CPictureEx::SetBkColor(COLORREF) after CPictureEx::Load().
 //
-// I decided to leave in the class the functions to write separate frames from 
-// animated GIF to disk. If you want to use them, uncomment #define GIF_TRACING 
-// and an appropriate section in CPictureEx::Load(HGLOBAL, DWORD). These functions 
+// I decided to leave in the class the functions to write separate frames from
+// animated GIF to disk. If you want to use them, uncomment #define GIF_TRACING
+// and an appropriate section in CPictureEx::Load(HGLOBAL, DWORD). These functions
 // won't be compiled and linked to your project unless you uncomment #define GIF_TRACING,
 // so you don't have to worry.
-// 
+//
 // Warning: this code hasn't been subject to a heavy testing, so
-// use it on your own risk. The author accepts no liability for the 
+// use it on your own risk. The author accepts no liability for the
 // possible damage caused by this code.
 //
 // Version 1.0  7 Aug 2001
@@ -56,23 +56,23 @@
 //
 // Version 1.3  10 Nov 2001
 //              - Fixed a DC leak. One DC leaked per each UnLoad()
-//                (forgot to put a ReleaseDC() in the end of 
+//                (forgot to put a ReleaseDC() in the end of
 //                CPictureExWnd::PrepareDC() function).
 //
 //              - Now it is possible to set a clipping rectangle using
 //                CPictureEx[Wnd]::SetPaintRect(const LPRECT) function.
 //                The LPRECT parameter tells the class what portion of
-//                a picture should it display. If the clipping rect is 
+//                a picture should it display. If the clipping rect is
 //                not set, the whole picture is shown.
 //                Thanks to Fabrice Rodriguez for the idea.
 //
 //              - Added support for Stop/Draw. Now you can Stop() an
 //                animated GIF, then Draw() it again, it will continue
-//                animation from the frame it was stopped on. You can 
-//                also know if a GIF is currently playing with the 
+//                animation from the frame it was stopped on. You can
+//                also know if a GIF is currently playing with the
 //                IsPlaying() function.
-//             
-//              - Got rid of math.h and made m_bExitThread volatile. 
+//
+//              - Got rid of math.h and made m_bExitThread volatile.
 //                Thanks to Piotr Sawicki for the suggestion.
 //
 //////////////////////////////////////////////////////////////////////
@@ -137,12 +137,12 @@ enum IDPackedValues   // image descriptor packed field values
  ID_PACKED_LOCALCTSIZE
 };
 
-struct TGIFHeader       // GIF header  
+struct TGIFHeader       // GIF header
 {
  char m_cSignature[3]; // Signature - Identifies the GIF Data Stream
-        // This field contains the fixed value 'GIF'
+		// This field contains the fixed value 'GIF'
  char m_cVersion[3]; // Version number. May be one of the following:
-      // "87a" or "89a"
+	  // "87a" or "89a"
 };
 
 struct TGIFLSDescriptor // Logical Screen Descriptor
@@ -150,7 +150,7 @@ struct TGIFLSDescriptor // Logical Screen Descriptor
  WORD m_wWidth; // 2 bytes. Logical screen width
  WORD m_wHeight; // 2 bytes. Logical screen height
 
- unsigned char m_cPacked;      // packed field 
+ unsigned char m_cPacked;      // packed field
 
  unsigned char m_cBkIndex;     // 1 byte. Background color index
  unsigned char m_cPixelAspect; // 1 byte. Pixel aspect ratio
@@ -290,7 +290,7 @@ protected:
  void ResetDataPointer();
  enum GIFBlockTypes GetNextBlock() const;
  UINT GetSubBlocksLen(UINT nStartingOffset) const;
- HGLOBAL GetNextGraphicBlock(UINT *pBlockLen, UINT *pDelay, 
+ HGLOBAL GetNextGraphicBlock(UINT *pBlockLen, UINT *pDelay,
   SIZE *pBlockSize, SIZE *pBlockOffset, UINT *pDisposal);
 
  // Generated message map functions
@@ -298,7 +298,7 @@ protected:
  afx_msg void OnDestroy();
  afx_msg void OnPaint();
  //}}AFX_MSG
- 
+
  DECLARE_MESSAGE_MAP()
 };
 

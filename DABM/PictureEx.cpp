@@ -202,10 +202,10 @@ BOOL CPictureEx::Load(HGLOBAL hGlobal, DWORD dwSize)
   {
    // calculate the globat color table size
    m_nGlobalCTSize = static_cast<int>
-    (3* (1 << (m_pGIFLSDescriptor->GetPackedValue(LSD_PACKED_GLOBALCTSIZE)+1)));
+	(3* (1 << (m_pGIFLSDescriptor->GetPackedValue(LSD_PACKED_GLOBALCTSIZE)+1)));
    // get the background color if GCT is present
-   unsigned char *pBkClr = m_pRawData + sizeof(TGIFHeader) + 
-    sizeof(TGIFLSDescriptor) + 3*m_pGIFLSDescriptor->m_cBkIndex;
+   unsigned char *pBkClr = m_pRawData + sizeof(TGIFHeader) +
+	sizeof(TGIFLSDescriptor) + 3*m_pGIFLSDescriptor->m_cBkIndex;
    m_clrBackground = RGB(pBkClr[0],pBkClr[1],pBkClr[2]);
   };
 
@@ -222,16 +222,16 @@ BOOL CPictureEx::Load(HGLOBAL hGlobal, DWORD dwSize)
 #ifdef GIF_TRACING
   TRACE(
    _T(" -= GIF encountered\n"
-      "Logical Screen dimensions = %dx%d\n"
-      "Global color table = %d\n"
-      "Color depth = %d\n"
-      "Sort flag = %d\n"
-      "Size of Global Color Table = %d\n"
-      "Background color index = %d\n"
-      "Pixel aspect ratio = %d\n"
-      "Frame count = %d\n"
-      "Background color = %06Xh\n\n"
-     ),
+	  "Logical Screen dimensions = %dx%d\n"
+	  "Global color table = %d\n"
+	  "Color depth = %d\n"
+	  "Sort flag = %d\n"
+	  "Size of Global Color Table = %d\n"
+	  "Background color index = %d\n"
+	  "Pixel aspect ratio = %d\n"
+	  "Frame count = %d\n"
+	  "Background color = %06Xh\n\n"
+	 ),
    m_pGIFLSDescriptor->m_wWidth,
    m_pGIFLSDescriptor->m_wHeight,
    m_pGIFLSDescriptor->GetPackedValue(LSD_PACKED_GLOBALCT),
@@ -265,13 +265,13 @@ BOOL CPictureEx::Load(HGLOBAL hGlobal, DWORD dwSize)
 
    // don't delete memory on object's release
    if (CreateStreamOnHGlobal(hGlobal,FALSE,&pStream) != S_OK)
-    return FALSE;
+	return FALSE;
 
    if (OleLoadPicture(pStream,dwSize,FALSE,IID_IPicture,
-    (LPVOID *)&m_pPicture) != S_OK)
+	(LPVOID *)&m_pPicture) != S_OK)
    {
-    pStream->Release();
-    return FALSE;
+	pStream->Release();
+	return FALSE;
    };
 
    pStream->Release();
@@ -288,40 +288,40 @@ BOOL CPictureEx::Load(HGLOBAL hGlobal, DWORD dwSize)
 
    ResetDataPointer();
    while (hFrameData = GetNextGraphicBlock(&nBlockLen,
-    &frame.m_nDelay, &frame.m_frameSize,
-    &frame.m_frameOffset, &frame.m_nDisposal) )
+	&frame.m_nDelay, &frame.m_frameSize,
+	&frame.m_frameOffset, &frame.m_nDisposal) )
    {
-    #ifdef GIF_TRACING
-    //////////////////////////////////////////////
-    // uncomment the following strings if you want 
-    // to write separate frames on disk
-    //
-    // CString szName;
-    // szName.Format(_T("%.4d.gif"),nCurFrame);
-    // WriteDataOnDisk(szName,hFrameData,nBlockLen);
-    // nCurFrame++;
-    #endif // GIF_TRACING
+	#ifdef GIF_TRACING
+	//////////////////////////////////////////////
+	// uncomment the following strings if you want
+	// to write separate frames on disk
+	//
+	// CString szName;
+	// szName.Format(_T("%.4d.gif"),nCurFrame);
+	// WriteDataOnDisk(szName,hFrameData,nBlockLen);
+	// nCurFrame++;
+	#endif // GIF_TRACING
 
-    IStream *pStream = NULL;
+	IStream *pStream = NULL;
 
-    // delete memory on object's release
-    if (CreateStreamOnHGlobal(hFrameData,TRUE,&pStream) != S_OK)
-    {
-     GlobalFree(hFrameData);
-     continue;
-    };
+	// delete memory on object's release
+	if (CreateStreamOnHGlobal(hFrameData,TRUE,&pStream) != S_OK)
+	{
+	 GlobalFree(hFrameData);
+	 continue;
+	};
 
-    if (OleLoadPicture(pStream,nBlockLen,FALSE,
-     IID_IPicture,
-     reinterpret_cast<LPVOID *>(&frame.m_pPicture)) != S_OK)
-    {
-     pStream->Release();
-     continue;
-    };
-    pStream->Release();
-   
-    // everything went well, add this frame
-    m_arrFrames.push_back(frame);
+	if (OleLoadPicture(pStream,nBlockLen,FALSE,
+	 IID_IPicture,
+	 reinterpret_cast<LPVOID *>(&frame.m_pPicture)) != S_OK)
+	{
+	 pStream->Release();
+	 continue;
+	};
+	pStream->Release();
+
+	// everything went well, add this frame
+	m_arrFrames.push_back(frame);
    };
 
    // clean after ourselves
@@ -329,7 +329,7 @@ BOOL CPictureEx::Load(HGLOBAL hGlobal, DWORD dwSize)
    GlobalUnlock(hGlobal);
 
    if (m_arrFrames.empty()) // couldn't load any frames
-    return FALSE;
+	return FALSE;
   };
  }; // if (!IsGIF...
 
@@ -344,7 +344,7 @@ void CPictureEx::UnLoad()
   m_pPicture->Release();
   m_pPicture = NULL;
  };
- 
+
  std::vector<TFrame>::iterator it;
  for (it=m_arrFrames.begin();it<m_arrFrames.end();it++)
   (*it).m_pPicture->Release();
@@ -395,7 +395,7 @@ BOOL CPictureEx::Draw()
  {
  // the picture needs animation
  // we'll start the thread that will handle it for us
- 
+
   unsigned int nDummy;
   m_hThread = (HANDLE) _beginthreadex(NULL,0,_ThreadAnimation,this,
    CREATE_SUSPENDED,&nDummy);
@@ -403,10 +403,10 @@ BOOL CPictureEx::Draw()
   {
    TRACE(_T("Draw: Couldn't start a GIF animation thread\n"));
    return FALSE;
-  } 
-  else 
+  }
+  else
    ResumeThread(m_hThread);
- } 
+ }
  else
  {
   if (m_pPicture)
@@ -415,16 +415,16 @@ BOOL CPictureEx::Draw()
    long hmHeight;
    m_pPicture->get_Width(&hmWidth);
    m_pPicture->get_Height(&hmHeight);
-   if (m_pPicture->Render(m_hMemDC, 0, 0, m_PictureSize.cx, m_PictureSize.cy, 
-    0, hmHeight, hmWidth, -hmHeight, NULL) == S_OK)
+   if (m_pPicture->Render(m_hMemDC, 0, 0, m_PictureSize.cx, m_PictureSize.cy,
+	0, hmHeight, hmWidth, -hmHeight, NULL) == S_OK)
    {
-    Invalidate(FALSE);
-    return TRUE;
+	Invalidate(FALSE);
+	return TRUE;
    };
   };
  };
 
- return FALSE; 
+ return FALSE;
 }
 
 SIZE CPictureEx::GetSize() const
@@ -435,14 +435,14 @@ SIZE CPictureEx::GetSize() const
 BOOL CPictureEx::Load(LPCTSTR szFileName)
 {
  ASSERT(szFileName);
- 
+
  CFile file;
  HGLOBAL hGlobal;
  DWORD dwSize;
 
  if (!file.Open(szFileName,
-    CFile::modeRead | 
-    CFile::shareDenyWrite) )
+	CFile::modeRead |
+	CFile::shareDenyWrite) )
  {
   TRACE(_T("Load (file): Error opening file %s\n"),szFileName);
   return FALSE;
@@ -455,7 +455,7 @@ BOOL CPictureEx::Load(LPCTSTR szFileName)
   TRACE(_T("Load (file): Error allocating memory\n"));
   return FALSE;
  };
- 
+
  char *pData = reinterpret_cast<char*>(GlobalLock(hGlobal));
  if (!pData)
  {
@@ -468,7 +468,7 @@ BOOL CPictureEx::Load(LPCTSTR szFileName)
  {
   file.Read(pData,dwSize);
  }
- CATCH(CFileException, e);                                          
+ CATCH(CFileException, e);
  {
   TRACE(_T("Load (file): An exception occured while reading the file %s\n"),
    szFileName);
@@ -510,7 +510,7 @@ BOOL CPictureEx::Load(LPCTSTR szResourceName, LPCTSTR szResourceType)
   FreeResource(hResData);
   return FALSE;
  };
- 
+
  char *pDest = reinterpret_cast<char *> (GlobalLock(hGlobal));
  char *pSrc = reinterpret_cast<char *> (LockResource(hResData));
  if (!pSrc || !pDest)
@@ -532,7 +532,7 @@ BOOL CPictureEx::Load(LPCTSTR szResourceName, LPCTSTR szResourceType)
 void CPictureEx::ResetDataPointer()
 {
  // skip header and logical screen descriptor
- m_nCurrOffset = 
+ m_nCurrOffset =
   sizeof(TGIFHeader)+sizeof(TGIFLSDescriptor)+m_nGlobalCTSize;
 }
 
@@ -547,10 +547,10 @@ BOOL CPictureEx::SkipNextGraphicBlock()
  nBlock = GetNextBlock();
 
  while ((nBlock != BLOCK_CONTROLEXT) &&
-     (nBlock != BLOCK_IMAGE) &&
-     (nBlock != BLOCK_PLAINTEXT) &&
-     (nBlock != BLOCK_UNKNOWN) &&
-     (nBlock != BLOCK_TRAILER) )
+	 (nBlock != BLOCK_IMAGE) &&
+	 (nBlock != BLOCK_PLAINTEXT) &&
+	 (nBlock != BLOCK_UNKNOWN) &&
+	 (nBlock != BLOCK_TRAILER) )
  {
   if (!SkipNextBlock()) return NULL;
   nBlock = GetNextBlock();
@@ -571,9 +571,9 @@ BOOL CPictureEx::SkipNextGraphicBlock()
 
   // skip everything until we meet an image block or a plain-text block
   while ((nBlock != BLOCK_IMAGE) &&
-      (nBlock != BLOCK_PLAINTEXT) &&
-      (nBlock != BLOCK_UNKNOWN) &&
-      (nBlock != BLOCK_TRAILER) )
+	  (nBlock != BLOCK_PLAINTEXT) &&
+	  (nBlock != BLOCK_UNKNOWN) &&
+	  (nBlock != BLOCK_TRAILER) )
   {
    if (!SkipNextBlock()) return NULL;
    nBlock = GetNextBlock();
@@ -594,7 +594,7 @@ UINT CPictureEx::GetSubBlocksLen(UINT nStartingOffset) const
 {
  UINT nRet = 0;
  UINT nCurOffset = nStartingOffset;
- 
+
  while (m_pRawData[nCurOffset] != 0)
  {
   nRet += m_pRawData[nCurOffset]+1;
@@ -633,7 +633,7 @@ enum CPictureEx::GIFBlockTypes CPictureEx::GetNextBlock() const
    break;
   };
   break;
- 
+
  case 0x3B:
  // trailer
   return BLOCK_TRAILER;
@@ -699,7 +699,7 @@ int CPictureEx::GetNextBlockLen() const
   break;
 
  case BLOCK_IMAGE:
-  TGIFImageDescriptor *pIDescr = 
+  TGIFImageDescriptor *pIDescr =
    reinterpret_cast<TGIFImageDescriptor *> (&m_pRawData[m_nCurrOffset]);
   int nLCTSize = (int)
    (pIDescr->GetPackedValue(ID_PACKED_LOCALCT)*3*
@@ -726,7 +726,7 @@ UINT WINAPI CPictureEx::_ThreadAnimation(LPVOID pParam)
  return 0;
 
  // this thread has finished its work so we close the handle
- CloseHandle(pPic->m_hThread); 
+ CloseHandle(pPic->m_hThread);
  // and init the handle to zero (so that Stop() doesn't Wait on it)
  pPic->m_hThread = 0;
  return 0;
@@ -742,25 +742,25 @@ void CPictureEx::ThreadAnimation()
   if (hBrush)
   {
    RECT rect = {
-    m_arrFrames[m_nCurrFrame].m_frameOffset.cx,
-    m_arrFrames[m_nCurrFrame].m_frameOffset.cy,
-    m_arrFrames[m_nCurrFrame].m_frameOffset.cx + m_arrFrames[m_nCurrFrame].m_frameSize.cx,
-    m_arrFrames[m_nCurrFrame].m_frameOffset.cy + m_arrFrames[m_nCurrFrame].m_frameSize.cy };
+	m_arrFrames[m_nCurrFrame].m_frameOffset.cx,
+	m_arrFrames[m_nCurrFrame].m_frameOffset.cy,
+	m_arrFrames[m_nCurrFrame].m_frameOffset.cx + m_arrFrames[m_nCurrFrame].m_frameSize.cx,
+	m_arrFrames[m_nCurrFrame].m_frameOffset.cy + m_arrFrames[m_nCurrFrame].m_frameSize.cy };
    FillRect(m_hMemDC,&rect,hBrush);
    DeleteObject(hBrush);
   };
- } 
+ }
  else
   // disposal method #3
   if (m_hDispMemDC && (m_arrFrames[m_nCurrFrame].m_nDisposal == 3) )
   {
    // put it back
    BitBlt(m_hMemDC,
-    m_arrFrames[m_nCurrFrame].m_frameOffset.cx,
-    m_arrFrames[m_nCurrFrame].m_frameOffset.cy,
-    m_arrFrames[m_nCurrFrame].m_frameSize.cx,
-    m_arrFrames[m_nCurrFrame].m_frameSize.cy,
-    m_hDispMemDC,0,0, SRCCOPY);
+	m_arrFrames[m_nCurrFrame].m_frameOffset.cx,
+	m_arrFrames[m_nCurrFrame].m_frameOffset.cy,
+	m_arrFrames[m_nCurrFrame].m_frameSize.cx,
+	m_arrFrames[m_nCurrFrame].m_frameSize.cy,
+	m_hDispMemDC,0,0, SRCCOPY);
    // init variables
    SelectObject(m_hDispMemDC,m_hDispOldBM);
    DeleteDC(m_hDispMemDC); m_hDispMemDC = NULL;
@@ -772,7 +772,7 @@ void CPictureEx::ThreadAnimation()
   if (m_arrFrames[m_nCurrFrame].m_pPicture)
   {
   ///////////////////////////////////////////////////////
-  // Before rendering a frame we should take care of what's 
+  // Before rendering a frame we should take care of what's
   // behind that frame. TFrame::m_nDisposal will be our guide:
   //   0 - no disposal specified (do nothing)
   //   1 - do not dispose (again, do nothing)
@@ -782,23 +782,23 @@ void CPictureEx::ThreadAnimation()
    //////// disposal method #3
    if (m_arrFrames[m_nCurrFrame].m_nDisposal == 3)
    {
-    // prepare a memory DC and store the background in it
-    m_hDispMemDC = CreateCompatibleDC(m_hMemDC);
-    m_hDispMemBM = CreateCompatibleBitmap(m_hMemDC,
-       m_arrFrames[m_nCurrFrame].m_frameSize.cx,
-       m_arrFrames[m_nCurrFrame].m_frameSize.cy);
-    
-    if (m_hDispMemDC && m_hDispMemBM)
-    {
-     m_hDispOldBM = reinterpret_cast<HBITMAP> (SelectObject(m_hDispMemDC,m_hDispMemBM));
-     BitBlt(m_hDispMemDC,0,0,
-      m_arrFrames[m_nCurrFrame].m_frameSize.cx,
-      m_arrFrames[m_nCurrFrame].m_frameSize.cy,
-      m_hMemDC,
-      m_arrFrames[m_nCurrFrame].m_frameOffset.cx,
-      m_arrFrames[m_nCurrFrame].m_frameOffset.cy,
-      SRCCOPY);
-    };
+	// prepare a memory DC and store the background in it
+	m_hDispMemDC = CreateCompatibleDC(m_hMemDC);
+	m_hDispMemBM = CreateCompatibleBitmap(m_hMemDC,
+	   m_arrFrames[m_nCurrFrame].m_frameSize.cx,
+	   m_arrFrames[m_nCurrFrame].m_frameSize.cy);
+
+	if (m_hDispMemDC && m_hDispMemBM)
+	{
+	 m_hDispOldBM = reinterpret_cast<HBITMAP> (SelectObject(m_hDispMemDC,m_hDispMemBM));
+	 BitBlt(m_hDispMemDC,0,0,
+	  m_arrFrames[m_nCurrFrame].m_frameSize.cx,
+	  m_arrFrames[m_nCurrFrame].m_frameSize.cy,
+	  m_hMemDC,
+	  m_arrFrames[m_nCurrFrame].m_frameOffset.cx,
+	  m_arrFrames[m_nCurrFrame].m_frameOffset.cy,
+	  SRCCOPY);
+	};
    };
    ///////////////////////
 
@@ -807,69 +807,69 @@ void CPictureEx::ThreadAnimation()
    m_arrFrames[m_nCurrFrame].m_pPicture->get_Width(&hmWidth);
    m_arrFrames[m_nCurrFrame].m_pPicture->get_Height(&hmHeight);
 
-   if (m_arrFrames[m_nCurrFrame].m_pPicture->Render(m_hMemDC, 
-    m_arrFrames[m_nCurrFrame].m_frameOffset.cx, 
-    m_arrFrames[m_nCurrFrame].m_frameOffset.cy, 
-    m_arrFrames[m_nCurrFrame].m_frameSize.cx, 
-    m_arrFrames[m_nCurrFrame].m_frameSize.cy, 
-    0, hmHeight, hmWidth, -hmHeight, NULL) == S_OK)
+   if (m_arrFrames[m_nCurrFrame].m_pPicture->Render(m_hMemDC,
+	m_arrFrames[m_nCurrFrame].m_frameOffset.cx,
+	m_arrFrames[m_nCurrFrame].m_frameOffset.cy,
+	m_arrFrames[m_nCurrFrame].m_frameSize.cx,
+	m_arrFrames[m_nCurrFrame].m_frameSize.cy,
+	0, hmHeight, hmWidth, -hmHeight, NULL) == S_OK)
    {
-    Invalidate(FALSE);
+	Invalidate(FALSE);
    };
-   
+
    if (m_bExitThread) break;
 
    // if the delay time is too short (like in old GIFs), wait for 100ms
-   if (m_arrFrames[m_nCurrFrame].m_nDelay < 5) 
-    WaitForSingleObject(m_hExitEvent, 100);
+   if (m_arrFrames[m_nCurrFrame].m_nDelay < 5)
+	WaitForSingleObject(m_hExitEvent, 100);
    else
-    WaitForSingleObject(m_hExitEvent, 10*m_arrFrames[m_nCurrFrame].m_nDelay);
+	WaitForSingleObject(m_hExitEvent, 10*m_arrFrames[m_nCurrFrame].m_nDelay);
 
    if (m_bExitThread) break;
 
    // disposal method #2
    if (m_arrFrames[m_nCurrFrame].m_nDisposal == 2)
    {
-    HBRUSH hBrush = CreateSolidBrush(m_clrBackground);
-    if (hBrush)
-    {
-     RECT rect = {
-      m_arrFrames[m_nCurrFrame].m_frameOffset.cx,
-      m_arrFrames[m_nCurrFrame].m_frameOffset.cy,
-      m_arrFrames[m_nCurrFrame].m_frameOffset.cx + m_arrFrames[m_nCurrFrame].m_frameSize.cx,
-      m_arrFrames[m_nCurrFrame].m_frameOffset.cy + m_arrFrames[m_nCurrFrame].m_frameSize.cy };
-     FillRect(m_hMemDC,&rect,hBrush);
-     DeleteObject(hBrush);
-    };
-   } 
+	HBRUSH hBrush = CreateSolidBrush(m_clrBackground);
+	if (hBrush)
+	{
+	 RECT rect = {
+	  m_arrFrames[m_nCurrFrame].m_frameOffset.cx,
+	  m_arrFrames[m_nCurrFrame].m_frameOffset.cy,
+	  m_arrFrames[m_nCurrFrame].m_frameOffset.cx + m_arrFrames[m_nCurrFrame].m_frameSize.cx,
+	  m_arrFrames[m_nCurrFrame].m_frameOffset.cy + m_arrFrames[m_nCurrFrame].m_frameSize.cy };
+	 FillRect(m_hMemDC,&rect,hBrush);
+	 DeleteObject(hBrush);
+	};
+   }
    else
-    if (m_hDispMemDC && (m_arrFrames[m_nCurrFrame].m_nDisposal == 3) )
-    {
-     // put it back
-     BitBlt(m_hMemDC,
-      m_arrFrames[m_nCurrFrame].m_frameOffset.cx,
-      m_arrFrames[m_nCurrFrame].m_frameOffset.cy,
-      m_arrFrames[m_nCurrFrame].m_frameSize.cx,
-      m_arrFrames[m_nCurrFrame].m_frameSize.cy,
-      m_hDispMemDC,0,0, SRCCOPY);
-     // init variables
-     SelectObject(m_hDispMemDC,m_hDispOldBM);
-     DeleteDC(m_hDispMemDC); m_hDispMemDC = NULL;
-     DeleteObject(m_hDispMemBM); m_hDispMemBM = NULL;
-    };
+	if (m_hDispMemDC && (m_arrFrames[m_nCurrFrame].m_nDisposal == 3) )
+	{
+	 // put it back
+	 BitBlt(m_hMemDC,
+	  m_arrFrames[m_nCurrFrame].m_frameOffset.cx,
+	  m_arrFrames[m_nCurrFrame].m_frameOffset.cy,
+	  m_arrFrames[m_nCurrFrame].m_frameSize.cx,
+	  m_arrFrames[m_nCurrFrame].m_frameSize.cy,
+	  m_hDispMemDC,0,0, SRCCOPY);
+	 // init variables
+	 SelectObject(m_hDispMemDC,m_hDispOldBM);
+	 DeleteDC(m_hDispMemDC); m_hDispMemDC = NULL;
+	 DeleteObject(m_hDispMemBM); m_hDispMemBM = NULL;
+	};
   };
   m_nCurrFrame++;
   if (m_nCurrFrame == m_arrFrames.size())
   {
    m_nCurrFrame
-    = 0; 
+	= 0;
   // init the screen for the first frame,
    HBRUSH hBrush = CreateSolidBrush(m_clrBackground);
    if (hBrush)
    {
-    RECT rect = {0,0,m_PictureSize.cx,m_PictureSize.cy};
-    FillRect(m_hMemDC,&rect,hBrush);
-    DeleteObject(hBrush);
+	RECT rect = {0,0,m_PictureSize.cx,m_PictureSize.cy};
+	FillRect(m_hMemDC,&rect,hBrush);
+	DeleteObject(hBrush);
    };
   };
  };
@@ -893,8 +893,8 @@ void CPictureEx::Stop()
  m_bExitThread = FALSE;
 }
 
-HGLOBAL CPictureEx::GetNextGraphicBlock(UINT *pBlockLen, 
- UINT *pDelay, SIZE *pBlockSize, SIZE *pBlockOffset, 
+HGLOBAL CPictureEx::GetNextGraphicBlock(UINT *pBlockLen,
+ UINT *pDelay, SIZE *pBlockSize, SIZE *pBlockOffset,
  UINT *pDisposal)
 {
  if (!m_pRawData) return NULL;
@@ -931,7 +931,7 @@ HGLOBAL CPictureEx::GetNextGraphicBlock(UINT *pBlockLen,
  if (nBlock == BLOCK_CONTROLEXT)
  {
   // get the following data
-  TGIFControlExt *pControl = 
+  TGIFControlExt *pControl =
    reinterpret_cast<TGIFControlExt *> (&m_pRawData[m_nCurrOffset]);
   // store delay time
   *pDelay = pControl->m_wDelayTime;
@@ -940,10 +940,10 @@ HGLOBAL CPictureEx::GetNextGraphicBlock(UINT *pBlockLen,
 
   if (!SkipNextBlock()) return NULL;
   nBlock = GetNextBlock();
-  
-  // skip everything until we find data to display 
+
+  // skip everything until we find data to display
   // (image block or plain-text block)
-  
+
   while (
    (nBlock != BLOCK_IMAGE) &&
    (nBlock != BLOCK_PLAINTEXT) &&
@@ -966,7 +966,7 @@ HGLOBAL CPictureEx::GetNextGraphicBlock(UINT *pBlockLen,
  if (nBlock == BLOCK_IMAGE)
  {
   // store size and offsets
-  TGIFImageDescriptor *pImage = 
+  TGIFImageDescriptor *pImage =
    reinterpret_cast<TGIFImageDescriptor *> (&m_pRawData[m_nCurrOffset]);
   pBlockSize->cx = pImage->m_wWidth;
   pBlockSize->cy = pImage->m_wHeight;
@@ -980,17 +980,17 @@ HGLOBAL CPictureEx::GetNextGraphicBlock(UINT *pBlockLen,
   sizeof(TGIFHeader) +
   sizeof(TGIFLSDescriptor) +
   m_nGlobalCTSize +
-  nBlockLen + 
+  nBlockLen +
   1);  // for the trailer
 
  if (!hGlobal) return NULL;
 
- int nOffset = 0; 
+ int nOffset = 0;
 
  // GMEM_FIXED means we get a pointer
  unsigned char *pGlobal = reinterpret_cast<unsigned char *> (hGlobal);
 
- CopyMemory(pGlobal,m_pRawData, 
+ CopyMemory(pGlobal,m_pRawData,
   sizeof(TGIFHeader)+sizeof(TGIFLSDescriptor)+m_nGlobalCTSize);
  nOffset += sizeof(TGIFHeader)+sizeof(TGIFLSDescriptor)+m_nGlobalCTSize;
 
@@ -1033,7 +1033,7 @@ COLORREF CPictureEx::GetBkColor() const
  return m_clrBackground;
 }
 
-void CPictureEx::OnPaint() 
+void CPictureEx::OnPaint()
 {
  CPaintDC dc(this); // device context for painting
 
@@ -1042,7 +1042,7 @@ void CPictureEx::OnPaint()
  if (nPaintWidth > 0)
  {
   LONG nPaintHeight = m_PaintRect.bottom - m_PaintRect.top;
-  ::BitBlt(dc.m_hDC, 0, 0, nPaintWidth, nPaintHeight, 
+  ::BitBlt(dc.m_hDC, 0, 0, nPaintWidth, nPaintHeight,
    m_hMemDC, m_PaintRect.left, m_PaintRect.top, SRCCOPY);
  }
  else
@@ -1058,25 +1058,25 @@ BOOL CPictureEx::PrepareDC(int nWidth, int nHeight)
 
  HDC hWinDC = ::GetDC(m_hWnd);
  if (!hWinDC) return FALSE;
- 
+
  m_hMemDC = CreateCompatibleDC(hWinDC);
- if (!m_hMemDC) 
+ if (!m_hMemDC)
  {
   ::ReleaseDC(m_hWnd,hWinDC);
   return FALSE;
  };
 
  m_hBitmap  = CreateCompatibleBitmap(hWinDC,nWidth,nHeight);
- if (!m_hBitmap) 
+ if (!m_hBitmap)
  {
   ::ReleaseDC(m_hWnd,hWinDC);
   ::DeleteDC(m_hMemDC);
   return FALSE;
  };
 
- m_hOldBitmap = reinterpret_cast<HBITMAP> 
-      (SelectObject(m_hMemDC,m_hBitmap));
- 
+ m_hOldBitmap = reinterpret_cast<HBITMAP>
+	  (SelectObject(m_hMemDC,m_hBitmap));
+
  // fill the background
  m_clrBackground = GetSysColor(COLOR_3DFACE);
  RECT rect = {0,0,nWidth,nHeight};
@@ -1087,9 +1087,9 @@ BOOL CPictureEx::PrepareDC(int nWidth, int nHeight)
  return TRUE;
 }
 
-void CPictureEx::OnDestroy() 
+void CPictureEx::OnDestroy()
 {
- Stop(); 
+ Stop();
  CStatic::OnDestroy();
 }
 
@@ -1133,7 +1133,7 @@ void CPictureEx::WriteDataOnDisk(CString szFileName, HGLOBAL hData, DWORD dwSize
  {
   file.Write(pData,dwSize);
  }
- CATCH(CFileException, e);                                          
+ CATCH(CFileException, e);
  {
   TRACE(_T("WriteData: An exception occured while writing to the file %s\n"),
    szFileName);
@@ -1143,7 +1143,7 @@ void CPictureEx::WriteDataOnDisk(CString szFileName, HGLOBAL hData, DWORD dwSize
   return;
  }
  END_CATCH
- 
+
  GlobalUnlock(hData);
  file.Close();
 }
@@ -1177,10 +1177,10 @@ void CPictureEx::EnumGIFBlocks()
 
   case BLOCK_CONTROLEXT:
    {
-   TGIFControlExt *pControl = 
-    reinterpret_cast<TGIFControlExt *> (&m_pRawData[m_nCurrOffset]);
+   TGIFControlExt *pControl =
+	reinterpret_cast<TGIFControlExt *> (&m_pRawData[m_nCurrOffset]);
    TRACE(_T("- Graphic control extension block (delay %d, disposal %d)\n"),
-     pControl->m_wDelayTime, pControl->GetPackedValue(GCX_PACKED_DISPOSAL));
+	 pControl->m_wDelayTime, pControl->GetPackedValue(GCX_PACKED_DISPOSAL));
    };
    break;
 
@@ -1189,17 +1189,17 @@ void CPictureEx::EnumGIFBlocks()
    break;
 
   case BLOCK_IMAGE:
-   TGIFImageDescriptor *pIDescr = 
-    reinterpret_cast<TGIFImageDescriptor *> (&m_pRawData[m_nCurrOffset]);
+   TGIFImageDescriptor *pIDescr =
+	reinterpret_cast<TGIFImageDescriptor *> (&m_pRawData[m_nCurrOffset]);
    TRACE(_T("- Image data block (%dx%d  %d,%d)\n"),
-     pIDescr->m_wWidth,
-     pIDescr->m_wHeight,
-     pIDescr->m_wLeftPos,
-     pIDescr->m_wTopPos);
+	 pIDescr->m_wWidth,
+	 pIDescr->m_wHeight,
+	 pIDescr->m_wLeftPos,
+	 pIDescr->m_wTopPos);
    break;
   };
 
-  SkipNextBlock(); 
+  SkipNextBlock();
  };
 
  TRACE(_T("\n"));

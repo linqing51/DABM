@@ -12,4 +12,3 @@ public:
 	std::function<BOOL(void*)> DealPacket;
 	std::function<void(LPCTSTR, BOOL, UINT)> ShowMessage;
 };
-

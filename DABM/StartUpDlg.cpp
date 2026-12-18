@@ -104,12 +104,12 @@ void CStartUpDlg::OnPaint()
 	static int i=0;
 	//添加代码对话框背景贴图
 	CRect   rect;
-	GetClientRect(&rect);    //获取对话框长宽      
+	GetClientRect(&rect);    //获取对话框长宽
 	CDC   dcBmp;             //定义并创建一个内存设备环境
 	dcBmp.CreateCompatibleDC(&dc);             //创建兼容性DC
 	CBitmap   bmpBackground;
 	bmpBackground.Attach(m_Imgbk);    //载入图片
-	BITMAP   m_bitmap;                         //图片变量               
+	BITMAP   m_bitmap;                         //图片变量
 	bmpBackground.GetBitmap(&m_bitmap);       //将图片载入位图中
 	//将位图选入临时内存设备环境
 	CBitmap  *pbmpOld = dcBmp.SelectObject(&bmpBackground);

@@ -14,4 +14,3 @@ public:
 	virtual void OnCursorMoved(CChartCursor* pCursor, double xValue, double yValue) override;
 	void SetHwnd(HWND hwnd){ m_hwnd = hwnd; };
 };
-

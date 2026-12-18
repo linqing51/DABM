@@ -11,7 +11,7 @@
  *  @fn     IsBayer8PixelFormat()
  *  @brief  判断是否是Bayer8格式
  *  @param  enType                [IN]            像素格式
- *  @return 是，返回true；否，返回false 
+ *  @return 是，返回true；否，返回false
  ************************************************************************/
 bool IsBayer8PixelFormat(MvGvspPixelType enType);
 
@@ -19,7 +19,7 @@ bool IsBayer8PixelFormat(MvGvspPixelType enType);
  *  @fn     IsColorPixelFormat()
  *  @brief  判断是否是彩色格式
  *  @param  enType                [IN]            像素格式
- *  @return 是，返回true；否，返回false 
+ *  @return 是，返回true；否，返回false
  ************************************************************************/
 bool IsColorPixelFormat(MvGvspPixelType enType);
 
@@ -27,7 +27,7 @@ bool IsColorPixelFormat(MvGvspPixelType enType);
  *  @fn     IsMonoPixelFormat()
  *  @brief  判断是否是黑白格式
  *  @param  enType                [IN]            像素格式
- *  @return 是，返回true；否，返回false 
+ *  @return 是，返回true；否，返回false
  ************************************************************************/
 bool IsMonoPixelFormat(MvGvspPixelType enType);
 
@@ -39,7 +39,7 @@ bool IsMonoPixelFormat(MvGvspPixelType enType);
  *  @param  nHeight                [IN]           图像高度
  *  @param  nWidth                 [IN]           图像宽度
  *  @param  pData                  [IN]           源数据
- *  @return 成功，返回STATUS_OK；错误，返回STATUS_ERROR 
+ *  @return 成功，返回STATUS_OK；错误，返回STATUS_ERROR
  ************************************************************************/
 int ConvertMono8ToHalcon(HalconCpp::HImage& h_img, int nHeight, int nWidth, unsigned char *pData);
 
@@ -51,7 +51,7 @@ int ConvertMono8ToHalcon(HalconCpp::HImage& h_img, int nHeight, int nWidth, unsi
  *  @param  nWidth                 [IN]           图像宽度
  *  @param  nPixelType             [IN]           源数据格式
  *  @param  pData                  [IN]           源数据
- *  @return 成功，返回STATUS_OK；错误，返回STATUS_ERROR 
+ *  @return 成功，返回STATUS_OK；错误，返回STATUS_ERROR
  ************************************************************************/
 int ConvertBayer8ToHalcon(HalconCpp::HImage& h_img, int nHeight, int nWidth, MvGvspPixelType nPixelType, unsigned char *pData);
 
@@ -62,10 +62,10 @@ int ConvertBayer8ToHalcon(HalconCpp::HImage& h_img, int nHeight, int nWidth, MvG
  *  @param  nHeight                [IN]           图像高度
  *  @param  nWidth                 [IN]           图像宽度
  *  @param  pData                  [IN]           源数据
- *  @return 成功，返回STATUS_OK；错误，返回STATUS_ERROR 
+ *  @return 成功，返回STATUS_OK；错误，返回STATUS_ERROR
  ************************************************************************/
 int ConvertRGBToHalcon(HalconCpp::HImage& h_img, int nHeight, int nWidth,
-                          unsigned char *pData);
+						  unsigned char *pData);
 
 /************************************************************************
  *  @fn     HalconDisplay(HTuple *hWindow, const HalconCpp::HObject &Hobj, HTuple hImageWidth, HTuple hImageHeight)

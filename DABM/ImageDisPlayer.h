@@ -8,20 +8,20 @@ using namespace std;
 
 typedef struct tagNMIMAGEDISPLAYER
 {
-	NMHDR   hdr;            // NMHDR.  
-	int     iItem;          // 
-	int     iSubItem;       // 
+	NMHDR   hdr;            // NMHDR.
+	int     iItem;          //
+	int     iSubItem;       //
 	UINT    uChanged;
 	POINT   ptAction;
 	LPARAM  lParam;
 } NMIMAGEDISPLAYER, *LPNMIMAGEDISPLAYER;
 
-#define VD_ROICHANGE        (CDN_FIRST-0x10)    // 
-#define VD_ZOOMTYPECHANGE        (CDN_FIRST-0x11)    // 
-#define VD_OFFSETCHANGE        (CDN_FIRST-0x12)    // 
-#define VD_ZOOMCHANGE        (CDN_FIRST-0x13)    // 
-#define VD_LMMOVE        (CDN_FIRST-0x14)    // 
-#define VD_RMMOVE        (CDN_FIRST-0x15)    // 
+#define VD_ROICHANGE        (CDN_FIRST-0x10)    //
+#define VD_ZOOMTYPECHANGE        (CDN_FIRST-0x11)    //
+#define VD_OFFSETCHANGE        (CDN_FIRST-0x12)    //
+#define VD_ZOOMCHANGE        (CDN_FIRST-0x13)    //
+#define VD_LMMOVE        (CDN_FIRST-0x14)    //
+#define VD_RMMOVE        (CDN_FIRST-0x15)    //
 
 class CImageDisPlayer : public CStatic, public IDisPlayer
 {
@@ -74,7 +74,7 @@ public:
 	void RemoveDrawObj(LAYER_TYPE bType, UINT nId=0);//0-all;
 
 	BOOL SaveImg(CString filepath,BYTE nMode=0);
-  
+
 	BOOL SetImg(CString filepath);
 	BOOL SetImg(CImage&  img);
 	virtual BOOL SetImg(unsigned char * pData, int nWidth, int nHeight, int nBitCount, int nAligned = 4) override;
@@ -126,5 +126,3 @@ typedef struct CONTAINER_CFG
 	CImageDisPlayer* pWnd;
 	TCHAR FilePath[512];
 }Container_Cfg;
-
-

@@ -178,7 +178,7 @@ void CCameraView::ModifyCamView(BYTE nCameraID, BOOL bForceStart)
 			}
 			else{
 				if (c.second.pWnd)
-	    	{
+			{
 					c.second.pWnd->MoveWindow(c.second.rc);
 					c.second.pWnd->ShowWindow(SW_SHOW);
 				}
@@ -454,7 +454,7 @@ BOOL CCameraView::OnNotify(WPARAM wParam, LPARAM lParam, LRESULT* pResult)
 				}
 				break;
 			}
-		}	
+		}
 	}
 	return CFormView::OnNotify(wParam, lParam, pResult);
 }
@@ -473,7 +473,7 @@ void CCameraView::UpdateOverlay(CLightDrawObj& src, BYTE nWndID, UINT nLayer, UI
 				p->RemoveDrawObj(nSrcIndex);
 			else
 				p->SetDrawObj(nSrcIndex - 1,pCfg);
-		} 
+		}
 		else
 		{
 			*p = src;

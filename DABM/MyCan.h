@@ -28,7 +28,7 @@ public:
 	BOOL WaitAndSend(UINT nConnectId, LPBYTE buffer, int len, USHORT nOvertime = 500);
 	BOOL Init(HWND pPortOwner, UINT  nPortnr,		// portnumber
 		UINT  baud,			// baudrate
-		UINT  nFilterMode,		// 
+		UINT  nFilterMode,		//
 		UINT  ReadTimeout=500,		// ms
 		UINT  WriteTimeout=10
 	);
@@ -48,4 +48,3 @@ public:
 	UINT m_nSendTimeOut = 0;
 	UINT m_nSendNum = 0;
 };
-

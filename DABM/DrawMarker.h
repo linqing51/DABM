@@ -24,4 +24,3 @@ public:
 	int m_nWndId;
 	int m_nLayerId;
 };
-

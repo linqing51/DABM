@@ -48,21 +48,21 @@ int IsValidFileName(const wchar_t *pFileName);
   are met:
 
   1. Redistribution of source code must retain the above copyright
-     notice, this list of conditions and the following disclaimer.
+	 notice, this list of conditions and the following disclaimer.
 
   2. A fee cannot be charged for any redistribution.
 
   3. Full source must accompany any redistribution in binary form which
-     exposes the interfaces of that source whether directly or indirectly.
-  
+	 exposes the interfaces of that source whether directly or indirectly.
+
   4. This software cannot be used in such as matter as to cause it,
-     or portions of it, in source and/or binary forms, to be covered,
-     or required to be disclosed, by the GNU Public License (GPL) and/or
-     any similarly structured software license.
-  
+	 or portions of it, in source and/or binary forms, to be covered,
+	 or required to be disclosed, by the GNU Public License (GPL) and/or
+	 any similarly structured software license.
+
   5. Any binaries produced using this software must fully indemnify the
-     author with a disclaimer at least as effective and comprehensive as
-     the following:
+	 author with a disclaimer at least as effective and comprehensive as
+	 the following:
 
   THIS SOFTWARE IS PROVIDED BY JOSEPH WOODBURY "AS IS" AND ANY
   EXPRESSED OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE

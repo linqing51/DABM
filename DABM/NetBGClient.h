@@ -15,7 +15,7 @@ public:
 	~CNetBGClient();
 	NetBody		m_NetCmd;
 	std::function<void(LPCTSTR, int, UINT)> fnShowMessage;
-    std::function<void(BYTE)> fnUpdateNetsts;
+	std::function<void(BYTE)> fnUpdateNetsts;
 //	void(*fnShowMessage)(CString, int, UINT);
 	BOOL Init(LPCTSTR lpszRemoteAddress, USHORT usPort,UINT nDevId,BYTE bClientType=0);
 	BOOL Close();
@@ -39,4 +39,3 @@ public:
 	virtual EnHandleResult OnClose(ITcpClient* pSender, CONNID dwConnID, EnSocketOperation enOperation, int iErrorCode);
 	virtual EnHandleResult OnConnect(ITcpClient* pSender, CONNID dwConnID);
 };
-

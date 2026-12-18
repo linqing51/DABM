@@ -7,7 +7,7 @@
 CArcInfo::CArcInfo()
 {
 	m_startAngle=0;  //
-	m_endAngle=0;    // 
+	m_endAngle=0;    //
 	m_nDir=0;//方向0逆时针；1:顺时针
 }
 

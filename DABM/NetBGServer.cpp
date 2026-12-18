@@ -49,7 +49,7 @@ BOOL CNetBGServer::Close()
 		{
 			ITcpPackServer* p = ITcpPackServer::FromS(m_Server);
 			HP_Destroy_TcpPackServer(p);
-		} 
+		}
 		else
 		{
 			ITcpPullServer* p = ITcpPullServer::FromS(m_Server);
@@ -256,7 +256,7 @@ EnHandleResult CNetBGServer::OnReceive(ITcpServer* pSender, CONNID dwConnID, int
 {
 	if (m_ServerType & 0x0f)
 		return HR_OK;
-	 
+
 	ITcpPullServer* pServer = ITcpPullServer::FromS(pSender);
 	vector<BYTE> buffer(iLength + 1, 0);
 	EnFetchResult result = pServer->Fetch(dwConnID, buffer.data(), iLength);

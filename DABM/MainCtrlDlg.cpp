@@ -103,7 +103,7 @@ void CMainCtrlDlg::OnInitialUpdate()
 	((CButton*)GetDlgItem(IDC_CHECK_DISABLESAFE))->SetCheck(!nsts);
 	m_btnSwitch.ShowWindow(theApp.m_cParam.nEnableCylinder ? SW_SHOW : SW_HIDE);
 	m_lStatus.SetBkColor(GreenYellow);
-	
+
 	CStatic* pStatic = NULL;
 	pStatic = (CStatic*)GetDlgItem(IDC_PICT11);
 	m_hGreenBitmap = pStatic->GetBitmap();
@@ -111,7 +111,7 @@ void CMainCtrlDlg::OnInitialUpdate()
 	m_hGrayBitmap = pStatic->GetBitmap();
 	pStatic->SetBitmap(m_hGreenBitmap);
 	pStatic->SetWindowText(_T("P"));
-	
+
 	CreateVarList();
 	PostMessage(WM_USER_UPDATEUI, 6, 0);
 	PostMessage(WM_USER_UPDATEUI, 7, 0);
@@ -226,7 +226,7 @@ LRESULT CMainCtrlDlg::OnUpdateDlg(WPARAM wParam /*= 0*/, LPARAM lParam /*= 0*/)
 		}
 
 		break;
-	case 8:		
+	case 8:
 		i = theApp.m_GgMotion.GetGPInput(theApp.m_cParam.In_ClampCylinder[m_nCurWP][0]) | (theApp.m_bDebugNum & 0x01);
 		pStatic = (CStatic*)GetDlgItem(IDC_PICT00);
 		pStatic->GetWindowText(str);
@@ -1599,7 +1599,7 @@ void CMainCtrlDlg::OnContextMenu(CWnd* pWnd, CPoint point)
 	{
 		if (point != CPoint(-1, -1))
 		{
-			// 选择已单击的项: 
+			// 选择已单击的项:
 			m_listobj.ScreenToClient(&ptCtrl);
 			cell = m_listobj.GetCellFromPt(ptCtrl);
 			m_nCurrentTask = m_listobj.GetItemData(cell.row, cell.col) - 1;
@@ -1661,7 +1661,7 @@ void CMainCtrlDlg::OnContextMenu(CWnd* pWnd, CPoint point)
 	{
 		if (point != CPoint(-1, -1))
 		{
-			// 选择已单击的项: 
+			// 选择已单击的项:
 			m_obj.ScreenToClient(&ptCtrl);
 
 			UINT flags = 0;
@@ -2866,7 +2866,7 @@ void CMainCtrlDlg::OnNMDClickList(NMHDR* pNMHDR, LRESULT* pResult)
 	GetCursorPos(&pt);
 	if (pt != CPoint(-1, -1))
 	{
-		// 选择已单击的项: 
+		// 选择已单击的项:
 		m_listobj.ScreenToClient(&pt);
 		CCellID cell;
 		cell = m_listobj.GetCellFromPt(pt);

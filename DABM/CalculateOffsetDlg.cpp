@@ -68,7 +68,7 @@ BOOL CCalculateOffsetDlg::OnInitDialog()
 	}
 
 	return TRUE;  // return TRUE unless you set the focus to a control
-			    // 异常: OCX 属性页应返回 FALSE
+				// 异常: OCX 属性页应返回 FALSE
 }
 
 
@@ -147,7 +147,7 @@ void CCalculateOffsetDlg::OnBnClickedOk()
 	theApp.m_cParam.m_BaseCfg.dLCCDOffset[m_nWp][1] = dValue[0][1];
 
 	GetDlgItemText(IDC_EDIT3, str);
-	dValue[0][2] = STR_DOUBLE(str);	
+	dValue[0][2] = STR_DOUBLE(str);
 	dValue[0][2] += theApp.m_cParam.m_BaseCfg.dLCCDOffsetFixed[m_nWp][2];
 	dValue[1][2] = theApp.m_cParam.m_BaseCfg.dLCCDOffset[m_nWp][2] - dValue[0][2];
 	theApp.m_cParam.m_BaseCfg.dLCCDOffset[m_nWp][2] = dValue[0][2];

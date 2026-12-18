@@ -44,15 +44,15 @@ public:
 	int  GetCurSel() { return m_nCur; };
 
 private:
-/*	
+/*
 	void ChangeRadius(int nDirection,int nXOffset,int nYOffset,int nOffset,int& nRadius);
- 	
+
 	int  GetPointDirection();
 	void VerifyStartAngle();
 	float CalculatePointAngle(CPoint point,CPoint ptOrigin);
 	float CalculateRotateAngle(CPoint point,CPoint OldPoint);
 	void  CalculateArcEndPoint();
-*/	
+*/
 	virtual int  HitTest(CPoint point, int nSize = 0);
 	void CalculateTraceRect();
 

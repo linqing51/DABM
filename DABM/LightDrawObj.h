@@ -25,4 +25,3 @@ public:
 	std::map<UINT, Obj_Cfg> Get() { return m_mapDrawObj; };
 
 };
-

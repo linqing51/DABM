@@ -43,4 +43,3 @@ private:
 	COrderData			m_nNode;
 	CUndoData*		m_pActionData;
 };
-

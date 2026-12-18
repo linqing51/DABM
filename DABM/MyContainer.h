@@ -43,5 +43,3 @@ protected:
 	afx_msg void OnDestroy();
 	virtual BOOL OnNotify(WPARAM wParam, LPARAM lParam, LRESULT* pResult);
 };
-
-

@@ -10,12 +10,10 @@ class CMyListBox : public CListBox
 public:
 	CMyListBox();
 	virtual ~CMyListBox();
- 	int AddString(LPCTSTR lpszItem);
+	 int AddString(LPCTSTR lpszItem);
 	void ResetContent();
 
 protected:
 	int m_nMaxWidth;
 	DECLARE_MESSAGE_MAP()
 };
-
-

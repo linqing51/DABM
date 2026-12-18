@@ -106,8 +106,8 @@ static inline CString DOUBLE_STR07(double x) { CString str; str.Format(_T("%07.3
 #define DOC_VERSION_STRING _T("0.0.1")
 /* Numerically encoded version, like 0x010203 */
 #define DOC_VERSION_HEX ((DOC_VERSION_MAJOR << 24) |  \
-                               (DOC_VERSION_MINOR << 16) |  \
-                               (DOC_VERSION_MICRO << 8))
+							   (DOC_VERSION_MINOR << 16) |  \
+							   (DOC_VERSION_MICRO << 8))
 
 #define FIX_LAYOUT_DATA int m_ow=0;int m_oh=0; std::map<HWND, CRect> m_OriginLayout;
 
@@ -320,7 +320,7 @@ struct SendBody:public NetBody
 	double pos[3];
 };
 
-// 
+//
 typedef struct _RESULT_NODE_Struct
 {
 	BYTE  nType;//类型:像素;现实;
@@ -328,7 +328,7 @@ typedef struct _RESULT_NODE_Struct
 	BYTE  nResultIndex;//
 	BYTE  nSubIndex;//
 }PointFrom, *pPointFrom;
-// 
+//
 typedef struct _COORDBUILDER_Struct
 {
 	USHORT	 nType;//类型:XY坐标R角度;XY坐标;角度
@@ -467,7 +467,7 @@ typedef struct _PRODUCT_GROUP_Struct {
 	std::vector <VisionGrp>		vTiGrpVision;//视觉
 }ProductsGrp, *lpProductsGrp;
 
-typedef struct _PenParameter_Struct 
+typedef struct _PenParameter_Struct
 {
 	BYTE Laser_Mode;//波形\跟随\温控；
 	BYTE PtWaveNum;//功率波形方案号
@@ -796,5 +796,3 @@ typedef std::map<UINT, ProcessPackage> PpMap;
 #pragma comment(linker,"/manifestdependency:\"type='win32' name='Microsoft.Windows.Common-Controls' version='6.0.0.0' processorArchitecture='*' publicKeyToken='6595b64144ccf1df' language='*'\"")
 #endif
 #endif
-
-

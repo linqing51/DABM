@@ -62,11 +62,11 @@ CMyCamera::~CMyCamera()
 int CMyCamera::EnumDevices(CameraList& stDevList)
 {
 	int nRet = MV_CC_EnumDevices(MV_GIGE_DEVICE | MV_USB_DEVICE, &m_stDevList);
-    if (MV_OK != nRet)
-    {
+	if (MV_OK != nRet)
+	{
 		g_Logger.info(TIME_LOC, _T("枚举相机设备") + GetErrorCodeText(nRet));
-        return FALSE;
-    }
+		return FALSE;
+	}
 	stDevList.resize(m_stDevList.nDeviceNum);
 	for (UINT i = 0; i < m_stDevList.nDeviceNum;i++)
 	{
@@ -96,7 +96,7 @@ int CMyCamera::EnumDevices(CameraList& stDevList)
 			break;
 		}
 	}
-    return TRUE;
+	return TRUE;
 }
 
 // ch:打开设备 | en:Open Device
@@ -246,7 +246,7 @@ int CMyCamera::Camera_Open(CString szCam)
 {
 	CString str;
 	for (UINT i = 0; i < m_stDevList.nDeviceNum; i++)
-	{ 
+	{
 		switch (m_stDevList.pDeviceInfo[i]->nTLayerType)
 		{
 		case MV_GIGE_DEVICE:
@@ -388,21 +388,21 @@ int	CMyCamera::Camera_GetOneFrameTimeout(unsigned char* pData, UINT nDataSize, M
 
 	if ((pFrameInfo->enPixelType&MV_GVSP_PIX_COLOR) && (pFrameInfo->enPixelType != PixelType_Gvsp_BGR8_Packed))
 	{
-		//像素格式转换输入输出参数            
+		//像素格式转换输入输出参数
 		MV_CC_PIXEL_CONVERT_PARAM stParam;
 		ZeroMemory(&stParam, sizeof(MV_CC_PIXEL_CONVERT_PARAM));
 
-		//源数据                 
+		//源数据
 		stParam.pSrcData = pData;              //原始图像数据
 		stParam.nSrcDataLen = pFrameInfo->nFrameLen;         //原始图像数据长度
 		stParam.enSrcPixelType = pFrameInfo->enPixelType;       //原始图像数据的像素格式
 		stParam.nWidth = pFrameInfo->nWidth;            //图像宽
-		stParam.nHeight = pFrameInfo->nHeight;           //图像高     
+		stParam.nHeight = pFrameInfo->nHeight;           //图像高
 
 		//目标数据
 		stParam.enDstPixelType = PixelType_Gvsp_BGR8_Packed;     //需要保存的像素格式类型，转换成格式
 		stParam.nDstBufferSize = nDataSize;             //存储节点的大小
-		stParam.pDstBuffer = pData;                   //输出数据缓冲区，存放转换之后的数据           
+		stParam.pDstBuffer = pData;                   //输出数据缓冲区，存放转换之后的数据
 
 		nRet = MV_CC_ConvertPixelType(m_hDevHandle, &stParam);
 		if (nRet == MV_OK)
@@ -762,7 +762,7 @@ int CMyCamera::GetAllMatchInfo(OUT UINT *nLostFrame, OUT UINT *nFrameCount)
 		MV_MATCH_INFO_USB_DETECT stMatchInfoNetDetect;
 		struMatchInfo.pInfo = &stMatchInfoNetDetect;
 
-		struMatchInfo.nType = MV_MATCH_TYPE_USB_DETECT; // ch:host接收到来自U3V设备的字节总数 
+		struMatchInfo.nType = MV_MATCH_TYPE_USB_DETECT; // ch:host接收到来自U3V设备的字节总数
 		memset(struMatchInfo.pInfo, 0, sizeof(MV_MATCH_INFO_USB_DETECT));
 		struMatchInfo.nInfoSize = sizeof(MV_MATCH_INFO_USB_DETECT);
 
@@ -838,7 +838,7 @@ int CMyCamera::Camera_GetTriggerMode()
 {
 	MVCC_ENUMVALUE nEnumValue = { 0 };
 	if (GetEnumValue("TriggerMode", &nEnumValue))
-		return  nEnumValue.nCurValue; 
+		return  nEnumValue.nCurValue;
 	return -1;
 }
 
@@ -938,7 +938,7 @@ BOOL CMyCamera::Camera_StartRecord(BOOL bLive /*= TRUE*/)
 		nRet = MV_CC_StartRecord(m_hDevHandle, &m_stRecordPar);
 		if (nRet == MV_OK)
 			m_bStartRecord = TRUE;
-	} 
+	}
 	else
 	{
 		nRet = MV_CC_StopRecord(m_hDevHandle);
@@ -1093,7 +1093,7 @@ void CMyCamera::ReleaseDevice()
 int CMyCamera::ConvertPixelType(MV_CC_PIXEL_CONVERT_PARAM* stConvertParam)
 {
 	int nRet = MV_OK;
-	// Convert pixel format 
+	// Convert pixel format
 	nRet = MV_CC_ConvertPixelType(m_hDevHandle, stConvertParam);
 	DisplayCameraError(nRet, _T("转换像素"));
 	return !nRet;
@@ -1141,14 +1141,14 @@ HBITMAP CMyCamera::CreateBitmap(int nWidth, int nHeight, int nBitCount, BYTE * p
 BOOL CMyCamera::ConvertImage(int nWidth, int nHeight, int nBitCount, unsigned char * pData, CImage& dst)
 {
 	int nSuccess(0);
-	//销毁原有图像  
+	//销毁原有图像
 	if (!dst.IsNull())
 		dst.Destroy();
 	if (pData == NULL)
 		return nSuccess;
-	//源图像参数  
+	//源图像参数
 	BYTE *srcPtr(NULL);
-	//创建新图像  
+	//创建新图像
 	int srcHeight=nHeight;
 	if (nBitCount == 0)
 		nBitCount = m_nPixelSize;
@@ -1166,10 +1166,10 @@ BOOL CMyCamera::ConvertImage(int nWidth, int nHeight, int nBitCount, unsigned ch
 			palette[i].rgbReserved = 0;
 		}
 
-		dst.SetColorTable(0, 256, palette);//复制调色板程序  
+		dst.SetColorTable(0, 256, palette);//复制调色板程序
 		delete[] palette;
 	}
-	//目标图像参数  
+	//目标图像参数
 	BYTE *destPtr = (BYTE*)dst.GetBits();
 	int destPitch = dst.GetPitch();
 	int DataSizePerLine = (nWidth* nBitCount + 31) / 32 * 4;
@@ -1389,21 +1389,21 @@ void CMyCamera::FillImageInfo(BYTE * pData, MV_FRAME_OUT_INFO_EX* pFrameInfo)
 			m_nBufSizeForDriver = nConvertDataSize;
 			m_pBufForDriver = new BYTE[m_nBufSizeForDriver+200];
 		}
-		//像素格式转换输入输出参数            
+		//像素格式转换输入输出参数
 		MV_CC_PIXEL_CONVERT_PARAM stParam;
 		ZeroMemory(&stParam, sizeof(MV_CC_PIXEL_CONVERT_PARAM));
 
-		//源数据                 
+		//源数据
 		stParam.pSrcData = pData;              //原始图像数据
 		stParam.nSrcDataLen = pFrameInfo->nFrameLen;         //原始图像数据长度
 		stParam.enSrcPixelType = pFrameInfo->enPixelType;       //原始图像数据的像素格式
 		stParam.nWidth = pFrameInfo->nWidth;            //图像宽
-		stParam.nHeight = pFrameInfo->nHeight;           //图像高     
+		stParam.nHeight = pFrameInfo->nHeight;           //图像高
 
 		//目标数据
 		stParam.enDstPixelType = PixelType_Gvsp_BGR8_Packed;     //需要保存的像素格式类型，转换成MONO8格式
 		stParam.nDstBufferSize = m_nBufSizeForDriver;             //存储节点的大小
-		stParam.pDstBuffer = m_pBufForDriver;                   //输出数据缓冲区，存放转换之后的数据           
+		stParam.pDstBuffer = m_pBufForDriver;                   //输出数据缓冲区，存放转换之后的数据
 
 		if (ConvertPixelType(&stParam))
 		{
@@ -1460,7 +1460,7 @@ UINT CMyCamera::ImageThread(LPVOID lpParam)
 	CMyCamera* pCam = (CMyCamera*)pOperateOrder->pOwner;
 	SAFE_DELETE(pOperateOrder->nIndex);
 	SAFE_DELETE(pOperateOrder);
-	
+
 	TRACE1("\nImageMonitor ThreadID=%d\n", GetCurrentThreadId());
 // 	pCam->Camera_Live(TRUE);
 	pCam->GrabThreadFuncInternal(nMode);

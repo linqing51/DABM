@@ -70,7 +70,7 @@ void CMotionDlg::OnCommandMy(UINT nID)
 {
 	CCalculateOffsetDlg dlg;
 	dlg.m_nWp = m_nCurrentWP;
-	if (m_nCurrentPosType < 0) 
+	if (m_nCurrentPosType < 0)
 		return;
 	switch (nID)
 	{
@@ -198,7 +198,7 @@ void CMotionDlg::OnBnDownMove(UINT idCtl)
 	CString str;
 // 	bMove = 1;
 // 	return;
-// 
+//
 	switch (idCtl)
 	{
 	case IDC_BUTTON_MOVE_XR:
@@ -351,7 +351,7 @@ LRESULT CMotionDlg::OnUpdateDlg(WPARAM wParam /*= 0*/, LPARAM lParam /*= 0*/)
 		break;
 	case 4://项目参数更新
 	case 5:
-		
+
 	case 6:
 	default:
 	{
@@ -725,4 +725,3 @@ void CMotionDlg::OnBnClickedButton1()
 	SAFE_DELETEOBJ(old);
 	PostMessage(WM_USER_UPDATEUI, 1);
 }
-

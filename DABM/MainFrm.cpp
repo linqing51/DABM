@@ -49,7 +49,7 @@ CRightTabbedView* CMainFrame::m_pRightView=NULL;
 CMainFrame::CMainFrame()
 {
 	// TODO:  在此添加成员初始化代码
-  	m_pLeftView = NULL;
+	  m_pLeftView = NULL;
 	m_pMidView = NULL;
 	m_pRightView = NULL;
 	m_bCreateSpl = FALSE;
@@ -87,7 +87,7 @@ BOOL CMainFrame::OnCreateClient(LPCREATESTRUCT /*lpcs*/,
 	m_SplitterWnd.CreateView(0, 0, RUNTIME_CLASS(CHeadDlg), CSize(0, 0), pContext);
 	m_SplitterWnd.SetRowInfo(0, 50, 20);
 // 	m_SplitterWnd.SetRowInfo(1, ClientRc.Height()-125, 10);
-	// 
+	//
 	if (m_btmSplitterWnd.CreateStatic(&m_SplitterWnd, 1, 2, WS_CHILD | WS_VISIBLE, m_SplitterWnd.IdFromRowCol(1, 0)) == NULL)
 		return FALSE;
 	m_btmSplitterWnd.CreateView(0, 0, RUNTIME_CLASS(CleftTabbedView), CSize(0, 0), pContext);
@@ -97,7 +97,7 @@ BOOL CMainFrame::OnCreateClient(LPCREATESTRUCT /*lpcs*/,
 	m_rightSplitterWnd.CreateView(0, 0, RUNTIME_CLASS(CMidTabbedView), CSize(0, 0), pContext);
 	m_rightSplitterWnd.CreateView(1, 0, RUNTIME_CLASS(CRightTabbedView), CSize(0, 0), pContext);
 	m_rightSplitterWnd.SetRowInfo(0, 640, 10);
- 	m_rightSplitterWnd.SetRowInfo(1, 150, 10);
+	 m_rightSplitterWnd.SetRowInfo(1, 150, 10);
 
 	m_pHeadDlg = m_SplitterWnd.GetPane(0, 0);
 	m_pLeftView = (CleftTabbedView*)m_btmSplitterWnd.GetPane(0, 0);
@@ -264,7 +264,7 @@ LRESULT CMainFrame::OnUpdateMainFrm(WPARAM wParam /*= 0*/, LPARAM lParam /*= 0*/
 	{
 	case 1:
 		sz.Format(_T("双工位锡球焊-%s[%s]<---------%s"), CCommon::GetAppVersion(NULL), theApp.m_cParam.DefaultProjectName, theApp.m_szUserName);
-		SetWindowText(sz);		
+		SetWindowText(sz);
 		break;
 	case 2:
 		::PostMessage(m_pLeftView->GetSafeHwnd(), WM_USER_UPDATEUI, 0x12, 0);
@@ -290,7 +290,7 @@ LRESULT CMainFrame::OnUpdateMainFrm(WPARAM wParam /*= 0*/, LPARAM lParam /*= 0*/
 		{
 			m_pMidView->EnableLMoveFromImageInfo(theApp.m_cParam.nImgMoveMode & 0x01, 1);
 			m_pMidView->EnableRMoveFromImageInfo((theApp.m_cParam.nImgMoveMode & 0x02)>>1, 1);
-		} 
+		}
 		else
 		{
 			m_pMidView->EnableLMoveFromImageInfo(0, 1);
@@ -503,7 +503,7 @@ void CMainFrame::OperationMode(UINT idCtl)
 		if (theApp.m_nIsHomeEnd&0x01&&!theApp.m_nCurrentRunMode )
 		{
 			theApp.m_GgMotion.SetEStop(FALSE);
-			theApp.StartAuto(TRUE);	
+			theApp.StartAuto(TRUE);
 		}
 		break;
 	case 2:
@@ -630,7 +630,7 @@ LRESULT CMainFrame::OnIochange(WPARAM wParam, LPARAM lParam)
 		{
 			if (!theApp.m_GgMotion.GetGPInput(theApp.m_cParam.In_LaserAlarm) && !(theApp.m_nBallAlarm & 0x10))
 			{
-				theApp.m_nBallAlarm |= 0x10;	
+				theApp.m_nBallAlarm |= 0x10;
 				bPopAlarm = 1;
 			}
 		}

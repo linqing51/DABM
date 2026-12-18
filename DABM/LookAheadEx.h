@@ -99,7 +99,7 @@ typedef struct
 	char Message[129];
 }RC_ERROR_INTERFACE;
 
-typedef struct  
+typedef struct
 {
 	short ErrorID;
 	char Message[129];
@@ -107,7 +107,7 @@ typedef struct
 	long InternalID;
 }RC_MSG_BUFFER_ELEMENT;
 
-typedef struct  
+typedef struct
 {
 	short LastMsgIndex;
 	RC_MSG_BUFFER_ELEMENT MsgElement[KIN_MSG_BUFFER_SIZE];
@@ -154,7 +154,7 @@ typedef enum{INIT_ERROR=1,		//没有进行参数初始化
 }ErrorID;
 
 //轨迹优化参数结构体
-typedef struct OptimizeParamUser 
+typedef struct OptimizeParamUser
 {
 	OptimizeState usePathOptimize;	//是否使用路径优化：OPT_OFF:不使用	OPT_ON:使用
 
@@ -170,19 +170,19 @@ typedef struct OptimizeParamUser
 
 }TOptimizeParamUser;
 
-struct TErrorInfo 
+struct TErrorInfo
 {
 	ErrorID errorID;		//错误号(INIT_ERROR:未初始化参数；PRE_PROCESS_ERROR:预处理模块错误；
 							//TOOL_RADIUS_COMPENSATE_ERROR:刀具半径补偿错误；)
 	long errorRowNum;		//错误行号
 };
 
-struct TPreStartPos 
+struct TPreStartPos
 {
  double Pos[LA_AXIS_NUM];
 };
 
-typedef struct  
+typedef struct
 {
 	unsigned short doType;
 	unsigned short doMask;
@@ -191,7 +191,7 @@ typedef struct
 	short fifo;
 }TBufIoDelayData;
 
-typedef struct  
+typedef struct
 {
 	short doType;
 	short doIndex;
@@ -202,14 +202,14 @@ typedef struct
 	short fifo;
 }TBufDoBitPulseData;
 
-typedef struct  
+typedef struct
 {
 	short channel;
 	short daValue;
 	short fifo;
 }TBufDaData;
 
-typedef struct  
+typedef struct
 {
 	short channel;
 	short fifo;
@@ -221,7 +221,7 @@ typedef struct
 	short tableId;
 }TBufLaserData;
 
-typedef struct  
+typedef struct
 {
 	short axis;
 	double deltaPos;
@@ -231,7 +231,7 @@ typedef struct
 	short decPercent;
 }TBufGearData;
 
-typedef struct  
+typedef struct
 {
 	short axis;
 	double pos;
@@ -247,7 +247,7 @@ typedef struct
 	short fifo;
 }TBufSegNumData;
 
-typedef struct  
+typedef struct
 {
 	short crdAxis;
 	short masterIndex;
@@ -255,14 +255,14 @@ typedef struct
 	short fifo;
 } TBufFollowMasterData;
 
-typedef struct  
+typedef struct
 {
 	long masterPos;
 	long pad;
 	short fifo;
 } TBufFollowEventCrossData;
 
-typedef struct  
+typedef struct
 {
 	short triggerIndex;
 	long triggerOffset;
@@ -293,7 +293,7 @@ typedef struct
 	short fifo;
 }TBufFollowReturnData;
 
-typedef struct  
+typedef struct
 {
 	short index;
 	short enable;

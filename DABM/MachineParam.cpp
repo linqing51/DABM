@@ -276,7 +276,7 @@ CMachineParam::CMachineParam()
 	mapInputName.SetAt(13, _T("未定义"));
 	mapInputName.SetAt(14, _T("未定义"));
 	mapInputName.SetAt(15, _T("未定义"));
-	
+
 	mapOutputName.SetAt(0, _T("Z1轴刹车"));
 	mapOutputName.SetAt(1, _T("Z2轴刹车"));
 	mapOutputName.SetAt(2, _T("氮气电磁阀"));
@@ -315,7 +315,7 @@ void CMachineParam::InitializePrjParam()
 	ZeroMemory(&In_Cylinder, sizeof(In_Cylinder));
 	ZeroMemory(&Ou_Cylinder, sizeof(Ou_Cylinder));
 	ZeroMemory(&In_SafetyBackGate, sizeof(In_SafetyBackGate));
-	//X_Y_Axis	
+	//X_Y_Axis
 	m_BaseCfg.nModeSupport = 0xff0f;
 	m_PrjCfg.Magic[0] = 12345678;
 	m_PrjCfg.Magic[1] = 87654321;
@@ -475,7 +475,7 @@ void CMachineParam::FindPrjFolders()
 	CString strTmp;
 	BOOL bFound;
 	CStringList Num_list;
-	bFound = tempFind.FindFile(m_szCurrentFolder + _T("*.*")); // 
+	bFound = tempFind.FindFile(m_szCurrentFolder + _T("*.*")); //
 	while (bFound)
 	{
 		bFound = tempFind.FindNextFile();
@@ -517,7 +517,7 @@ BOOL CMachineParam::PrjFilesOP(CString lpPrjName, CString lpNewPrjName, BYTE nMo
 {
 	CString opName;
 	BOOL ok = FALSE;
-	
+
 	switch (nMode)
 	{
 	case 0://执行文件夹复制操作;
@@ -533,7 +533,7 @@ BOOL CMachineParam::PrjFilesOP(CString lpPrjName, CString lpNewPrjName, BYTE nMo
 		ok = ::MoveFileExW(lpPrjName, lpNewPrjName, MOVEFILE_REPLACE_EXISTING | MOVEFILE_COPY_ALLOWED | MOVEFILE_WRITE_THROUGH);
 
 		break;
-	case 2://此标志使删除文件备份到Windows回收站 
+	case 2://此标志使删除文件备份到Windows回收站
 	{
 		opName = _T("执行文件/目录删除操作");
 		DWORD attr = ::GetFileAttributesW(lpPrjName);
@@ -698,7 +698,7 @@ BOOL CMachineParam::LoadPrjData(LPCTSTR lpszFileName, BOOL bIn_Out /*= TRUE*/)
 				break;
 			}
 		}
-		else	
+		else
 			berrorfile = 2;
 		if (num<MAX_SPRAYPARAM)
 			vSprayChanel.resize(MAX_SPRAYPARAM);
@@ -824,7 +824,7 @@ BOOL CMachineParam::LoadPrjData(LPCTSTR lpszFileName, BOOL bIn_Out /*= TRUE*/)
 			return FALSE;
 		m_PrjCfg.nVersion = 3;
 		file.Write(reinterpret_cast<TCHAR*>(&m_PrjCfg), sizeof(m_PrjCfg));
-	
+
 		num = vSprayChanel.size();
 		file.Write(&num, sizeof(num));
 		if (num)
@@ -1076,7 +1076,7 @@ void CMachineParam::AutoDeleteRecordFiles(CString strFolderName)
 	CStringList Num_list;
 	CString strText;
 
-	bFound = tempFind.FindFile(strFolderName + _T("\\*.*")); // 
+	bFound = tempFind.FindFile(strFolderName + _T("\\*.*")); //
 	while (bFound)
 	{
 		bFound = tempFind.FindNextFile();
@@ -1558,7 +1558,7 @@ BOOL CMachineParam::LoadXmlParameter(CString strFileName, BOOL bLoadSave)
 			HOME_VEL[3] = xNode.child(str).text().as_float();
 			str.Format(_T("Home_Acc_R"));
 			HOME_ACC[3] = xNode.child(str).text().as_float();
-			
+
 			for (i = 0; i < 3; ++i)
 			{
 				str.Format(_T("单轴_%c_速度"), 88 + i);
@@ -1596,7 +1596,7 @@ BOOL CMachineParam::LoadXmlParameter(CString strFileName, BOOL bLoadSave)
 			for (pugi::xml_node cam_node : xNode)
 			{
 				attr = cam_node.first_attribute();
-				
+
 				str = attr.name();
 				if (str==_T("名称"))
 				{
@@ -1717,7 +1717,7 @@ BOOL CMachineParam::LoadXmlParameter(CString strFileName, BOOL bLoadSave)
 				str.Delete(0, 2);
 				j = STR_INT(str);
 				i = CA_node.text().as_int(100);
-				
+
 				vLightValue[j - 1] = CA_node.attribute(_T("初始灭")).as_bool() ? (0x100 | i) : i;
 			}
 			if (vLightValue.size() == 0)
@@ -1846,7 +1846,7 @@ BOOL CMachineParam::LoadXmlParameter(CString strFileName, BOOL bLoadSave)
 				cam_node.append_attribute(_T("串口数据位长")).set_value(c.second.nDatabits);
 				cam_node.append_attribute(_T("串口停止位长")).set_value(c.second.nStopbits);
 				cam_node.append_attribute(_T("串口数据校验起始位")).set_value(c.second.nCheckOut);
-			} 
+			}
 			else
 			{
 				cam_node.append_attribute(_T("IP地址")).set_value(c.second.strAddres);
@@ -1860,7 +1860,7 @@ BOOL CMachineParam::LoadXmlParameter(CString strFileName, BOOL bLoadSave)
 		xNode.child(str).append_child(IOString[0][2]).text().set(In_N2);
 		xNode.child(str).append_child(IOString[0][3]).text().set(In_SafetyAlarm);
 		for ( i = 0; i < 4; i++)
- 			xNode.child(str).append_child(IOString[0][4+i]).text().set(In_SafetyBackGate[i]);
+			 xNode.child(str).append_child(IOString[0][4+i]).text().set(In_SafetyBackGate[i]);
 
 		xNode.child(str).append_child(IOString[0][8]).text().set(In_SafetyInterLock);
 		xNode.child(str).append_child(IOString[0][9]).text().set(In_LaserAlarm);
@@ -2303,7 +2303,7 @@ BOOL CMachineParam::Get(CString str_Name, CString& str_Value)
 
 		if (m_BaseCfg.nModeSupport & 0x010)
 			str_Value += _T("打标卡;");
-	} 
+	}
 	else if(str_Name == _T("密码"))
 		str_Value.Format(_T("技术员:%d;工程师:%d;"), m_PrjCfg.Magic[0], m_PrjCfg.Magic[1]);
 	else if (str_Name == _T("转球对射检测"))
@@ -2511,7 +2511,7 @@ BOOL CMachineParam::Set(CString str_Name, CString& str_Value)
 		Run_VEL[2] = STR_DOUBLE(str_Value);
 		if (Run_VEL[2] < 1) {
 			Run_VEL[2] = 1;
-		}			
+		}
 		bSuccess = TRUE;
 		str_Value.Format(_T("旋转速度=%.1f次/每秒"), Run_VEL[2]);
 	}

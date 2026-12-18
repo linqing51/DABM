@@ -54,5 +54,3 @@ void CMyListBox::ResetContent()
 }
 
 // CMyListBox 消息处理程序
-
-

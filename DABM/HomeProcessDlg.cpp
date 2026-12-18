@@ -54,7 +54,7 @@ BOOL CHomeProcessDlg::OnInitDialog()
 	CenterWindow();
 	// TODO:  在此添加额外的初始化
 // 	m_wndAnimate.Open(IDR_ANIMATION);
-	
+
 	m_wndTips.SetText(_T("平台等待复位！"));
 	m_wndTips.SetTextColor(0xff11ad);
 	m_ctlProgress.SetPos(0);

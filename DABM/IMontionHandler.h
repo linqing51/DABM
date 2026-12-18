@@ -20,4 +20,3 @@ public:
 	std::function<BOOL(int, double, double, double)>SetAxisSpeedParam;
 
 };
-

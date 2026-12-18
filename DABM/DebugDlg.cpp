@@ -110,7 +110,7 @@ void CDebugDlg::OnBnClickedButton1()
 					}
 				}
 			}
-		} 
+		}
 		else if(str_CMD == _T("调试"))
 		{
 			if (AfxExtractSubString(str_CMD, str, 1, 58))//':'
@@ -129,7 +129,7 @@ void CDebugDlg::OnBnClickedButton1()
 				else if(str_CMD == _T("能量"))
 				{
 					if (AfxExtractSubString(str_CMD, str, 2,58))//
-					{	
+					{
 						fxx = 1000*STR_DOUBLE(str_CMD);
 						if (theApp.m_nTunBallChn ^ 0xff)
 						{
@@ -228,7 +228,7 @@ void CDebugDlg::OnBnClickedButton1()
 					else
 					{
 						theApp.m_bDebugObs = FALSE;
-						
+
 					}
 				}
 				else if (str_CMD == _T("激光器测试"))
@@ -310,7 +310,7 @@ void CDebugDlg::OnBnClickedButton2()
 	{
 		bVisiable = theApp.RunHik(_T(""),1);
 		GetDlgItem(IDC_BUTTON2)->EnableWindow(FALSE);
-	 	SetTimer(3, 1000, NULL);
+		 SetTimer(3, 1000, NULL);
 	}
 	if (bVisiable)
 		SetDlgItemText(IDC_BUTTON2, _T("关闭视觉设置"));
@@ -490,7 +490,7 @@ void CDebugDlg::OnBnClickedButton5()
 			{
 				stParam.nPortNumber = 1 << (p.first);
 				stParam.nLightValue = p.second & 0xff; //亮度值 0 -100
-				stParam.nLightState = (p.second >> 8) ? 1 : 2; //1表示触发后亮(常灭) 2表示触发后灭(常亮)，							
+				stParam.nLightState = (p.second >> 8) ? 1 : 2; //1表示触发后亮(常灭) 2表示触发后灭(常亮)，
 				MV_IO_SetLightParam(theApp.m_hHKLightCtrol, &stParam);
 			}
 			strSz = _T("一键关");

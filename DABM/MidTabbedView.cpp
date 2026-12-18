@@ -93,7 +93,7 @@ void CMidTabbedView::OnContextMenu(CWnd*, CPoint point)
 {
 }
 
-int CMidTabbedView::OnCreate(LPCREATESTRUCT lpCreateStruct) 
+int CMidTabbedView::OnCreate(LPCREATESTRUCT lpCreateStruct)
 {
 	if (CView::OnCreate(lpCreateStruct) == -1)
 		return -1;
@@ -120,7 +120,7 @@ int CMidTabbedView::OnCreate(LPCREATESTRUCT lpCreateStruct)
 	return 0;
 }
 
-BOOL CMidTabbedView::OnEraseBkgnd(CDC* /*pDC*/) 
+BOOL CMidTabbedView::OnEraseBkgnd(CDC* /*pDC*/)
 {
 	return FALSE ;
 }
@@ -163,7 +163,7 @@ LRESULT CMidTabbedView::OnUpdateDlg(WPARAM wParam /*= 0*/, LPARAM lParam /*= 0*/
 void CMidTabbedView::OnInitialUpdate()
 {
 	CTabViewEx::OnInitialUpdate();
- 	m_wndTabs.AutoSizeWindow();
+	 m_wndTabs.AutoSizeWindow();
 // 	m_wndTabs.SetResizeMode(CMFCTabCtrl::RESIZE_NO);
 	m_wndTabs.EnableTabSwap(FALSE);
 	// TODO:  在此添加专用代码和/或调用基类

@@ -71,7 +71,7 @@ const TCHAR *GetIsValidFileNameErrStr(int err)
 // Returns
 //
 //	Zero on success.
-// 
+//
 //	Non-Zero on failure.
 //
 //		The return code can be used to determine why the call failed:
@@ -104,7 +104,7 @@ const TCHAR *GetIsValidFileNameErrStr(int err)
 //	  CLOCK$, AUX, CON, NUL, PRN, COM1, COM2, COM3, COM4, COM5, COM6, COM7, COM8,
 //	  COM9, LPT1, LPT2, LPT3, LPT4, LPT5, LPT6, LPT7, LPT8, LPT9
 //
-//	- Device names are case insensitve. aux, AUX, Aux, etc. are identical. 
+//	- Device names are case insensitve. aux, AUX, Aux, etc. are identical.
 //
 //	The ANSI and UNICODE functions are identical except for the declaration of the
 //	argument. A template function could have been used, but I chose not to since
@@ -151,7 +151,7 @@ int IsValidFileName(const char *pFileName)
 
 		static bool isCharValid[32] =
 		{
-		//  ' '   !     "      #     $     %     &     '     (     )     *      +     ,      -     .      / 
+		//  ' '   !     "      #     $     %     &     '     (     )     *      +     ,      -     .      /
 			true, true, false, true, true, true, true, true, true, true, false, true, true,  true, true,  false,
 		//  0     1     2      3     4     5     6     7     8     9     :      ;     <      =     >      ?
 			true, true, true,  true, true, true, true, true, true, true, false, true, false, true, false, false
@@ -277,7 +277,7 @@ int IsValidFileName(const wchar_t *pFileName)
 
 		static bool isCharValid[32] =
 		{
-		//  ' '   !     "      #     $     %     &     '     (     )     *      +     ,      -     .      / 
+		//  ' '   !     "      #     $     %     &     '     (     )     *      +     ,      -     .      /
 			true, true, false, true, true, true, true, true, true, true, false, true, true,  true, true,  false,
 		//  0     1     2      3     4     5     6     7     8     9     :      ;     <      =     >      ?
 			true, true, true,  true, true, true, true, true, true, true, false, true, false, true, false, false

@@ -51,9 +51,9 @@ class CMyCamera
 	void(__stdcall* fnImageCallBack)(unsigned char * pData, MV_FRAME_OUT_INFO_EX* pFrameInfo, void* pUser);
 	void(__stdcall* fnExceptionCallBack)(UINT nMsgType, void* pUser);
 public:
-    CMyCamera();
-    ~CMyCamera();
-    enum VENDOR_TYPE{  HIK,BASLER,UNDEFINE  };
+	CMyCamera();
+	~CMyCamera();
+	enum VENDOR_TYPE{  HIK,BASLER,UNDEFINE  };
 
 	void(*fnShowMessage)(CString, int, UINT);
 	static int				EnumDevices(CameraList& stDevList);
@@ -110,11 +110,11 @@ public:
 	virtual int     Camera_GetOptimalPacketSize();
 	// ch:开启抓图 | en:Start Grabbing
 	virtual int     Camera_StartGrabbing();
-    // ch:停止抓图 | en:Stop Grabbing
+	// ch:停止抓图 | en:Stop Grabbing
 	virtual int     Camera_StopGrabbing();
-    // ch:主动获取一帧图像数据 | en:Get one frame initiatively
+	// ch:主动获取一帧图像数据 | en:Get one frame initiatively
 	virtual int     Camera_GetOneFrameTimeout(unsigned char* pData, UINT nDataSize, MV_FRAME_OUT_INFO_EX* pFrameInfo, int nMsec);
-    // ch:设置显示窗口句柄 | en:Set Display Window Handle
+	// ch:设置显示窗口句柄 | en:Set Display Window Handle
 
 	virtual void    Camera_SetDirectDisplayWnd(void* hWnd);
 	virtual void*    GetDirectDisplayWnd(){ return m_hwndDisplay; };
@@ -129,7 +129,7 @@ public:
 	virtual BOOL Camera_SetTriggerMode(BOOL bOn);                // ch:设置触发模式 | en:Set Trigger Mode
 	virtual int Camera_GetExposureMode();
 	virtual int Camera_GetTriggerMode();
-	virtual BOOL Camera_SetTriggerLevel(BOOL bFallingEdge);                // ch:设置触发极性 
+	virtual BOOL Camera_SetTriggerLevel(BOOL bFallingEdge);                // ch:设置触发极性
 	virtual int Camera_GetTriggerLevel();
 	virtual BOOL Camera_SetTriggerSource(int src);                // ch:设置触发源 | en:Set Trigger Mode
 	virtual int Camera_GetTriggerSource();
@@ -148,7 +148,7 @@ public:
 	void     Camera_RegisterImageCallBack(void(__stdcall* cbOutput)(unsigned char * pData, MV_FRAME_OUT_INFO_EX* pFrameInfo, void* pUser));
 	// ch:注册消息异常回调 | en:Register Message Exception CallBack
 	void     Camera_RegisterExceptionCallBack(void(__stdcall* cbException)(UINT nMsgType, void* pUser));
-	// ch:设置图像数据回调 
+	// ch:设置图像数据回调
 	int     SetImageCallBack(void(__stdcall* cbOutput)(unsigned char * pData, MV_FRAME_OUT_INFO_EX* pFrameInfo, void* pUser),
 		void* pUser);
 	// ch:设置消息异常回调
@@ -180,7 +180,7 @@ protected:
 	// ch:销毁设备 | en:Destroy device
 	void DestroyHandle();
 	void	ReleaseDevice();
-	// ch:生产图片文件内存数据 
+	// ch:生产图片文件内存数据
 	int CreateImageFileData(MV_SAVE_IMAGE_PARAM_EX* pstParam);
 	// ch:获取Int型参数，如 Width和Height，详细内容参考SDK安装目录下的 MvCameraNode.xlsx 文件
 	// en:Get Int type parameters, such as Width and Height, for details please refer to MvCameraNode.xlsx file under SDK installation directory
@@ -221,8 +221,8 @@ private:
 	UINT    m_nBufSizeForDriver;
 /**/
 public:
-    unsigned char*  m_pBufForSaveImage;         // 用于保存图像的缓存
-    UINT    m_nBufSizeForSaveImage;
+	unsigned char*  m_pBufForSaveImage;         // 用于保存图像的缓存
+	UINT    m_nBufSizeForSaveImage;
 	HANDLE					m_hGetImageEvent;
 	float					m_fDisplayFps;
 

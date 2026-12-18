@@ -237,7 +237,7 @@ EnHandleResult CNetBGClient::OnConnect(ITcpClient* pSender, CONNID dwConnID)
 	str.Format(_T("已连接服务端:%llu：%s"), dwConnID, szAddress);
 	if (fnShowMessage)
 		fnShowMessage(str, TRUE, 3);
-	if (fnUpdateNetsts) 
+	if (fnUpdateNetsts)
 		fnUpdateNetsts(1);
 	return HR_OK;
 }

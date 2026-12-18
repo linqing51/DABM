@@ -1,7 +1,7 @@
 #pragma once
 #include "RotatedRect.h"
 
-class CArcInfo 
+class CArcInfo
 {
 public:
 	CArcInfo();
@@ -18,9 +18,8 @@ public:
 	void SetFromArcInfo(ArcInfo& arc);
 	CRotatedRectT<double>   m_boundingBox; //
 	float m_startAngle;  //
-	float m_endAngle;    // 
+	float m_endAngle;    //
 	CPointT<double> m_ptStart;//
 	CPointT<double> m_ptEnd;//
 	BYTE	 m_nDir;//方向0逆时针；1:顺时针
 };
-

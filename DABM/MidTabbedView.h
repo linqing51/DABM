@@ -16,7 +16,7 @@
 
 class CMidTabbedView : public CTabViewEx
 {
-protected: 
+protected:
 	BYTE m_nExcActivated;
 public:
 	vector<CImageView*>		m_vpDisplayWnd;

@@ -293,7 +293,7 @@ void CTreeCtrlEX::OnLButtonDown(UINT nFlags, CPoint point)
 		if (bIsClickedItemSelected)
 		{
 			// Maybe user wants to drag/drop multiple items!
-			// So, wait until OnLButtonUp() to do the selection stuff. 
+			// So, wait until OnLButtonUp() to do the selection stuff.
 			m_bSelectPending = TRUE;
 		}
 		else
@@ -512,7 +512,7 @@ std::vector<USHORT>  CTreeCtrlEX::GetSelectLevels()
 
 ///
 // Select visible items between specified 'from' and 'to' item (including these!)
-// If the 'to' item is above the 'from' item, it traverses the tree in reverse 
+// If the 'to' item is above the 'from' item, it traverses the tree in reverse
 // direction. Selection on other items is cleared!
 
 BOOL CTreeCtrlEX::SelectItems(HTREEITEM hFromItem, HTREEITEM hToItem)
@@ -532,7 +532,7 @@ BOOL CTreeCtrlEX::SelectItems(HTREEITEM hFromItem, HTREEITEM hToItem)
 
 	BOOL bReverse = hItem == hToItem;
 
-	// "Really" select the 'to' item (which will deselect 
+	// "Really" select the 'to' item (which will deselect
 	// the previously selected item)
 
 //	SelectItem(hToItem);
@@ -609,7 +609,7 @@ void CTreeCtrlEX::OnRButtonDown(UINT nFlags, CPoint point)
 void CTreeCtrlEX::OnRButtonUp(UINT nFlags, CPoint point)
 {
 	// TODO: 在此添加消息处理程序代码和/或调用默认值
- 	CTreeCtrl::OnRButtonUp(nFlags, point);
+	 CTreeCtrl::OnRButtonUp(nFlags, point);
 	return;
 // 	SetFocus();
 	if (m_bSelectPending)
@@ -629,7 +629,7 @@ void CTreeCtrlEX::OnRButtonUp(UINT nFlags, CPoint point)
 
 BOOL CTreeCtrlEX::OnSelchanged(NMHDR* pNMHDR, LRESULT* pResult)
 {
-	// Return TRUE if selection is not complete. This will prevent the 
+	// Return TRUE if selection is not complete. This will prevent the
 	// notification from being sent to parent.
 	return !m_bSelectionComplete;
 }
@@ -679,4 +679,3 @@ BOOL CTreeCtrlEX::SelectItem(HTREEITEM hItem, BOOL bSelect/*=TRUE*/)
 	}
 	return TRUE;
 }
-

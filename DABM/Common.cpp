@@ -219,9 +219,9 @@ BOOL CCommon::FindProcessByName(LPCTSTR szFileName, PROCESSENTRY32& pe)
 /************************************************************************/
 BOOL  CCommon::ReleaseRes(CString strFileName, WORD wResID, CString strFileType)
 {
-	// 资源大小  
+	// 资源大小
 	DWORD   dwWrite = 0;
-	// 查找资源文件中、加载资源到内存、得到资源大小  
+	// 查找资源文件中、加载资源到内存、得到资源大小
 	HRSRC   hrsc = FindResource(NULL, MAKEINTRESOURCE(wResID), strFileType);
 	if (!hrsc)
 		return FALSE;
@@ -232,7 +232,7 @@ BOOL  CCommon::ReleaseRes(CString strFileName, WORD wResID, CString strFileType)
 	if (!dwSize)
 		return FALSE;
 
-	// 创建文件  
+	// 创建文件
 	HANDLE  hFile = CreateFileW(strFileName, GENERIC_WRITE, FILE_SHARE_WRITE, NULL,
 		CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, NULL);
 	if (hFile == INVALID_HANDLE_VALUE)
@@ -241,7 +241,7 @@ BOOL  CCommon::ReleaseRes(CString strFileName, WORD wResID, CString strFileType)
 	}
 
 
-	// 写入文件  
+	// 写入文件
 	WriteFile(hFile, hG, dwSize, &dwWrite, NULL);
 	CloseHandle(hFile);
 	return TRUE;
@@ -267,7 +267,7 @@ float CCommon::SqrtByCarmack(float number)
 CRect CCommon::GetPolyOutRect(vector<POINT>& vContour)
 {
 	CRect rc(0,0,0,0);
-	
+
 	for (auto& pt:vContour)
 	{
 		if (rc.left > pt.x)
@@ -284,22 +284,22 @@ CRect CCommon::GetPolyOutRect(vector<POINT>& vContour)
 
 BOOL CCommon::ImageCopy(CImage &destImage, const CImage &srcImage)
 {
-	int i;//循环变量  
+	int i;//循环变量
 	if (srcImage.IsNull())
 		return FALSE;
-	//源图像参数  
+	//源图像参数
 	BYTE* srcPtr = (BYTE*)srcImage.GetBits();
 	int srcBitsCount = srcImage.GetBPP();
 	int srcWidth = srcImage.GetWidth();
 	int srcHeight = srcImage.GetHeight();
 	int srcPitch = srcImage.GetPitch();
-	//销毁原有图像  
+	//销毁原有图像
 	if (!destImage.IsNull())
 	{
 		destImage.Destroy();
 	}
-	//创建新图像  
-	if (srcBitsCount == 32)   //支持alpha通道  
+	//创建新图像
+	if (srcBitsCount == 32)   //支持alpha通道
 	{
 		destImage.Create(srcWidth, -srcHeight, srcBitsCount, 1);
 	}
@@ -307,21 +307,21 @@ BOOL CCommon::ImageCopy(CImage &destImage, const CImage &srcImage)
 	{
 		destImage.Create(srcWidth, -srcHeight, srcBitsCount, 0);
 	}
-	//加载调色板  
-	if (srcBitsCount <= 8 && srcImage.IsIndexed())//需要调色板  
+	//加载调色板
+	if (srcBitsCount <= 8 && srcImage.IsIndexed())//需要调色板
 	{
 		RGBQUAD pal[256] = {0};
 		int nColors = srcImage.GetMaxColorTableEntries();
 		if (nColors > 0)
 		{
 			srcImage.GetColorTable(0, nColors, pal);
-			destImage.SetColorTable(0, nColors, pal);//复制调色板程序  
+			destImage.SetColorTable(0, nColors, pal);//复制调色板程序
 		}
 	}
-	//目标图像参数  
+	//目标图像参数
 	BYTE *destPtr = (BYTE*)destImage.GetBits();
 	int destPitch = destImage.GetPitch();
-	//复制图像数据  
+	//复制图像数据
 	for (i = 0; i < srcHeight; i++)
 	{
 		memcpy(destPtr + i*destPitch, srcPtr + i*srcPitch, abs(srcPitch));
@@ -341,19 +341,19 @@ int   CCommon::FindCommPort(CComboBox   *pComboBox, BYTE nIndex)
 
 	if (hDevInfo == INVALID_HANDLE_VALUE)
 	{
-		//   Insert   error   handling   here. 
+		//   Insert   error   handling   here.
 		return   nResult;
 	}
 
 	pComboBox->ResetContent();
-	//   Enumerate   through   all   devices   in   Set. 
+	//   Enumerate   through   all   devices   in   Set.
 
 	DeviceInfoData.cbSize = sizeof(SP_DEVINFO_DATA);
 	for (i = 0; SetupDiEnumDeviceInfo(hDevInfo, i,
 		&DeviceInfoData); i++)
 	{
 		DWORD   DataT;
-		//LPTSTR   buffer   =   NULL; 
+		//LPTSTR   buffer   =   NULL;
 		TCHAR   buffer[2048] = _T("hello");
 		DWORD   buffersize = sizeof(buffer);
 		while (!SetupDiGetDeviceRegistryProperty(
@@ -388,7 +388,7 @@ int   CCommon::FindCommPort(CComboBox   *pComboBox, BYTE nIndex)
 	{
 		return   nResult;
 	}
-	//     Cleanup 
+	//     Cleanup
 	SetupDiDestroyDeviceInfoList(hDevInfo);
 
 	if (pComboBox->GetCount() > 0)
@@ -411,17 +411,17 @@ BOOL CCommon::RecreateComboBox(CComboBox* pCombo, LPVOID lpParam/*=0*/)
 	if (pParent == NULL)
 		return FALSE;
 
-	// get current attributes  
+	// get current attributes
 	DWORD dwStyle = pCombo->GetStyle();
 	DWORD dwStyleEx = pCombo->GetExStyle();
 	CRect rc;
 	pCombo->GetDroppedControlRect(&rc);
-	pParent->ScreenToClient(&rc);    // map to client co-ords  
+	pParent->ScreenToClient(&rc);    // map to client co-ords
 	UINT nID = pCombo->GetDlgCtrlID();
 	CFont* pFont = pCombo->GetFont();
 	CWnd* pWndAfter = pCombo->GetNextWindow(GW_HWNDPREV);
 
-	// get the currently selected text (and whether it is a valid list selection)  
+	// get the currently selected text (and whether it is a valid list selection)
 	CString sCurText;
 	int nCurSel = pCombo->GetCurSel();
 	BOOL bItemSelValid = nCurSel != -1;
@@ -430,8 +430,8 @@ BOOL CCommon::RecreateComboBox(CComboBox* pCombo, LPVOID lpParam/*=0*/)
 	else
 		pCombo->GetWindowText(sCurText);
 
-	// copy the combo box items into a temp combobox (not sorted)  
-	// along with each item's data  
+	// copy the combo box items into a temp combobox (not sorted)
+	// along with each item's data
 	CComboBox comboNew;
 	if (!comboNew.CreateEx(dwStyleEx, _T("COMBOBOX"), _T(""),
 		dwStyle, rc, pParent, nID, lpParam))
@@ -445,18 +445,18 @@ BOOL CCommon::RecreateComboBox(CComboBox* pCombo, LPVOID lpParam/*=0*/)
 		int nNewIndex = comboNew.AddString(sText);
 		comboNew.SetItemData(nNewIndex, pCombo->GetItemData(n));
 	}
-	// re-set selected text  
+	// re-set selected text
 	if (bItemSelValid)
 		comboNew.SetCurSel(comboNew.FindStringExact(-1, sCurText));
 	else
 		comboNew.SetWindowText(sCurText);
 
-	// destroy the existing window, then attach the new one  
+	// destroy the existing window, then attach the new one
 	pCombo->DestroyWindow();
 	HWND hwnd = comboNew.Detach();
 	pCombo->Attach(hwnd);
 
-	// position correctly in z-order  
+	// position correctly in z-order
 	pCombo->SetWindowPos(pWndAfter == NULL ?
 		&CWnd::wndBottom :
 		pWndAfter, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE);

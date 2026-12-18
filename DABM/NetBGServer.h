@@ -37,4 +37,3 @@ public:
 	EnHandleResult OnReceive(ITcpServer* pSender, CONNID dwConnID, const BYTE* pData, int iLength) override;
 
 };
-

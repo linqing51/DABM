@@ -3,7 +3,7 @@
 
 // CImageView ¥∞ÃÂ ”Õº
 
-class CImageView : public CFormView 
+class CImageView : public CFormView
 {
 	DECLARE_DYNCREATE(CImageView)
 
@@ -85,5 +85,3 @@ public:
 	afx_msg void OnDestroy();
 	virtual BOOL OnNotify(WPARAM wParam, LPARAM lParam, LRESULT* pResult);
 };
-
-

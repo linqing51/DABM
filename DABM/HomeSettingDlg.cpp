@@ -135,7 +135,7 @@ void CHomeSettingDlg::OnKillFocusEditVel(UINT idCtl)
 			m_dAxisSpeed[nIndex] = dvalue;
 			break;
 		}
-		theApp.m_cParam.SingleAx_ACC[2] = m_dAxisSpeed[nIndex];		
+		theApp.m_cParam.SingleAx_ACC[2] = m_dAxisSpeed[nIndex];
 		break;
 	}
 	theApp.m_bChangeSet = 1;

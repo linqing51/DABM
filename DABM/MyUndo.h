@@ -32,4 +32,3 @@ protected:
 	*/
 	int m_nUndoPointer = -1;
 };
-

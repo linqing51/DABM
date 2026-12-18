@@ -147,7 +147,7 @@ void CProcessPackageDlg::OnContextMenu(CWnd* pWnd, CPoint point)
 
 	if (point != CPoint(-1, -1))
 	{
-		// 选择已单击的项: 
+		// 选择已单击的项:
 		CPoint ptTree = point;
 		m_obj.ScreenToClient(&ptTree);
 

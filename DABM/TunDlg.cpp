@@ -103,7 +103,7 @@ void CTuningDlg::OnInitialUpdate()
 {
 	CFormView::OnInitialUpdate();
 	CStatic* pStatic = NULL;
-	
+
 	m_ChartCtrl.SetBackColor(0xFFFAF0);
 	CChartStandardAxis* pBottomAxis =
 		m_ChartCtrl.CreateStandardAxis(CChartCtrl::BottomAxis);
@@ -298,7 +298,7 @@ void CTuningDlg::UpDateTable(BYTE nSts)
 		{
 #ifdef _DEBUG
 			g_Logger.debug(TIME_LOC, _T("已调出数据%d:耗时%d毫秒"), m_count, dCur2);
-#endif		
+#endif
 			break;
 		}
 	}

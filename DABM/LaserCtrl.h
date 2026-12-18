@@ -24,4 +24,3 @@ public:
 	static BOOL	DealPacketCall(void *pBuf, void *pCall);
 
 };
-

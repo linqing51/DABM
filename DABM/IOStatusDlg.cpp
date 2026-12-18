@@ -92,7 +92,7 @@ void CIOStatusDlg::OnTimer(UINT_PTR nIDEvent)
 	int i = 0;
 	CString sz;
 	UINT nAlarm;
- 	CRect rc;
+	 CRect rc;
 	GetDlgItem(IDC_STATIC_1)->GetWindowRect(rc);
 	ScreenToClient(rc);
 	switch (nIDEvent)

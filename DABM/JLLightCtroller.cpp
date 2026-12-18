@@ -15,12 +15,12 @@ CJLLightCtroller::CJLLightCtroller(BYTE bHead)
 CJLLightCtroller::~CJLLightCtroller()
 {
 }
-// 
+//
 // BOOL CJLLightCtroller::CommInit(HWND pPortOwner, UINT portnr, UINT baud, UINT parity, UINT databits, UINT stopbits)
 // {
 // 	CString str_connect;
 // 	str_connect.Format(_T("%d,%d,%d,%d,%d"), portnr, baud, parity, databits, stopbits);
-// 
+//
 // 	return Init(pPortOwner,str_connect);
 // }
 

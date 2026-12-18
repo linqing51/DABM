@@ -80,7 +80,7 @@ int CTrackerEx::StartToChange(CPoint point, int nSize )
 	}
 	SetCursor(NULL, point);
 	m_ptOldPoint = point;
-	m_bEnableChange = TRUE;	
+	m_bEnableChange = TRUE;
 	return m_nHitTest;
 }
 
@@ -150,7 +150,7 @@ void CTrackerEx::ChangeToPoint(CPoint point)
 		case 1:
 			m_pCurrent->obj.rect.left += nOffset.x;
 			m_pCurrent->obj.rect.top += nOffset.y;
-			if (m_nHitTest == 1) 
+			if (m_nHitTest == 1)
 				break;
 		case 8:
 			m_pCurrent->obj.rect.right += nOffset.x;
@@ -218,7 +218,7 @@ void CTrackerEx::ChangeToPoint(CPoint point)
 			{
 				stpt.x = m_pCurrent->obj.arc.ptStart.x + nOffset.x - stRoRect.rc_center.x;
 				stpt.y = m_pCurrent->obj.arc.ptStart.y + nOffset.y - stRoRect.rc_center.y;
-			} 
+			}
 			else
 			{
 				stpt.x = m_pCurrent->obj.arc.ptEnd.x + nOffset.x - stRoRect.rc_center.x;
@@ -348,7 +348,7 @@ void CTrackerEx::ChangeToPoint(CPoint point)
 				{
 					m_pCurrent->rcBox.rc_size.cx = m_pCurrent->rcBox.rc_size.cy;
 					m_pCurrent->rcBox.rc_size.cy = abs(rc.Width());
-				} 
+				}
 			}
 
 		}

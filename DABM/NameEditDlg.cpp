@@ -41,7 +41,7 @@ void CNameEditDlg::OnBnClickedOk()
 {
 	// TODO:  在此添加控件通知处理程序代码
 	UpdateData();
-	
+
 	if (0!=IsValidFileName(m_strName))
 	{
 		AfxMessageBox(_T("非法名称"));
